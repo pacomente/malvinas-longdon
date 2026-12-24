@@ -35,6 +35,7 @@ AMalvinasRadio::AMalvinasRadio()
 
 	DialLight = CreateDefaultSubobject<UPointLightComponent>(TEXT("DialLight"));
 	DialLight->SetupAttachment(RootComponent);
+	DialLight->SetMobility(EComponentMobility::Movable);
 	DialLight->SetRelativeLocation(FVector(0.f, 0.f, 25.f));
 	DialLight->SetLightColor(FLinearColor(1.f, 0.6f, 0.2f));
 	DialLight->SetIntensity(500.f);
