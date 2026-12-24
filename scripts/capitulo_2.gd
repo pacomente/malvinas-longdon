@@ -10,7 +10,7 @@ const TITULO := "La Plata, 1977"
 const OBJETIVO_LAURA := "Hablá con Laura"
 const OBJETIVO_CASA := "Volvé a casa"
 const MENSAJE_FOTO := "Guardaste la foto.   F   Mirarla cuando quieras"
-const FIN_DE_ETAPA := "Fin de la primera parte"
+const SIGUIENTE := "res://escenas/capitulo_2_noche.tscn"
 const FOTO: Cosa = preload("res://datos/foto_laura.tres")
 
 ## Con qué cuerpo camina: todo lo que está más allá del cordón queda del otro lado de una pared invisible.
@@ -128,6 +128,5 @@ func _al_entrar() -> void:
 	_pantalla.mostrar_objetivo("")
 	await _pantalla.cerrar_telon(2.0)
 	create_tween().tween_property($Tarde, "volume_db", -60.0, 1.5)
-	_pantalla.mostrar_titulo(FIN_DE_ETAPA)
-	await _esperar(2.5)
-	_pantalla.mostrar_final("Capítulo 3", "res://escenas/capitulo_3.tscn")
+	await _esperar(1.6)
+	_seguir_en(SIGUIENTE)

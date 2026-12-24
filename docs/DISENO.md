@@ -137,7 +137,7 @@ La elección se guarda en `MostroLaFoto`.
 
 El festejo vuelve de golpe, a todo volumen.
 
-Falta para esta etapa: `VioLaVerdad` se elige en la etapa 4 del capítulo dos, que no está hecha.
+`VioLaVerdad` se elige en la etapa 4 del capítulo dos (`scripts/decisiones.gd`). Si alguien empieza directo por el capítulo tres, vale Callo.
 
 ### Etapa 4: la vuelta
 Pieza de Martín. La fiesta se oye lejos.

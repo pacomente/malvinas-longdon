@@ -2,6 +2,9 @@ class_name Capitulo
 extends Node3D
 ## Lo que comparten todos los capítulos: jugador, pantalla, diálogos, cámara de las escenas y choques.
 
+## La historia sigue en otra escena.
+signal sigue(escena: String)
+
 const INICIO := "res://escenas/inicio.tscn"
 
 @onready var _jugador: Jugador = $Jugador
@@ -59,3 +62,10 @@ func _mover_camara(meta: Transform3D, segundos: float) -> void:
 ## Reloj que se detiene con la pausa.
 func _esperar(segundos: float) -> void:
 	await get_tree().create_timer(segundos, false).timeout
+
+
+## Pasa a la escena que sigue. En las pruebas, que abren el capítulo por dentro, solo avisa.
+func _seguir_en(escena: String) -> void:
+	sigue.emit(escena)
+	if get_tree().current_scene == self:
+		get_tree().change_scene_to_file(escena)

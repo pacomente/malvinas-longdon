@@ -126,10 +126,10 @@ func _probar_historia() -> void:
 	await _mirar_a(Vector3(3.14, 1.1, -2.1))
 	_revisar("6. cartel: Entrar a casa", _cartel.visible and _cartel.text.contains("Entrar a casa"))
 	await _tecla(KEY_E)
-	await _esperar(4.0)
-	_revisar("6. fundido a negro y fin de la parte", _telon.color.a > 0.99 and _titulo.text == "Fin de la primera parte")
-	await _esperar(2.0)
-	_revisar("6. deja empezar de nuevo o seguir con el capítulo tres", (_escena.get_node("Pantalla/Pausa/Botones/DeNuevo") as Button).is_visible_in_tree() and (_escena.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree())
+	var sigue := [""]
+	(_escena as Capitulo).sigue.connect(func(escena: String) -> void: sigue[0] = escena)
+	await _esperar(6.0)
+	_revisar("6. fundido a negro y sigue la noche", _telon.color.a > 0.99 and sigue[0].ends_with("capitulo_2_noche.tscn") and ResourceLoader.exists(sigue[0]))
 
 
 func _probar_respuesta(cual: int) -> void:

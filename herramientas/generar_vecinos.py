@@ -1,6 +1,6 @@
-"""Personajes de pie del capítulo dos: Laura, Martín (solo para la foto) y el padre con la cámara.
-Uso: python generar_vecinos.py <carpeta de personajes> <carpeta de texturas> <carpeta de salida> [laura|martin|padre_camara]
-Los modelos de base (empleada, brisa, ema, vecino_mayor) vienen de Bahía Brava. padre_camara parte de padre.glb, que tiene que estar en la carpeta de salida."""
+"""Personajes de pie de los capítulos dos y tres: Laura, Martín (solo para la foto), los padres, Elvira y los hombres del auto.
+Uso: python generar_vecinos.py <carpeta de personajes> <carpeta de texturas> <carpeta de salida> [laura|martin|padre_camara|padre_pie|madre_pie|elvira|hombre|zapato]
+Los modelos de base (empleada, brisa, ema, vecino_mayor) vienen de Bahía Brava. padre_camara, padre_pie, madre_pie y elvira parten de padre.glb y madre.glb, y zapato de laura.glb, que tienen que estar en la carpeta de salida."""
 import math
 import bpy, bmesh
 import numpy as np
@@ -35,7 +35,10 @@ def acampanar(o, arm, ruedo, ancho):
 
 def pasar_pelo(arm, P, dueno, escala=1.):
     """Le pone a este personaje el pelo de otro."""
-    otro, Q = importar(dueno); corre = arm.data.bones['head'].head_local - otro.data.bones['head'].head_local; c = otro.data.bones['head'].head_local
+    otro, Q = importar_de(f'{SALIDA}/madre.glb') if dueno == 'madre' else importar(dueno)
+    corre = arm.data.bones['head'].head_local - otro.data.bones['head'].head_local
+    if 'PeloMadre' in Q: Q['Pelo'] = Q.pop('PeloMadre'); corre += Vector((0, -.004, .006))
+    c = otro.data.bones['head'].head_local
     bpy.data.objects.remove(P.pop('Pelo')); pelo = Q.pop('Pelo')
     for v in pelo.data.vertices: v.co = c + (v.co - c) * escala + corre
     pelo.parent = arm
@@ -51,7 +54,7 @@ def exportar(arm, acciones):
     bpy.ops.export_scene.gltf(filepath=f'{SALIDA}/{QUIEN}.glb', export_format='GLB', export_yup=True, export_animations=True, export_animation_mode='ACTIONS', export_force_sampling=True, export_image_format='AUTO')
 
 
-def vestir(base, lana, pantalon, pelo_de=None, escala=1., pelo=(1, 1, 1), piel=(.88, .91, .94), ancho=1., sonrisa=0.):
+def vestir(base, lana, pantalon, pelo_de=None, escala=1., pelo=(1, 1, 1), piel=(.88, .91, .94), ancho=1., sonrisa=0., acciones=('Quieto', 'Hablar', 'Foto', 'Caminar')):
     arm, P = importar(base); sin_acciones(arm)
     ropa = P.pop('Ropa'); arriba, abajo = partes(ropa)[:2]
     pulover = solo(ropa, arriba, 'Pulover'); jean = solo(ropa, abajo, 'Pantalon'); bpy.data.objects.remove(ropa)
@@ -62,7 +65,7 @@ def vestir(base, lana, pantalon, pelo_de=None, escala=1., pelo=(1, 1, 1), piel=(
     tenir(P['Pelo'], pelo); tenir(P['Cuerpo'], piel); tenir(P['Zapatillas'], (.5, .4, .34))
     sonreir(P, sonrisa)
     acomodar(arm)
-    exportar(arm, ('Quieto', 'Hablar', 'Foto'))
+    exportar(arm, acciones)
 
 
 def acomodar(arm):
@@ -145,6 +148,50 @@ def padre_camara():
     exportar(arm, ('Esperar', 'Foto'))
 
 
+def de_pie(base, vestido):
+    """El padre o la madre ya vestidos, con los movimientos de su cuerpo de base."""
+    otro, Q = importar(base); sin_acciones(otro)
+    for o in list(Q.values()) + [otro]: bpy.data.objects.remove(o)
+    propias, antes = set(bpy.data.actions), set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f'{SALIDA}/{vestido}.glb')
+    for o in [o for o in bpy.data.objects if o not in antes and o.name.startswith('Icos')]: bpy.data.objects.remove(o)
+    arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); sin_acciones(arm)
+    for x in [x for x in bpy.data.actions if x not in propias]: bpy.data.actions.remove(x)
+    acomodar(arm); exportar(arm, ('Quieto', 'Hablar', 'Caminar'))
+
+
+def hombre():
+    """Uno de los tres: saco y pantalón oscuros. En el juego es siempre una silueta, sin cara."""
+    arm, P = importar('oficinista'); sin_acciones(arm)
+    for n, k in (('Ropa', .5), ('Cuerpo', .10), ('Pelo', .3), ('Zapatillas', .2)): tenir(P[n], (k, k, k))
+    for n in ('Ojos', 'Pestanas', 'Cejas'): bpy.data.objects.remove(P.pop(n))
+    acomodar(arm); exportar(arm, ('Quieto', 'Caminar'))
+
+
+def zapato():
+    """Un zapato de Laura, solo."""
+    arm, P = importar_de(f'{SALIDA}/laura.glb'); z = P['Zapatillas']; uno = solo(z, [v.index for v in z.data.vertices if v.co.x > 0], 'Zapato')
+    for o in list(P.values()) + [arm]: bpy.data.objects.remove(o)
+    uno.modifiers.clear(); uno.vertex_groups.clear(); uno.parent = None; uno.matrix_world = Matrix(); V = uno.data.vertices
+    c = Vector([sum(v.co[k] for v in V) / len(V) for k in (0, 1)] + [min(v.co.z for v in V)])
+    for v in V: v.co -= c
+    # Sin la media
+    bm = bmesh.new(); bm.from_mesh(uno.data); bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, .078), plane_no=(0, -.25, 1), clear_outer=True); bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=.004)
+    bajo = min(v.co.z for v in bm.verts); bmesh.ops.translate(bm, vec=(0, 0, -bajo), verts=bm.verts); bm.to_mesh(uno.data); bm.free()
+    for a in list(bpy.data.actions): bpy.data.actions.remove(a)
+    bpy.ops.export_scene.gltf(filepath=f'{SALIDA}/zapato.glb', export_format='GLB', export_yup=True, export_animations=False)
+
+
+def importar_de(archivo):
+    antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=archivo); nuevos = [o for o in bpy.data.objects if o not in antes and not o.name.startswith('Icos')]
+    for o in [o for o in bpy.data.objects if o.name.startswith('Icos')]: bpy.data.objects.remove(o)
+    return next(o for o in nuevos if o.type == 'ARMATURE'), {o.name.split('.')[0]: o for o in nuevos if o.type == 'MESH'}
+
+
 if QUIEN == 'laura': vestir('empleada', 'lana_mostaza', (.030, .050, .105), 'brisa', 1.035, (.42, .27, .19), ancho=1.55, sonrisa=1.)
 elif QUIEN == 'martin': vestir('ema', 'lana_azul', (.075, .055, .04), pelo=(.30, .21, .16), ancho=1.35, sonrisa=.8)
+elif QUIEN == 'padre_pie': de_pie('vecino_mayor', 'padre')
+elif QUIEN == 'madre_pie': de_pie('oficinista_a', 'madre')
+elif QUIEN == 'elvira': vestir('vecina_mayor', 'lana_gris', (.045, .035, .035), 'madre', 1.09, pelo=(1.9, 1.8, 1.7), piel=(.93, .93, .93), acciones=('Quieto', 'Hablar', 'Caminar'))
+elif QUIEN == 'hombre': hombre()
+elif QUIEN == 'zapato': zapato()
 else: padre_camara()

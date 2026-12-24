@@ -5,3 +5,11 @@ martin_1,Martín,Es medio aburrido,,laura_2,c2_02b_martin_es_medio_aburrido
 martin_1,Martín,¿Me prestás otro?,,laura_2,c2_02c_martin_me_prestas_otro
 laura_2,Laura,"Cuando lo termines, me contás. Vení, que nos sacan una foto.",,,c2_03_laura_cuando_lo_termines
 laura_3,Laura,Guardala vos. Yo pierdo todo.,,,c2_04_laura_guardala_vos
+papa_1,Papá,Alejate de la ventana.,,,c2_05_papa_alejate_de_la_ventana
+laura_4,Laura,¡Avisenle a mi mamá!,,,c2_07_laura_avisenle_a_mi_mama
+elvira_1,Elvira,¿Escucharon algo anoche? Lo que sea.,,mama_1,c2_08_elvira_escucharon_algo
+mama_1,Mamá,"No, Elvira. Dormíamos.",,elvira_2,c2_09_mama_no_elvira
+elvira_2,Elvira,"¿Y vos, Martín?",,martin_2,c2_10_elvira_y_vos_martin
+martin_2,Martín,Vi un auto,,,c2_11a_martin_vi_un_auto
+martin_2,Martín,No vi nada,,,c2_11b_martin_no_vi_nada
+martin_2,Martín,(bajar la mirada),0,,

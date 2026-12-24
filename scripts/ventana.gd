@@ -4,11 +4,13 @@ extends Interactuable
 
 signal mirada
 
+@export var cartel := "Mirar por la ventana"
+
 var habilitada := false
 
 
 func texto() -> String:
-	return "Mirar por la ventana" if habilitada else ""
+	return cartel if habilitada else ""
 
 
 func usar() -> void:

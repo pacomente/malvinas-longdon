@@ -4,6 +4,7 @@ extends Node
 
 signal linea(personaje: String, texto: String)
 signal opciones(textos: Array[String], elegida: int)
+signal elegida(cual: int)
 signal terminado
 
 ## Silencio después de cada grabación, en segundos.
@@ -103,6 +104,7 @@ func elegir(cual: int) -> void:
 	var fila: Dictionary = _opciones[cual]
 	_opciones = []
 	opciones.emit([] as Array[String], 0)
+	elegida.emit(cual)
 	_decir(fila)
 
 

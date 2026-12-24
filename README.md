@@ -6,13 +6,14 @@ Hecho en **Godot 4.8** (GDScript, Forward+), para Windows de 64 bits.
 ## Qué hay
 **Capítulo uno, completo.** La Plata, madrugada del 24 de marzo de 1976. Martín, de 13 años, se despierta con la radio de fondo, va a la cocina, escucha el Comunicado N.º 1, habla con sus padres y mira por la ventana. Pasa un camión militar y todo termina en negro: 1977.
 
-**Capítulo dos, "1977", primera parte de cuatro.** Una tarde, Martín charla con Laura en la vereda y les sacan una foto, que queda en el inventario.
+**Capítulo dos, "1977", completo.** Una tarde, Martín charla con Laura en la vereda y les sacan una foto. Esa noche se corta la luz y él mira por la persiana. A la mañana, la mamá de Laura pregunta si escucharon algo, y lo que Martín contesta queda guardado para más adelante.
 
 **Capítulo tres, "1978", primera parte de cuatro.** 25 de junio de 1978, la final del Mundial. Martín, de 15 años, sostiene la antena de la tele para que su papá vea el partido. El partido no se ve: solo su luz en las caras.
 
 | Tecla | Acción |
 |---|---|
 | W A S D o flechas | Caminar |
+| Mayúsculas | Correr, cuando la historia lo permite |
 | Mouse | Mirar |
 | E | Usar lo que tenés enfrente, hablar, adelantar una línea |
 | 1, 2, 3 (o W y S, y después E) | Elegir una respuesta |
@@ -33,7 +34,7 @@ También anda con joystick: palancas, **A** para usar, **Y** para el inventario 
 - `scripts/jugador.gd`: velocidad, aceleración, altura y balanceo, todo en constantes al principio. Para un piso con otro sonido, agregá un nodo `Piso` con su forma y su `pasos`.
 - Los diálogos están en `datos/dialogos.csv` y `datos/dialogos_2.csv`. Cómo editarlos: [datos/LEEME.md](datos/LEEME.md).
 - Los textos de la radio y su duración están en `datos/radio_comunicado_1.json`.
-- Pruebas: `godot --headless --fixed-fps 60 --path . res://pruebas/probar.tscn` (y `probar_2.tscn` para el capítulo dos)
+- Pruebas: `godot --headless --fixed-fps 60 --path . res://pruebas/probar.tscn` (y `probar_2`, `probar_2_noche`, `probar_2_manana` y `probar_3` para los otros capítulos)
 - Capturas: `godot --path . res://pruebas/fotos.tscn -- <carpeta>`
 - Video de una caminata: `godot --path . --fixed-fps 30 --write-movie salida.avi res://pruebas/video.tscn`
 - Los modelos, texturas y sonidos se generan con los scripts de `herramientas/`. Si cambia la casa, hay que volver a correr `herramientas/hornear_luz.tscn`.

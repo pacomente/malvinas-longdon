@@ -1,0 +1,24 @@
+extends Node
+## Lo que el jugador fue eligiendo y pesa más adelante. Se guarda en su computadora, para poder entrar a un capítulo desde el inicio.
+
+const ARCHIVO := "user://decisiones.cfg"
+const SECCION := "decisiones"
+
+## Conto, Nego o Callo: qué contestó Martín cuando Elvira le preguntó por la noche en que se llevaron a Laura.
+const VIO_LA_VERDAD := "VioLaVerdad"
+
+var _datos := ConfigFile.new()
+
+
+func _ready() -> void:
+	_datos.load(ARCHIVO)
+
+
+func guardar(cual: String, valor: String) -> void:
+	_datos.set_value(SECCION, cual, valor)
+	_datos.save(ARCHIVO)
+
+
+## Vacío si todavía no se decidió.
+func leer(cual: String) -> String:
+	return _datos.get_value(SECCION, cual, "")

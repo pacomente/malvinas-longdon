@@ -56,7 +56,7 @@ El relato es original: no imites a un relator conocido ni uses grabaciones del p
 | `c2_03_laura_cuando_lo_termines` | Laura | Cuando lo termines, me contás. Vení, que nos sacan una foto. | Cálida; la segunda frase, entusiasmada |
 | `c2_04_laura_guardala_vos` | Laura | Guardala vos. Yo pierdo todo. | Liviana, riéndose de sí misma. Nada de presagio |
 
-### Etapas 2 a 4 (se pueden ir grabando)
+### Etapas 2 a 4: la noche, la persiana y la mañana (ya funcionan en el juego)
 | Archivo | Quién | Línea | Emoción |
 |---|---|---|---|
 | `c2_05_papa_alejate_de_la_ventana` | Papá | Alejate de la ventana. | Susurro firme, con miedo contenido |

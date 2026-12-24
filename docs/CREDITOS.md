@@ -2,7 +2,7 @@
 
 Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar sin pedir permiso.
 
-## Personajes (assets/modelos: padre, madre, padre_camara, padre_living, madre_living, laura y martin)
+## Personajes (assets/modelos: padre, madre, padre_camara, padre_living, madre_living, padre_pie, madre_pie, laura, martin, elvira, hombre y zapato)
 - Cuerpo, piel, pelo y ropa de base: MakeHuman / MPFB, "MakeHuman system assets". CC0 1.0 - https://static.makehumancommunity.org
 - Postura sentada de base: "Universal Animation Library", Quaternius. CC0 1.0 - https://quaternius.com/packs/universalanimationlibrary.html
 - Chaleco, camisa, saco, vestido, rodete y postura: hechos para este proyecto (herramientas/generar_padres.py).
@@ -20,9 +20,10 @@ Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar
 - Las demás: hechas para este proyecto (herramientas/generar_texturas.py).
 
 ## Sonidos de los capítulos dos y tres
-Grabaciones CC0 1.0 (herramientas/sonidos_base), mezcladas con herramientas/mezclar_tarde.py y mezclar_living.py. Se tomaron del paquete "game-sound-effects" de npm, que las junta y declara CC0: https://www.npmjs.com/package/game-sound-effects
+Grabaciones CC0 1.0 (herramientas/sonidos_base), mezcladas con herramientas/mezclar_tarde.py, mezclar_noche.py y mezclar_living.py. Se tomaron del paquete "game-sound-effects" de npm, que las junta y declara CC0: https://www.npmjs.com/package/game-sound-effects
 - Pasos en la vereda (footstep_concrete): Kenney, "Impact Sounds". https://kenney.nl
-- Pájaros, aire libre, hojas, perro, cámara, motor, multitud, aplausos y bocinas (forest, bird, leaves, dog, camera, drill, crowd, applause, car_horn, bicycle_horn): autores de OpenGameArt. El paquete no trae el nombre de cada autor; falta anotarlo. https://opengameart.org
+- Puertas y crujidos del piso (doorClose, doorOpen, creak): Kenney, "RPG Audio". Golpes en la puerta (impactWood, impactPlank): Kenney, "Impact Sounds". https://kenney.nl
+- Pájaros, aire libre, hojas, perro, cámara, motor, multitud, aplausos y bocinas (forest, bird, leaves, dog, camera, drill, crowd, applause, car_horn, bicycle_horn, car_start, lever, hammer, wood_chop, drum): autores de OpenGameArt. El paquete no trae el nombre de cada autor; falta anotarlo. https://opengameart.org
 
 ## Tipografía (assets/fuentes)
 - Barlow Condensed, © 2017 The Barlow Project Authors. SIL Open Font License 1.1 (ver OFL.txt)
@@ -34,6 +35,7 @@ Grabaciones CC0 1.0 (herramientas/sonidos_base), mezcladas con herramientas/mezc
 ## Hecho para este proyecto
 - Casa, calle, muebles, radio, sonidos, código.
 - Camión militar: modelado con herramientas/generar_camion.py a partir de una imagen que mandó el autor (docs/referencias/objetivo_visual_camion.png). Sin marca ni insignias.
+- Auto de la noche: modelado con herramientas/generar_auto.py, estilo sedán argentino de los setenta. Sin marca, insignia ni patente.
 - Los sonidos del capítulo uno, incluidos los pasos dentro de la casa, están sintetizados con herramientas/generar_sonidos.py.
 
 - Living y televisor del capítulo tres: modelados con herramientas/generar_living.py. La tele es inventada, sin marca. El relato del partido es original.

@@ -4,10 +4,12 @@ extends CharacterBody3D
 ## El cuerpo se mueve a paso fijo (física) y la vista se acomoda en cada cuadro, para que no tiemble.
 
 signal enfoque_cambiado(texto: String)
+signal pisada(corriendo: bool)
 
 ## Metros por segundo: paso tranquilo de noche, dentro de una casa.
 const VELOCIDAD := 1.55
 const VELOCIDAD_ATRAS := 1.1
+const VELOCIDAD_CORRIENDO := 3.0
 ## Metros por segundo, por segundo: tarda unas 4 décimas en tomar velocidad y frena un poco antes.
 const ACELERACION := 4.0
 const FRENADO := 5.5
@@ -26,6 +28,8 @@ const BALANCEO_GIRO := 0.0035
 var libre := true
 ## Mientras mira algo del inventario: no camina, no gira ni usa cosas.
 var ocupado := false
+## Con Mayúsculas va más rápido. Solo en las escenas donde tiene sentido.
+var puede_correr := false
 ## Distancia caminada, medida en pasos: cada número entero es un pie que apoya.
 var _marcha := 0.0
 ## Cuánto se nota la caminata: 0 quieto, 1 a toda velocidad.
@@ -98,7 +102,7 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	var entrada := Input.get_vector("izquierda", "derecha", "adelante", "atras") if libre and not ocupado else Vector2.ZERO
-	var rapidez := lerpf(VELOCIDAD, VELOCIDAD_ATRAS, clampf(entrada.y, 0.0, 1.0))
+	var rapidez := lerpf(VELOCIDAD_CORRIENDO if corriendo() else VELOCIDAD, VELOCIDAD_ATRAS, clampf(entrada.y, 0.0, 1.0))
 	var meta := global_basis * Vector3(entrada.x, 0.0, entrada.y) * rapidez
 	var plana := Vector3(velocity.x, 0.0, velocity.z)
 	plana = plana.move_toward(meta, (ACELERACION if entrada != Vector2.ZERO else FRENADO) * delta)
@@ -111,6 +115,10 @@ func _physics_process(delta: float) -> void:
 	if texto != _ultimo_texto:
 		_ultimo_texto = texto
 		enfoque_cambiado.emit(texto)
+
+
+func corriendo() -> bool:
+	return puede_correr and libre and not ocupado and Input.is_action_pressed("correr")
 
 
 ## La vista va suelta del cuerpo y toma su posición ya suavizada entre dos pasos de física.
@@ -140,9 +148,10 @@ func _pisar(volumen := 0.0) -> void:
 	if piso == null:
 		return
 	_sonido_paso.position.x = 0.12 if floori(_marcha) % 2 == 0 else -0.12
-	_sonido_paso.volume_db = volumen
+	_sonido_paso.volume_db = volumen + (4.0 if corriendo() else 0.0)
 	_sonido_paso.stream = piso.pasos
 	_sonido_paso.play()
+	pisada.emit(corriendo())
 
 
 ## La cabeza está abajo cuando el pie apoya, y se inclina apenas hacia ese lado.
