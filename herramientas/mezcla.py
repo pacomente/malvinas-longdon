@@ -3,7 +3,7 @@ El último argumento del programa es la carpeta de salida. Necesita ffmpeg."""
 import subprocess, sys, wave
 from pathlib import Path
 import numpy as np
-from scipy.signal import butter, sosfilt
+from scipy.signal import butter, fftconvolve, sosfilt
 
 R = 44100
 BASE = Path(__file__).parent / 'sonidos_base'
@@ -28,7 +28,7 @@ def lejos(x, corte, cola=.5, mezcla=.6):
     n = int(cola * R)
     eco = filtro(rng.standard_normal(n), 'low', corte) * np.exp(-np.arange(n) / R * 9)
     x = filtro(np.pad(x, (0, n)), 'low', corte)
-    return (1 - mezcla) * x + mezcla * np.convolve(x, eco / np.sqrt((eco ** 2).sum()))[:len(x)]
+    return (1 - mezcla) * x + mezcla * fftconvolve(x, eco / np.sqrt((eco ** 2).sum()))[:len(x)]
 
 
 def fundido(x, segundos=1.5):
@@ -39,7 +39,10 @@ def fundido(x, segundos=1.5):
 
 def poner(pista, x, segundo):
     """Suma x en la pista, que es circular: lo que pasa del final sigue en el principio y el bucle no se nota."""
-    np.add.at(pista, (int(segundo * R) + np.arange(len(x))) % len(pista), x)
+    a = int(segundo * R)
+    while len(x):
+        a %= len(pista); n = min(len(x), len(pista) - a)
+        pista[a:a + n] += x[:n]; x = x[n:]; a += n
 
 
 def guardar(nombre, x, pico):

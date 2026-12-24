@@ -2,7 +2,7 @@
 
 Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar sin pedir permiso.
 
-## Personajes (assets/modelos: padre, madre, padre_camara, padre_living, madre_living, padre_pie, madre_pie, laura, martin, elvira, hombre y zapato)
+## Personajes (assets/modelos: padre, madre, padre_camara, padre_living, madre_living, padre_pie, madre_pie, laura, martin, elvira, elvira_panuelo, hombre, zapato, vecino_1 a vecino_12 y siluetas)
 - Cuerpo, piel, pelo y ropa de base: MakeHuman / MPFB, "MakeHuman system assets". CC0 1.0 - https://static.makehumancommunity.org
 - Postura sentada de base: "Universal Animation Library", Quaternius. CC0 1.0 - https://quaternius.com/packs/universalanimationlibrary.html
 - Chaleco, camisa, saco, vestido, rodete y postura: hechos para este proyecto (herramientas/generar_padres.py).
@@ -16,14 +16,14 @@ Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar
 - brick_wall_006: Jan Burghardt, Poly Haven. CC0 1.0 - https://polyhaven.com/a/brick_wall_006
 - worn_plaster_wall: Dimitrios Savva, Poly Haven. CC0 1.0 - https://polyhaven.com/a/worn_plaster_wall
 - hojas.png: hecha para Bahía Brava, del mismo autor de este proyecto.
-- foto_laura.jpg: captura del propio juego (herramientas/revelar_foto.py). No es la foto de una persona real.
+- foto_laura.jpg y retrato_laura.jpg: capturas del propio juego (herramientas/revelar_foto.py). No es la foto de una persona real.
 - Las demás: hechas para este proyecto (herramientas/generar_texturas.py).
 
 ## Sonidos de los capítulos dos y tres
-Grabaciones CC0 1.0 (herramientas/sonidos_base), mezcladas con herramientas/mezclar_tarde.py, mezclar_noche.py y mezclar_living.py. Se tomaron del paquete "game-sound-effects" de npm, que las junta y declara CC0: https://www.npmjs.com/package/game-sound-effects
+Grabaciones CC0 1.0 (herramientas/sonidos_base), mezcladas con herramientas/mezclar_tarde.py, mezclar_noche.py, mezclar_living.py y mezclar_calle.py. Se tomaron del paquete "game-sound-effects" de npm, que las junta y declara CC0: https://www.npmjs.com/package/game-sound-effects
 - Pasos en la vereda (footstep_concrete): Kenney, "Impact Sounds". https://kenney.nl
-- Puertas y crujidos del piso (doorClose, doorOpen, creak): Kenney, "RPG Audio". Golpes en la puerta (impactWood, impactPlank): Kenney, "Impact Sounds". https://kenney.nl
-- Pájaros, aire libre, hojas, perro, cámara, motor, multitud, aplausos y bocinas (forest, bird, leaves, dog, camera, drill, crowd, applause, car_horn, bicycle_horn, car_start, lever, hammer, wood_chop, drum): autores de OpenGameArt. El paquete no trae el nombre de cada autor; falta anotarlo. https://opengameart.org
+- Puertas y crujidos del piso y tela de la bandera (doorClose, doorOpen, creak, cloth): Kenney, "RPG Audio". Golpes en la puerta (impactWood, impactPlank): Kenney, "Impact Sounds". https://kenney.nl
+- Pájaros, aire libre, hojas, perro, cámara, motor, multitud, aplausos y bocinas (forest, bird, leaves, dog, camera, drill, crowd, applause, car_horn, bicycle_horn, car_start, lever, hammer, wood_chop, drum, clap, breath): autores de OpenGameArt. El paquete no trae el nombre de cada autor; falta anotarlo. https://opengameart.org
 
 ## Tipografía (assets/fuentes)
 - Barlow Condensed, © 2017 The Barlow Project Authors. SIL Open Font License 1.1 (ver OFL.txt)
@@ -38,6 +38,7 @@ Grabaciones CC0 1.0 (herramientas/sonidos_base), mezcladas con herramientas/mezc
 - Auto de la noche: modelado con herramientas/generar_auto.py, estilo sedán argentino de los setenta. Sin marca, insignia ni patente.
 - Los sonidos del capítulo uno, incluidos los pasos dentro de la casa, están sintetizados con herramientas/generar_sonidos.py.
 
+- Bandera, bombo, papelitos y letra de los cánticos del festejo: originales.
 - Living y televisor del capítulo tres: modelados con herramientas/generar_living.py. La tele es inventada, sin marca. El relato del partido es original.
 
 ## Motor

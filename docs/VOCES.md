@@ -29,10 +29,17 @@ Todavía no hay ninguna grabada. Mientras falta una, el subtítulo dura lo que t
 
 El relato es original: no imites a un relator conocido ni uses grabaciones del partido.
 
-### Etapas 2 a 4 (se pueden ir grabando)
+### Etapas 2 a 4: la calle, Elvira y la vuelta (ya funcionan en el juego)
 | Archivo | Quién | Línea | Emoción |
 |---|---|---|---|
-| `c3_13_calle_canticos` | Mucha gente | Cánticos originales: los escribo en la etapa 2 | Festejo |
+| `c3_13a1_calle_cantico` | Mucha gente | ¡Dale, dale, barrio querido, | Cantado a los gritos, con palmas |
+| `c3_13a2_calle_cantico` | Mucha gente | esta noche no se duerme nadie! | Cantado a los gritos, con palmas |
+| `c3_13a3_calle_cantico` | Mucha gente | ¡Que se enteren en la luna | Cantado a los gritos, con palmas |
+| `c3_13a4_calle_cantico` | Mucha gente | que hay fiesta en toda la calle! | Cantado a los gritos, con palmas |
+| `c3_13b1_calle_cantico` | Mucha gente | ¡Que salten los balcones, | Cantado a los gritos, con palmas |
+| `c3_13b2_calle_cantico` | Mucha gente | que salte la vereda, | Cantado a los gritos, con palmas |
+| `c3_13b3_calle_cantico` | Mucha gente | y el que no trajo bombo | Cantado a los gritos, con palmas |
+| `c3_13b4_calle_cantico` | Mucha gente | que pegue en lo que pueda! | Cantado a los gritos, con palmas |
 | `c3_14a_elvira_el_unico` | Elvira | Vos fuiste el único que me dijo algo. | Serena, agradecida, muy cansada |
 | `c3_14b_elvira_vos_dormias` | Elvira | Vos dormías esa noche, ¿no? | Sin reproche en la voz, y por eso duele |
 | `c3_14c_elvira_yo_te_vi` | Elvira | Aquella mañana miraste para abajo. Yo te vi. | Firme, bajito |

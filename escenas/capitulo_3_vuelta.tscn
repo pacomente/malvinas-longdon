@@ -1,0 +1,223 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/capitulo_3_vuelta.gd" id="1"]
+
+[ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="2"]
+
+[ext_resource type="PackedScene" path="res://escenas/pantalla.tscn" id="4"]
+
+[ext_resource type="PackedScene" path="res://assets/modelos/cocina.glb" id="5"]
+
+[ext_resource type="Script" path="res://scripts/personaje.gd" id="15"]
+
+
+[ext_resource type="Script" path="res://scripts/dialogo.gd" id="18"]
+
+[ext_resource type="Script" path="res://scripts/piso.gd" id="20"]
+
+[ext_resource type="AudioStream" path="res://assets/sonidos/pasos_mosaico.tres" id="21"]
+
+[ext_resource type="AudioStream" path="res://assets/sonidos/pasos_madera.tres" id="22"]
+
+[ext_resource type="AudioStream" path="res://assets/sonidos/pasos_alfombra.tres" id="23"]
+
+
+
+
+
+[ext_resource type="PackedScene" path="res://assets/modelos/padre_pie.glb" id="m_papa"]
+
+
+
+
+
+
+
+
+
+
+[ext_resource type="AudioStream" path="res://assets/sonidos/festejo.wav" id="s_f"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/bombos.wav" id="s_b"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/bocinas.wav" id="s_c"]
+
+[sub_resource type="BoxShape3D" id="piso_mosaico"]
+size = Vector3(4, 0.1, 6.4)
+
+[sub_resource type="BoxShape3D" id="piso_madera"]
+size = Vector3(4, 0.1, 3.4)
+
+[sub_resource type="BoxShape3D" id="piso_alfombra"]
+size = Vector3(0.75, 0.1, 1.3)
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 1
+background_color = Color(0.01, 0.015, 0.03, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.40, 0.48, 0.70, 1)
+ambient_light_energy = 0.24
+reflected_light_source = 1
+tonemap_mode = 4
+tonemap_exposure = 1.0
+ssao_enabled = true
+ssao_radius = 0.5
+ssao_intensity = 2.5
+ssil_enabled = true
+ssil_radius = 2.0
+ssil_intensity = 0.8
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.04
+glow_hdr_threshold = 1.2
+
+
+[sub_resource type="CapsuleShape3D" id="cuerpo"]
+radius = 0.26
+height = 1.6
+
+
+[node name="Capitulo3Vuelta" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("1")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Modelo" parent="." instance=ExtResource("5")]
+
+[node name="Reflejos" type="ReflectionProbe" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.3)
+size = Vector3(3.6, 2.7, 3.8)
+origin_offset = Vector3(0, 0, 0)
+box_projection = true
+interior = true
+
+[node name="Jugador" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.01, 6.1)
+
+[node name="Pisos" type="Node3D" parent="."]
+
+[node name="Mosaico" type="StaticBody3D" parent="Pisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 1.22)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("20")
+pasos = ExtResource("21")
+
+[node name="Forma" type="CollisionShape3D" parent="Pisos/Mosaico"]
+shape = SubResource("piso_mosaico")
+
+[node name="Madera" type="StaticBody3D" parent="Pisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 6.12)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("20")
+pasos = ExtResource("22")
+
+[node name="Forma" type="CollisionShape3D" parent="Pisos/Madera"]
+shape = SubResource("piso_madera")
+
+[node name="Alfombra" type="StaticBody3D" parent="Pisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, -0.035, 6.2)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("20")
+pasos = ExtResource("23")
+
+[node name="Forma" type="CollisionShape3D" parent="Pisos/Alfombra"]
+shape = SubResource("piso_alfombra")
+
+[node name="Celeste" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.948683, 0.217643, -0.229416, -0.000000, 0.725476, 0.688247, 0.316228, -0.652929, 0.688247, 0.000000, 6.000000, -10.000000)
+light_color = Color(0.4, 0.58, 1, 1)
+light_energy = 0.28
+light_specular = 0.2
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
+[node name="LuzPieza" type="SpotLight3D" parent="."]
+transform = Transform3D(0.960000, -0.131765, 0.247059, 0.000000, 0.882353, 0.470588, -0.280000, -0.451765, 0.847059, 0.550000, 2.500000, 9.600000)
+light_color = Color(0.38, 0.58, 1, 1)
+light_energy = 16.0
+light_size = 0.05
+shadow_enabled = true
+shadow_bias = 0.02
+spot_range = 7.0
+spot_angle = 32.0
+
+[node name="RellenoPieza" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.5, 6.4)
+light_color = Color(0.45, 0.6, 1, 1)
+light_energy = 0.24
+light_specular = 0.0
+omni_range = 4.0
+omni_attenuation = 0.8
+
+[node name="LuzPasillo" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 2.2, 3.1)
+light_color = Color(1, 0.76, 0.5, 1)
+light_energy = 0.0
+light_specular = 0.0
+shadow_enabled = true
+omni_range = 4.5
+
+[node name="CamaraGuion" type="Camera3D" parent="."]
+fov = 58.0
+near = 0.03
+far = 60.0
+
+[node name="Marcas" type="Node3D" parent="."]
+
+[node name="Sentado" type="Marker3D" parent="Marcas"]
+transform = Transform3D(-0.41665, 0.26965, -0.86815, 0.00000, 0.95500, 0.29662, 0.90906, 0.12359, -0.39790, -0.7, 1.16, 6.35)
+
+[node name="Umbral" type="Marker3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0, 4.42)
+
+[node name="Dialogo" type="Node" parent="."]
+script = ExtResource("18")
+archivo = "res://datos/dialogos_3.csv"
+
+[node name="Reloj" type="Timer" parent="Dialogo"]
+one_shot = true
+
+[node name="Papa" type="StaticBody3D" parent="." node_paths=PackedStringArray("modelo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0, 2.9)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("15")
+nombre = "Papá"
+modelo = NodePath("Modelo")
+animacion = "Quieto"
+altura_cara = 1.55
+
+[node name="Forma" type="CollisionShape3D" parent="Papa"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -0.00000, -0.00000, 0.00000, 1.00000, 0, 0.8, 0)
+shape = SubResource("cuerpo")
+
+[node name="Modelo" parent="Papa" instance=ExtResource("m_papa")]
+
+[node name="Fiesta" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, -8)
+stream = ExtResource("s_f")
+volume_db = -6
+unit_size = 12.0
+autoplay = true
+bus = &"Afuera"
+
+[node name="Bombos" type="AudioStreamPlayer3D" parent="Fiesta"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+stream = ExtResource("s_b")
+volume_db = -4
+unit_size = 12.0
+autoplay = true
+bus = &"Afuera"
+
+[node name="Bocinas" type="AudioStreamPlayer3D" parent="Fiesta"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, 0)
+stream = ExtResource("s_c")
+volume_db = -6
+unit_size = 12.0
+autoplay = true
+bus = &"Afuera"
+
+[node name="Pantalla" parent="." instance=ExtResource("4")]

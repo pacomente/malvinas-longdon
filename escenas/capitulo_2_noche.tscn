@@ -134,7 +134,7 @@ shape = SubResource("caja_ventana")
 [node name="LuzCalle" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 4.8, -8.9)
 light_color = Color(1, 0.72, 0.42, 1)
-light_energy = 3.0
+light_energy = 7.0
 shadow_enabled = true
 omni_range = 11.0
 
@@ -148,7 +148,7 @@ omni_range = 9.0
 [node name="Celeste" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.948683, 0.217643, -0.229416, -0.000000, 0.725476, 0.688247, 0.316228, -0.652929, 0.688247, 0.000000, 6.000000, -10.000000)
 light_color = Color(0.4, 0.58, 1, 1)
-light_energy = 0.12
+light_energy = 0.28
 light_specular = 0.2
 shadow_enabled = true
 directional_shadow_max_distance = 30.0

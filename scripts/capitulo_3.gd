@@ -10,7 +10,7 @@ const TITULO := "La Plata, 25 de junio de 1978"
 const OBJETIVO_ANTENA := "Acomodá la antena"
 const OBJETIVO_CALLE := "Salí a la calle"
 const AYUDA_ANTENA := "Mové el mouse, o A y D, hasta que se vea bien. Después, no la muevas"
-const FIN_DE_ETAPA := "Fin de la primera parte"
+const SIGUIENTE := "res://escenas/capitulo_3_calle.tscn"
 const FOTO: Cosa = preload("res://datos/foto_laura.tres")
 const ALTURA_CARA_DE_PIE := 1.6
 
@@ -150,9 +150,8 @@ func _al_salir() -> void:
 	_pantalla.mostrar_objetivo("")
 	await _pantalla.cerrar_telon(2.0)
 	_apagar_sonidos()
-	_pantalla.mostrar_titulo(FIN_DE_ETAPA)
-	await _esperar(2.5)
-	_pantalla.mostrar_final()
+	await _esperar(1.6)
+	_seguir_en(SIGUIENTE)
 
 
 func _apagar_sonidos() -> void:

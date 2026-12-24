@@ -41,11 +41,11 @@ func _armar_persiana() -> void:
 	tablitas.mesh = caja
 	tablitas.instance_count = TABLITAS
 	for i in TABLITAS:
-		var alto := PASO - 0.026
+		var alto := PASO - 0.035
 		var y := (i - ROTA) * PASO
 		if i == ROTA:
 			alto *= 0.3
-			y -= 0.024
+			y -= 0.02
 		tablitas.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(1, alto, 1)), Vector3(0, y, 0)))
 	var persiana := MultiMeshInstance3D.new()
 	persiana.multimesh = tablitas

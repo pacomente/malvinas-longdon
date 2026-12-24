@@ -316,3 +316,14 @@ tejido('lana_azul', (22, 30, 48), (66, 84, 116))
 vainillas()
 camion()
 living()
+
+
+def rayas():
+    """Tejido a rayas celestes y blancas, sin escudo ni marca. Usa el punto de lana_gris como relieve."""
+    N = 1024; y, x = np.mgrid[0:N, 0:N].astype(float)
+    franja = np.clip((np.abs((x / N * 4) % 1 - .5) - .25) * 60 + .5, 0, 1)
+    u = (x % 32) / 32 - .5; v = ((y + np.abs(u) * 35) % 32) / 32 - .5; alto = np.sqrt(np.clip(1 - (v / .5) ** 2, 0, 1))
+    guardar('rayas_color', (color(196, 194, 186) * franja[..., None] + color(74, 128, 172) * (1 - franja[..., None])) * (.72 + .28 * alto + .1 * ruido(N, 80))[..., None])
+
+
+rayas()

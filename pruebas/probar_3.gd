@@ -110,9 +110,11 @@ func _probar_historia(cual: int) -> void:
 	await _caminar_hasta(Vector3(1.4, 0, -1.35))
 	await _mirar_a(Vector3(2.2, 1.1, -1.275))
 	_revisar(r + "cartel: Salir a la calle", _cartel.visible and _cartel.text.contains("Salir a la calle"))
+	var sigue := [""]
+	(escena as Capitulo).sigue.connect(func(cual: String) -> void: sigue[0] = cual)
 	await _tecla(KEY_E)
 	await _esperar(6.5)
-	_revisar(r + "fundido y fin de la primera parte", _telon.color.a > 0.99 and _titulo.text == "Fin de la primera parte" and (escena.get_node("Pantalla/Pausa/Botones/DeNuevo") as Button).is_visible_in_tree())
+	_revisar(r + "fundido y sigue la calle", _telon.color.a > 0.99 and sigue[0].ends_with("capitulo_3_calle.tscn") and ResourceLoader.exists(sigue[0]))
 
 
 func _animacion(quien: Personaje) -> String:

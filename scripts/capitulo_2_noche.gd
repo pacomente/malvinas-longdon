@@ -196,6 +196,10 @@ func _asomarse() -> void:
 	_mirilla.asomarse()
 	_pantalla.mostrar_cartel(CARTEL_APARTARSE)
 	_punto.hide()
+	# La ayuda no se queda tapando la vista
+	await _esperar(4.0)
+	if asomado:
+		_pantalla.mostrar_cartel("")
 
 
 func _apartarse() -> void:

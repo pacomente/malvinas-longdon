@@ -103,6 +103,8 @@ Vereda vacía, un zapato. Elvira golpea la puerta.
 
 La elección se guarda en `VioLaVerdad` (Conto, Nego, Callo) y se usa en capítulos siguientes. Final: Martín mira la foto en su pieza. Fundido a negro: "1978".
 
+Agregado al programar las etapas 2 a 4, no estaba en el diseño: el objetivo "Mirá la foto", y que Elvira encuentra el zapato al irse. Lo de afuera pasa igual aunque el jugador no se asome. El auto es un modelo propio, porque el archivo propuesto no llegó.
+
 ## Capítulo tres: "1978"
 Reutiliza los sistemas existentes. Cuatro etapas, una por vez; cada una se prueba antes de seguir. Rendimiento: 60 FPS; la gente del fondo sin IA ni sombras.
 
@@ -145,6 +147,8 @@ Pieza de Martín. La fiesta se oye lejos.
 - **Papá (desde la puerta):** No es que no me importe. Es que te tengo a vos.
 
 Fundido a negro: "1981".
+
+Agregado al programar las etapas 2 a 4, no estaba en el diseño: la letra de los dos cánticos, los objetivos "Festejá con el barrio" y "Acercate a Elvira", que la foto que lleva Elvira es un retrato de Laura en blanco y negro, y que quien va directo hacia ella puede saltearse los festejos.
 
 ## Capítulo cuatro: "1981"
 Reutiliza los sistemas existentes. Cinco etapas, una por vez; cada una se prueba antes de seguir. Tono: humor entre compañeros y dureza sin crueldad gratuita. Personajes ficticios.

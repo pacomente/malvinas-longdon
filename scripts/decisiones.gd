@@ -6,6 +6,8 @@ const SECCION := "decisiones"
 
 ## Conto, Nego o Callo: qué contestó Martín cuando Elvira le preguntó por la noche en que se llevaron a Laura.
 const VIO_LA_VERDAD := "VioLaVerdad"
+## Si o No: si Martín le mostró a Elvira la foto de Laura, la noche de la final.
+const MOSTRO_LA_FOTO := "MostroLaFoto"
 
 var _datos := ConfigFile.new()
 

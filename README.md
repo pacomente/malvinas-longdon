@@ -8,7 +8,7 @@ Hecho en **Godot 4.8** (GDScript, Forward+), para Windows de 64 bits.
 
 **Capítulo dos, "1977", completo.** Una tarde, Martín charla con Laura en la vereda y les sacan una foto. Esa noche se corta la luz y él mira por la persiana. A la mañana, la mamá de Laura pregunta si escucharon algo, y lo que Martín contesta queda guardado para más adelante.
 
-**Capítulo tres, "1978", primera parte de cuatro.** 25 de junio de 1978, la final del Mundial. Martín, de 15 años, sostiene la antena de la tele para que su papá vea el partido. El partido no se ve: solo su luz en las caras.
+**Capítulo tres, "1978", completo.** 25 de junio de 1978, la final del Mundial. Martín, de 15 años, sostiene la antena de la tele para que su papá vea el partido. Después sale a festejar a la calle con todo el barrio. Entre la gente está Elvira, quieta, con la foto de Laura.
 
 | Tecla | Acción |
 |---|---|
@@ -34,7 +34,7 @@ También anda con joystick: palancas, **A** para usar, **Y** para el inventario 
 - `scripts/jugador.gd`: velocidad, aceleración, altura y balanceo, todo en constantes al principio. Para un piso con otro sonido, agregá un nodo `Piso` con su forma y su `pasos`.
 - Los diálogos están en `datos/dialogos.csv` y `datos/dialogos_2.csv`. Cómo editarlos: [datos/LEEME.md](datos/LEEME.md).
 - Los textos de la radio y su duración están en `datos/radio_comunicado_1.json`.
-- Pruebas: `godot --headless --fixed-fps 60 --path . res://pruebas/probar.tscn` (y `probar_2`, `probar_2_noche`, `probar_2_manana` y `probar_3` para los otros capítulos)
+- Pruebas: `godot --headless --fixed-fps 60 --path . res://pruebas/probar.tscn` (y `probar_2`, `probar_2_noche`, `probar_2_manana`, `probar_3` y `probar_3_calle` para los otros capítulos)
 - Capturas: `godot --path . res://pruebas/fotos.tscn -- <carpeta>`
 - Video de una caminata: `godot --path . --fixed-fps 30 --write-movie salida.avi res://pruebas/video.tscn`
 - Los modelos, texturas y sonidos se generan con los scripts de `herramientas/`. Si cambia la casa, hay que volver a correr `herramientas/hornear_luz.tscn`.

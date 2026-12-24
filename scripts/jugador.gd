@@ -45,6 +45,7 @@ var _ultimo_texto := ""
 
 
 func _ready() -> void:
+	_rayo.add_exception(self)  # si no, con la vista más alta el rayo choca con su propio cuerpo
 	_seguir_cuerpo()
 
 
