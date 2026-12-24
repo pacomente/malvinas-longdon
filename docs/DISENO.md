@@ -145,3 +145,44 @@ Pieza de Martín. La fiesta se oye lejos.
 - **Papá (desde la puerta):** No es que no me importe. Es que te tengo a vos.
 
 Fundido a negro: "1981".
+
+## Capítulo cuatro: "1981"
+Reutiliza los sistemas existentes. Cinco etapas, una por vez; cada una se prueba antes de seguir. Tono: humor entre compañeros y dureza sin crueldad gratuita. Personajes ficticios.
+
+### Etapa 1: la llegada
+Cuartel de día, fila de conscriptos, corte de pelo frente al espejo. Es la primera vez que se ve la cara de Martín. Charla con Beto y Ramón.
+
+- **Beto:** ¿Acá dan de comer o hay que ganárselo?
+- **Ramón:** Yo con que no haga frío, me arreglo.
+- **Sosa:** ¡Silencio! Acá se habla cuando yo digo.
+
+### Etapa 2: entrenamiento
+Pista que enseña correr, agacharse, cuerpo a tierra y saltar, con barra de resistencia. Ramón se cae.
+
+- **Sosa:** ¡Nadie para! ¡Sigan!
+
+El jugador puede ayudarlo o seguir. Se guarda en `AyudoARamon`. Si lo ayuda, todo el grupo repite la pista.
+
+### Etapa 3: el FAL
+Polígono de tiro con blancos de papel. Apuntar, contener la respiración, disparar, recargar. Retroceso fuerte y sonido potente. El arma se traba una vez y hay que destrabarla: vuelve a pasar en Longdon.
+
+- **Sosa:** No es un juguete. Pesa, patea y falla. Como ustedes.
+
+### Etapa 4: la noche
+Cuadra con cuchetas. Ramón recibe una carta y le pide a Martín que se la lea en voz baja.
+
+> Hijo, acá todos bien. La perra tuvo cría y te guardamos uno. Volvé pronto.
+
+- **Ramón:** Leela otra vez.
+- Beto ve la foto de Laura. **Beto:** ¿Tu novia?
+- **Martín (elige):** "Mi vecina" / "Se la llevaron" / (guardar la foto)
+
+La elección se guarda en `HabloDeLaura`.
+
+### Etapa 5: la baja
+Los tres se despiden en la puerta del cuartel.
+
+- **Beto:** Cuando abra la panadería, ustedes no pagan.
+- **Ramón:** Eso dicen todos.
+
+Fundido a negro: "1982".
