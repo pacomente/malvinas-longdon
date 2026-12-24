@@ -1,6 +1,6 @@
 # Diseño
 
-> **Falta el diseño completo.** Hasta ahora llegaron solo la idea general, dos descripciones de imagen, un boceto y una imagen de referencia. Acá está eso, sin agregados.
+> **Falta el diseño completo.** Hasta ahora llegaron solo la idea general, dos descripciones de imagen, un boceto y dos imágenes de referencia. Acá está eso, sin agregados.
 
 ## Idea general
 Juego narrativo en primera persona en Unreal Engine 5 (C++), sobre un conscripto ficticio de La Plata: prólogo 1976-1982 y batalla de Monte Longdon.
@@ -18,5 +18,9 @@ Boceto:
 
 ![Boceto de la trinchera](referencias/boceto_monte_longdon.png)
 
-### Cocina en La Plata
+### Capítulo uno: cocina en La Plata
 Captura de videojuego narrativo en primera persona, estilo Unreal Engine 5 realista, formato 16:9. Madrugada del 24 de marzo de 1976, cocina de una casa trabajadora en La Plata, Argentina, vista desde la puerta a la altura de un chico de 13 años. Radio antigua encendida sobre un mantel de hule, mate y pava. Padre y madre ficticios, con ropa de los 70, escuchan en silencio, preocupados. Luz azul por la persiana entreabierta, lámpara cálida, azulejos viejos. Íntimo, tenso, cinematográfico. Sin texto ni interfaz.
+
+Objetivo visual (imagen de referencia, no es una captura del juego):
+
+![Objetivo visual de la cocina](referencias/objetivo_visual_cocina.png)
