@@ -6,29 +6,32 @@ Hecho en **Godot 4.8** (GDScript, Forward+), para Windows de 64 bits.
 ## Qué hay
 **Capítulo uno, completo.** La Plata, madrugada del 24 de marzo de 1976. Martín, de 13 años, se despierta con la radio de fondo, va a la cocina, escucha el Comunicado N.º 1, habla con sus padres y mira por la ventana. Pasa un camión militar y todo termina en negro: 1977.
 
+**Capítulo dos, "1977", primera parte de cuatro.** Una tarde, Martín charla con Laura en la vereda y les sacan una foto, que queda en el inventario.
+
 | Tecla | Acción |
 |---|---|
 | W A S D o flechas | Caminar |
 | Mouse | Mirar |
 | E | Usar lo que tenés enfrente, hablar, adelantar una línea |
 | 1, 2, 3 (o W y S, y después E) | Elegir una respuesta |
+| F | Mirar lo que llevás en el inventario |
 | Escape | Pausa |
 
 En la pausa se puede apagar el balanceo de cámara. La elección queda guardada.
 
-También anda con joystick: palancas, **A** para usar y **Start** para la pausa.
+También anda con joystick: palancas, **A** para usar, **Y** para el inventario y **Start** para la pausa.
 
 ## Falta
+- Todas las voces: la lista para grabar está en [docs/VOCES.md](docs/VOCES.md).
 - La voz del locutor: por ahora la radio hace solo estática y el texto va en subtítulos.
-- El camión definitivo: por ahora es un cubo con faros.
 - El diseño completo de la historia. Lo que hay está en [docs/DISENO.md](docs/DISENO.md).
 
 ## Para trabajar en el proyecto
-- `escenas/capitulo_1.tscn`: la escena, con sus luces. `scripts/interactuable.gd`: la base de todo lo que se usa con E (radio, ventana, personajes). `scripts/capitulo_1.gd`: el orden de la historia.
+- `escenas/inicio.tscn`: elegir capítulo. `escenas/capitulo_1.tscn` y `capitulo_2.tscn`: las escenas, con sus luces. `scripts/capitulo.gd`: lo que comparten. `scripts/interactuable.gd`: la base de todo lo que se usa con E (radio, ventana, personajes). `scripts/capitulo_1.gd`: el orden de la historia.
 - `scripts/jugador.gd`: velocidad, aceleración, altura y balanceo, todo en constantes al principio. Para un piso con otro sonido, agregá un nodo `Piso` con su forma y su `pasos`.
-- Los diálogos están en `datos/dialogos.csv`. Cómo editarlos: [datos/LEEME.md](datos/LEEME.md).
+- Los diálogos están en `datos/dialogos.csv` y `datos/dialogos_2.csv`. Cómo editarlos: [datos/LEEME.md](datos/LEEME.md).
 - Los textos de la radio y su duración están en `datos/radio_comunicado_1.json`.
-- Pruebas: `godot --headless --fixed-fps 60 --path . res://pruebas/probar.tscn`
+- Pruebas: `godot --headless --fixed-fps 60 --path . res://pruebas/probar.tscn` (y `probar_2.tscn` para el capítulo dos)
 - Capturas: `godot --path . res://pruebas/fotos.tscn -- <carpeta>`
 - Video de una caminata: `godot --path . --fixed-fps 30 --write-movie salida.avi res://pruebas/video.tscn`
 - Los modelos, texturas y sonidos se generan con los scripts de `herramientas/`. Si cambia la casa, hay que volver a correr `herramientas/hornear_luz.tscn`.

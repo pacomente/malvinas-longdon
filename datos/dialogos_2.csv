@@ -1,0 +1,7 @@
+id,personaje,texto,segundos,sigue,voz
+laura_1,Laura,¿Terminaste el libro o lo usás para trabar la puerta?,,martin_1,c2_01_laura_terminaste_el_libro
+martin_1,Martín,Me falta el final,,laura_2,c2_02a_martin_me_falta_el_final
+martin_1,Martín,Es medio aburrido,,laura_2,c2_02b_martin_es_medio_aburrido
+martin_1,Martín,¿Me prestás otro?,,laura_2,c2_02c_martin_me_prestas_otro
+laura_2,Laura,"Cuando lo termines, me contás. Vení, que nos sacan una foto.",,,c2_03_laura_cuando_lo_termines
+laura_3,Laura,Guardala vos. Yo pierdo todo.,,,c2_04_laura_guardala_vos

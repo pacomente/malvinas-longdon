@@ -1,0 +1,18 @@
+extends Control
+## Pantalla de inicio: elegir el capítulo.
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	($Botones/Capitulo1 as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_1.tscn"))
+	($Botones/Capitulo2 as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_2.tscn"))
+	($Botones/Salir as Button).pressed.connect(get_tree().quit)
+	($Botones/Capitulo1 as Button).grab_focus()
+
+
+func _abrir(escena: String) -> void:
+	for boton: Button in $Botones.get_children():
+		boton.disabled = true
+	($Cargando as Label).show()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	get_tree().change_scene_to_file(escena)

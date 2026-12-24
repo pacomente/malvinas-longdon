@@ -1,14 +1,20 @@
 class_name Dialogo
 extends Node
-## Lleva una charla: muestra cada línea con su nombre y espera la respuesta cuando hay opciones.
+## Lleva una charla: muestra cada línea con su nombre, reproduce su grabación si existe y espera la respuesta cuando hay opciones.
 
 signal linea(personaje: String, texto: String)
 signal opciones(textos: Array[String], elegida: int)
 signal terminado
 
+## Silencio después de cada grabación, en segundos.
+const PAUSA := 0.35
+
 @export_file("*.csv") var archivo := ""
 
+## Dónde está cada personaje, para que su voz salga de ahí. El que no figura se escucha de frente (Martín).
+var lugares: Dictionary[String, Node3D] = {}
 var tabla: TablaDialogos
+var _voz := AudioStreamPlayer3D.new()
 var _opciones: Array = []
 var _elegida := 0
 var _sigue := ""
@@ -20,6 +26,8 @@ var _activo := false
 func _ready() -> void:
 	tabla = _abrir_tabla()
 	_reloj.timeout.connect(_avanzar)
+	_voz.unit_size = 3.0
+	add_child(_voz)
 
 
 ## En el juego exportado manda la tabla que está al lado del .exe, para cambiar textos sin exportar de nuevo.
@@ -63,11 +71,19 @@ func _decir(fila: Dictionary) -> void:
 		_avanzar()
 		return
 	linea.emit(fila["personaje"], fila["texto"])
-	_reloj.start(fila["segundos"])
+	var grabacion := Voces.buscar(fila.get("voz", ""))
+	if grabacion:
+		var lugar: Node3D = lugares.get(fila["personaje"], get_viewport().get_camera_3d())
+		_voz.global_position = lugar.global_position
+		_voz.stream = grabacion
+		_voz.play()
+	# Con grabación manda su duración; sin grabación, la de la tabla.
+	_reloj.start(grabacion.get_length() + PAUSA if grabacion else fila["segundos"])
 
 
 func _avanzar() -> void:
 	_reloj.stop()
+	_voz.stop()
 	_ir_a(_sigue)
 
 

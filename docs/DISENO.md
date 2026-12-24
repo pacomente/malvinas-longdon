@@ -50,7 +50,7 @@ Pedidas el 24 de diciembre de 2026. Van en cinco etapas, una por vez; cada una s
 1. **Movimiento:** caminar con aceleración suave, balanceo leve de cámara (se puede desactivar), pasos según el piso, altura de un chico de 13 años.
 2. **Voces:** cada línea de la tabla tiene audio y subtítulo sincronizados. Si falta el audio, el subtítulo dura según el largo del texto. La radio suena desde su lugar, con filtro de parlante viejo y estática. Lista de líneas a grabar, con nombre de archivo y emoción.
 3. **Animaciones:** mamá parada y papá sentado, con respiración, gestos al hablar y mirada que sigue a Martín. Estados: quieto, hablando, escuchando. Explicar cómo importar y adaptar animaciones de Mixamo.
-4. **Camión:** Unimog 416 verde oliva con caja de lona, sin inventar insignias. Pasa despacio de noche siguiendo una curva, con ruedas que giran, faros que entran por la persiana, motor que se acerca y se aleja y un leve temblor de vidrios. Modelo provisorio fácil de reemplazar.
+4. **Camión** (adelantado en la 0.4.0: forma, lona, ruedas que giran y faros; el modelo cambió al de `docs/referencias/objetivo_visual_camion.png`, sin marca ni insignias. Falta la curva y el temblor de vidrios)**:** Unimog 416 verde oliva con caja de lona, sin inventar insignias. Pasa despacio de noche siguiendo una curva, con ruedas que giran, faros que entran por la persiana, motor que se acerca y se aleja y un leve temblor de vidrios. Modelo provisorio fácil de reemplazar.
 5. **Ambiente:** madrugada, luz cálida en la cocina y azul afuera, polvo en el aire, reloj, perro lejano. Menú de pausa, volumen y tamaño de subtítulos.
 
 **Radio:** a las 3:21 suena una marcha militar y la interrumpe un locutor. Texto propio, inspirado en los hechos:
@@ -60,3 +60,45 @@ Pedidas el 24 de diciembre de 2026. Van en cinco etapas, una por vez; cada una s
 Reemplaza al Comunicado N.º 1 en la etapa 2.
 
 **Reglas:** no usar voces clonadas de personas reales. Anotar cada recurso externo y su licencia en [CREDITOS.md](CREDITOS.md).
+
+### Estado de las mejoras
+El 24 de diciembre de 2026 el capítulo uno se dio por terminado con la etapa 1 (movimiento) hecha. Las etapas 2 a 5 y el texto nuevo de la radio quedaron sin hacer.
+
+## Capítulo dos: "1977"
+Reutiliza casa, diálogos, voces e interacción. Cuatro etapas, una por vez; cada una se prueba antes de seguir.
+
+**Tono:** sobrio y respetuoso. Personajes ficticios, sin nombrar víctimas ni represores reales. Aviso de contenido sensible al empezar.
+
+### Etapa 1: la tarde
+Vereda con dos fachadas. Charla con Laura y foto que queda en el inventario; se puede mirar cuando quieras.
+
+- **Laura:** ¿Terminaste el libro o lo usás para trabar la puerta?
+- **Martín (elige):** "Me falta el final" / "Es medio aburrido" / "¿Me prestás otro?"
+- **Laura:** Cuando lo termines, me contás. Vení, que nos sacan una foto.
+- **Laura:** Guardala vos. Yo pierdo todo.
+
+Agregado al programarlo, no estaba en el diseño: la foto la saca el papá con una cámara instantánea, los objetivos "Hablá con Laura" y "Volvé a casa", y el título "La Plata, 1977".
+
+### Etapa 2: la noche
+Martín se despierta por una frenada. Se corta la luz. Objetivo: "Mirá qué pasa". Camina a oscuras; si corre, el piso cruje.
+
+- **Papá (susurra):** Alejate de la ventana.
+
+### Etapa 3: la persiana
+Se mira por las rendijas, con visión limitada. Ford Falcon sin patente, tres hombres de civil sin rostro visible. Casi todo se entiende por el sonido: golpes, voces tapadas, puertas del auto, motor que se va. El jugador puede apartarse. No hay forma de intervenir ni de perder. Sin golpes ni sangre en pantalla.
+
+- **Laura (desde afuera):** ¡Avisenle a mi mamá!
+
+Después, 10 segundos de silencio total.
+
+Modelo del Falcon propuesto: https://cults3d.com/es/modelo-3d/juegos/ford-falcon-rural-ghia-clasico-argentino (falta el archivo y confirmar la licencia).
+
+### Etapa 4: la mañana
+Vereda vacía, un zapato. Elvira golpea la puerta.
+
+- **Elvira:** ¿Escucharon algo anoche? Lo que sea.
+- **Mamá:** No, Elvira. Dormíamos.
+- **Elvira:** ¿Y vos, Martín?
+- **Martín (elige):** "Vi un auto" / "No vi nada" / (bajar la mirada)
+
+La elección se guarda en `VioLaVerdad` (Conto, Nego, Callo) y se usa en capítulos siguientes. Final: Martín mira la foto en su pieza. Fundido a negro: "1978".

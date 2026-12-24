@@ -1,7 +1,7 @@
 # Cómo cambiar los textos
 
-## dialogos.csv
-En el juego descargado, esta tabla está en la carpeta `datos`, al lado de `Malvinas.exe`. Cambiala, guardala y abrí el juego de nuevo. Si algo quedó mal, el juego te dice qué y usa los textos originales.
+## dialogos.csv (capítulo 1) y dialogos_2.csv (capítulo 2)
+En el juego descargado, estas tablas están en la carpeta `datos`, al lado de `Malvinas.exe`. Cambiala, guardala y abrí el juego de nuevo. Si algo quedó mal, el juego te dice qué y usa los textos originales.
 
 Se abre con Excel, Google Sheets o el Bloc de notas. Al guardar, elegí **CSV UTF-8** para no perder los acentos.
 
@@ -10,10 +10,13 @@ Se abre con Excel, Google Sheets o el Bloc de notas. Al guardar, elegí **CSV UT
 | `id` | Nombre de la línea. No se ve en el juego |
 | `personaje` | Quién habla. Sale arriba del subtítulo |
 | `texto` | Lo que dice |
-| `segundos` | Cuánto queda en pantalla. Con **E** se adelanta |
+| `segundos` | Cuánto queda en pantalla. Vacío = según el largo del texto. Con **E** se adelanta |
+| `voz` | Nombre del archivo de audio, sin `.wav`, `.ogg` ni `.mp3`. Si existe, el subtítulo dura lo que la grabación |
 | `sigue` | El `id` de la línea que viene después. Vacío = termina la charla |
 
 **Respuestas para elegir:** repetí el mismo `id` en 2 o 3 filas seguidas. Cada fila es una opción y puede seguir en una línea distinta. Con `segundos` en `0`, el personaje no la dice en voz alta (sirve para quedarse callado).
+
+**Voces:** creá una carpeta `voces` al lado de `Malvinas.exe` y poné ahí las grabaciones, con el nombre que dice la columna `voz`.
 
 ## radio_comunicado_1.json
 El texto de la radio: cada línea con su duración. Este archivo está solo en el proyecto, no en la carpeta del juego descargado.

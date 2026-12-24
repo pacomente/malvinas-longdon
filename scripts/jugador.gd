@@ -13,16 +13,19 @@ const ACELERACION := 4.0
 const FRENADO := 5.5
 const SENSIBILIDAD_MOUSE := 0.0018
 const SENSIBILIDAD_JOYSTICK := 2.2
-## Mide 1,55 m, así que los ojos quedan a 1,43.
-const ALTURA_OJOS := 1.43
 const LARGO_PASO := 0.72
 ## Balanceo: cuánto baja, cuánto va a los costados (metros) y cuánto se inclina (radianes).
 const BALANCEO_ALTO := 0.014
 const BALANCEO_ANCHO := 0.008
 const BALANCEO_GIRO := 0.0035
 
+## A los 13 años mide 1,55 m, así que los ojos quedan a 1,43.
+@export var altura_ojos := 1.43
+
 ## En falso no camina ni usa cosas: durante charlas y escenas.
 var libre := true
+## Mientras mira algo del inventario: no camina, no gira ni usa cosas.
+var ocupado := false
 ## Distancia caminada, medida en pasos: cada número entero es un pie que apoya.
 var _marcha := 0.0
 ## Cuánto se nota la caminata: 0 quieto, 1 a toda velocidad.
@@ -42,6 +45,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
+	if ocupado:
+		return
 	if evento is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		mirar((evento as InputEventMouseMotion).relative * SENSIBILIDAD_MOUSE)
 	elif evento.is_action_pressed("interactuar"):
@@ -72,19 +77,20 @@ func girar_hacia(punto: Vector3) -> void:
 
 ## El objeto que tiene enfrente y al alcance, o null.
 func enfocado() -> Interactuable:
-	if not libre:
+	if not libre or ocupado:
 		return null
 	return _rayo.get_collider() as Interactuable
 
 
 func _process(delta: float) -> void:
-	mirar(Input.get_vector("mirar_izquierda", "mirar_derecha", "mirar_arriba", "mirar_abajo") * SENSIBILIDAD_JOYSTICK * delta)
+	if not ocupado:
+		mirar(Input.get_vector("mirar_izquierda", "mirar_derecha", "mirar_arriba", "mirar_abajo") * SENSIBILIDAD_JOYSTICK * delta)
 	_seguir_cuerpo()
 	_balancear(delta)
 
 
 func _physics_process(delta: float) -> void:
-	var entrada := Input.get_vector("izquierda", "derecha", "adelante", "atras") if libre else Vector2.ZERO
+	var entrada := Input.get_vector("izquierda", "derecha", "adelante", "atras") if libre and not ocupado else Vector2.ZERO
 	var rapidez := lerpf(VELOCIDAD, VELOCIDAD_ATRAS, clampf(entrada.y, 0.0, 1.0))
 	var meta := global_basis * Vector3(entrada.x, 0.0, entrada.y) * rapidez
 	var plana := Vector3(velocity.x, 0.0, velocity.z)
@@ -102,7 +108,7 @@ func _physics_process(delta: float) -> void:
 
 ## La vista va suelta del cuerpo y toma su posición ya suavizada entre dos pasos de física.
 func _seguir_cuerpo() -> void:
-	_ojos.global_position = get_global_transform_interpolated().origin + Vector3(0.0, ALTURA_OJOS, 0.0)
+	_ojos.global_position = get_global_transform_interpolated().origin + Vector3(0.0, altura_ojos, 0.0)
 	_ojos.rotation.y = rotation.y
 
 

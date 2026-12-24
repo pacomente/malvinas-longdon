@@ -1,0 +1,47 @@
+# Voces para grabar
+
+Todavía no hay ninguna grabada. Mientras falta una, el subtítulo dura lo que tarda en leerse.
+
+**Cómo entregarlas:** un archivo por línea, con el nombre exacto de la tabla y terminado en `.wav`, `.ogg` o `.mp3`. Para escucharlas en el juego, creá una carpeta `voces` al lado de `Malvinas.exe` y ponelas ahí.
+
+**Cómo grabarlas:** en un cuarto silencioso, a un palmo del micrófono, sin música ni efectos. Hablado rioplatense, como en una casa, sin actuar de más. Dejá medio segundo de silencio antes y después. Dos o tres tomas de cada una.
+
+**Regla:** voces de actores o conocidos que estén de acuerdo. Nada de voces clonadas de personas reales.
+
+## Capítulo 2
+
+### Etapa 1: la tarde (ya funciona en el juego)
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c2_01_laura_terminaste_el_libro` | Laura | ¿Terminaste el libro o lo usás para trabar la puerta? | Lo carga con cariño, sonriendo |
+| `c2_02a_martin_me_falta_el_final` | Martín | Me falta el final | Excusa, un poco avergonzado |
+| `c2_02b_martin_es_medio_aburrido` | Martín | Es medio aburrido | Se hace el canchero |
+| `c2_02c_martin_me_prestas_otro` | Martín | ¿Me prestás otro? | Con ganas, tímido |
+| `c2_03_laura_cuando_lo_termines` | Laura | Cuando lo termines, me contás. Vení, que nos sacan una foto. | Cálida; la segunda frase, entusiasmada |
+| `c2_04_laura_guardala_vos` | Laura | Guardala vos. Yo pierdo todo. | Liviana, riéndose de sí misma. Nada de presagio |
+
+### Etapas 2 a 4 (se pueden ir grabando)
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c2_05_papa_alejate_de_la_ventana` | Papá | Alejate de la ventana. | Susurro firme, con miedo contenido |
+| `c2_06_hombres_voces_tapadas` | Tres hombres | Sin texto: órdenes cortas que no se entienden, 20 segundos | Secos, sin gritar. Va a sonar detrás de una pared |
+| `c2_07_laura_avisenle_a_mi_mama` | Laura | ¡Avisenle a mi mamá! | Grito urgente, una sola vez. Desesperada, no teatral |
+| `c2_08_elvira_escucharon_algo` | Elvira | ¿Escucharon algo anoche? Lo que sea. | Agotada, sin dormir, aguantando el llanto |
+| `c2_09_mama_no_elvira` | Mamá | No, Elvira. Dormíamos. | Demasiado rápido, culpa, sin mirarla |
+| `c2_10_elvira_y_vos_martin` | Elvira | ¿Y vos, Martín? | Bajito, última esperanza |
+| `c2_11a_martin_vi_un_auto` | Martín | Vi un auto | Le cuesta, pero lo dice |
+| `c2_11b_martin_no_vi_nada` | Martín | No vi nada | Miente, casi sin voz |
+
+"(bajar la mirada)" no se graba.
+
+## Capítulo 1
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c1_01_mama_volve_a_la_cama` | Mamá | Volvé a la cama, Martín. Hoy no hay escuela. | Quiere sonar tranquila y no le sale |
+| `c1_02a_martin_que_paso` | Martín | ¿Qué pasó? | Dormido, extrañado |
+| `c1_02b_martin_quien_habla` | Martín | ¿Quién habla en la radio? | Curioso, en voz baja |
+| `c1_03_papa_los_militares` | Papá | Los militares. Tomaron el gobierno. | Seco, mirando la radio |
+| `c1_04_mama_baja_la_voz` | Mamá | Bajá la voz, que se escucha todo. | Susurro nervioso |
+| `c1_05_papa_escuchame_bien` | Papá | Escuchame bien: de lo que se habla en esta casa, afuera ni una palabra. | Serio, lento, sin retar |
+
+Martín tiene 13 años en el capítulo 1 y 14 en el 2: conviene que sea la misma persona.

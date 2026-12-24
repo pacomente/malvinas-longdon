@@ -261,8 +261,44 @@ def yerba():
     guardar('yerba_color', color(98, 104, 44) * (.4 + .9 * ruido(N, 3, 2))[..., None])
 
 
+def vainillas():
+    """Baldosas de vereda: 2 x 2 de 20 cm, cada una con sus acanaladuras cruzadas a la de al lado."""
+    N, T = 1024, 512
+    y, x = np.mgrid[0:N, 0:N].astype(float)
+    par = ((x // T) + (y // T)) % 2
+    u = np.where(par == 0, x, y) % T
+    canal = np.clip(np.abs(((u / T * 5) % 1) - .5) / .5 * 6, 0, 1)
+    borde = np.minimum(np.minimum(x % T, T - 1 - x % T), np.minimum(y % T, T - 1 - y % T))
+    junta = np.clip((borde - 4) / 5, 0, 1)
+    alto = junta * (.45 + .55 * canal)
+    gasto, grano = ruido(N, 120), ruido(N, 2, 2)
+    tono = np.zeros((N, N))
+    for i in range(2):
+        for j in range(2): tono[i * T:(i + 1) * T, j * T:(j + 1) * T] = rng.uniform(-.05, .05)
+    base = color(168, 152, 118) * (.74 + tono + .3 * gasto + .16 * grano)[..., None]
+    guardar('vainillas_color', base * (.5 + .5 * alto)[..., None])
+    guardar('vainillas_rugosidad', .82 + .14 * grano)
+    normal('vainillas_normal', gaussian_filter(alto, 1.2, mode='wrap') + .1 * grano, 2.2)
+
+
+def camion():
+    """Pintura verde oliva gastada, lona engomada y goma embarrada."""
+    N = 1024; sucio, fino, mancha = ruido(N, 90), ruido(N, 3, 3), ruido(N, 28)
+    barro = color(92, 74, 50); base = color(62, 66, 40) * (.72 + .35 * sucio + .12 * fino)[..., None]
+    k = (np.clip(mancha * 1.5 - .78, 0, 1) * .55 + np.clip(fino - .72, 0, 1) * .8)[..., None]
+    a = base * (1 - k) + barro * k; roto = np.clip((ruido(N, 7, 3) - .80) * 14, 0, 1)[..., None]
+    guardar('pintura_color', a * (1 - roto) + color(74, 44, 28) * roto); guardar('pintura_rugosidad', .46 + .3 * sucio + .25 * k[..., 0])
+    y, x = np.mgrid[0:N, 0:N]; trama = .5 + .25 * np.sin(x * 2 * np.pi / 4) + .25 * np.sin(y * 2 * np.pi / 4); arruga = np.abs(ruido(N, 60, 5) - .5) * 2
+    guardar('lona_color', color(84, 82, 56) * (.55 + .4 * sucio + .1 * trama + .12 * arruga)[..., None]); normal('lona_normal', trama * .25 + arruga * 1.6, 2.)
+    guardar('goma_color', color(40, 38, 35) * (.7 + .4 * fino)[..., None] * (1 - .5 * sucio[..., None]) + color(96, 80, 58) * .55 * sucio[..., None])
+
+
 azulejos(); hule(); piso(); radio(); cuadro(); vestido(); camisa(); yerba(); frazada(); reloj()
 madera('madera_radio', (128, 66, 32), (48, 20, 10), .18)
 madera('madera_silla', (92, 56, 32), (38, 20, 12), .4)
 tejido('lana_gris', (22, 23, 26), (62, 62, 64))
 tejido('lana_bordo', (54, 34, 40), (122, 84, 90))
+tejido('lana_mostaza', (112, 66, 14), (206, 146, 52))
+tejido('lana_azul', (22, 30, 48), (66, 84, 116))
+vainillas()
+camion()

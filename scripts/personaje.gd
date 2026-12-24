@@ -1,19 +1,73 @@
 class_name Personaje
 extends Interactuable
 ## Alguien con quien se habla apretando E. Mientras no está habilitado, no aparece el cartel.
+## Si tiene modelo, también se mueve: animaciones por nombre y la cabeza que sigue a alguien.
 
 signal hablado(personaje: Personaje)
+
+const MEZCLA := 0.45
 
 @export var nombre := ""
 ## Primera línea de su charla en la tabla de diálogos.
 @export var charla := ""
 @export var habilitado := false
+@export var modelo: Node3D
+## A qué altura tiene la cara, medida desde este nodo.
+@export var altura_cara := 0.45
+## Animación con la que arranca.
+@export var animacion := ""
+
+var _animador: AnimationPlayer
+var _cabeza: LookAtModifier3D
+
+
+func _ready() -> void:
+	if modelo == null:
+		return
+	_animador = modelo.find_children("*", "AnimationPlayer")[0]
+	for a in _animador.get_animation_list():
+		_animador.get_animation(a).loop_mode = Animation.LOOP_LINEAR
+	animar(animacion)
 
 
 func texto() -> String:
-	return "Hablar con %s" % nombre.to_lower() if habilitado else ""
+	return "Hablar con %s" % (nombre.to_lower() if nombre in ["Mamá", "Papá"] else nombre) if habilitado else ""
 
 
 func usar() -> void:
 	if habilitado:
 		hablado.emit(self)
+
+
+func animar(cual: String, repetir := true) -> void:
+	if _animador and cual != "" and _animador.current_animation != cual:
+		_animador.get_animation(cual).loop_mode = Animation.LOOP_LINEAR if repetir else Animation.LOOP_NONE
+		_animador.play(cual, MEZCLA)
+
+
+## La cabeza acompaña a ese punto, sin girar más de lo que puede un cuello. Con null vuelve a su lugar.
+func seguir_con_la_mirada(a_quien: Node3D) -> void:
+	if _cabeza == null:
+		var huesos: Skeleton3D = modelo.find_children("*", "Skeleton3D")[0]
+		_cabeza = LookAtModifier3D.new()
+		_cabeza.bone_name = "head"
+		_cabeza.forward_axis = _eje_de_la_cara(huesos)
+		_cabeza.primary_rotation_axis = Vector3.AXIS_Y
+		_cabeza.use_angle_limitation = true
+		_cabeza.symmetry_limitation = true
+		_cabeza.primary_limit_angle = deg_to_rad(110.0)
+		_cabeza.secondary_limit_angle = deg_to_rad(50.0)
+		_cabeza.duration = 0.6
+		_cabeza.transition_type = Tween.TRANS_SINE
+		_cabeza.influence = 1.0
+		huesos.add_child(_cabeza)
+	_cabeza.target_node = _cabeza.get_path_to(a_quien) if a_quien else NodePath()
+
+
+## Los modelos miran hacia +Z: busca qué eje del hueso de la cabeza apunta para ese lado.
+func _eje_de_la_cara(huesos: Skeleton3D) -> SkeletonModifier3D.BoneAxis:
+	var d := huesos.get_bone_global_rest(huesos.find_bone("head")).basis.orthonormalized().inverse() * Vector3.BACK
+	match d.abs().max_axis_index():
+		Vector3.AXIS_X: return SkeletonModifier3D.BONE_AXIS_PLUS_X if d.x > 0.0 else SkeletonModifier3D.BONE_AXIS_MINUS_X
+		Vector3.AXIS_Y: return SkeletonModifier3D.BONE_AXIS_PLUS_Y if d.y > 0.0 else SkeletonModifier3D.BONE_AXIS_MINUS_Y
+		_: return SkeletonModifier3D.BONE_AXIS_PLUS_Z if d.z > 0.0 else SkeletonModifier3D.BONE_AXIS_MINUS_Z

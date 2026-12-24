@@ -1,5 +1,5 @@
 class_name Capitulo1
-extends Node3D
+extends Capitulo
 ## Capítulo uno: La Plata, madrugada del 24 de marzo de 1976.
 ## Martín se despierta, escucha el comunicado, habla con sus padres y mira por la ventana.
 
@@ -14,7 +14,6 @@ const DISTANCIA_RADIO := 1.95
 ## Segundos desde que se asoma hasta que empieza el fundido, con el camión ya pasando.
 const ESPERA_CAMION := 4.6
 
-## Cajas de choque: centro y medida, en metros. Los muebles son modelos sin choque propio.
 const CHOQUES: Array[Array] = [
 	[Vector3(0, -0.1, 3), Vector3(5, 0.2, 11)],             # piso
 	# Cocina
@@ -44,13 +43,9 @@ const CHOQUES: Array[Array] = [
 
 var paso := Paso.DESPERTAR
 
-@onready var _jugador: Jugador = $Jugador
 @onready var _radio: Radio = $Radio
-@onready var _pantalla: Pantalla = $Pantalla
-@onready var _dialogo: Dialogo = $Dialogo
 @onready var _ventana: Ventana = $Ventana
 @onready var _camion: Camion = $Camion
-@onready var _camara_guion: Camera3D = $CamaraGuion
 @onready var _acostado: Marker3D = $Marcas/Acostado
 @onready var _sentado: Marker3D = $Marcas/Sentado
 @onready var _asomado: Marker3D = $Marcas/Asomado
@@ -58,7 +53,7 @@ var paso := Paso.DESPERTAR
 
 
 func _ready() -> void:
-	_armar_choques()
+	preparar(CHOQUES)
 	for persona: Node in [$Padre, $Madre]:
 		var animador: AnimationPlayer = persona.find_children("*", "AnimationPlayer")[0]
 		var nombre := animador.get_animation_list()[0]
@@ -66,32 +61,15 @@ func _ready() -> void:
 		animador.play(nombre)
 		animador.seek(randf() * 6.0)
 
-	_jugador.enfoque_cambiado.connect(_pantalla.mostrar_cartel)
 	_radio.subtitulo.connect(_pantalla.mostrar_subtitulo)
 	_radio.comunicado_empezado.connect(_al_empezar_comunicado)
 	_radio.comunicado_terminado.connect(_al_terminar_comunicado)
-	_dialogo.linea.connect(_al_hablar)
-	_dialogo.opciones.connect(_pantalla.mostrar_opciones)
 	_dialogo.terminado.connect(_al_terminar_charla)
 	_ventana.mirada.connect(_al_mirar_por_la_ventana)
 	for personaje in _padres:
 		personaje.hablado.connect(_al_empezar_charla)
 
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_despertar()
-
-
-func _armar_choques() -> void:
-	var mundo := StaticBody3D.new()
-	mundo.name = "Choques"
-	add_child(mundo)
-	for datos in CHOQUES:
-		var forma := CollisionShape3D.new()
-		var caja := BoxShape3D.new()
-		caja.size = datos[1]
-		forma.shape = caja
-		forma.position = datos[0]
-		mundo.add_child(forma)
 
 
 ## 1. Martín abre los ojos en su cama, con la radio de fondo, y se levanta.
@@ -145,13 +123,6 @@ func _al_empezar_charla(personaje: Personaje) -> void:
 	_dialogo.empezar(personaje.charla)
 
 
-func _al_hablar(quien: String, texto: String) -> void:
-	_pantalla.mostrar_subtitulo(texto, quien)
-	for personaje in _padres:
-		if personaje.nombre == quien:
-			_jugador.girar_hacia(personaje.global_position + Vector3(0, 0.45, 0))
-
-
 ## 5. Queda libre para acercarse a la ventana.
 func _al_terminar_charla() -> void:
 	paso = Paso.VENTANA
@@ -178,21 +149,10 @@ func _al_mirar_por_la_ventana() -> void:
 	_pantalla.mostrar_titulo(TITULO_FINAL)
 	paso = Paso.FIN
 	await _esperar(5.0)
-	_pantalla.mostrar_final()
+	_pantalla.mostrar_final("Capítulo 2", "res://escenas/capitulo_2.tscn")
 
 
 func _apagar_sonidos() -> void:
 	var t := create_tween().set_parallel()
 	for sonido: Node in [_radio.get_node("Audio"), _camion.get_node("Motor"), $Madrugada, $RelojPared]:
 		t.tween_property(sonido, "volume_db", -60.0, 1.5)
-
-
-func _mover_camara(meta: Transform3D, segundos: float) -> void:
-	var t := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	t.tween_property(_camara_guion, "global_transform", meta, segundos)
-	await t.finished
-
-
-## Reloj que se detiene con la pausa.
-func _esperar(segundos: float) -> void:
-	await get_tree().create_timer(segundos, false).timeout

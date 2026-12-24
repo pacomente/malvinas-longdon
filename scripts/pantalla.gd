@@ -1,13 +1,20 @@
 class_name Pantalla
 extends CanvasLayer
-## Lo que se dibuja arriba del juego: objetivo, cartel de E, subtítulos, respuestas, título, fundido y pausa.
+## Lo que se dibuja arriba del juego: aviso inicial, objetivo, cartel de E, subtítulos, respuestas, título, fundido y pausa.
 
 const COLOR_OPCION := Color(0.78, 0.76, 0.7)
 const COLOR_ELEGIDA := Color(1.0, 0.82, 0.5)
 
+signal aviso_aceptado
+
 var _termino := false
+var _siguiente := ""
 var _cambio_objetivo: Tween
 
+@onready var visor: Visor = $Visor
+@onready var _aviso: Control = $Aviso
+@onready var _mensaje: Label = $Mensaje
+@onready var _destello: ColorRect = $Destello
 @onready var _punto: Control = $Punto
 @onready var _cartel: Label = $Cartel
 @onready var _subtitulo: PanelContainer = $Subtitulo
@@ -28,14 +35,24 @@ func _ready() -> void:
 	mostrar_opciones([] as Array[String], 0)
 	mostrar_objetivo("")
 	_pausa.hide()
+	_aviso.hide()
 	_seguir.pressed.connect(pausar.bind(false))
 	_balanceo.button_pressed = Opciones.balanceo
 	_balanceo.toggled.connect(_al_cambiar_balanceo)
 	($Pausa/Botones/DeNuevo as Button).pressed.connect(_empezar_de_nuevo)
+	($Pausa/Botones/Siguiente as Button).pressed.connect(_ir_a_siguiente)
+	($Pausa/Botones/Inicio as Button).pressed.connect(_ir_a.bind(Capitulo.INICIO))
 	($Pausa/Botones/Salir as Button).pressed.connect(get_tree().quit)
 
 
 func _unhandled_input(evento: InputEvent) -> void:
+	if _aviso.visible:
+		if evento.is_action_pressed("interactuar"):
+			_aviso.hide()
+			get_viewport().set_input_as_handled()
+			aviso_aceptado.emit()
+		elif not evento.is_action_pressed("pausa"):
+			return
 	if evento.is_action_pressed("pausa") and not _termino:
 		pausar(not get_tree().paused)
 		get_viewport().set_input_as_handled()
@@ -115,20 +132,56 @@ func cerrar_telon(segundos: float) -> void:
 	await t.finished
 
 
-## Después de "1977": volver a jugar o salir.
-func mostrar_final() -> void:
+## Al terminar un capítulo: seguir con el próximo, volver a jugar o salir.
+func mostrar_final(siguiente := "", escena := "") -> void:
 	_termino = true
 	_seguir.hide()
 	_balanceo.hide()
 	(_pausa as ColorRect).color.a = 0.0
 	($Pausa/Botones as Control).position.y += 230.0
+	_siguiente = escena
+	($Pausa/Botones/Siguiente as Button).text = siguiente
+	($Pausa/Botones/Siguiente as Button).visible = escena != ""
 	_pausa.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	($Pausa/Botones/DeNuevo as Button).grab_focus()
+	($Pausa/Botones/Siguiente as Button if escena != "" else $Pausa/Botones/DeNuevo as Button).grab_focus()
 
 
 func _al_cambiar_balanceo(si: bool) -> void:
 	Opciones.balanceo = si
+
+
+## Aviso de contenido, antes de empezar. Sigue con E.
+func mostrar_aviso(texto: String) -> void:
+	($Aviso/Texto as Label).text = texto
+	_aviso.show()
+	_punto.hide()
+	await aviso_aceptado
+	_punto.show()
+
+
+## Cartel breve arriba a la derecha, por ejemplo al guardar algo.
+func mostrar_mensaje(texto: String, segundos := 6.0) -> void:
+	_mensaje.text = texto
+	var t := _mensaje.create_tween()
+	t.tween_property(_mensaje, "modulate:a", 1.0, 0.5)
+	t.tween_interval(segundos)
+	t.tween_property(_mensaje, "modulate:a", 0.0, 0.8)
+
+
+## Fogonazo de la cámara de fotos.
+func destellar() -> void:
+	_destello.color.a = 1.0
+	_destello.create_tween().tween_property(_destello, "color:a", 0.0, 1.1).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+
+
+func _ir_a_siguiente() -> void:
+	_ir_a(_siguiente)
+
+
+func _ir_a(escena: String) -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file(escena)
 
 
 func _empezar_de_nuevo() -> void:

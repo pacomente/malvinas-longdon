@@ -2,15 +2,21 @@
 
 Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar sin pedir permiso.
 
-## Personajes (assets/modelos/padre.glb y madre.glb)
+## Personajes (assets/modelos: padre, padre_camara, madre, laura y martin)
 - Cuerpo, piel, pelo y ropa de base: MakeHuman / MPFB, "MakeHuman system assets". CC0 1.0 - https://static.makehumancommunity.org
 - Postura sentada de base: "Universal Animation Library", Quaternius. CC0 1.0 - https://quaternius.com/packs/universalanimationlibrary.html
 - Chaleco, camisa, saco, vestido, rodete y postura: hechos para este proyecto (herramientas/generar_padres.py).
+- Ropa, posturas y cámara de fotos de Laura, Martín y el papá de pie: hechos para este proyecto (herramientas/generar_vecinos.py). Los gestos al hablar y la respiración parten de la "Universal Animation Library".
 
 ## Texturas
 - painted_plaster_wall: Amal Kumar, Poly Haven. CC0 1.0 - https://polyhaven.com/a/painted_plaster_wall
 - asphalt_04: Jenelle van Heerden y Sergej Majboroda, Poly Haven. CC0 1.0 - https://polyhaven.com/a/asphalt_04
 - concrete_pavement_02: Charlotte Baglioni, Poly Haven. CC0 1.0 - https://polyhaven.com/a/concrete_pavement_02
+- bark_platanus: Dimitrios Savva, Poly Haven. CC0 1.0 - https://polyhaven.com/a/bark_platanus
+- brick_wall_006: Jan Burghardt, Poly Haven. CC0 1.0 - https://polyhaven.com/a/brick_wall_006
+- worn_plaster_wall: Dimitrios Savva, Poly Haven. CC0 1.0 - https://polyhaven.com/a/worn_plaster_wall
+- hojas.png: hecha para Bahía Brava, del mismo autor de este proyecto.
+- foto_laura.jpg: captura del propio juego (herramientas/revelar_foto.py). No es la foto de una persona real.
 - Las demás: hechas para este proyecto (herramientas/generar_texturas.py).
 
 ## Tipografía (assets/fuentes)
@@ -21,7 +27,9 @@ Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar
   Transcripción: https://www.educ.ar/recursos/129055
 
 ## Hecho para este proyecto
-- Casa, calle, muebles, radio, sonidos, código. Todos los sonidos, incluidos los pasos por tipo de piso, están sintetizados con herramientas/generar_sonidos.py: no hay grabaciones de terceros.
+- Casa, calle, muebles, radio, sonidos, código.
+- Camión militar: modelado con herramientas/generar_camion.py a partir de una imagen que mandó el autor (docs/referencias/objetivo_visual_camion.png). Sin marca ni insignias.
+- Todos los sonidos, incluidos los pasos por tipo de piso, están sintetizados con herramientas/generar_sonidos.py: no hay grabaciones de terceros.
 
 ## Motor
 - Godot Engine 4.8, © Juan Linietsky, Ariel Manzur y colaboradores. Licencia MIT - https://godotengine.org/license

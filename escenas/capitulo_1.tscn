@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/capitulo_1.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/jugador.gd" id="2"]
+[ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/radio.gd" id="3"]
 [ext_resource type="PackedScene" path="res://escenas/pantalla.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://assets/modelos/cocina.glb" id="5"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" path="res://scripts/camion.gd" id="17"]
 [ext_resource type="Script" path="res://scripts/dialogo.gd" id="18"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/camion.wav" id="19"]
+[ext_resource type="PackedScene" path="res://assets/modelos/camion.glb" id="24"]
 [ext_resource type="VoxelGIData" path="res://assets/modelos/cocina_rebote.res" id="14"]
 
 [ext_resource type="Script" path="res://scripts/piso.gd" id="20"]
@@ -52,33 +53,11 @@ glow_intensity = 0.5
 glow_bloom = 0.04
 glow_hdr_threshold = 1.2
 
-[sub_resource type="CapsuleShape3D" id="capsula"]
-radius = 0.2
-height = 1.55
-
 [sub_resource type="BoxShape3D" id="caja_persona"]
 size = Vector3(0.52, 1.35, 0.56)
 
 [sub_resource type="BoxShape3D" id="caja_ventana"]
 size = Vector3(1.3, 1.4, 0.3)
-
-[sub_resource type="StandardMaterial3D" id="verde_oliva"]
-albedo_color = Color(0.2, 0.23, 0.12, 1)
-roughness = 0.75
-
-[sub_resource type="BoxMesh" id="cubo_camion"]
-material = SubResource("verde_oliva")
-size = Vector3(6.2, 2.7, 2.4)
-
-[sub_resource type="StandardMaterial3D" id="vidrio_faro"]
-albedo_color = Color(1, 0.9, 0.7, 1)
-emission_enabled = true
-emission = Color(1, 0.86, 0.6, 1)
-emission_energy_multiplier = 9.0
-
-[sub_resource type="BoxMesh" id="faro"]
-material = SubResource("vidrio_faro")
-size = Vector3(0.06, 0.24, 0.24)
 
 [sub_resource type="BoxShape3D" id="caja_radio"]
 size = Vector3(0.48, 0.28, 0.2)
@@ -169,39 +148,8 @@ volume_db = -8.0
 [node name="Reloj" type="Timer" parent="Radio"]
 one_shot = true
 
-[node name="Jugador" type="CharacterBody3D" parent="."]
+[node name="Jugador" parent="." instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.01, 6.1)
-script = ExtResource("2")
-physics_interpolation_mode = 1
-
-[node name="Forma" type="CollisionShape3D" parent="Jugador"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.775, 0)
-shape = SubResource("capsula")
-
-[node name="Suelo" type="RayCast3D" parent="Jugador"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-target_position = Vector3(0, -0.8, 0)
-collision_mask = 4
-
-[node name="Ojos" type="Node3D" parent="Jugador"]
-physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.43, 0)
-top_level = true
-
-[node name="Camara" type="Camera3D" parent="Jugador/Ojos"]
-current = true
-fov = 58.0
-near = 0.03
-far = 60.0
-
-[node name="Rayo" type="RayCast3D" parent="Jugador/Ojos/Camara"]
-target_position = Vector3(0, 0, -1.9)
-collision_mask = 3
-
-[node name="Paso" type="AudioStreamPlayer3D" parent="Jugador"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
-unit_size = 1.4
-max_polyphony = 2
 
 [node name="Pisos" type="Node3D" parent="."]
 
@@ -278,20 +226,10 @@ shape = SubResource("caja_ventana")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, -0.32, -8.1)
 script = ExtResource("17")
 
-[node name="Cubo" type="MeshInstance3D" parent="Camion"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
-mesh = SubResource("cubo_camion")
-
-[node name="FaroIzq" type="MeshInstance3D" parent="Camion"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.12, 0.75, -0.85)
-mesh = SubResource("faro")
-
-[node name="FaroDer" type="MeshInstance3D" parent="Camion"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.12, 0.75, 0.85)
-mesh = SubResource("faro")
+[node name="Modelo" parent="Camion" instance=ExtResource("24")]
 
 [node name="LuzFaros" type="SpotLight3D" parent="Camion"]
-transform = Transform3D(0, 0.1, -0.995, 0, 0.995, 0.1, 1, 0, 0, 3.3, 0.8, 0)
+transform = Transform3D(0, 0.1, -0.995, 0, 0.995, 0.1, 1, 0, 0, 3.75, 1.15, 0)
 light_color = Color(1, 0.86, 0.62, 1)
 light_energy = 14.0
 light_volumetric_fog_energy = 0.0
@@ -300,7 +238,7 @@ spot_range = 18.0
 spot_angle = 38.0
 
 [node name="Resplandor" type="OmniLight3D" parent="Camion"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 1.1, 0.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 1.2, 0.6)
 light_color = Color(1, 0.84, 0.6, 1)
 light_energy = 1.6
 shadow_enabled = true

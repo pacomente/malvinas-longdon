@@ -1,6 +1,7 @@
 extends Node
 ## Graba una caminata de la pieza a la cocina, con el sonido de los pasos.
-## godot --path . --fixed-fps 30 --write-movie salida.avi res://pruebas/video.tscn
+## Con "-- camion" graba el final: la ventana, el camión y "1977".
+## godot --path . --fixed-fps 30 --write-movie salida.avi res://pruebas/video.tscn [-- camion]
 
 const CAMINO: Array[Vector3] = [Vector3(-0.28, 0, 5.2), Vector3(-0.12, 0, 4.2), Vector3(-0.05, 0, 1.1)]
 
@@ -14,9 +15,12 @@ func _ready() -> void:
 	escena.set_process(false)
 	var pantalla: Pantalla = escena.get_node("Pantalla")
 	pantalla.sin_telon()
-	(pantalla.get_node("Titulo") as Control).hide()
-	(escena.get_node("Radio/Audio") as AudioStreamPlayer3D).stop()
+	(pantalla.get_node("Titulo") as Control).visible = "camion" in OS.get_cmdline_user_args()
 	_jugador = escena.get_node("Jugador")
+	if "camion" in OS.get_cmdline_user_args():
+		await _grabar_camion(escena)
+		return
+	(escena.get_node("Radio/Audio") as AudioStreamPlayer3D).stop()
 	_jugador.global_position = Vector3(-0.3, 0.01, 6.7)
 	_jugador.rotation.y = 0.0
 	_jugador.reset_physics_interpolation()
@@ -31,6 +35,25 @@ func _ready() -> void:
 			await get_tree().physics_frame
 	Input.action_release("adelante")
 	await _esperar(0.9)
+	get_tree().quit()
+
+
+func _grabar_camion(escena: Capitulo1) -> void:
+	# Que termine el despertar, con la pantalla en negro, antes de ir a la ventana
+	var telon: ColorRect = escena.get_node("Pantalla/Telon")
+	get_viewport().disable_3d = true
+	while not _jugador.libre:
+		telon.color.a = 1.0
+		await get_tree().process_frame
+	get_viewport().disable_3d = false
+	telon.color.a = 0.0
+	escena._al_terminar_charla()
+	_jugador.global_position = Vector3(-1.25, 0.01, -0.75)
+	_jugador.rotation.y = -0.45
+	_jugador.reset_physics_interpolation()
+	await _esperar(1.5)
+	(escena.get_node("Ventana") as Ventana).usar()
+	await _esperar(12.0)
 	get_tree().quit()
 
 

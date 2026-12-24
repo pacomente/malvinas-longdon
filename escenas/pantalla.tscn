@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/pantalla.gd" id="1"]
 [ext_resource type="Shader" path="res://shaders/pelicula.gdshader" id="2"]
+[ext_resource type="Script" path="res://scripts/visor.gd" id="4"]
 [ext_resource type="FontFile" path="res://assets/fuentes/barlow_500.woff2" id="3"]
 
 [sub_resource type="ShaderMaterial" id="pelicula"]
@@ -137,6 +138,71 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 34
 
+[node name="Mensaje" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0)
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -964.0
+offset_top = 52.0
+offset_right = -64.0
+offset_bottom = 104.0
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(1, 0.82, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 2
+
+[node name="Visor" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.015, 0.01, 0.78)
+script = ExtResource("4")
+
+[node name="Imagen" type="TextureRect" parent="Visor"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -500.0
+offset_right = 420.0
+offset_bottom = 400.0
+rotation = -0.025
+pivot_offset = Vector2(420, 450)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nombre" type="Label" parent="Visor"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -136.0
+offset_bottom = -88.0
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(0.96, 0.94, 0.89, 1)
+horizontal_alignment = 1
+
+[node name="Ayuda" type="Label" parent="Visor"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -82.0
+offset_bottom = -40.0
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(0.78, 0.76, 0.7, 1)
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="Destello" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.98, 0.94, 0)
+
 [node name="Telon" type="ColorRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
@@ -154,6 +220,40 @@ theme_override_font_sizes/font_size = 52
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Aviso" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Texto" type="Label" parent="Aviso"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -560.0
+offset_top = -240.0
+offset_right = 560.0
+offset_bottom = 180.0
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(0.86, 0.83, 0.76, 1)
+theme_override_constants/line_spacing = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Seguir" type="Label" parent="Aviso"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -190.0
+offset_bottom = -140.0
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(1, 0.82, 0.5, 1)
+theme_override_font_sizes/font_size = 34
+text = "E   Seguir"
+horizontal_alignment = 1
+
 [node name="Pausa" type="ColorRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
@@ -167,15 +267,19 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -200.0
-offset_top = -150.0
+offset_top = -185.0
 offset_right = 200.0
-offset_bottom = 150.0
+offset_bottom = 185.0
 theme = SubResource("tema")
 theme_override_constants/separation = 18
 
 [node name="Seguir" type="Button" parent="Pausa/Botones"]
 layout_mode = 2
 text = "Seguir"
+
+[node name="Siguiente" type="Button" parent="Pausa/Botones"]
+visible = false
+layout_mode = 2
 
 [node name="Balanceo" type="CheckButton" parent="Pausa/Botones"]
 layout_mode = 2
@@ -184,6 +288,10 @@ text = "Balanceo de cámara"
 [node name="DeNuevo" type="Button" parent="Pausa/Botones"]
 layout_mode = 2
 text = "Empezar de nuevo"
+
+[node name="Inicio" type="Button" parent="Pausa/Botones"]
+layout_mode = 2
+text = "Volver al inicio"
 
 [node name="Salir" type="Button" parent="Pausa/Botones"]
 layout_mode = 2

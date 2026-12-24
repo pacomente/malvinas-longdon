@@ -1,4 +1,4 @@
-extends Node
+extends Prueba
 ## Juega el capítulo entero con teclas simuladas y revisa que todo responda.
 ## godot --headless --fixed-fps 60 --path . res://pruebas/probar.tscn
 
@@ -10,19 +10,7 @@ const CHARLA: Array[Array] = [
 ]
 const RESPUESTAS: Array[String] = ["¿Qué pasó?", "¿Quién habla en la radio?", "(quedarse callado)"]
 
-var _fallas := 0
-var _pasaron := 0
-var _escena: Capitulo1
-var _jugador: Jugador
 var _radio: Radio
-var _cartel: Label
-var _objetivo: Label
-var _caja: Control
-var _texto: Label
-var _nombre: Label
-var _opciones: Control
-var _telon: ColorRect
-var _titulo: Label
 
 
 func _ready() -> void:
@@ -32,27 +20,12 @@ func _ready() -> void:
 	await _probar_historia()
 	for respuesta in 3:
 		await _probar_respuesta(respuesta)
-	print("%d pasaron, %d fallaron" % [_pasaron, _fallas])
-	get_tree().quit(1 if _fallas else 0)
+	terminar()
 
 
-func _abrir() -> void:
-	if _escena:
-		_escena.free()
-	_escena = (load("res://escenas/capitulo_1.tscn") as PackedScene).instantiate()
-	_escena.process_mode = Node.PROCESS_MODE_PAUSABLE
-	add_child(_escena)
-	_jugador = _escena.get_node("Jugador")
+func _abrir_capitulo() -> void:
+	_abrir("res://escenas/capitulo_1.tscn")
 	_radio = _escena.get_node("Radio")
-	var p := _escena.get_node("Pantalla")
-	_cartel = p.get_node("Cartel")
-	_objetivo = p.get_node("Objetivo")
-	_caja = p.get_node("Subtitulo")
-	_texto = p.get_node("Subtitulo/Renglones/Texto")
-	_nombre = p.get_node("Subtitulo/Renglones/Nombre")
-	_opciones = p.get_node("Opciones")
-	_telon = p.get_node("Telon")
-	_titulo = p.get_node("Titulo")
 
 
 func _probar_tabla() -> void:
@@ -73,7 +46,7 @@ func _probar_tabla() -> void:
 func _probar_movimiento() -> void:
 	var guardado := Opciones.balanceo
 	Opciones.balanceo = true
-	_abrir()
+	_abrir_capitulo()
 	await _esperar(14.0)
 	var ojos: Node3D = _jugador.get_node("Ojos")
 	var camara := _jugador.camara()
@@ -166,24 +139,13 @@ func _probar_movimiento() -> void:
 	_revisar("un objetivo borrado enseguida no vuelve a aparecer", _objetivo.modulate.a < 0.01)
 
 
-func _rapidez() -> float:
-	return Vector2(_jugador.velocity.x, _jugador.velocity.z).length()
-
-
 func _suena(piso: String) -> bool:
 	var sonido: AudioStreamPlayer3D = _jugador.get_node("Paso")
 	return sonido.stream != null and sonido.stream.resource_path.contains("pasos_" + piso)
 
 
-func _poner_en(punto: Vector3) -> void:
-	_jugador.global_position = punto
-	_jugador.velocity = Vector3.ZERO
-	_jugador.reset_physics_interpolation()
-	await _esperar(0.1)
-
-
 func _probar_historia() -> void:
-	_abrir()
+	_abrir_capitulo()
 	# 1. Despertar
 	await _esperar(2.0)
 	_revisar("1. empieza en negro, con el lugar y la fecha", _telon.color.a > 0.95 and _titulo.text == "La Plata, 24 de marzo de 1976")
@@ -203,7 +165,7 @@ func _probar_historia() -> void:
 	await _caminar_hasta(Vector3(-0.05, 0, 0.7))
 	_revisar("3. llega a la cocina", _jugador.global_position.z < 1.2)
 	await _esperar(0.5)
-	_revisar("3. al acercarse empieza el comunicado", _escena.paso == Capitulo1.Paso.COMUNICADO and _caja.visible)
+	_revisar("3. al acercarse empieza el comunicado", (_escena as Capitulo1).paso == Capitulo1.Paso.COMUNICADO and _caja.visible)
 	# Apagarla a la mitad no traba la historia
 	await _esperar(5.0)
 	await _mirar_a(_radio.global_position + Vector3(0, 0.14, 0))
@@ -219,7 +181,7 @@ func _probar_historia() -> void:
 		if _caja.visible and (vistos.is_empty() or vistos[-1] != _texto.text):
 			vistos.append(_texto.text)
 			con_nombre = con_nombre and (_texto.text.begins_with("[") or (_nombre.visible and _nombre.text == "Radio"))
-		if _escena.paso == Capitulo1.Paso.CHARLA:
+		if (_escena as Capitulo1).paso == Capitulo1.Paso.CHARLA:
 			break
 	var lineas: Array = (JSON.parse_string(FileAccess.get_file_as_string("res://datos/radio_comunicado_1.json")) as Dictionary)["lineas"]
 	_revisar("3. sale el comunicado completo, en orden", vistos == Array(lineas.map(func(l: Dictionary) -> String: return l["texto"]), TYPE_STRING, "", null))
@@ -267,21 +229,25 @@ func _probar_historia() -> void:
 	await _esperar(1.0)
 	var camion: Camion = _escena.get_node("Camion")
 	var antes := camion.position.x
+	var ruedas := camion.get_node("Modelo").find_children("Rueda*", "Node3D", false)
+	var giro := (ruedas[0] as Node3D).rotation.z if ruedas.size() > 0 else 0.0
+	_revisar("6. el camión es el modelo con cuatro ruedas", ruedas.size() == 4)
 	_revisar("6. aparece el camión y suena el motor", camion.visible and (camion.get_node("Motor") as AudioStreamPlayer3D).playing)
 	await _esperar(2.8)
+	_revisar("6. las ruedas giran", ruedas.size() > 0 and not is_equal_approx(giro, (ruedas[0] as Node3D).rotation.z))
 	_revisar("6. el camión cruza por delante", antes < -10.0 and absf(camion.position.x) < 4.0 and _telon.color.a < 0.1)
 	await _esperar(5.5)
 	_revisar("6. fundido a negro y 1977", _telon.color.a > 0.99 and _titulo.text == "1977" and _titulo.modulate.a > 0.9)
 	await _esperar(5.0)
-	_revisar("6. al final deja empezar de nuevo o salir", (_escena.get_node("Pantalla/Pausa/Botones/DeNuevo") as Button).is_visible_in_tree() and _escena.paso == Capitulo1.Paso.FIN)
+	_revisar("6. al final deja empezar de nuevo o salir", (_escena.get_node("Pantalla/Pausa/Botones/DeNuevo") as Button).is_visible_in_tree() and (_escena as Capitulo1).paso == Capitulo1.Paso.FIN)
 
 
 ## Las tres respuestas, cada una con su número, y hablando primero con papá.
 func _probar_respuesta(cual: int) -> void:
-	_abrir()
+	_abrir_capitulo()
 	await _esperar(14.0)
-	_escena.paso = Capitulo1.Paso.COMUNICADO
-	_escena._al_terminar_comunicado()
+	(_escena as Capitulo1).paso = Capitulo1.Paso.COMUNICADO
+	(_escena as Capitulo1)._al_terminar_comunicado()
 	await _poner_en(Vector3(0, 0, 0.5))
 	await _mirar_a((_escena.get_node("Papa") as Node3D).global_position + Vector3(0, 0.4, 0))
 	await _tecla(KEY_E)
@@ -296,59 +262,3 @@ func _probar_respuesta(cual: int) -> void:
 
 func _dice(cual: int) -> bool:
 	return _caja.visible and _nombre.visible and _nombre.text == CHARLA[cual][0] and _texto.text == CHARLA[cual][1]
-
-
-func _renglones() -> int:
-	return _opciones.get_node("Renglones").get_children().filter(func(r: Label) -> bool: return r.visible).size()
-
-
-func _se_ve_objetivo(texto: String) -> bool:
-	return _objetivo.text == "Objetivo: " + texto and _objetivo.modulate.a > 0.9
-
-
-## Camina con la W hacia un punto, como un jugador. Se rinde a los 8 segundos.
-func _caminar_hasta(punto: Vector3) -> void:
-	_apretar(KEY_W, true)
-	for i in 480:
-		var d := punto - _jugador.global_position
-		if Vector2(d.x, d.z).length() < 0.15:
-			break
-		_jugador.mirar(Vector2(angle_difference(atan2(-d.x, -d.z), _jugador.rotation.y), 0.0))
-		await get_tree().physics_frame
-	_apretar(KEY_W, false)
-	await _esperar(0.4)
-
-
-func _mirar_a(punto: Vector3) -> void:
-	var ojos: Node3D = _jugador.get_node("Ojos")
-	var d := punto - ojos.global_position
-	_jugador.mirar(Vector2(angle_difference(atan2(-d.x, -d.z), _jugador.rotation.y), ojos.rotation.x - atan2(d.y, Vector2(d.x, d.z).length())))
-	await _esperar(0.2)
-
-
-func _revisar(que: String, bien: bool) -> void:
-	print(("ok     " if bien else "FALLA  ") + que)
-	if bien:
-		_pasaron += 1
-	else:
-		_fallas += 1
-
-
-func _esperar(segundos: float) -> void:
-	for i in int(segundos * 60.0):
-		await get_tree().physics_frame
-
-
-func _apretar(codigo: Key, si: bool) -> void:
-	var evento := InputEventKey.new()
-	evento.physical_keycode = codigo
-	evento.keycode = codigo
-	evento.pressed = si
-	Input.parse_input_event(evento)
-
-
-func _tecla(codigo: Key, segundos := 0.05) -> void:
-	_apretar(codigo, true)
-	await _esperar(segundos)
-	_apretar(codigo, false)
-	await _esperar(0.1)
