@@ -105,7 +105,7 @@ autoplay = true
 [node name="Gol" type="AudioStreamPlayer3D" parent="Tele"]
 transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -0.00000, -0.00000, 0.00000, 1.00000, 0.2, 0.2, 0.2)
 stream = ExtResource("16")
-volume_db = -3.0
+volume_db = -7.0
 unit_size = 2.5
 
 [node name="Papa" type="StaticBody3D" parent="." node_paths=PackedStringArray("modelo")]
@@ -207,7 +207,7 @@ shape = SubResource("piso_alfombra")
 [node name="Barrio" type="AudioStreamPlayer3D" parent="."]
 transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -0.00000, -0.00000, 0.00000, 1.00000, 3.6, 1.5, 0.4)
 stream = ExtResource("17")
-volume_db = 2.0
+volume_db = -2.0
 unit_size = 6.0
 
 [node name="CamaraGuion" type="Camera3D" parent="."]
