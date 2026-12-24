@@ -45,6 +45,8 @@ Tendría que pasar esto:
 - Con **E** se prende una luz naranja arriba del cubo y salen dos subtítulos de prueba, de 4 segundos cada uno.
 - El cartel cambia a **[E] Apagar la radio**. Con **E** de nuevo se apagan la luz y los subtítulos.
 
+Para sacar una captura, con el juego en marcha apretá **Windows + Shift + S** y marcá la ventana del juego.
+
 Para salir, **Esc**.
 
 ## 7. Cambiar textos y sonido

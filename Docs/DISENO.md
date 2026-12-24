@@ -1,6 +1,6 @@
 # Diseño
 
-> **Falta el diseño completo.** Hasta ahora llegaron solo la idea general, dos descripciones de imagen y un boceto. Acá está eso, sin agregados.
+> **Falta el diseño completo.** Hasta ahora llegaron solo la idea general, dos descripciones de imagen, un boceto y una imagen de referencia. Acá está eso, sin agregados.
 
 ## Idea general
 Juego narrativo en primera persona en Unreal Engine 5 (C++), sobre un conscripto ficticio de La Plata: prólogo 1976-1982 y batalla de Monte Longdon.
@@ -9,6 +9,12 @@ Juego narrativo en primera persona en Unreal Engine 5 (C++), sobre un conscripto
 
 ### Trinchera en Monte Longdon
 Captura de videojuego en primera persona, estilo Unreal Engine 5 realista, formato 16:9. Noche del 11 de junio de 1982, Monte Longdon, Islas Malvinas. Manos con guantes de lana gastados sostienen un fusil FAL desde una trinchera embarrada. Monte rocoso, turba y pasto mojado, niebla y llovizna. Una bengala blanca ilumina el cielo, trazadoras a lo lejos. Al lado, un conscripto argentino ficticio de 19 años, con casco y campera verde oliva, mira hacia la oscuridad. Sobrio, tenso, cinematográfico. Sin sangre, texto ni interfaz.
+
+Objetivo visual (imagen de referencia, no es una captura del juego):
+
+![Objetivo visual de la trinchera](referencias/objetivo_visual_monte_longdon.png)
+
+Boceto:
 
 ![Boceto de la trinchera](referencias/boceto_monte_longdon.png)
 
