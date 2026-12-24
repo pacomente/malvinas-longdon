@@ -3,7 +3,9 @@
 > **Falta el diseño completo.** Hasta ahora llegaron solo la idea general, dos descripciones de imagen, un boceto y dos imágenes de referencia. Acá está eso, sin agregados.
 
 ## Idea general
-Juego narrativo en primera persona en Unreal Engine 5 (C++), sobre un conscripto ficticio de La Plata: prólogo 1976-1982 y batalla de Monte Longdon.
+Juego narrativo en primera persona, sobre un conscripto ficticio de La Plata: prólogo 1976-1982 y batalla de Monte Longdon.
+
+El juego se hace en Godot 4.8 (antes iba a ser en Unreal).
 
 ## Referencias visuales
 

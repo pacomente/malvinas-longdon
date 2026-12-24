@@ -1,6 +1,6 @@
 # Probar la radio y la cocina, paso a paso
 
-Pensada para Windows. Los nombres de menú están en inglés, como en el editor sin traducir.
+> Quedó sin uso: el juego pasó a Godot. Este código nunca se compiló.
 Este código todavía no se compiló: si algo falla, copiá el error y pasámelo.
 
 ## 1. Lo que tenés que tener instalado
