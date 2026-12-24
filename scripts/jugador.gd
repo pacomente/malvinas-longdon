@@ -65,6 +65,13 @@ func camara() -> Camera3D:
 	return _camara
 
 
+## Pone la vista en esa dirección, sin transición: al volver de una cámara de guion.
+func orientar(base: Basis) -> void:
+	var giro := base.get_euler()
+	rotation.y = giro.y
+	_ojos.rotation.x = giro.x
+
+
 ## Gira la vista de a poco hacia un punto, por ejemplo hacia quien habla.
 func girar_hacia(punto: Vector3) -> void:
 	var d := punto - _ojos.global_position

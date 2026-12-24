@@ -125,6 +125,40 @@ def vacio(nombre, pos, giro=0.):
     return o
 
 
+def puerta(nombre, pos, giro):
+    hoja = vacio(nombre, pos, math.radians(giro)); w = .78
+    caja('PuertaHoja', (w / 2, 0, 1.0), (w, .036, 2.0), 'pintura_madera', .003, .6, padre=hoja)
+    for z, h in ((.42, .56), (1.42, .92)):
+        for lado in (-1, 1):
+            caja('PuertaPanel', (w / 2, lado * .017, z), (w - .24, .012, h), 'pintura_madera', .005, .6, padre=hoja)
+            for x, z2, mx, mz in ((.105, z, .02, h + .04), (w - .105, z, .02, h + .04), (w / 2, z - h / 2 - .01, w - .2, .02), (w / 2, z + h / 2 + .01, w - .2, .02)):
+                caja('PuertaMoldura', (x, lado * .021, z2), (mx, .016, mz), 'pintura_madera', .006, .6, padre=hoja)
+    for lado in (-1, 1):
+        o = torno('Picaporte', [(0, 0), (.026, 0), (.026, .004), (.011, .008), (.009, .03), (.022, .036), (.03, .05), (.027, .064), (.012, .073), (0, .074)], (w - .06, lado * .018, 1.0), 'bronce', 32, padre=hoja)
+        o.rotation_euler.x = -lado * math.pi / 2
+        caja('Chapa', (w - .06, lado * .019, .97), (.045, .004, .19), 'bronce', .002, padre=hoja)
+
+
+def pano(nombre, esquinas, mat):
+    """Rectángulo con la textura entera."""
+    bm = bmesh.new(); capa = bm.loops.layers.uv.verify(); f = bm.faces.new([bm.verts.new(p) for p in esquinas])
+    for l, t in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))): l[capa].uv = t
+    return objeto(nombre, bm, mat)
+
+
+def manta(nombre, cx, cy, h, lx, ly, cae, mat, uv, arruga=0., grosor=.012, abierta=False):
+    """Tela apoyada sobre un rectángulo, que cuelga de los bordes."""
+    def f(u, v):
+        x, y = (u - .5) * (lx + 2 * cae), (v - .5) * (ly + (cae if abierta else 2 * cae)) - (cae / 2 if abierta else 0)
+        ax, ay = max(abs(x) - lx / 2, 0), max(abs(y) - ly / 2, 0); sx, sy = math.copysign(1, x), math.copysign(1, y)
+        bx, by = min(max(x, -lx / 2), lx / 2), min(max(y, -ly / 2), ly / 2); d = math.hypot(ax, ay); p = Vector((x * 3.1, y * 2.6, 1.7))
+        z = arruga * (abs(noise.noise(p)) * 1.4 + abs(noise.noise(p * 2.7)) * .5)
+        if d > 0:
+            z = z * math.exp(-d * 14) - max(d - .02, 0); onda = .012 + .02 * (d / cae) * (1 + math.sin((x if ay else y) * 13)); bx += sx * ax / d * onda; by += sy * ay / d * onda
+        return (cx + bx, cy + by, h + z), (x, y)
+    return tela(nombre, 56, 84, f, mat, uv, grosor)
+
+
 def juntar(aparte=(), zona_de=None):
     """Une las piezas de cada zona en una sola malla, salvo las que se mueven o brillan."""
     grupos = {}; bpy.context.view_layer.update()

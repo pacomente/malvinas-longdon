@@ -8,6 +8,42 @@ Todavía no hay ninguna grabada. Mientras falta una, el subtítulo dura lo que t
 
 **Regla:** voces de actores o conocidos que estén de acuerdo. Nada de voces clonadas de personas reales.
 
+## Capítulo 3
+
+### Etapa 1: el living (ya funciona en el juego)
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c3_01_relator_cortado_1` | Relator | …la recupera en el medio, levanta la ca… | Rápido y parejo, arranca y se corta a mitad de palabra |
+| `c3_02_relator_cortado_2` | Relator | …se juega el supl… nadie se mueve de su… | Igual, con un hueco de un segundo en el medio |
+| `c3_03_relator_cortado_3` | Relator | …abre a la izquierda… otra vez al… | Igual |
+| `c3_04_papa_no_la_toques` | Papá | ¡No la toques! Así, así. Quedate ahí parado. | Grita la primera frase; después baja la voz, como si la imagen se fuera a asustar |
+| `c3_05a_martin_todo_el_partido` | Martín | ¿Todo el partido? | Resignado, con humor |
+| `c3_05b_martin_se_me_duerme_el_brazo` | Martín | Se me duerme el brazo | Quejoso, bajito |
+| `c3_06_relator_alargue` | Relator | Alargue. Las piernas ya no dan más, pero nadie quiere perderla. | Tenso, contenido |
+| `c3_07_relator_arranca` | Relator | La recupera en la mitad de la cancha. Levanta la cabeza. Arranca. | Empieza a acelerar |
+| `c3_08_relator_entra_al_area` | Relator | Deja a uno. Deja a otro. Entra al área, sigue, ¡sigue! | Cada vez más alto, casi sin aire |
+| `c3_09_relator_le_queda` | Relator | ¡Le queda! ¡Le queda otra vez…! | A los gritos, deja la frase en el aire |
+| `c3_10_relator_gol` | Relator | ¡Gol! ¡Gooool! ¡Gol de Argentina! | Grito largo, con la voz quebrada |
+| `c3_11_barrio_gol` | Muchas personas | ¡Gol! Gritos y aplausos, 10 segundos | De alegría. Sirve un grupo de amigos grabado dos o tres veces. El juego todavía usa otra grabación: cuando la tengas, mandámela y la mezclo |
+| `c3_12_papa_vamos_a_la_calle` | Papá | ¡Vamos a la calle! ¡Dale, Martín! | Eufórico, riéndose |
+
+El relato es original: no imites a un relator conocido ni uses grabaciones del partido.
+
+### Etapas 2 a 4 (se pueden ir grabando)
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c3_13_calle_canticos` | Mucha gente | Cánticos originales: los escribo en la etapa 2 | Festejo |
+| `c3_14a_elvira_el_unico` | Elvira | Vos fuiste el único que me dijo algo. | Serena, agradecida, muy cansada |
+| `c3_14b_elvira_vos_dormias` | Elvira | Vos dormías esa noche, ¿no? | Sin reproche en la voz, y por eso duele |
+| `c3_14c_elvira_yo_te_vi` | Elvira | Aquella mañana miraste para abajo. Yo te vi. | Firme, bajito |
+| `c3_15_elvira_mas_de_un_ano` | Elvira | Ya hace más de un año. En la comisaría me dicen que se habrá ido con un novio. | Lo repite como algo que ya dijo muchas veces |
+| `c3_16a_martin_tengo_una_foto` | Martín | Tengo una foto de ella | Se anima |
+| `c3_16b_martin_lo_siento` | Martín | Lo siento, Elvira | No le alcanza la voz |
+| `c3_17_elvira_guardala` | Elvira | Guardala. Que alguien más la tenga. | Se le quiebra apenas al final |
+| `c3_18_papa_vamos_martin` | Papá | Vamos, Martín. Ahora. | Bajo, con miedo |
+| `c3_19_papa_te_tengo_a_vos` | Papá | No es que no me importe. Es que te tengo a vos. | Cansado, desde la puerta, casi un susurro |
+| `c3_20_respiracion` | Martín | Sin texto: respiración, 20 segundos | Agitada al principio, después lenta |
+
 ## Capítulo 2
 
 ### Etapa 1: la tarde (ya funciona en el juego)

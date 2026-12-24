@@ -8,6 +8,8 @@ Hecho en **Godot 4.8** (GDScript, Forward+), para Windows de 64 bits.
 
 **Capítulo dos, "1977", primera parte de cuatro.** Una tarde, Martín charla con Laura en la vereda y les sacan una foto, que queda en el inventario.
 
+**Capítulo tres, "1978", primera parte de cuatro.** 25 de junio de 1978, la final del Mundial. Martín, de 15 años, sostiene la antena de la tele para que su papá vea el partido. El partido no se ve: solo su luz en las caras.
+
 | Tecla | Acción |
 |---|---|
 | W A S D o flechas | Caminar |

@@ -293,6 +293,19 @@ def camion():
     guardar('goma_color', color(40, 38, 35) * (.7 + .4 * fino)[..., None] * (1 - .5 * sucio[..., None]) + color(96, 80, 58) * .55 * sucio[..., None])
 
 
+def living():
+    """Empapelado de los setenta, tapizado y tejido al crochet de la carpetita."""
+    N = 1024; y, x = np.mgrid[0:N, 0:N] / N; sucio, fino = ruido(N, 80), ruido(N, 2, 2)
+    a = np.ones((N, N, 3)) * color(176, 150, 104)
+    for dx, dy in ((0, 0), (.5, .5), (0, 1), (1, 0), (1, 1)):
+        d = np.sqrt(((x - dx) / .46) ** 2 + ((y - dy) / .5) ** 2)
+        for r0, r1, c in ((.80, .92, (134, 84, 40)), (.50, .72, (158, 106, 52)), (.0, .34, (116, 74, 38))):
+            k = (np.clip((d - r0) * 90, 0, 1) if r0 else 1) * np.clip((r1 - d) * 90, 0, 1); a = a * (1 - k[..., None] * .75) + color(*c) * k[..., None] * .75
+    guardar('empapelado_color', a * (.80 + .22 * sucio + .06 * fino)[..., None])
+    trama = .5 + .25 * np.sin(x * 2 * np.pi * 160) * np.sin(y * 2 * np.pi * 160) + .3 * fino
+    guardar('tapizado_color', color(74, 78, 46) * (.7 + .3 * sucio + .3 * trama)[..., None]); normal('tapizado_normal', trama, 2.)
+
+
 azulejos(); hule(); piso(); radio(); cuadro(); vestido(); camisa(); yerba(); frazada(); reloj()
 madera('madera_radio', (128, 66, 32), (48, 20, 10), .18)
 madera('madera_silla', (92, 56, 32), (38, 20, 12), .4)
@@ -302,3 +315,4 @@ tejido('lana_mostaza', (112, 66, 14), (206, 146, 52))
 tejido('lana_azul', (22, 30, 48), (66, 84, 116))
 vainillas()
 camion()
+living()

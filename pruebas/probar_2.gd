@@ -129,7 +129,7 @@ func _probar_historia() -> void:
 	await _esperar(4.0)
 	_revisar("6. fundido a negro y fin de la parte", _telon.color.a > 0.99 and _titulo.text == "Fin de la primera parte")
 	await _esperar(2.0)
-	_revisar("6. deja empezar de nuevo, sin ofrecer un capítulo que no existe", (_escena.get_node("Pantalla/Pausa/Botones/DeNuevo") as Button).is_visible_in_tree() and not (_escena.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).visible)
+	_revisar("6. deja empezar de nuevo o seguir con el capítulo tres", (_escena.get_node("Pantalla/Pausa/Botones/DeNuevo") as Button).is_visible_in_tree() and (_escena.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree())
 
 
 func _probar_respuesta(cual: int) -> void:

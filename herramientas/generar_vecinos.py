@@ -6,7 +6,7 @@ import bpy, bmesh
 import numpy as np
 from mathutils import Vector, Matrix
 import personajes
-from personajes import BASE, SALIDA, QUIEN, importar, tela, partes, solo, tejer, esqueleto, girar, brazo, act, pararse, grabar
+from personajes import BASE, SALIDA, QUIEN, importar, tela, partes, solo, tejer, esqueleto, girar, brazo, act, pararse, sonreir, grabar
 
 
 def tenir(o, k):
@@ -43,17 +43,6 @@ def pasar_pelo(arm, P, dueno, escala=1.):
         if m.type == 'ARMATURE': m.object = arm
     for o in list(Q.values()) + [otro]: bpy.data.objects.remove(o)
     P['Pelo'] = pelo
-
-
-def sonreir(P, cuanto):
-    """Sonrisa leve: sube las comisuras y apenas los cachetes. Se ubica a partir de los ojos."""
-    V = [v.co for v in P['Ojos'].data.vertices]; ojos = sum(V, Vector()) / len(V)
-    for v in P['Cuerpo'].data.vertices:
-        if v.co.y > ojos.y + .03: continue
-        for lado in (-1, 1):
-            for dx, dz, radio, mueve in ((.024, -.071, .011, (.0022, .0012, .0046)), (.036, -.045, .014, (.0010, -.0012, .0022))):
-                d2 = (v.co.x - lado * dx) ** 2 + (v.co.z - ojos.z - dz) ** 2
-                k = cuanto * math.exp(-d2 / (2 * radio ** 2)); v.co += Vector((lado * mueve[0], mueve[1], mueve[2])) * k
 
 
 def exportar(arm, acciones):

@@ -10,6 +10,8 @@ signal terminado
 const PAUSA := 0.35
 
 @export_file("*.csv") var archivo := ""
+## En falso, E no la adelanta: por ejemplo, el relato de la tele, que suena mientras se juega.
+@export var saltable := true
 
 ## Dónde está cada personaje, para que su voz salga de ahí. El que no figura se escucha de frente (Martín).
 var lugares: Dictionary[String, Node3D] = {}
@@ -49,6 +51,14 @@ func activo() -> bool:
 func empezar(id: String) -> void:
 	_activo = true
 	_ir_a(id)
+
+
+## La interrumpe sin avisar que terminó.
+func cortar() -> void:
+	_activo = false
+	_reloj.stop()
+	_voz.stop()
+	linea.emit("", "")
 
 
 func _ir_a(id: String) -> void:
@@ -105,7 +115,7 @@ func _avisar_opciones() -> void:
 
 ## Con opciones: 1, 2 y 3, o arriba y abajo con E. Sin opciones: E adelanta la línea.
 func _unhandled_input(evento: InputEvent) -> void:
-	if not _activo or evento.is_echo():
+	if not _activo or not saltable or evento.is_echo():
 		return
 	if _opciones.is_empty():
 		if evento.is_action_pressed("interactuar"):

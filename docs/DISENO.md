@@ -102,3 +102,46 @@ Vereda vacía, un zapato. Elvira golpea la puerta.
 - **Martín (elige):** "Vi un auto" / "No vi nada" / (bajar la mirada)
 
 La elección se guarda en `VioLaVerdad` (Conto, Nego, Callo) y se usa en capítulos siguientes. Final: Martín mira la foto en su pieza. Fundido a negro: "1978".
+
+## Capítulo tres: "1978"
+Reutiliza los sistemas existentes. Cuatro etapas, una por vez; cada una se prueba antes de seguir. Rendimiento: 60 FPS; la gente del fondo sin IA ni sombras.
+
+### Etapa 1: el living
+25/6/1978, tele blanco y negro. El partido no se ve: solo reflejo de luz en las caras y un relato original, sin audio real ni marcas. El jugador puede acomodar la antena.
+
+- **Papá:** ¡No la toques! Así, así. Quedate ahí parado.
+- **Martín (elige):** "¿Todo el partido?" / "Se me duerme el brazo" / (aguantar)
+
+Llega el gol y se escucha gritar a todo el barrio.
+
+- **Papá:** ¡Vamos a la calle! ¡Dale, Martín!
+
+Agregado al programarlo, no estaba en el diseño: mamá también está en el living, el texto del relato, los objetivos "Acomodá la antena" y "Salí a la calle", y que atardece (la final empezó a las 15 y tuvo alargue, así que el último gol fue casi de noche).
+
+### Etapa 2: la calle
+Una sola cuadra, de noche. 12 personajes animados cerca y siluetas simples al fondo. Papelitos con Niagara (en Godot: partículas GPU), bocinas, bombos. Interacciones: agitar una bandera, tirar papelitos, abrazar a un vecino. Cánticos originales.
+
+### Etapa 3: Elvira
+Está quieta entre la gente, con pañuelo blanco y la foto de Laura. Al acercarse, el festejo se va apagando hasta oírse solo la respiración. Primera línea según `VioLaVerdad`:
+
+- **Conto:** "Vos fuiste el único que me dijo algo."
+- **Nego:** "Vos dormías esa noche, ¿no?"
+- **Callo:** "Aquella mañana miraste para abajo. Yo te vi."
+- **Elvira:** Ya hace más de un año. En la comisaría me dicen que se habrá ido con un novio.
+- **Martín (elige):** "Tengo una foto de ella" / "Lo siento, Elvira" / (irse)
+- Si muestra la foto, Elvira la mira y se la devuelve: "Guardala. Que alguien más la tenga."
+
+La elección se guarda en `MostroLaFoto`.
+
+- **Papá:** Vamos, Martín. Ahora.
+
+El festejo vuelve de golpe, a todo volumen.
+
+Falta para esta etapa: `VioLaVerdad` se elige en la etapa 4 del capítulo dos, que no está hecha.
+
+### Etapa 4: la vuelta
+Pieza de Martín. La fiesta se oye lejos.
+
+- **Papá (desde la puerta):** No es que no me importe. Es que te tengo a vos.
+
+Fundido a negro: "1981".

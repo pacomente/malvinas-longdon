@@ -53,6 +53,10 @@ text = "Capítulo 1: 1976"
 layout_mode = 2
 text = "Capítulo 2: 1977"
 
+[node name="Capitulo3" type="Button" parent="Botones"]
+layout_mode = 2
+text = "Capítulo 3: 1978"
+
 [node name="Salir" type="Button" parent="Botones"]
 layout_mode = 2
 text = "Salir"

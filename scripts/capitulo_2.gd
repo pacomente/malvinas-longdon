@@ -130,4 +130,4 @@ func _al_entrar() -> void:
 	create_tween().tween_property($Tarde, "volume_db", -60.0, 1.5)
 	_pantalla.mostrar_titulo(FIN_DE_ETAPA)
 	await _esperar(2.5)
-	_pantalla.mostrar_final()
+	_pantalla.mostrar_final("Capítulo 3", "res://escenas/capitulo_3.tscn")

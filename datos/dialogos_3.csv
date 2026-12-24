@@ -1,0 +1,14 @@
+id,personaje,texto,segundos,sigue,voz
+cortado_1,Relator,"…la recupera en el medio, levanta la ca…",4,cortado_2,c3_01_relator_cortado_1
+cortado_2,Relator,"…se juega el supl… (ruido) …nadie se mueve de su…",4.5,cortado_3,c3_02_relator_cortado_2
+cortado_3,Relator,"…abre a la izquierda… (ruido) …otra vez al…",4,cortado_1,c3_03_relator_cortado_3
+papa_1,Papá,"¡No la toques! Así, así. Quedate ahí parado.",,martin_1,c3_04_papa_no_la_toques
+martin_1,Martín,¿Todo el partido?,,,c3_05a_martin_todo_el_partido
+martin_1,Martín,Se me duerme el brazo,,,c3_05b_martin_se_me_duerme_el_brazo
+martin_1,Martín,(aguantar),0,,
+jugada_1,Relator,"Alargue. Las piernas ya no dan más, pero nadie quiere perderla.",4.5,jugada_2,c3_06_relator_alargue
+jugada_2,Relator,La recupera en la mitad de la cancha. Levanta la cabeza. Arranca.,4.2,jugada_3,c3_07_relator_arranca
+jugada_3,Relator,"Deja a uno. Deja a otro. Entra al área, sigue, ¡sigue!",3.6,jugada_4,c3_08_relator_entra_al_area
+jugada_4,Relator,"¡Le queda! ¡Le queda otra vez…!",2.2,,c3_09_relator_le_queda
+gol,Relator,¡Gol! ¡Gooool! ¡Gol de Argentina!,4.8,,c3_10_relator_gol
+papa_2,Papá,"¡Vamos a la calle! ¡Dale, Martín!",,,c3_12_papa_vamos_a_la_calle

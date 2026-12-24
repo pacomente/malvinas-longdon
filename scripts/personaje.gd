@@ -45,6 +45,13 @@ func animar(cual: String, repetir := true) -> void:
 		_animador.play(cual, MEZCLA)
 
 
+## Sube o baja la sonrisa, si el modelo tiene esa forma en la cara.
+func sonreir(cuanto: float, segundos: float) -> void:
+	for malla: MeshInstance3D in modelo.find_children("*", "MeshInstance3D"):
+		if malla.find_blend_shape_by_name("Sonrisa") >= 0:
+			create_tween().tween_property(malla, "blend_shapes/Sonrisa", cuanto, segundos)
+
+
 ## La cabeza acompaña a ese punto, sin girar más de lo que puede un cuello. Con null vuelve a su lugar.
 func seguir_con_la_mirada(a_quien: Node3D) -> void:
 	if _cabeza == null:

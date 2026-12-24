@@ -107,7 +107,9 @@ def brazo(s, muneca, polo, dedos, palma, curva=(12, 18, 12), abre=0.):
     eje = X2.cross(Z2).normalized()
     for i, f in enumerate(('index', 'middle', 'ring', 'pinky')):
         if abre: girar(f'{f}_01_{s}', Z2, abre * (i - 1.5))
-        for k in (1, 2, 3): girar(f'{f}_0{k}_{s}', eje, -curva[k - 1] * (1 + .12 * i))
+        for k in (1, 2, 3): girar(f'{f}_0{k}_{s}', eje, curva[k - 1] * (1 + .12 * i))
+    if curva[0] > 50:      # puño: el pulgar cruza por delante de los dedos
+        girar(f'thumb_01_{s}', X2, 55 * (1 if s == 'l' else -1)); girar(f'thumb_02_{s}', Z2, 40 * (1 if s == 'l' else -1)); girar(f'thumb_03_{s}', Z2, 30 * (1 if s == 'l' else -1))
     return codo
 
 
@@ -126,6 +128,18 @@ def pararse(ancho=.1, paso=.05, cadera=0.):
     b = B['pelvis']; caida = b.matrix.translation.z - (B['thigh_l'].matrix.translation.z + B['thigh_r'].matrix.translation.z) / 2
     m = b.matrix.copy(); m.translation = Vector((cadera, 0, H - .014 + caida)); b.matrix = m; act()
     for s, k in (('l', 1), ('r', -1)): pierna(s, Vector((k * ancho, .01 - k * paso, alto)))
+
+
+def sonreir(P, cuanto, puntos=None):
+    """Sonrisa leve: sube las comisuras y apenas los cachetes. Se ubica a partir de los ojos.
+    puntos: los vértices a mover, si no son los de la malla (por ejemplo, los de una forma)."""
+    V = [v.co for v in P['Ojos'].data.vertices]; ojos = sum(V, Vector()) / len(V)
+    for v in puntos or P['Cuerpo'].data.vertices:
+        if v.co.y > ojos.y + .03: continue
+        for lado in (-1, 1):
+            for dx, dz, radio, mueve in ((.024, -.071, .011, (.0022, .0012, .0046)), (.036, -.045, .014, (.0010, -.0012, .0022))):
+                d2 = (v.co.x - lado * dx) ** 2 + (v.co.z - ojos.z - dz) ** 2
+                k = cuanto * math.exp(-d2 / (2 * radio ** 2)); v.co += Vector((lado * mueve[0], mueve[1], mueve[2])) * k
 
 
 def grabar(nombre, cuadros, cada, posar):

@@ -6,7 +6,7 @@ import sys, math, random
 import bpy, bmesh
 import numpy as np
 from mathutils import Vector, Matrix, noise
-from modelado import MATS, material, objeto, caja, torno, tubo, tela, vacio, juntar, exportar
+from modelado import MATS, material, objeto, caja, torno, tubo, tela, vacio, puerta, pano, manta, juntar, exportar
 
 SALIDA = sys.argv[-1]
 random.seed(24)
@@ -55,20 +55,6 @@ for args in (
 
 
 Y2 = 4.3        # donde empieza la pieza de Martín, detrás del pasillo
-
-
-def puerta(nombre, pos, giro):
-    hoja = vacio(nombre, pos, math.radians(giro)); w = .78
-    caja('PuertaHoja', (w / 2, 0, 1.0), (w, .036, 2.0), 'pintura_madera', .003, .6, padre=hoja)
-    for z, h in ((.42, .56), (1.42, .92)):
-        for lado in (-1, 1):
-            caja('PuertaPanel', (w / 2, lado * .017, z), (w - .24, .012, h), 'pintura_madera', .005, .6, padre=hoja)
-            for x, z2, mx, mz in ((.105, z, .02, h + .04), (w - .105, z, .02, h + .04), (w / 2, z - h / 2 - .01, w - .2, .02), (w / 2, z + h / 2 + .01, w - .2, .02)):
-                caja('PuertaMoldura', (x, lado * .021, z2), (mx, .016, mz), 'pintura_madera', .006, .6, padre=hoja)
-    for lado in (-1, 1):
-        o = torno('Picaporte', [(0, 0), (.026, 0), (.026, .004), (.011, .008), (.009, .03), (.022, .036), (.03, .05), (.027, .064), (.012, .073), (0, .074)], (w - .06, lado * .018, 1.0), 'bronce', 32, padre=hoja)
-        o.rotation_euler.x = -lado * math.pi / 2
-        caja('Chapa', (w - .06, lado * .019, .97), (.045, .004, .19), 'bronce', .002, padre=hoja)
 
 
 def cuarto():
@@ -124,13 +110,6 @@ def cuarto():
     tubo('Cinta', [(x0 - .09, Y - .012, 2.3), (x0 - .09, Y - .012, 1.05)], .008, 'repasador', 4, suavizar=0)
 
 
-def pano(nombre, esquinas, mat):
-    """Rectángulo con la textura entera."""
-    bm = bmesh.new(); capa = bm.loops.layers.uv.verify(); f = bm.faces.new([bm.verts.new(p) for p in esquinas])
-    for l, t in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))): l[capa].uv = t
-    return objeto(nombre, bm, mat)
-
-
 def calle():
     c = vacio('Calle', (0, 0, 0))
     caja('VeredaCerca', (0, 3.2, -.3), (60, 2.2, .2), 'vereda', .02, 2, padre=c)
@@ -155,19 +134,6 @@ def calle():
     tubo('PosteFarol', [(1.2, 10.15, -.2), (1.2, 10.15, 4.6), (1.2, 9.7, 5.1), (1.2, 9., 5.15)], [.07, .05, .04, .04], 'hierro', 12, c)
     caja('Farol', (1.2, 8.95, 5.08), (.2, .45, .07), 'farol', .02, padre=c)
     pano('Afuera', ((-34, 24, -1), (34, 24, -1), (34, 24, 15), (-34, 24, 15)), 'afuera')
-
-
-def manta(nombre, cx, cy, h, lx, ly, cae, mat, uv, arruga=0., grosor=.012, abierta=False):
-    """Tela apoyada sobre un rectángulo, que cuelga de los bordes."""
-    def f(u, v):
-        x, y = (u - .5) * (lx + 2 * cae), (v - .5) * (ly + (cae if abierta else 2 * cae)) - (cae / 2 if abierta else 0)
-        ax, ay = max(abs(x) - lx / 2, 0), max(abs(y) - ly / 2, 0); sx, sy = math.copysign(1, x), math.copysign(1, y)
-        bx, by = min(max(x, -lx / 2), lx / 2), min(max(y, -ly / 2), ly / 2); d = math.hypot(ax, ay); p = Vector((x * 3.1, y * 2.6, 1.7))
-        z = arruga * (abs(noise.noise(p)) * 1.4 + abs(noise.noise(p * 2.7)) * .5)
-        if d > 0:
-            z = z * math.exp(-d * 14) - max(d - .02, 0); onda = .012 + .02 * (d / cae) * (1 + math.sin((x if ay else y) * 13)); bx += sx * ax / d * onda; by += sy * ay / d * onda
-        return (cx + bx, cy + by, h + z), (x, y)
-    return tela(nombre, 56, 84, f, mat, uv, grosor)
 
 
 def pieza():
