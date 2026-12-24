@@ -4,7 +4,7 @@ config_version=5
 
 config/name="Malvinas"
 config/description="Juego narrativo en primera persona: La Plata 1976-1982 y Monte Longdon."
-config/version="0.2.0"
+config/version="0.3.0"
 run/main_scene="res://escenas/capitulo_1.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
@@ -12,6 +12,7 @@ boot_splash/show_image=false
 
 [autoload]
 
+Opciones="*res://scripts/opciones.gd"
 Rendimiento="*res://scripts/rendimiento.gd"
 
 [debug]
@@ -85,6 +86,11 @@ opcion_3={
 
 3d_physics/layer_1="Mundo"
 3d_physics/layer_2="Interactuables"
+3d_physics/layer_3="Pisos"
+
+[physics]
+
+common/physics_interpolation=true
 
 [rendering]
 

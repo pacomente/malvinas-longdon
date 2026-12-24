@@ -62,3 +62,34 @@ x = sum(a * np.sin(giro * k + f) for k, a, f in ((1, .5, 0), (2, 1, 1), (3, .55,
 golpe = np.clip(np.sin(giro * 4), 0, 1) ** 6
 x += .9 * banda(rng.standard_normal(n), 60, 900) * (.35 + golpe) + .25 * banda(rng.standard_normal(n), 900, 2600) * golpe
 guardar('camion', en_bucle(np.tanh(x * .8)), .7)
+
+
+# Pasos de un chico en zapatillas, cinco variantes por piso: golpe del talón y después la planta
+def paso(modos, roce, seco, cola, talon):
+    """modos: (frecuencia, fuerza, apagado) de lo que resuena; roce: banda de la suela; cola: eco del cuarto."""
+    n = int(.42 * R); t = np.arange(n) / R; x = np.zeros(n); d = rng.uniform(.055, .085)
+    for ini, f in ((.004, talon), (.004 + d, 1 - talon * .45)):
+        u = np.clip(t - ini, 0, None); on = (t >= ini) * np.clip(u * 900, 0, 1)
+        for fr, a, q in modos:
+            x += f * a * on * np.sin(2 * np.pi * fr * rng.uniform(.93, 1.07) * u) * np.exp(-u * q * rng.uniform(.9, 1.15))
+        x += f * roce[2] * on * banda(rng.standard_normal(n), roce[0], roce[1]) * np.exp(-u * seco)
+    eco = banda(rng.standard_normal(int(.3 * R)), 250, 3200) * np.exp(-np.arange(int(.3 * R)) / R * 24)
+    x += cola * np.convolve(x, eco / np.sqrt((eco ** 2).sum()))[:n]
+    return x * np.clip((t[-1] - t) / .05, 0, 1)
+
+
+def crujido():
+    """Tabla floja: tironcitos cada vez más juntos."""
+    n = int(.42 * R); x = np.zeros(n); k = .07
+    while k < .3:
+        a = int(k * R); u = np.arange(min(1400, n - a)) / R
+        x[a:a + len(u)] += rng.uniform(.4, 1) * np.sin(2 * np.pi * rng.uniform(480, 620) * u) * np.exp(-u * 260); k += rng.uniform(.008, .02)
+    return banda(x, 300, 2400)
+
+
+for i in range(1, 6):
+    guardar(f'paso_mosaico_{i}', paso(((105, .7, 60), (240, .3, 95), (1450, .1, 210)), (700, 4200, .55), 105, .3, .9), .30)
+    x = paso(((92, 1., 34), (178, .6, 42), (330, .3, 60)), (300, 1900, .35), 80, .14, .85)
+    if i in (2, 5): x += .16 * np.abs(x).max() * crujido() / .5
+    guardar(f'paso_madera_{i}', x, .34)
+    guardar(f'paso_alfombra_{i}', paso(((72, .8, 55), (120, .3, 70)), (160, 900, .5), 45, .03, .7), .2)

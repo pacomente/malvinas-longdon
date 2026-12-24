@@ -6,6 +6,7 @@ const COLOR_OPCION := Color(0.78, 0.76, 0.7)
 const COLOR_ELEGIDA := Color(1.0, 0.82, 0.5)
 
 var _termino := false
+var _cambio_objetivo: Tween
 
 @onready var _punto: Control = $Punto
 @onready var _cartel: Label = $Cartel
@@ -18,6 +19,7 @@ var _termino := false
 @onready var _titulo: Label = $Titulo
 @onready var _pausa: Control = $Pausa
 @onready var _seguir: Button = $Pausa/Botones/Seguir
+@onready var _balanceo: CheckButton = $Pausa/Botones/Balanceo
 
 
 func _ready() -> void:
@@ -27,6 +29,8 @@ func _ready() -> void:
 	mostrar_objetivo("")
 	_pausa.hide()
 	_seguir.pressed.connect(pausar.bind(false))
+	_balanceo.button_pressed = Opciones.balanceo
+	_balanceo.toggled.connect(_al_cambiar_balanceo)
 	($Pausa/Botones/DeNuevo as Button).pressed.connect(_empezar_de_nuevo)
 	($Pausa/Botones/Salir as Button).pressed.connect(get_tree().quit)
 
@@ -80,7 +84,10 @@ func mostrar_opciones(textos: Array[String], elegida: int) -> void:
 
 
 func mostrar_objetivo(texto: String) -> void:
-	var t := create_tween()
+	if _cambio_objetivo:
+		_cambio_objetivo.kill()
+	_cambio_objetivo = create_tween()
+	var t := _cambio_objetivo
 	t.tween_property(_objetivo, "modulate:a", 0.0, 0.3)
 	if texto != "":
 		t.tween_callback(_objetivo.set_text.bind("Objetivo: " + texto))
@@ -112,11 +119,16 @@ func cerrar_telon(segundos: float) -> void:
 func mostrar_final() -> void:
 	_termino = true
 	_seguir.hide()
+	_balanceo.hide()
 	(_pausa as ColorRect).color.a = 0.0
 	($Pausa/Botones as Control).position.y += 230.0
 	_pausa.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	($Pausa/Botones/DeNuevo as Button).grab_focus()
+
+
+func _al_cambiar_balanceo(si: bool) -> void:
+	Opciones.balanceo = si
 
 
 func _empezar_de_nuevo() -> void:

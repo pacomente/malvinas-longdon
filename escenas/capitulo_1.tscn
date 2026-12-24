@@ -7,8 +7,6 @@
 [ext_resource type="PackedScene" path="res://assets/modelos/cocina.glb" id="5"]
 [ext_resource type="PackedScene" path="res://assets/modelos/padre.glb" id="6"]
 [ext_resource type="PackedScene" path="res://assets/modelos/madre.glb" id="7"]
-[ext_resource type="AudioStream" path="res://assets/sonidos/paso_1.wav" id="8"]
-[ext_resource type="AudioStream" path="res://assets/sonidos/paso_2.wav" id="9"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/radio_estatica.wav" id="10"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/perilla.wav" id="11"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/madrugada.wav" id="12"]
@@ -19,6 +17,20 @@
 [ext_resource type="Script" path="res://scripts/dialogo.gd" id="18"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/camion.wav" id="19"]
 [ext_resource type="VoxelGIData" path="res://assets/modelos/cocina_rebote.res" id="14"]
+
+[ext_resource type="Script" path="res://scripts/piso.gd" id="20"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/pasos_mosaico.tres" id="21"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/pasos_madera.tres" id="22"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/pasos_alfombra.tres" id="23"]
+
+[sub_resource type="BoxShape3D" id="piso_mosaico"]
+size = Vector3(4, 0.1, 6.4)
+
+[sub_resource type="BoxShape3D" id="piso_madera"]
+size = Vector3(4, 0.1, 3.4)
+
+[sub_resource type="BoxShape3D" id="piso_alfombra"]
+size = Vector3(0.75, 0.1, 1.3)
 
 [sub_resource type="Environment" id="ambiente"]
 background_mode = 1
@@ -42,7 +54,7 @@ glow_hdr_threshold = 1.2
 
 [sub_resource type="CapsuleShape3D" id="capsula"]
 radius = 0.2
-height = 1.5
+height = 1.55
 
 [sub_resource type="BoxShape3D" id="caja_persona"]
 size = Vector3(0.52, 1.35, 0.56)
@@ -72,6 +84,7 @@ size = Vector3(0.06, 0.24, 0.24)
 size = Vector3(0.48, 0.28, 0.2)
 
 [node name="Capitulo1" type="Node3D"]
+physics_interpolation_mode = 2
 script = ExtResource("1")
 
 [node name="Ambiente" type="WorldEnvironment" parent="."]
@@ -159,14 +172,21 @@ one_shot = true
 [node name="Jugador" type="CharacterBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.01, 6.1)
 script = ExtResource("2")
-pasos = Array[AudioStream]([ExtResource("8"), ExtResource("9")])
+physics_interpolation_mode = 1
 
 [node name="Forma" type="CollisionShape3D" parent="Jugador"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.775, 0)
 shape = SubResource("capsula")
 
+[node name="Suelo" type="RayCast3D" parent="Jugador"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+target_position = Vector3(0, -0.8, 0)
+collision_mask = 4
+
 [node name="Ojos" type="Node3D" parent="Jugador"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, 0)
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.43, 0)
+top_level = true
 
 [node name="Camara" type="Camera3D" parent="Jugador/Ojos"]
 current = true
@@ -178,8 +198,42 @@ far = 60.0
 target_position = Vector3(0, 0, -1.9)
 collision_mask = 3
 
-[node name="Paso" type="AudioStreamPlayer" parent="Jugador"]
-volume_db = -20.0
+[node name="Paso" type="AudioStreamPlayer3D" parent="Jugador"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+unit_size = 1.4
+max_polyphony = 2
+
+[node name="Pisos" type="Node3D" parent="."]
+
+[node name="Mosaico" type="StaticBody3D" parent="Pisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 1.22)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("20")
+pasos = ExtResource("21")
+
+[node name="Forma" type="CollisionShape3D" parent="Pisos/Mosaico"]
+shape = SubResource("piso_mosaico")
+
+[node name="Madera" type="StaticBody3D" parent="Pisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 6.12)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("20")
+pasos = ExtResource("22")
+
+[node name="Forma" type="CollisionShape3D" parent="Pisos/Madera"]
+shape = SubResource("piso_madera")
+
+[node name="Alfombra" type="StaticBody3D" parent="Pisos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, -0.035, 6.2)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("20")
+pasos = ExtResource("23")
+
+[node name="Forma" type="CollisionShape3D" parent="Pisos/Alfombra"]
+shape = SubResource("piso_alfombra")
 
 [node name="Madrugada" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("12")

@@ -28,6 +28,7 @@ var _titulo: Label
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_probar_tabla()
+	await _probar_movimiento()
 	await _probar_historia()
 	for respuesta in 3:
 		await _probar_respuesta(respuesta)
@@ -66,6 +67,119 @@ func _probar_tabla() -> void:
 	var excel := TablaDialogos.new(ruta)
 	_revisar("lee la tabla guardada con Excel en español", excel.errores.is_empty() and excel.filas("a")[0]["texto"] == "Hola, Martín" and excel.filas("a")[0]["segundos"] == 2.5)
 	DirAccess.remove_absolute(ruta)
+
+
+## Etapa 1: aceleración, altura, balanceo y pasos según el piso.
+func _probar_movimiento() -> void:
+	var guardado := Opciones.balanceo
+	Opciones.balanceo = true
+	_abrir()
+	await _esperar(14.0)
+	var ojos: Node3D = _jugador.get_node("Ojos")
+	var camara := _jugador.camara()
+	_revisar("mov. los ojos quedan a 1,43 m", absf(ojos.global_position.y - 1.43) < 0.01)
+
+	# Pasillo, de frente a la cocina: arranca y frena de a poco
+	await _poner_en(Vector3(-0.2, 0, 4.0))
+	_jugador.rotation.y = 0.0
+	_apretar(KEY_W, true)
+	await _esperar(0.1)
+	var lento := _rapidez()
+	_revisar("mov. a la décima de segundo todavía va despacio (%.2f m/s)" % lento, lento > 0.1 and lento < 0.8)
+	await _esperar(0.4)
+	_revisar("mov. al medio segundo va a paso normal (%.2f m/s)" % _rapidez(), absf(_rapidez() - Jugador.VELOCIDAD) < 0.05)
+	var alto := Vector2(INF, -INF)
+	var ancho := Vector2(INF, -INF)
+	var cuadros: Array[float] = []
+	var antes := ojos.global_position
+	var marcha := _jugador._marcha
+	for i in 60:
+		await get_tree().process_frame
+		alto = Vector2(minf(alto.x, camara.position.y), maxf(alto.y, camara.position.y))
+		ancho = Vector2(minf(ancho.x, camara.position.x), maxf(ancho.y, camara.position.x))
+		cuadros.append(ojos.global_position.distance_to(antes))
+		antes = ojos.global_position
+	_revisar("mov. el balanceo es leve: %.1f mm de alto" % ((alto.y - alto.x) * 1000.0), alto.y - alto.x > 0.004 and alto.y - alto.x < 0.02)
+	cuadros.remove_at(0)
+	var parejo: float = (cuadros.max() - cuadros.min()) / (cuadros.max() + 0.00001)
+	_revisar("mov. la vista avanza pareja, sin tirones (variación %.1f %%)" % (parejo * 100.0), parejo < 0.05)
+	_revisar("mov. mosaico: suenan pasos de mosaico", _jugador._marcha > marcha and _suena("mosaico"))
+	_apretar(KEY_W, false)
+	await _esperar(0.1)
+	var frenando := _rapidez()
+	await _esperar(0.4)
+	_revisar("mov. frena de a poco y se queda quieto", frenando > 0.3 and frenando < Jugador.VELOCIDAD and _rapidez() < 0.01)
+	await _esperar(0.6)
+	_revisar("mov. quieto, la cámara no se mueve", camara.position.length() < 0.001)
+
+	# Marcha atrás más lenta
+	_apretar(KEY_S, true)
+	await _esperar(0.7)
+	_revisar("mov. para atrás camina más despacio", absf(_rapidez() - Jugador.VELOCIDAD_ATRAS) < 0.05)
+	_apretar(KEY_S, false)
+	await _esperar(0.5)
+
+	# Pieza: madera y alfombra
+	await _poner_en(Vector3(0.6, 0, 5.8))
+	await _tecla(KEY_S, 0.8)
+	_revisar("mov. madera: suenan pasos de madera", _suena("madera"))
+	await _poner_en(Vector3(-0.3, 0, 6.7))
+	await _tecla(KEY_W, 0.75)
+	_revisar("mov. alfombra: suenan pasos de alfombra", _suena("alfombra"))
+
+	# Contra la pared no suenan pasos
+	await _poner_en(Vector3(-0.5, 0, 3.2))
+	_jugador.rotation.y = PI / 2.0
+	_apretar(KEY_W, true)
+	await _esperar(1.5)
+	marcha = _jugador._marcha
+	await _esperar(1.0)
+	_revisar("mov. empujando la pared no da pasos", _jugador._marcha - marcha < 0.05)
+	_apretar(KEY_W, false)
+
+	# Balanceo apagado desde la pausa
+	await _tecla(KEY_ESCAPE)
+	var boton: CheckButton = _escena.get_node("Pantalla/Pausa/Botones/Balanceo")
+	_revisar("mov. el menú de pausa tiene el balanceo, encendido", boton.is_visible_in_tree() and boton.button_pressed)
+	boton.button_pressed = false
+	await _tecla(KEY_ESCAPE)
+	await _poner_en(Vector3(-0.2, 0, 4.0))
+	_jugador.rotation.y = 0.0
+	_apretar(KEY_W, true)
+	var mayor := 0.0
+	for i in 60:
+		await get_tree().physics_frame
+		mayor = maxf(mayor, camara.position.length())
+	_apretar(KEY_W, false)
+	_revisar("mov. apagado, la cámara no se balancea", mayor < 0.0005 and _suena("mosaico"))
+	var archivo := ConfigFile.new()
+	archivo.load(Opciones.ARCHIVO)
+	_revisar("mov. la opción queda guardada", archivo.get_value("camara", "balanceo") == false)
+	Opciones.balanceo = guardado
+
+	# Un objetivo borrado enseguida no vuelve a aparecer
+	var pantalla: Pantalla = _escena.get_node("Pantalla")
+	pantalla.mostrar_objetivo("Prueba")
+	await _esperar(0.5)
+	pantalla.mostrar_objetivo("")
+	await _esperar(1.5)
+	_revisar("un objetivo borrado enseguida no vuelve a aparecer", _objetivo.modulate.a < 0.01)
+
+
+func _rapidez() -> float:
+	return Vector2(_jugador.velocity.x, _jugador.velocity.z).length()
+
+
+func _suena(piso: String) -> bool:
+	var sonido: AudioStreamPlayer3D = _jugador.get_node("Paso")
+	return sonido.stream != null and sonido.stream.resource_path.contains("pasos_" + piso)
+
+
+func _poner_en(punto: Vector3) -> void:
+	_jugador.global_position = punto
+	_jugador.velocity = Vector3.ZERO
+	_jugador.reset_physics_interpolation()
+	await _esperar(0.1)
 
 
 func _probar_historia() -> void:
@@ -168,7 +282,7 @@ func _probar_respuesta(cual: int) -> void:
 	await _esperar(14.0)
 	_escena.paso = Capitulo1.Paso.COMUNICADO
 	_escena._al_terminar_comunicado()
-	_jugador.global_position = Vector3(0, 0, 0.5)
+	await _poner_en(Vector3(0, 0, 0.5))
 	await _mirar_a((_escena.get_node("Papa") as Node3D).global_position + Vector3(0, 0.4, 0))
 	await _tecla(KEY_E)
 	await _tecla(KEY_E)

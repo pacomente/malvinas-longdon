@@ -166,16 +166,20 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -160.0
-offset_top = -115.0
-offset_right = 160.0
-offset_bottom = 115.0
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
 theme = SubResource("tema")
 theme_override_constants/separation = 18
 
 [node name="Seguir" type="Button" parent="Pausa/Botones"]
 layout_mode = 2
 text = "Seguir"
+
+[node name="Balanceo" type="CheckButton" parent="Pausa/Botones"]
+layout_mode = 2
+text = "Balanceo de cámara"
 
 [node name="DeNuevo" type="Button" parent="Pausa/Botones"]
 layout_mode = 2

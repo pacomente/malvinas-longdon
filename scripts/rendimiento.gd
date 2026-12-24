@@ -1,7 +1,7 @@
 extends Node
-## Si la placa de video no llega, baja de a poco la resolución del 3D. Los textos no cambian.
+## Objetivo: 60 cuadros por segundo. Si la placa de video no llega, baja de a poco la resolución del 3D. Los textos no cambian.
 
-const MINIMO_FPS := 45.0
+const MINIMO_FPS := 57.0
 const ESCALA_MINIMA := 0.5
 const ESPERA := 2.0
 

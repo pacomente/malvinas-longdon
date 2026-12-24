@@ -12,6 +12,7 @@ const VISTAS := {
 	"charla": [Vector3(0.0, 1.42, 0.5), Vector3(0.55, 1.1, -0.35), "charla"],
 	"opciones": [Vector3(0.0, 1.42, 0.5), Vector3(0.55, 1.1, -0.35), "opciones"],
 	"ventana": [Vector3(-0.25, 1.42, 0.9), Vector3(-0.85, 1.35, -1.8), "ventana"],
+	"pausa": [Vector3(0.0, 1.42, 0.55), Vector3(0.1, 0.85, -0.75), "pausa"],
 	"camion": ["Asomado", null, "camion"],
 	"camion_llega": ["Asomado", null, "camion_llega"],
 }
@@ -44,6 +45,7 @@ func _sacar(nombre: String, carpeta: String) -> void:
 		jugador.rotation.y = atan2(-d.x, -d.z)
 		(jugador.get_node("Ojos") as Node3D).rotation.x = atan2(d.y, Vector2(d.x, d.z).length())
 		jugador.set_physics_process(false)
+		jugador.reset_physics_interpolation()
 	var radio: Radio = escena.get_node("Radio")
 	var dialogo: Dialogo = escena.get_node("Dialogo")
 	match vista[2]:
@@ -64,6 +66,8 @@ func _sacar(nombre: String, carpeta: String) -> void:
 			ventana.habilitada = true
 			pantalla.mostrar_cartel(ventana.texto())
 			pantalla.mostrar_objetivo(Capitulo1.OBJETIVO_VENTANA)
+		"pausa":
+			(pantalla.get_node("Pausa") as Control).show()
 		"camion", "camion_llega":
 			var camion: Camion = escena.get_node("Camion")
 			camion.pasar()

@@ -1,27 +1,44 @@
 class_name Jugador
 extends CharacterBody3D
 ## Chico de 13 años en primera persona: camina, mira y usa lo que tiene enfrente.
+## El cuerpo se mueve a paso fijo (física) y la vista se acomoda en cada cuadro, para que no tiemble.
 
 signal enfoque_cambiado(texto: String)
 
-const VELOCIDAD := 1.7
-const ACELERACION := 9.0
+## Metros por segundo: paso tranquilo de noche, dentro de una casa.
+const VELOCIDAD := 1.55
+const VELOCIDAD_ATRAS := 1.1
+## Metros por segundo, por segundo: tarda unas 4 décimas en tomar velocidad y frena un poco antes.
+const ACELERACION := 4.0
+const FRENADO := 5.5
 const SENSIBILIDAD_MOUSE := 0.0018
 const SENSIBILIDAD_JOYSTICK := 2.2
-const LARGO_PASO := 0.62
-
-@export var pasos: Array[AudioStream] = []
+## Mide 1,55 m, así que los ojos quedan a 1,43.
+const ALTURA_OJOS := 1.43
+const LARGO_PASO := 0.72
+## Balanceo: cuánto baja, cuánto va a los costados (metros) y cuánto se inclina (radianes).
+const BALANCEO_ALTO := 0.014
+const BALANCEO_ANCHO := 0.008
+const BALANCEO_GIRO := 0.0035
 
 ## En falso no camina ni usa cosas: durante charlas y escenas.
 var libre := true
-var _recorrido := 0.0
+## Distancia caminada, medida en pasos: cada número entero es un pie que apoya.
+var _marcha := 0.0
+## Cuánto se nota la caminata: 0 quieto, 1 a toda velocidad.
+var _ritmo := 0.0
 var _giro: Tween
 var _ultimo_texto := ""
 
 @onready var _ojos: Node3D = $Ojos
 @onready var _camara: Camera3D = $Ojos/Camara
 @onready var _rayo: RayCast3D = $Ojos/Camara/Rayo
-@onready var _sonido_paso: AudioStreamPlayer = $Paso
+@onready var _suelo: RayCast3D = $Suelo
+@onready var _sonido_paso: AudioStreamPlayer3D = $Paso
+
+
+func _ready() -> void:
+	_seguir_cuerpo()
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -60,16 +77,21 @@ func enfocado() -> Interactuable:
 	return _rayo.get_collider() as Interactuable
 
 
-func _physics_process(delta: float) -> void:
+func _process(delta: float) -> void:
 	mirar(Input.get_vector("mirar_izquierda", "mirar_derecha", "mirar_arriba", "mirar_abajo") * SENSIBILIDAD_JOYSTICK * delta)
+	_seguir_cuerpo()
+	_balancear(delta)
 
+
+func _physics_process(delta: float) -> void:
 	var entrada := Input.get_vector("izquierda", "derecha", "adelante", "atras") if libre else Vector2.ZERO
-	var meta := global_basis * Vector3(entrada.x, 0.0, entrada.y) * VELOCIDAD
-	velocity.x = lerpf(velocity.x, meta.x, 1.0 - exp(-ACELERACION * delta))
-	velocity.z = lerpf(velocity.z, meta.z, 1.0 - exp(-ACELERACION * delta))
-	velocity += get_gravity() * delta
+	var rapidez := lerpf(VELOCIDAD, VELOCIDAD_ATRAS, clampf(entrada.y, 0.0, 1.0))
+	var meta := global_basis * Vector3(entrada.x, 0.0, entrada.y) * rapidez
+	var plana := Vector3(velocity.x, 0.0, velocity.z)
+	plana = plana.move_toward(meta, (ACELERACION if entrada != Vector2.ZERO else FRENADO) * delta)
+	velocity = Vector3(plana.x, velocity.y, plana.z) + get_gravity() * delta
 	move_and_slide()
-	_caminar(Vector2(velocity.x, velocity.z).length() * delta)
+	_caminar(delta)
 
 	var objeto := enfocado()
 	var texto := objeto.texto() if objeto else ""
@@ -78,12 +100,43 @@ func _physics_process(delta: float) -> void:
 		enfoque_cambiado.emit(texto)
 
 
-## Balanceo suave de la cámara y sonido de cada paso.
-func _caminar(distancia: float) -> void:
-	var antes := int(_recorrido / LARGO_PASO)
-	_recorrido += distancia
-	_camara.position.y = -absf(sin(_recorrido / LARGO_PASO * PI)) * 0.012
-	if int(_recorrido / LARGO_PASO) != antes and not pasos.is_empty():
-		_sonido_paso.stream = pasos.pick_random()
-		_sonido_paso.pitch_scale = randf_range(0.85, 1.0)
-		_sonido_paso.play()
+## La vista va suelta del cuerpo y toma su posición ya suavizada entre dos pasos de física.
+func _seguir_cuerpo() -> void:
+	_ojos.global_position = get_global_transform_interpolated().origin + Vector3(0.0, ALTURA_OJOS, 0.0)
+	_ojos.rotation.y = rotation.y
+
+
+## Avanza la marcha y hace sonar un paso cada vez que un pie apoya.
+func _caminar(delta: float) -> void:
+	var real := get_real_velocity()
+	var rapidez := Vector2(real.x, real.z).length()
+	var antes := floori(_marcha)
+	_marcha += rapidez * delta / LARGO_PASO
+	_ritmo = move_toward(_ritmo, clampf(rapidez / VELOCIDAD, 0.0, 1.0), 4.0 * delta)
+	if floori(_marcha) != antes:
+		_pisar()
+	elif rapidez < 0.05 and _marcha != roundf(_marcha):
+		# Al frenar a mitad de camino, junta los pies: el próximo paso empieza de cero.
+		if _marcha - antes > 0.45:
+			_pisar(-7.0)
+		_marcha = float(antes)
+
+
+func _pisar(volumen := 0.0) -> void:
+	var piso := _suelo.get_collider() as Piso
+	if piso == null:
+		return
+	_sonido_paso.position.x = 0.12 if floori(_marcha) % 2 == 0 else -0.12
+	_sonido_paso.volume_db = volumen
+	_sonido_paso.stream = piso.pasos
+	_sonido_paso.play()
+
+
+## La cabeza está abajo cuando el pie apoya, y se inclina apenas hacia ese lado.
+func _balancear(delta: float) -> void:
+	var fuerza := _ritmo if Opciones.balanceo else 0.0
+	var lado := sin(_marcha * PI)
+	var meta := Vector3(lado * BALANCEO_ANCHO, -(0.5 + 0.5 * cos(_marcha * TAU)) * BALANCEO_ALTO, 0.0) * fuerza
+	var suave := 1.0 - exp(-18.0 * delta)
+	_camara.position = _camara.position.lerp(meta, suave)
+	_camara.rotation.z = lerpf(_camara.rotation.z, -lado * BALANCEO_GIRO * fuerza, suave)
