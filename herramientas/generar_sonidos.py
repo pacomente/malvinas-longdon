@@ -1,4 +1,4 @@
-"""Sintetiza los sonidos de la cocina.  Uso: python generar_sonidos.py <carpeta de salida>"""
+"""Sintetiza los sonidos del capítulo uno. Los del dos son grabaciones: mezclar_tarde.py.  Uso: python generar_sonidos.py <carpeta de salida>"""
 import sys, wave
 import numpy as np
 from scipy.signal import butter, sosfilt
@@ -93,28 +93,3 @@ for i in range(1, 6):
     if i in (2, 5): x += .16 * np.abs(x).max() * crujido() / .5
     guardar(f'paso_madera_{i}', x, .34)
     guardar(f'paso_alfombra_{i}', paso(((72, .8, 55), (120, .3, 70)), (160, 900, .5), 45, .03, .7), .2)
-
-# ---------- Capítulo dos ----------
-for i in range(1, 6):
-    guardar(f'paso_vereda_{i}', paso(((95, .6, 75), (210, .25, 110)), (500, 5200, .8), 70, .05, .85), .26)
-
-# Tarde de barrio: hojas, gorriones y un benteveo de vez en cuando
-n = int(20.5 * R); t = np.arange(n) / R
-x = banda(rng.standard_normal(n), 300, 3500) * (.5 + .35 * np.sin(2 * np.pi * t / 7) + .2 * np.sin(2 * np.pi * t / 2.9 + 2)); x = .12 * x / x.std()
-def pio(ini, f0, f1, dur, vol):
-    a = int(ini * R); m = int(dur * R)
-    if a + m < n: q = np.arange(m) / m; x[a:a + m] += vol * np.sin(2 * np.pi * np.cumsum(f0 + (f1 - f0) * q + 260 * np.sin(q * 19)) / R) * np.hanning(m)
-k = .4
-while k < 19:
-    for j in range(rng.integers(2, 7)): pio(k + j * rng.uniform(.13, .2), rng.uniform(4200, 5200), rng.uniform(3100, 4100), rng.uniform(.05, .1), rng.uniform(.08, .3))
-    k += rng.uniform(.9, 2.6)
-for k in (5.2, 14.6):
-    for d, a, b, l in ((0, 2300, 2900, .22), (.3, 2700, 3000, .1), (.46, 3000, 2100, .34)): pio(k + d, a, b, l, .22)
-guardar('tarde', en_bucle(x), .3)
-
-# Cámara instantánea: disparo y motorcito que saca la foto
-n = int(1.9 * R); t = np.arange(n) / R
-u = np.clip(t - .03, 0, None); x = (t >= .03) * banda(rng.standard_normal(n), 800, 7000) * (np.exp(-u * 300) + .7 * np.exp(-np.abs(t - .085) * 380))
-m = ((t > .2) & (t < 1.5)) * np.clip((t - .2) * 25, 0, 1) * np.clip((1.5 - t) * 14, 0, 1); giro = 2 * np.pi * np.cumsum(172 + 14 * np.sin(2 * np.pi * 1.1 * t)) / R
-x += .22 * m * (np.sign(np.sin(giro)) * .5 + np.sin(giro * 3) * .4 + banda(rng.standard_normal(n), 900, 4200) * .7)
-guardar('camara', banda(x, 120, 8000), .55)

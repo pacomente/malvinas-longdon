@@ -143,7 +143,7 @@ shape = SubResource("piso_vereda")
 
 [node name="Tarde" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("12")
-volume_db = -14.0
+volume_db = -17.0
 autoplay = true
 
 [node name="CamaraGuion" type="Camera3D" parent="."]

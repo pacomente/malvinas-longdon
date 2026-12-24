@@ -19,6 +19,11 @@ Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar
 - foto_laura.jpg: captura del propio juego (herramientas/revelar_foto.py). No es la foto de una persona real.
 - Las demás: hechas para este proyecto (herramientas/generar_texturas.py).
 
+## Sonidos del capítulo dos
+Grabaciones CC0 1.0 (herramientas/sonidos_base), mezcladas con herramientas/mezclar_tarde.py. Se tomaron del paquete "game-sound-effects" de npm, que las junta y declara CC0: https://www.npmjs.com/package/game-sound-effects
+- Pasos en la vereda (footstep_concrete): Kenney, "Impact Sounds". https://kenney.nl
+- Pájaros, aire libre, hojas, perro, cámara y motor (forest, bird, leaves, dog, camera, drill): autores de OpenGameArt. El paquete no trae el nombre de cada autor; falta anotarlo. https://opengameart.org
+
 ## Tipografía (assets/fuentes)
 - Barlow Condensed, © 2017 The Barlow Project Authors. SIL Open Font License 1.1 (ver OFL.txt)
 
@@ -29,7 +34,7 @@ Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar
 ## Hecho para este proyecto
 - Casa, calle, muebles, radio, sonidos, código.
 - Camión militar: modelado con herramientas/generar_camion.py a partir de una imagen que mandó el autor (docs/referencias/objetivo_visual_camion.png). Sin marca ni insignias.
-- Todos los sonidos, incluidos los pasos por tipo de piso, están sintetizados con herramientas/generar_sonidos.py: no hay grabaciones de terceros.
+- Los sonidos del capítulo uno, incluidos los pasos dentro de la casa, están sintetizados con herramientas/generar_sonidos.py.
 
 ## Motor
 - Godot Engine 4.8, © Juan Linietsky, Ariel Manzur y colaboradores. Licencia MIT - https://godotengine.org/license
