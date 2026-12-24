@@ -1,0 +1,112 @@
+class_name Dialogo
+extends Node
+## Lleva una charla: muestra cada línea con su nombre y espera la respuesta cuando hay opciones.
+
+signal linea(personaje: String, texto: String)
+signal opciones(textos: Array[String], elegida: int)
+signal terminado
+
+@export_file("*.csv") var archivo := ""
+
+var tabla: TablaDialogos
+var _opciones: Array = []
+var _elegida := 0
+var _sigue := ""
+var _activo := false
+
+@onready var _reloj: Timer = $Reloj
+
+
+func _ready() -> void:
+	tabla = _abrir_tabla()
+	_reloj.timeout.connect(_avanzar)
+
+
+## En el juego exportado manda la tabla que está al lado del .exe, para cambiar textos sin exportar de nuevo.
+## Si esa tabla tiene un error, avisa cuál es y usa la original.
+func _abrir_tabla() -> TablaDialogos:
+	var suelta := OS.get_executable_path().get_base_dir().path_join("datos").path_join(archivo.get_file())
+	if OS.has_feature("template") and FileAccess.file_exists(suelta):
+		var editada := TablaDialogos.new(suelta)
+		if editada.errores.is_empty():
+			return editada
+		OS.alert("Hay un error en datos/%s:\n%s\n\nPor ahora se usan los textos originales." % [archivo.get_file(), "\n".join(editada.errores)], "Malvinas")
+	return TablaDialogos.new(archivo)
+
+
+func activo() -> bool:
+	return _activo
+
+
+func empezar(id: String) -> void:
+	_activo = true
+	_ir_a(id)
+
+
+func _ir_a(id: String) -> void:
+	var filas := tabla.filas(id)
+	if filas.is_empty():
+		_activo = false
+		linea.emit("", "")
+		terminado.emit()
+	elif filas.size() == 1:
+		_decir(filas[0])
+	else:
+		_opciones = filas.slice(0, TablaDialogos.MAXIMO_OPCIONES)
+		_elegida = 0
+		_avisar_opciones()
+
+
+func _decir(fila: Dictionary) -> void:
+	_sigue = fila["sigue"]
+	if fila["segundos"] <= 0.0:
+		_avanzar()
+		return
+	linea.emit(fila["personaje"], fila["texto"])
+	_reloj.start(fila["segundos"])
+
+
+func _avanzar() -> void:
+	_reloj.stop()
+	_ir_a(_sigue)
+
+
+func elegir(cual: int) -> void:
+	if cual < 0 or cual >= _opciones.size():
+		return
+	var fila: Dictionary = _opciones[cual]
+	_opciones = []
+	opciones.emit([] as Array[String], 0)
+	_decir(fila)
+
+
+func _avisar_opciones() -> void:
+	var textos: Array[String] = []
+	for fila: Dictionary in _opciones:
+		textos.append(fila["texto"])
+	opciones.emit(textos, _elegida)
+
+
+## Con opciones: 1, 2 y 3, o arriba y abajo con E. Sin opciones: E adelanta la línea.
+func _unhandled_input(evento: InputEvent) -> void:
+	if not _activo or evento.is_echo():
+		return
+	if _opciones.is_empty():
+		if evento.is_action_pressed("interactuar"):
+			get_viewport().set_input_as_handled()
+			_avanzar()
+		return
+	var paso := int(evento.is_action_pressed("atras")) - int(evento.is_action_pressed("adelante"))
+	if paso != 0:
+		_elegida = posmod(_elegida + paso, _opciones.size())
+		_avisar_opciones()
+	elif evento.is_action_pressed("interactuar"):
+		elegir(_elegida)
+	else:
+		for i in TablaDialogos.MAXIMO_OPCIONES:
+			if evento.is_action_pressed("opcion_%d" % (i + 1)):
+				elegir(i)
+				break
+			if i == TablaDialogos.MAXIMO_OPCIONES - 1:
+				return
+	get_viewport().set_input_as_handled()

@@ -4,10 +4,10 @@ extends Node
 
 
 func _ready() -> void:
-	var escena: Node3D = (load("res://escenas/cocina.tscn") as PackedScene).instantiate()
+	var escena: Node3D = (load("res://escenas/capitulo_1.tscn") as PackedScene).instantiate()
 	escena.set_script(null)
 	add_child(escena)
-	for persona: String in ["Padre", "Madre"]:
+	for persona: String in ["Padre", "Madre", "Camion"]:
 		escena.get_node(persona).free()
 	var gi: VoxelGI = escena.get_node("Rebote")
 	gi.data = null

@@ -8,7 +8,9 @@ PERSONAJES (assets/modelos/padre.glb y madre.glb)
 
 TEXTURAS
 - painted_plaster_wall: Amal Kumar, Poly Haven. CC0 1.0 - https://polyhaven.com/a/painted_plaster_wall
-- Las demás de la cocina: hechas para este proyecto (herramientas/generar_texturas.py).
+- asphalt_04: Jenelle van Heerden y Sergej Majboroda, Poly Haven. CC0 1.0 - https://polyhaven.com/a/asphalt_04
+- concrete_pavement_02: Charlotte Baglioni, Poly Haven. CC0 1.0 - https://polyhaven.com/a/concrete_pavement_02
+- Las demás: hechas para este proyecto (herramientas/generar_texturas.py).
 
 TIPOGRAFÍA (assets/fuentes)
 - Barlow Condensed, © 2017 The Barlow Project Authors. SIL Open Font License 1.1 (ver OFL.txt)
@@ -18,7 +20,7 @@ TEXTO DE LA RADIO
   Transcripción: https://www.educ.ar/recursos/129055
 
 HECHO PARA ESTE PROYECTO
-- Cocina, muebles, radio, sonidos, código. Los pasos vienen de Bahía Brava, del mismo autor.
+- Casa, calle, muebles, radio, sonidos, código. Los pasos vienen de Bahía Brava, del mismo autor.
 
 MOTOR
 - Godot Engine 4.8, © Juan Linietsky, Ariel Manzur y colaboradores. Licencia MIT - https://godotengine.org/license

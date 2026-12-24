@@ -1,11 +1,19 @@
 class_name Pantalla
 extends CanvasLayer
-## Lo que se dibuja arriba del juego: cartel de E, subtítulos, título, fundido y pausa.
+## Lo que se dibuja arriba del juego: objetivo, cartel de E, subtítulos, respuestas, título, fundido y pausa.
+
+const COLOR_OPCION := Color(0.78, 0.76, 0.7)
+const COLOR_ELEGIDA := Color(1.0, 0.82, 0.5)
+
+var _termino := false
 
 @onready var _punto: Control = $Punto
 @onready var _cartel: Label = $Cartel
 @onready var _subtitulo: PanelContainer = $Subtitulo
-@onready var _texto: Label = $Subtitulo/Texto
+@onready var _texto: Label = $Subtitulo/Renglones/Texto
+@onready var _nombre: Label = $Subtitulo/Renglones/Nombre
+@onready var _opciones: PanelContainer = $Opciones
+@onready var _objetivo: Label = $Objetivo
 @onready var _telon: ColorRect = $Telon
 @onready var _titulo: Label = $Titulo
 @onready var _pausa: Control = $Pausa
@@ -15,19 +23,22 @@ extends CanvasLayer
 func _ready() -> void:
 	mostrar_cartel("")
 	mostrar_subtitulo("")
+	mostrar_opciones([] as Array[String], 0)
+	mostrar_objetivo("")
 	_pausa.hide()
 	_seguir.pressed.connect(pausar.bind(false))
+	($Pausa/Botones/DeNuevo as Button).pressed.connect(_empezar_de_nuevo)
 	($Pausa/Botones/Salir as Button).pressed.connect(get_tree().quit)
 
 
 func _unhandled_input(evento: InputEvent) -> void:
-	if evento.is_action_pressed("pausa"):
+	if evento.is_action_pressed("pausa") and not _termino:
 		pausar(not get_tree().paused)
 		get_viewport().set_input_as_handled()
 
 
 func _notification(que: int) -> void:
-	if que == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not OS.has_feature("editor"):
+	if que == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not _termino and not OS.has_feature("editor"):
 		pausar(true)
 
 
@@ -45,20 +56,72 @@ func mostrar_cartel(texto: String) -> void:
 	_punto.modulate.a = 1.0 if texto != "" else 0.35
 
 
-func mostrar_subtitulo(texto: String) -> void:
+func mostrar_subtitulo(texto: String, quien := "") -> void:
 	_texto.text = texto
+	_nombre.text = quien
+	_nombre.visible = quien != ""
 	_subtitulo.visible = texto != ""
 
 
-func abrir_telon(titulo: String) -> void:
-	_titulo.text = titulo
-	_titulo.modulate.a = 0.0
-	_telon.color.a = 1.0
+## Lista de respuestas, con la elegida resaltada. Vacía la oculta.
+func mostrar_opciones(textos: Array[String], elegida: int) -> void:
+	_opciones.visible = not textos.is_empty()
+	_punto.visible = textos.is_empty()
+	if textos.is_empty():
+		return
+	mostrar_subtitulo("")
+	var renglones := $Opciones/Renglones.get_children()
+	for i in renglones.size():
+		var renglon: Label = renglones[i]
+		renglon.visible = i < textos.size()
+		if renglon.visible:
+			renglon.text = "%d   %s" % [i + 1, textos[i]]
+			renglon.add_theme_color_override("font_color", COLOR_ELEGIDA if i == elegida else COLOR_OPCION)
+
+
+func mostrar_objetivo(texto: String) -> void:
 	var t := create_tween()
-	t.tween_property(_titulo, "modulate:a", 1.0, 1.2)
-	t.tween_interval(2.0)
-	t.tween_property(_telon, "color:a", 0.0, 3.0).set_trans(Tween.TRANS_SINE)
-	t.parallel().tween_property(_titulo, "modulate:a", 0.0, 2.0)
+	t.tween_property(_objetivo, "modulate:a", 0.0, 0.3)
+	if texto != "":
+		t.tween_callback(_objetivo.set_text.bind("Objetivo: " + texto))
+		t.tween_property(_objetivo, "modulate:a", 1.0, 0.8)
+
+
+func mostrar_titulo(texto: String) -> void:
+	_titulo.text = texto
+	_titulo.modulate.a = 0.0
+	_titulo.create_tween().tween_property(_titulo, "modulate:a", 1.0, 1.2)
+
+
+func abrir_telon(segundos: float) -> void:
+	var t := create_tween().set_parallel()
+	t.tween_property(_telon, "color:a", 0.0, segundos).set_trans(Tween.TRANS_SINE)
+	t.tween_property(_titulo, "modulate:a", 0.0, segundos * 0.6)
+	await t.finished
+
+
+func cerrar_telon(segundos: float) -> void:
+	mostrar_cartel("")
+	mostrar_subtitulo("")
+	var t := create_tween()
+	t.tween_property(_telon, "color:a", 1.0, segundos).set_trans(Tween.TRANS_SINE)
+	await t.finished
+
+
+## Después de "1977": volver a jugar o salir.
+func mostrar_final() -> void:
+	_termino = true
+	_seguir.hide()
+	(_pausa as ColorRect).color.a = 0.0
+	($Pausa/Botones as Control).position.y += 230.0
+	_pausa.show()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	($Pausa/Botones/DeNuevo as Button).grab_focus()
+
+
+func _empezar_de_nuevo() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 
 
 func sin_telon() -> void:

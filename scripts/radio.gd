@@ -1,8 +1,11 @@
 class_name Radio
 extends Interactuable
-## Se enciende y se apaga con E. Encendida, ilumina el dial y muestra sus subtítulos en orden.
+## Se enciende y se apaga con E. Encendida, ilumina el dial y hace estática.
+## El comunicado sale una sola vez: si se la apaga a la mitad, al encenderla empieza de nuevo.
 
-signal subtitulo(texto: String)
+signal subtitulo(texto: String, quien: String)
+signal comunicado_empezado
+signal comunicado_terminado
 
 const TIEMPO_VALVULAS := 0.9
 
@@ -13,6 +16,9 @@ const TIEMPO_VALVULAS := 0.9
 var encendida := false
 var _lineas: Array = []
 var _siguiente := 0
+var _dado := false
+var _sonando := false
+var _volumen := 1.0
 var _brillo := 0.0
 var _material: StandardMaterial3D
 
@@ -45,22 +51,49 @@ func usar() -> void:
 	perilla.rotate_object_local(Vector3.UP, 0.9 if encendida else -0.9)
 	if encendida:
 		_audio.play()
-		_siguiente = 0
-		_mostrar_siguiente()
+		empezar_comunicado()
 	else:
-		_reloj.stop()
 		_audio.stop()
-		subtitulo.emit("")
+		if _sonando:
+			_sonando = false
+			_reloj.stop()
+			subtitulo.emit("", "")
 
 
-## Al terminar los textos la radio queda encendida, con la estática y sin subtítulos.
+## Ya estaba prendida cuando empieza el capítulo.
+func dejar_encendida() -> void:
+	encendida = true
+	perilla.rotate_object_local(Vector3.UP, 0.9)
+	_audio.play()
+	_brillo = 1.0
+	_poner_brillo(1.0)
+
+
+## Baja el volumen mientras se habla.
+func bajar(si: bool) -> void:
+	create_tween().tween_method(_poner_volumen, _volumen, 0.35 if si else 1.0, 0.8)
+
+
+func empezar_comunicado() -> void:
+	if _dado or _sonando or not encendida:
+		return
+	_sonando = true
+	_siguiente = 0
+	comunicado_empezado.emit()
+	_mostrar_siguiente()
+
+
+## Al terminar queda encendida, con la estática y sin subtítulos.
 func _mostrar_siguiente() -> void:
 	if _siguiente >= _lineas.size():
-		subtitulo.emit("")
+		_sonando = false
+		_dado = true
+		subtitulo.emit("", "")
+		comunicado_terminado.emit()
 		return
 	var linea: Dictionary = _lineas[_siguiente]
 	_siguiente += 1
-	subtitulo.emit(linea["texto"])
+	subtitulo.emit(linea["texto"], linea.get("personaje", ""))
 	_reloj.start(linea["segundos"])
 
 
@@ -75,4 +108,9 @@ func _process(delta: float) -> void:
 func _poner_brillo(valor: float) -> void:
 	_luz.light_energy = 0.16 * valor
 	_material.emission_energy_multiplier = 2.6 * valor
-	_audio.volume_linear = 0.5 * valor
+	_audio.volume_linear = 0.5 * valor * _volumen
+
+
+func _poner_volumen(valor: float) -> void:
+	_volumen = valor
+	_audio.volume_linear = 0.5 * _brillo * _volumen

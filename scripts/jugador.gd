@@ -12,7 +12,10 @@ const LARGO_PASO := 0.62
 
 @export var pasos: Array[AudioStream] = []
 
+## En falso no camina ni usa cosas: durante charlas y escenas.
+var libre := true
 var _recorrido := 0.0
+var _giro: Tween
 var _ultimo_texto := ""
 
 @onready var _ojos: Node3D = $Ojos
@@ -27,6 +30,7 @@ func _unhandled_input(evento: InputEvent) -> void:
 	elif evento.is_action_pressed("interactuar"):
 		var objeto := enfocado()
 		if objeto:
+			get_viewport().set_input_as_handled()
 			objeto.usar()
 
 
@@ -35,15 +39,31 @@ func mirar(giro: Vector2) -> void:
 	_ojos.rotation.x = clampf(_ojos.rotation.x - giro.y, -1.35, 1.35)
 
 
+func camara() -> Camera3D:
+	return _camara
+
+
+## Gira la vista de a poco hacia un punto, por ejemplo hacia quien habla.
+func girar_hacia(punto: Vector3) -> void:
+	var d := punto - _ojos.global_position
+	if _giro:
+		_giro.kill()
+	_giro = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	_giro.tween_property(self, "rotation:y", rotation.y + angle_difference(rotation.y, atan2(-d.x, -d.z)), 0.8)
+	_giro.tween_property(_ojos, "rotation:x", atan2(d.y, Vector2(d.x, d.z).length()), 0.8)
+
+
 ## El objeto que tiene enfrente y al alcance, o null.
 func enfocado() -> Interactuable:
+	if not libre:
+		return null
 	return _rayo.get_collider() as Interactuable
 
 
 func _physics_process(delta: float) -> void:
 	mirar(Input.get_vector("mirar_izquierda", "mirar_derecha", "mirar_arriba", "mirar_abajo") * SENSIBILIDAD_JOYSTICK * delta)
 
-	var entrada := Input.get_vector("izquierda", "derecha", "adelante", "atras")
+	var entrada := Input.get_vector("izquierda", "derecha", "adelante", "atras") if libre else Vector2.ZERO
 	var meta := global_basis * Vector3(entrada.x, 0.0, entrada.y) * VELOCIDAD
 	velocity.x = lerpf(velocity.x, meta.x, 1.0 - exp(-ACELERACION * delta))
 	velocity.z = lerpf(velocity.z, meta.z, 1.0 - exp(-ACELERACION * delta))

@@ -1,0 +1,8 @@
+id,personaje,texto,segundos,sigue
+charla_1,Mamá,"Volvé a la cama, Martín. Hoy no hay escuela.",4,martin_1
+martin_1,Martín,¿Qué pasó?,1.8,charla_2
+martin_1,Martín,¿Quién habla en la radio?,2.2,charla_2
+martin_1,Martín,(quedarse callado),0,charla_2
+charla_2,Papá,Los militares. Tomaron el gobierno.,4,charla_3
+charla_3,Mamá,"Bajá la voz, que se escucha todo.",3.5,charla_4
+charla_4,Papá,"Escuchame bien: de lo que se habla en esta casa, afuera ni una palabra.",6,

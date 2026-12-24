@@ -54,3 +54,11 @@ n = 2 * R; t = np.arange(n) / R; x = np.zeros(n)
 for ini, f in ((0., 2300), (1., 1900)):
     u = np.clip(t - ini, 0, None); x += (t >= ini) * (np.sin(2 * np.pi * f * u) * np.exp(-u * 190) + .5 * banda(rng.standard_normal(n), 1500, 6000) * np.exp(-u * 380))
 guardar('reloj', x, .4)
+
+# Motor de camión diésel, en marcha
+n = int(6.5 * R); t = np.arange(n) / R
+giro = 2 * np.pi * np.cumsum(13.5 + .35 * np.sin(2 * np.pi * t / 3)) / R
+x = sum(a * np.sin(giro * k + f) for k, a, f in ((1, .5, 0), (2, 1, 1), (3, .55, 2), (4, .8, .5), (6, .45, 1.7), (8, .3, .2), (12, .16, 2.4)))
+golpe = np.clip(np.sin(giro * 4), 0, 1) ** 6
+x += .9 * banda(rng.standard_normal(n), 60, 900) * (.35 + golpe) + .25 * banda(rng.standard_normal(n), 900, 2600) * golpe
+guardar('camion', en_bucle(np.tanh(x * .8)), .7)

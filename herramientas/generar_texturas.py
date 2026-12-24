@@ -232,12 +232,36 @@ def cuadro():
     guardar('cuadro_color', (a + pincel[..., None] * .022) * color(200, 180, 140) * 1.05)
 
 
+def frazada():
+    """Frazada de lana a cuadros."""
+    N = 1024; y, x = np.mgrid[0:N, 0:N]
+    base = np.ones((N, N, 3)) * color(112, 62, 40)
+    for eje in (x, y):
+        for ini, fin, c in ((0, 150, (54, 40, 44)), (330, 380, (188, 146, 88)), (420, 440, (188, 146, 88)), (660, 860, (74, 44, 34))):
+            m = ((eje >= ini) & (eje < fin))[..., None] * .5
+            base = base * (1 - m) + color(*c) * m
+    pelo = ruido(N, 2.5, 2)
+    guardar('frazada_color', base * (.7 + .5 * pelo)[..., None] * (.88 + .2 * ruido(N, 70))[..., None])
+    normal('frazada_normal', pelo + .25 * ((x + y) % 8 < 4), 1.6)
+
+
+def reloj():
+    """Cara del despertador: cinco y cuarto."""
+    N = 256; im = Image.new('RGB', (N, N), (212, 200, 170)); d = ImageDraw.Draw(im); c = N / 2
+    f = ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', 26)
+    for h in range(1, 13):
+        a = np.radians(h * 30 - 90); d.text((c + np.cos(a) * 96, c + np.sin(a) * 96), str(h), font=f, fill=(30, 26, 22), anchor='mm')
+    for grados, largo, ancho in ((157.5, 50, 9), (90, 78, 6)):
+        a = np.radians(grados - 90); d.line([c, c, c + np.cos(a) * largo, c + np.sin(a) * largo], fill=(24, 20, 18), width=ancho)
+    guardar('reloj_color', np.asarray(im, float) / 255)
+
+
 def yerba():
     N = 256
     guardar('yerba_color', color(98, 104, 44) * (.4 + .9 * ruido(N, 3, 2))[..., None])
 
 
-azulejos(); hule(); piso(); radio(); cuadro(); vestido(); camisa(); yerba()
+azulejos(); hule(); piso(); radio(); cuadro(); vestido(); camisa(); yerba(); frazada(); reloj()
 madera('madera_radio', (128, 66, 32), (48, 20, 10), .18)
 madera('madera_silla', (92, 56, 32), (38, 20, 12), .4)
 tejido('lana_gris', (22, 23, 26), (62, 62, 64))

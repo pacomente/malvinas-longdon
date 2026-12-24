@@ -26,3 +26,20 @@ Captura de videojuego narrativo en primera persona, estilo Unreal Engine 5 reali
 Objetivo visual (imagen de referencia, no es una captura del juego):
 
 ![Objetivo visual de la cocina](referencias/objetivo_visual_cocina.png)
+
+#### Secuencia
+1. Martín, de 13 años, se despierta en su pieza. Se escucha la radio de fondo.
+2. Objetivo: "Andá a la cocina".
+3. Se acerca a la radio y escucha el comunicado.
+4. Se habilita la charla con mamá y papá.
+5. Objetivo: "Mirá por la ventana".
+6. Pasa un camión militar, fundido a negro y texto "1977".
+
+#### Diálogo
+- **Mamá:** Volvé a la cama, Martín. Hoy no hay escuela.
+- **Martín (elige):** "¿Qué pasó?" / "¿Quién habla en la radio?" / (quedarse callado)
+- **Papá:** Los militares. Tomaron el gobierno.
+- **Mamá:** Bajá la voz, que se escucha todo.
+- **Papá:** Escuchame bien: de lo que se habla en esta casa, afuera ni una palabra.
+
+Agregado al programarlo, no estaba en el diseño: entre los pasos 3 y 5 aparece el objetivo "Hablá con mamá o papá".

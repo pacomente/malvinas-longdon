@@ -1,4 +1,4 @@
-"""Modela la cocina del capítulo uno y la guarda en un .glb.
+"""Modela la casa del capítulo uno (cocina, pasillo, pieza de Martín y calle) y la guarda en un .glb.
 Uso: python generar_cocina.py <carpeta de texturas> <cocina.glb>
 Antes hay que copiar ahí lo de herramientas/texturas_base (paisaje de la ventana y revoque de Poly Haven).
 Medidas en metros. X = derecha, Y = hacia el fondo, Z = arriba. La puerta está en Y = -1,9."""
@@ -48,6 +48,16 @@ for args in (
     dict(nombre='parlante', tex='parlante_color', normal='parlante_normal', rug=.95),
     dict(nombre='dial', tex='dial_color', rug=.25),
     dict(nombre='cuadro', tex='cuadro_color', rug=.45),
+    dict(nombre='frazada', tex='frazada_color', normal='frazada_normal', rug=1.),
+    dict(nombre='reloj', tex='reloj_color', rug=.4),
+    dict(nombre='tela_blanca', color=(.70, .69, .66), normal='camisa_normal', rug=.95),
+    dict(nombre='asfalto', tex='asphalt_04_diff', normal='asphalt_04_nor', trug='asphalt_04_rough'),
+    dict(nombre='vereda', tex='concrete_pavement_02_diff', normal='concrete_pavement_02_nor', trug='concrete_pavement_02_rough'),
+    dict(nombre='cuero', color=(.10, .045, .02), rug=.5),
+    dict(nombre='tapa_azul', color=(.05, .09, .2), rug=.7),
+    dict(nombre='tapa_roja', color=(.25, .04, .03), rug=.7),
+    dict(nombre='farol', color=(1, .85, .6), emision=(1, .72, .4)),
+    dict(nombre='ventana_oscura', color=(.02, .025, .035), rug=.15),
     dict(nombre='afuera', tex='afuera', rug=1., brilla=True),
     dict(nombre='repasador', tex='camisa_color', normal='camisa_normal', rug=.95),
     dict(nombre='yerba', tex='yerba_color', rug=1.),
@@ -160,6 +170,23 @@ def vacio(nombre, pos, giro=0.):
     return o
 
 
+Y2 = 4.3        # donde empieza la pieza de Martín, detrás del pasillo
+
+
+def puerta(nombre, pos, giro):
+    hoja = vacio(nombre, pos, math.radians(giro)); w = .78
+    caja('PuertaHoja', (w / 2, 0, 1.0), (w, .036, 2.0), 'pintura_madera', .003, .6, padre=hoja)
+    for z, h in ((.42, .56), (1.42, .92)):
+        for lado in (-1, 1):
+            caja('PuertaPanel', (w / 2, lado * .017, z), (w - .24, .012, h), 'pintura_madera', .005, .6, padre=hoja)
+            for x, z2, mx, mz in ((.105, z, .02, h + .04), (w - .105, z, .02, h + .04), (w / 2, z - h / 2 - .01, w - .2, .02), (w / 2, z + h / 2 + .01, w - .2, .02)):
+                caja('PuertaMoldura', (x, lado * .021, z2), (mx, .016, mz), 'pintura_madera', .006, .6, padre=hoja)
+    for lado in (-1, 1):
+        o = torno('Picaporte', [(0, 0), (.026, 0), (.026, .004), (.011, .008), (.009, .03), (.022, .036), (.03, .05), (.027, .064), (.012, .073), (0, .074)], (w - .06, lado * .018, 1.0), 'bronce', 32, padre=hoja)
+        o.rotation_euler.x = -lado * math.pi / 2
+        caja('Chapa', (w - .06, lado * .019, .97), (.045, .004, .19), 'bronce', .002, padre=hoja)
+
+
 def cuarto():
     X, Y, H, E = 1.8, 1.9, 2.7, .16
     caja('Piso', (0, 0, -.05), (2 * X + .3, 2 * Y + .3, .1), 'piso', 0, .6)
@@ -183,23 +210,12 @@ def cuarto():
         caja('Frente' + n, ((a + b) / 2, -Y - E / 2, (c + d) / 2), (b - a, E, d - c), 'revoque', 0, 2.2)
     for n, x in (('A', px0 + .02), ('B', px1 - .02)): caja('Marco' + n, (x, -Y - .06, ph / 2), (.05, .24, ph), 'pintura_madera', .006)
     caja('MarcoC', ((px0 + px1) / 2, -Y - .06, ph - .02), (px1 - px0, .24, .05), 'pintura_madera', .006)
-    caja('PasilloPiso', (-.2, -Y - 1., -.05), (1.5, 1.8, .1), 'piso', 0, .6)
-    caja('PasilloTecho', (-.2, -Y - 1., H + .05), (1.5, 1.8, .1), 'revoque', 0, 2.2)
-    caja('PasilloIzq', (-.98, -Y - 1., H / 2), (.1, 1.8, H), 'revoque', 0, 2.2)
-    caja('PasilloDer', (.6, -Y - 1., H / 2), (.1, 1.8, H), 'revoque', 0, 2.2)
-    caja('PasilloFin', (-.2, -Y - 1.9, H / 2), (1.6, .1, H), 'revoque', 0, 2.2)
+    largo = Y2 - Y - E
+    for n, c, m, mat, u in (('Piso', (-.2, -Y - E - largo / 2, -.05), (1.7, largo + E, .1), 'piso', .6), ('Techo', (-.2, -Y - E - largo / 2, H + .05), (1.7, largo + E, .1), 'revoque', 2.2),
+                            ('Izq', (-.98, -Y - E - largo / 2, H / 2), (.1, largo, H), 'revoque', 2.2), ('Der', (.6, -Y - E - largo / 2, H / 2), (.1, largo, H), 'revoque', 2.2)):
+        caja('Pasillo' + n, c, m, mat, 0, u)
     # Hoja de la puerta, abierta hacia adentro sobre la izquierda
-    hoja = vacio('Puerta', (px0 + .045, -Y + .02, 0), math.radians(74)); w = .78
-    caja('PuertaHoja', (w / 2, 0, 1.0), (w, .036, 2.0), 'pintura_madera', .003, .6, padre=hoja)
-    for z, h in ((.42, .56), (1.42, .92)):
-        for lado in (-1, 1):
-            caja('PuertaPanel', (w / 2, lado * .017, z), (w - .24, .012, h), 'pintura_madera', .005, .6, padre=hoja)
-            for x, z2, mx, mz in ((.105, z, .02, h + .04), (w - .105, z, .02, h + .04), (w / 2, z - h / 2 - .01, w - .2, .02), (w / 2, z + h / 2 + .01, w - .2, .02)):
-                caja('PuertaMoldura', (x, lado * .021, z2), (mx, .016, mz), 'pintura_madera', .006, .6, padre=hoja)
-    for lado in (-1, 1):
-        o = torno('Picaporte', [(0, 0), (.026, 0), (.026, .004), (.011, .008), (.009, .03), (.022, .036), (.03, .05), (.027, .064), (.012, .073), (0, .074)], (w - .06, lado * .018, 1.0), 'bronce', 32, padre=hoja)
-        o.rotation_euler.x = -lado * math.pi / 2
-        caja('Chapa', (w - .06, lado * .019, .97), (.045, .004, .19), 'bronce', .002, padre=hoja)
+    puerta('Puerta', (px0 + .045, -Y + .02, 0), 74)
     caja('Zocalo1', (-X + .008, 0, .05), (.016, 2 * Y, .1), 'madera_silla', .004)
     # Ventana
     m = .055
@@ -222,11 +238,128 @@ def cuarto():
         caja('Tablita', ((x0 + x1) / 2, Y + .125, z), (x1 - x0 - .1, .012, paso - (.0085 if k % 2 else .0055)), 'persiana', .004, .6)
     caja('PersianaZocalo', ((x0 + x1) / 2, Y + .125, z1 - .06 - n * paso + .004), (x1 - x0 - .1, .018, .05), 'persiana', .006)
     tubo('Cinta', [(x0 - .09, Y - .012, 2.3), (x0 - .09, Y - .012, 1.05)], .008, 'repasador', 4, suavizar=0)
-    # Lo que se ve afuera
-    bm = bmesh.new(); capa = bm.loops.layers.uv.verify()
-    f = bm.faces.new([bm.verts.new(p) for p in ((-3.6, Y + 1.5, .1), (2.2, Y + 1.5, .1), (2.2, Y + 1.5, 3.2), (-3.6, Y + 1.5, 3.2))])
+
+
+def pano(nombre, esquinas, mat):
+    """Rectángulo con la textura entera."""
+    bm = bmesh.new(); capa = bm.loops.layers.uv.verify(); f = bm.faces.new([bm.verts.new(p) for p in esquinas])
     for l, t in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))): l[capa].uv = t
-    objeto('Afuera', bm, 'afuera')
+    return objeto(nombre, bm, mat)
+
+
+def calle():
+    c = vacio('Calle', (0, 0, 0))
+    caja('VeredaCerca', (0, 3.2, -.3), (60, 2.2, .2), 'vereda', .02, 2, padre=c)
+    caja('Asfalto', (0, 7.1, -.42), (60, 5.8, .2), 'asfalto', 0, 3, padre=c)
+    caja('VeredaLejos', (0, 11, -.3), (60, 2.2, .2), 'vereda', .02, 2, padre=c)
+    x = -22.
+    for ancho, alto in ((8, 3.9), (7, 5.2), (6.5, 3.7), (8.5, 4.3), (7, 3.8), (8, 5.6), (7, 4.)):
+        m = x + ancho / 2
+        caja('Casa', (m, 13.6, alto / 2 - .2), (ancho - .04, 3, alto), 'revoque', .01, 3, padre=c)
+        caja('Cornisa', (m, 12.02, alto - .5), (ancho - .1, .25, .14), 'revoque', .03, 3, padre=c)
+        caja('PuertaCasa', (m - ancho * .28, 12.08, .85), (1., .08, 2.1), 'madera_silla', .01, 1, padre=c)
+        for q in (.02, .3):
+            caja('VentanaCasa', (m + ancho * q, 12.08, 1.45), (1.1, .06, 1.5), 'ventana_oscura', .01, 1, padre=c)
+            caja('PersianaCasa', (m + ancho * q, 12.04, 1.75), (1.06, .05, .9), 'persiana', .01, 1, padre=c)
+        x += ancho
+    for x in (-13., -4.6, 6.5):
+        tubo('Tronco', [(x, 10.4, -.2), (x + .06, 10.4, 1.4), (x - .05, 10.45, 2.6)], [.17, .13, .11], 'cuero', 10, c)
+        for k in range(26):
+            bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=random.uniform(.35, .7))
+            for v in bm.verts: v.co *= 1 + .35 * noise.noise(v.co * 5 + Vector((k, x, 0)))
+            objeto('Copa', bm, 'hoja', False, .5, c).location = (x + random.gauss(0, .8), 10.4 + random.gauss(0, .6), 3.6 + random.gauss(0, .55))
+    tubo('PosteFarol', [(1.2, 10.15, -.2), (1.2, 10.15, 4.6), (1.2, 9.7, 5.1), (1.2, 9., 5.15)], [.07, .05, .04, .04], 'hierro', 12, c)
+    caja('Farol', (1.2, 8.95, 5.08), (.2, .45, .07), 'farol', .02, padre=c)
+    pano('Afuera', ((-34, 24, -1), (34, 24, -1), (34, 24, 15), (-34, 24, 15)), 'afuera')
+
+
+def manta(nombre, cx, cy, h, lx, ly, cae, mat, uv, arruga=0., grosor=.012, abierta=False):
+    """Tela apoyada sobre un rectángulo, que cuelga de los bordes."""
+    def f(u, v):
+        x, y = (u - .5) * (lx + 2 * cae), (v - .5) * (ly + (cae if abierta else 2 * cae)) - (cae / 2 if abierta else 0)
+        ax, ay = max(abs(x) - lx / 2, 0), max(abs(y) - ly / 2, 0); sx, sy = math.copysign(1, x), math.copysign(1, y)
+        bx, by = min(max(x, -lx / 2), lx / 2), min(max(y, -ly / 2), ly / 2); d = math.hypot(ax, ay); p = Vector((x * 3.1, y * 2.6, 1.7))
+        z = arruga * (abs(noise.noise(p)) * 1.4 + abs(noise.noise(p * 2.7)) * .5)
+        if d > 0:
+            z = z * math.exp(-d * 14) - max(d - .02, 0); onda = .012 + .02 * (d / cae) * (1 + math.sin((x if ay else y) * 13)); bx += sx * ax / d * onda; by += sy * ay / d * onda
+        return (cx + bx, cy + by, h + z), (x, y)
+    return tela(nombre, 56, 84, f, mat, uv, grosor)
+
+
+def pieza():
+    """Pieza de Martín: Y de -7,6 a -4,46."""
+    E, H, x0, x1, y1, y0 = .16, 2.7, -1.75, 1.45, -Y2 - .16, -7.6
+    cx, cy, lx, ly = (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0
+    caja('PiezaPiso', (cx, cy - .05, -.05), (lx + .3, ly + .22, .1), 'madera_silla', 0, .8)
+    caja('PiezaTecho', (cx, cy, H + .05), (lx + .3, ly + .3, .1), 'revoque', 0, 2.2)
+    caja('PiezaIzq', (x0 - E / 2, cy, H / 2), (E, ly + .3, H), 'revoque', 0, 2.2)
+    caja('PiezaDer', (x1 + E / 2, cy, H / 2), (E, ly + .3, H), 'revoque', 0, 2.2)
+    px0, px1, ph = -.62, .24, 2.05
+    for n, a, b, c, d in (('I', x0, px0, 0, H), ('D', px1, x1, 0, H), ('A', px0, px1, ph, H)): caja('PiezaFrente' + n, ((a + b) / 2, y1 + E / 2, (c + d) / 2), (b - a, E, d - c), 'revoque', 0, 2.2)
+    for x in (px0 + .02, px1 - .02): caja('PiezaMarco', (x, y1 + .06, ph / 2), (.05, .24, ph), 'pintura_madera', .006)
+    caja('PiezaMarcoA', ((px0 + px1) / 2, y1 + .06, ph - .02), (px1 - px0, .24, .05), 'pintura_madera', .006)
+    puerta('PuertaPieza', (px1 - .045, y1 - .02, 0), -84)
+    # Ventana con la persiana baja: entran rayas de luz
+    vx0, vx1, z0, z1 = -.25, .75, 1.02, 2.12
+    for n, a, b, c, d in (('Ab', x0, x1, 0, z0), ('Ar', x0, x1, z1, H), ('I', x0, vx0, z0, z1), ('D', vx1, x1, z0, z1)): caja('PiezaFondo' + n, ((a + b) / 2, y0 - E / 2, (c + d) / 2), (b - a, E, d - c), 'revoque', 0, 2.2)
+    vm = (vx0 + vx1) / 2; zm = (z0 + z1) / 2
+    for c, m in (((vx0 + .025, y0 - .04, zm), (.05, .13, z1 - z0)), ((vx1 - .025, y0 - .04, zm), (.05, .13, z1 - z0)), ((vm, y0 - .04, zm), (.05, .05, z1 - z0)), ((vm, y0 - .04, z1 - .025), (vx1 - vx0, .13, .05)), ((vm, y0 + .01, z0 - .01), (vx1 - vx0 + .14, .2, .03)),
+                 ((vx0 - .03, y0 + .01, zm), (.07, .024, z1 - z0 + .1)), ((vx1 + .03, y0 + .01, zm), (.07, .024, z1 - z0 + .1)), ((vm, y0 + .01, z1 + .03), (vx1 - vx0 + .13, .024, .07))): caja('PiezaVentana', c, m, 'pintura_madera', .006)
+    for k in range(22): caja('PiezaTablita', (vm, y0 - .12, z1 - .05 - k * .047), (vx1 - vx0 - .08, .012, .047 - (.013 if k % 3 == 1 else .008)), 'persiana', .003)
+    pano('AfueraPieza', ((vx1 + .4, y0 - .6, z0 - .4), (vx0 - .4, y0 - .6, z0 - .4), (vx0 - .4, y0 - .6, z1 + .4), (vx1 + .4, y0 - .6, z1 + .4)), 'afuera')
+    # Cama
+    bx, by, bw, bl = -1.24, -6.58, .92, 1.9
+    for y, h in ((by - bl / 2 - .02, 1.02), (by + bl / 2 + .02, .72)):
+        for s in (-1, 1): caja('CamaPata', (bx + s * (bw / 2 - .01), y, h / 2), (.055, .055, h), 'madera_silla', .012)
+        caja('CamaTabla', (bx, y, h - .2), (bw, .028, .34), 'madera_silla', .01)
+    for s in (-1, 1): caja('CamaLargo', (bx + s * (bw / 2 - .015), by, .3), (.03, bl, .13), 'madera_silla', .006)
+    caja('Colchon', (bx, by, .43), (bw - .04, bl - .02, .19), 'tela_blanca', .045, .4, seg=4)
+    manta('Sabana', bx, by + .3, .53, bw - .02, 1.24, .16, 'tela_blanca', .4, .02, .006)
+    manta('Frazada', bx, by + .42, .545, bw, 1.05, .27, 'frazada', .5, .045)
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=1)
+    for v in bm.verts:
+        c = v.co; q = Vector([math.copysign(abs(k) ** .55, k) for k in c]); v.co = Vector((q.x * .33, q.y * .19, q.z * .065 * (1 - .45 * math.exp(-(c.x ** 2 + c.y ** 2) * 5) * (c.z > 0)))) + Vector((0, 0, .012 * noise.noise(c * 3)))
+    objeto('Almohada', bm, 'tela_blanca', True, .3, angulo=180).location = (bx, by - .7, .575)
+    # Mesa de luz con despertador
+    mx, my = -.55, -7.36
+    caja('MesaLuz', (mx, my, .27), (.36, .34, .5), 'madera_silla', .008); caja('MesaLuzTapa', (mx, my, .53), (.4, .38, .022), 'madera_silla', .006); caja('MesaLuzCajon', (mx, my + .172, .42), (.3, .012, .13), 'madera_silla', .004)
+    r = torno('Despertador', [(0, -.022), (.045, -.022), (.052, -.016), (.052, .018), (.046, .022), (0, .02)], (mx + .05, my + .02, .6), 'bronce', 40); r.rotation_euler = (-math.pi / 2, 0, 0)
+    pano('RelojCara', [(mx + .05 - a * .043, my + .043, .6 + b * .043) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))][::-1], 'reloj')
+    for s in (-1, 1): torno('DespertadorCampana', [(0, .02), (.012, .018), (.02, .006), (.021, 0)], (mx + .05 + s * .03, my + .02, .648), 'bronce', 20)
+    # Escritorio con útiles, silla con la valija de la escuela
+    ex, ey = .55, -7.28
+    caja('Escritorio', (ex, ey, .74), (1.05, .52, .028), 'madera_silla', .006)
+    for a in (-1, 1):
+        for b in (-1, 1): caja('EscritorioPata', (ex + a * .48, ey + b * .21, .365), (.045, .045, .73), 'madera_silla', .006)
+    caja('EscritorioFaja', (ex, ey + .2, .68), (.94, .02, .09), 'madera_silla', .003)
+    z = .754
+    for k, (mat, g, w) in enumerate((('tapa_azul', 8, .17), ('tapa_roja', -5, .16), ('repasador', 14, .15))):
+        caja('Libro', (ex - .32, ey - .02, z + .012), (w, w * 1.4, .022), mat, .003, .3, rot=Matrix.Rotation(math.radians(g), 3, 'Z')); z += .024
+    caja('Cuaderno', (ex + .1, ey + .06, .759), (.33, .21, .006), 'tela_blanca', .002, .3, rot=Matrix.Rotation(math.radians(-7), 3, 'Z'))
+    tubo('Lapiz', [(ex + .16, ey + .02, .767), (ex + .3, ey + .1, .767)], .0036, 'tapa_roja', 6, suavizar=0)
+    silla('SillaPieza', ex + .08, ey + .58, math.radians(172))
+    caja('Valija', (ex + .08, ey + .6, .6), (.34, .1, .25), 'cuero', .02, .3, seg=3, rot=Matrix.Rotation(math.radians(8), 3, 'X'))
+    tubo('ValijaManija', [(ex + .01, ey + .59, .72), (ex + .03, ey + .59, .765), (ex + .13, ey + .59, .765), (ex + .15, ey + .59, .72)], .008, 'cuero')
+    # Ropero
+    rx, ry = 1.45 - .29, -5.35
+    caja('Ropero', (rx, ry, 1.), (.55, 1.1, 1.9), 'madera_silla', .01); caja('RoperoCornisa', (rx - .02, ry, 1.97), (.62, 1.18, .05), 'madera_silla', .015); caja('RoperoZocalo', (rx, ry, .03), (.5, 1.04, .06), 'madera_silla', .004)
+    for s in (-1, 1):
+        caja('RoperoPuerta', (rx - .279, ry + s * .265, 1.02), (.018, .51, 1.76), 'madera_silla', .005, .5); caja('RoperoPanel', (rx - .29, ry + s * .265, 1.02), (.012, .36, 1.5), 'madera_silla', .006, .45)
+        torno('RoperoTirador', [(0, 0), (.007, 0), (.007, .014), (.015, .02), (0, .03)], (rx - .288, ry + s * .05, 1.), 'bronce', 16).rotation_euler.y = -math.pi / 2
+    # Guardapolvo blanco colgado: hoy no hay escuela
+    gx, gy, gz = -1.745, -5.02, 1.72
+    caja('Percha', (gx + .008, gy, gz + .02), (.016, .5, .07), 'madera_silla', .004)
+    torno('PerchaGancho', [(0, 0), (.008, 0), (.007, .04), (.013, .05), (0, .058)], (gx + .014, gy, gz + .015), 'bronce', 12).rotation_euler.y = math.pi / 2
+    def cuerpo(u, v):
+        ancho = .05 + .36 * min(1, v * 5) ** .5 + .1 * v; y = (u - .5) * ancho
+        return (gx + .045 + .022 * math.sin(u * 7 * math.pi) * v + .03 * math.cos((u - .5) * math.pi), gy + y, gz - v * .98 - .16 * abs(u - .5) * (v < .3) * (1 - v / .3)), (y, v)
+    tela('Guardapolvo', 60, 40, cuerpo, 'tela_blanca', .3, .006)
+    for s in (-1, 1): tubo('GuardapolvoManga', [(gx + .05, gy + s * .15, gz - .1), (gx + .06, gy + s * .215, gz - .3), (gx + .055, gy + s * .235, gz - .56)], [.05, .052, .058], 'tela_blanca', 14)
+    # Alfombra, pelota y foco apagado
+    caja('Alfombra', (-.3, -6.2, .006), (.75, 1.3, .012), 'frazada', .004, .8)
+    torno('Pelota', [(.11 * math.sin(a), -.11 * math.cos(a)) for a in (math.pi * k / 20 for k in range(21))], (.28, -4.95, .11), 'cuero', 32, angulo=180)
+    tubo('PiezaCable', [(cx, cy, 2.35), (cx, cy, 2.7)], .004, 'baquelita', 8, suavizar=0)
+    torno('PiezaPortalampara', [(0, 0), (.02, 0), (.018, -.05), (0, -.05)], (cx, cy, 2.35), 'baquelita', 16); torno('PiezaFoco', [(0, -.1), (.022, -.09), (.03, -.07), (.026, -.05), (.013, -.02), (0, -.02)], (cx, cy, 2.31), 'vidrio', 24, angulo=180)
 
 
 MESA = (.05, .55, .74); LX, LY = 1.24, .86
@@ -422,18 +555,21 @@ def planta():
     objeto('Planta', bm, 'hoja', True, .1, angulo=180)
 
 
-cuarto(); mesa(); radio(); vajilla(); pared_fondo(); pared_derecha(); lampara(); planta()
+calle(); pieza(); cuarto(); mesa(); radio(); vajilla(); pared_fondo(); pared_derecha(); lampara(); planta()
 silla('SillaPadre', -.74, .32, math.radians(-68))
 silla('SillaMadre', .86, .3, math.radians(66))
 MATS['hoja'].use_backface_culling = False
 
 # Junta las piezas con el mismo padre en una sola malla, salvo las que se mueven o brillan.
-APARTE = ('RadioDial', 'RadioPerilla', 'RadioMarca', 'Foco', 'Afuera', 'Vidrio', 'Cenicero')
+APARTE = ('RadioDial', 'RadioPerilla', 'RadioMarca', 'Foco', 'Afuera', 'Vidrio', 'Cenicero', 'PiezaFoco')
 dg = bpy.context.evaluated_depsgraph_get()
 grupos = {}
+bpy.context.view_layer.update()
 for o in list(bpy.context.scene.objects):
     if o.type != 'MESH' or o.name.startswith(APARTE): continue
     zona = o.parent.name if o.parent else ('Cuarto' if o.data.materials[0].name in ('revoque', 'piso', 'azulejo', 'persiana') else 'Cosas')
+    centro = sum(((o.matrix_world @ Vector(c)).y for c in o.bound_box)) / 8
+    if not o.parent and centro < -4.35: zona = 'Pieza' + zona
     grupos.setdefault(zona, []).append(o)
 for zona, lista in grupos.items():
     bpy.ops.object.select_all(action='DESELECT')

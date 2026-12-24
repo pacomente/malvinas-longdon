@@ -2,10 +2,10 @@
 	"fuente": "Comunicado N.º 1 de la Junta de Comandantes Generales, 24 de marzo de 1976. Transcripción: https://www.educ.ar/recursos/129055",
 	"lineas": [
 		{"texto": "[Estática]", "segundos": 3.0},
-		{"texto": "Comunicado número uno de la Junta de Comandantes Generales.", "segundos": 4.5},
-		{"texto": "Se comunica a la población que, a partir de la fecha, el país se encuentra bajo el control operacional de la Junta de Comandantes Generales de las Fuerzas Armadas.", "segundos": 9.5},
-		{"texto": "Se recomienda a todos los habitantes el estricto acatamiento a las disposiciones y directivas que emanen de autoridad militar, de seguridad o policial,", "segundos": 9.0},
-		{"texto": "así como extremar el cuidado en evitar acciones y actitudes individuales o de grupo que puedan exigir la intervención drástica del personal en operaciones.", "segundos": 9.5},
+		{"personaje": "Radio", "texto": "Comunicado número uno de la Junta de Comandantes Generales.", "segundos": 4.5},
+		{"personaje": "Radio", "texto": "Se comunica a la población que, a partir de la fecha, el país se encuentra bajo el control operacional de la Junta de Comandantes Generales de las Fuerzas Armadas.", "segundos": 9.5},
+		{"personaje": "Radio", "texto": "Se recomienda a todos los habitantes el estricto acatamiento a las disposiciones y directivas que emanen de autoridad militar, de seguridad o policial,", "segundos": 9.0},
+		{"personaje": "Radio", "texto": "así como extremar el cuidado en evitar acciones y actitudes individuales o de grupo que puedan exigir la intervención drástica del personal en operaciones.", "segundos": 9.5},
 		{"texto": "[Estática]", "segundos": 3.0}
 	]
 }
