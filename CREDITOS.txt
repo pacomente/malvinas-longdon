@@ -1,0 +1,24 @@
+MALVINAS - CRÉDITOS Y LICENCIAS
+===============================
+
+PERSONAJES (assets/modelos/padre.glb y madre.glb)
+- Cuerpo, piel, pelo y ropa de base: MakeHuman / MPFB, "MakeHuman system assets". CC0 1.0 - https://static.makehumancommunity.org
+- Postura sentada de base: "Universal Animation Library", Quaternius. CC0 1.0 - https://quaternius.com/packs/universalanimationlibrary.html
+- Chaleco, camisa, saco, vestido, rodete y postura: hechos para este proyecto (herramientas/generar_padres.py).
+
+TEXTURAS
+- painted_plaster_wall: Amal Kumar, Poly Haven. CC0 1.0 - https://polyhaven.com/a/painted_plaster_wall
+- Las demás de la cocina: hechas para este proyecto (herramientas/generar_texturas.py).
+
+TIPOGRAFÍA (assets/fuentes)
+- Barlow Condensed, © 2017 The Barlow Project Authors. SIL Open Font License 1.1 (ver OFL.txt)
+
+TEXTO DE LA RADIO
+- Comunicado N.º 1 de la Junta de Comandantes Generales, 24 de marzo de 1976. Documento histórico.
+  Transcripción: https://www.educ.ar/recursos/129055
+
+HECHO PARA ESTE PROYECTO
+- Cocina, muebles, radio, sonidos, código. Los pasos vienen de Bahía Brava, del mismo autor.
+
+MOTOR
+- Godot Engine 4.8, © Juan Linietsky, Ariel Manzur y colaboradores. Licencia MIT - https://godotengine.org/license
