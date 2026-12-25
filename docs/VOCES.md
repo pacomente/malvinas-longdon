@@ -53,7 +53,6 @@ Con el combate encima: los de Ramón, sin aire; los demás, gritados.
 | `lg_30_beto_es_ramon` | Beto | ¡Es Ramón! ¡Le dieron a Ramón! |
 | `lg_31_ramon_aca` | Ramón | ¡Martín! ¡Acá! |
 | `lg_32_sosa_anda` | Sosa | ¡Andá, Martín! ¡Nosotros te cubrimos! |
-| `lg_31_ramon_aca` | Ramón | ¡Martín! ¡Acá! |
 | `lg_33_martin_agarrate` | Martín | Agarrate de mí. Vamos. |
 | `lg_34_ramon_no_me_sueltes` | Ramón | No me sueltes, Martín. |
 | `lg_35_martin_no_te_suelto` | Martín | No te suelto. |

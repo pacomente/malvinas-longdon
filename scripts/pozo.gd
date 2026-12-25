@@ -70,13 +70,14 @@ func _preparar_dia(cual: int) -> void:
 	match cual:
 		1:
 			_oficial.poner_en(Vector3(0.1, 0, 4.3), 0.0)
+			_oficial.sin_fusil = true
 			_oficial.quieto()
 		2:
 			_agua.position.y = _fondo() + AGUA
 			($Lata as Node3D).position = Vector3(0.05, _beto.suelo_en(Vector3(0.05, 0, 2.6)) + 0.06, 2.6)
 			_aire.background_energy_multiplier = 0.85
-			_aire.ambient_light_energy = 0.75
-			_aire.fog_density = 0.014
+			_aire.ambient_light_energy = 0.95
+			_aire.fog_density = 0.01
 			_luz.light_energy = 0.25
 			($Lluvia as Nieve).seguir(_jugador.camara())
 			Sonidos.bucle(&"llovizna", 3.0)

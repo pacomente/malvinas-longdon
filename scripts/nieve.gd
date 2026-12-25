@@ -29,6 +29,7 @@ func _ready() -> void:
 	m.scale_min = 0.5
 	m.scale_max = 1.3
 	if lluvia:
+		amount = 9000
 		lifetime = 1.1
 		preprocess = 1.1
 		m.direction = Vector3(0.18, -1, 0.05)
@@ -45,8 +46,8 @@ func _ready() -> void:
 	var copo := QuadMesh.new()
 	copo.size = Vector2.ONE * 0.036
 	if lluvia:
-		copo.size = Vector2(0.007, 0.3)
-		mat.albedo_color = Color(0.8, 0.84, 0.9, 0.35)
+		copo.size = Vector2(0.012, 0.4)
+		mat.albedo_color = Color(0.8, 0.84, 0.9, 0.6)
 		mat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
 	copo.material = mat
 	draw_pass_1 = copo
