@@ -18,5 +18,21 @@ Se abre con Excel, Google Sheets o el Bloc de notas. Al guardar, elegí **CSV UT
 
 **Voces:** creá una carpeta `voces` al lado de `Malvinas.exe` y poné ahí las grabaciones, con el nombre que dice la columna `voz`.
 
+## sonidos.csv (los sonidos del combate)
+También está en la carpeta `datos` del juego descargado. Cada fila es un sonido:
+
+| Columna | Qué es |
+|---|---|
+| `id` | Nombre del sonido. No lo cambies: el juego lo busca así |
+| `archivos` | El archivo, sin `.wav`. Si hay varios, van separados por una barra vertical, y el juego elige uno al azar |
+| `canal` | `Armas`, `Explosiones`, `Voces`, `Ambiente`, `Musica` u `Oido` |
+| `volumen_db` | `0` es como vino. `-6` es bastante más bajo; `6`, bastante más alto |
+| `tono` | Cuánto varía el tono cada vez. `0.04` es un 4 % |
+| `alcance` | Hasta cuántos metros se escucha a todo volumen |
+| `bucle` | `si` para los que se repiten sin parar |
+| `nota` | Para vos. El juego no la usa |
+
+**Cambiar un sonido:** creá una carpeta `sonidos` al lado de `Malvinas.exe`, con las mismas subcarpetas, y poné ahí el `.wav` con el mismo nombre. Por ejemplo: `sonidos/Combate/fal_cerca_01.wav`.
+
 ## radio_comunicado_1.json
 El texto de la radio: cada línea con su duración. Este archivo está solo en el proyecto, no en la carpeta del juego descargado.

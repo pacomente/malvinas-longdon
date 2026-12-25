@@ -66,6 +66,8 @@ Segundo texto del 25 de diciembre. Da por hecha la misión, así que va después
 - **Etapa 4, sensación:** temblor de cámara, tierra en la pantalla, visión borrosa al ser alcanzado y sonido apagado tras una explosión. Todo se puede reducir en opciones.
 - **Etapa 5, ritmo:** picos de acción y pausas de 15 segundos para respirar. 60 FPS.
 
+**Sonidos (25/12/2026):** el autor mandó 24 archivos y la forma de conectarlos. Están en assets/audio, la tabla en datos/sonidos.csv y la lógica en scripts/sonidos.gd. Se escuchan en la sala de prueba (escenas/sala_de_sonidos.tscn). Nada de combate sigue hasta que los apruebe. Reglas suyas: FAL al azar entre tres, con variación de tono, y fal_lejos a más de 150 m; MAG con un fogonazo cada 0,085 s; explosión cercana con temblor, zumbido y el resto bajo por 3 s; la lejana llega a 340 m por segundo; silba el tiro que pasa a menos de 2 m; la bengala se prende a los 2,2 s; viento siempre y batalla lejana antes de cada ataque. "Cercana" es a menos de 40 m: ese número lo eligió Claude.
+
 En Godot, MetaSounds y Sound Classes son canales de audio (buses) y la Data Table es datos/sonidos.csv.
 
 "El pueblo" (capítulo siete, parte 1) queda en pausa: los programas que hacen los soldados y las casas ya están en herramientas/ (generar_marcha.py, generar_pueblo.py, generar_texturas_pueblo.py), sin escena todavía.

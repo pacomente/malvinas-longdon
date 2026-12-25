@@ -72,6 +72,11 @@ Grabaciones reales CC0 1.0 de freesound.org, recortadas en herramientas/sonidos_
 - Comunicado N.º 1 de la Junta de Comandantes Generales, 24 de marzo de 1976. Documento histórico.
   Transcripción: https://www.educ.ar/recursos/129055
 
+## Sonidos del combate (assets/audio)
+- Combate y Ambiente (19 archivos): los mandó el autor el 25/12/2026 en Sonidos_Malvinas.zip. Según su LEEME, están sintetizados desde cero para este proyecto y no salen de películas ni de bancos de sonido.
+- Archivo_Rotondo (5 archivos): recortes del video de Eduardo Rotondo, mandados por el autor, que dijo tener los derechos. El LEEME pide usarlos solo si el permiso escrito cubre también el audio. Son para el capítulo 7; por ahora se escuchan únicamente en la sala de prueba.
+  Crédito: Audio de archivo: Eduardo Rotondo. Usado con autorización.
+
 ## Hecho para este proyecto
 - Casa, calle, muebles, radio, sonidos, código.
 - Camión militar: modelado con herramientas/generar_camion.py a partir de una imagen que mandó el autor (docs/referencias/objetivo_visual_camion.png). Sin marca ni insignias.

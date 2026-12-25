@@ -58,6 +58,7 @@ func fogonazo(boca: Vector3, hacia: Vector3, tamano: float) -> void:
 	(_fogonazo.material_override as StandardMaterial3D).uv1_offset.x = randi() % 2 * 0.5
 	_luz.global_position = boca + hacia * 0.15
 	_luz.light_energy = 2.2 * tamano
+	_luz.omni_range = 5.0 * maxf(1.0, tamano)
 	_fogonazo.show()
 	_luz.show()
 	_apagar = 0.035
