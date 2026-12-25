@@ -80,9 +80,12 @@ func _propia() -> void:
 
 
 func _comparar(cual: int) -> void:
-	_t.cambiar_a(_t.armas[1 if cual == 0 else 0])
+	_t.global_position = Vector3(0, 0.12, 0.4)
+	_t.reset_physics_interpolation()
+	_t.cambiar_a(_t.armas[1])
+	await _esperar(0.7)
 	_t.cambiar_a(_t.armas[cual])
-	await _esperar(1.8)
+	await _esperar(1.9)
 	for n: int in [1, 2]:
 		await _mirar(_blanco(n), 0.5)
 		await _tirar()
@@ -108,6 +111,8 @@ func _comparar(cual: int) -> void:
 
 
 func _l1a1_afuera() -> void:
+	_t.global_position = Vector3(0, 0.12, 1.2)
+	_t.reset_physics_interpolation()
 	_t.cambiar_a(_t.armas[2])
 	_t.ver(Tirador.Vista.COSTADO)
 	await _esperar(1.8)
