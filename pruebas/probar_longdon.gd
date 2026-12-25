@@ -29,7 +29,7 @@ func _empezar() -> void:
 		if _t.libre:
 			break
 		await _esperar(0.1)
-	_revisar("0. la mina lo despierta y queda de pie en el pozo (%.2f)" % _t.global_position.y, _t.libre and _t.postura == Recluta.Postura.PARADO and _t.global_position.y < -0.4)
+	_revisar("0. la mina lo despierta y queda de pie en el pozo (%.2f)" % _t.global_position.y, _t.libre and _t.postura == Recluta.Postura.PARADO and _t.global_position.y < -0.4 and _t.global_position.y > -0.8)
 	_revisar("0. ya suben %d" % _m._ataque.vivos.size(), _m.paso == Longdon.Paso.OLEADA and _m._ataque.vivos.size() == 8)
 
 

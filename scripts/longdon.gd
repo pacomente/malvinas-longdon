@@ -49,6 +49,12 @@ func _ready() -> void:
 	_martin.cayo.connect(_al_caer_martin)
 	_ataque.bajas.connect(_contar)
 	_ataque.oleada_vencida.connect(_al_vencer)
+	# Al empezar de nuevo, los choques de la partida anterior duran un paso más y lo corren de lugar
+	for i in 2:
+		await get_tree().physics_frame
+	_martin.global_position = _pozo
+	_martin.velocity = Vector3.ZERO
+	_martin.reset_physics_interpolation()
 	await _ataque.reconocer()
 	($Pantalla/Punto as Control).modulate.a = 0.0
 	if not has_meta("quieto"):
