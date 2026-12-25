@@ -109,6 +109,11 @@ static func fal_de_combate() -> Arma:
 	a.modos = [Modo.TIRO_A_TIRO, Modo.RAFAGA]
 	a.cadencia = 60.0 / 650.0
 	a.fogonazo = 1.5
+	# Mira por encima del aro de atrás: si no, el aro tapa justo al que se apunta
+	a.alza.y += 0.017
+	a.punto_mira.y += 0.003
+	a.distancia_ojo = 0.16
+	a.campo_apuntando = 36.0
 	return a
 
 

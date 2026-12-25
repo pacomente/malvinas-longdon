@@ -8,7 +8,7 @@ var _meta := Vector2(-0.1, 0.0)
 
 
 func _ready() -> void:
-	get_viewport().scaling_3d_scale = 0.6
+	get_viewport().scaling_3d_scale = 0.55
 	var args := OS.get_cmdline_user_args()
 	seed(int(args[0]) * 7 + 4)
 	_m = (load("res://escenas/longdon.tscn") as PackedScene).instantiate()

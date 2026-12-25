@@ -22,16 +22,16 @@ const TIRO_AL_CUERPO := 60.0
 const TIRO_A_LA_CABEZA := 200.0
 const CULATAZO := 100.0
 const CADENCIA := Vector2(0.24, 0.55)
-const TIROS := Vector2i(2, 5)
-const ESCONDIDO := Vector2(0.7, 2.2)
+const TIROS := Vector2i(3, 7)
+const ESCONDIDO := Vector2(0.5, 1.6)
 ## Los primeros tiros de cada uno siempre pasan de largo: dan tiempo a reaccionar.
 const ERRADOS := 2
 ## Metros que puede errar a 30 m: al empezar a tirar y cuando ya afinó.
-const ERROR := Vector2(1.4, 0.5)
+const ERROR := Vector2(1.5, 0.62)
 const TIROS_PARA_AFINAR := 6.0
 const DANO := Vector2(11, 18)
 ## Uno de cada tantos tiros es trazador.
-const TRAZADOR := 3
+const TRAZADOR := 2
 
 var estado := Estado.CUBIERTO
 var vida := VIDA
@@ -205,7 +205,7 @@ func _disparar() -> void:
 	if _tirados < ERRADOS:
 		corre = Vector2([-1, 1].pick_random() * randf_range(0.7, 1.5), randf_range(0.1, 0.8))
 	_tirados += 1
-	ataque.tiro_de(self, boca, meta + costado * corre.x + Vector3.UP * corre.y * 0.6, _tirados % TRAZADOR == 1)
+	ataque.tiro_de(self, boca, meta + costado * corre.x + Vector3.UP * corre.y * 0.6, _tirados % TRAZADOR == 0)
 
 
 # --- Que le peguen

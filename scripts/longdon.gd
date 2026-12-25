@@ -7,7 +7,7 @@ enum Paso { DESPERTAR, OLEADA, RESPIRO, FIN }
 
 const TITULO := "Monte Longdon, noche del 11 de junio de 1982"
 ## Por qué lado va cada pareja: -1 izquierda, 0 de frente, 1 derecha. Una lista por oleada.
-const OLEADAS: Array = [[0, 0, 1], [0, -1, 0, 1], [-1, 0, 1, 0, 0]]
+const OLEADAS: Array = [[0, 0, 1, -1], [0, -1, 0, 1, 0], [-1, 0, 1, 0, -1, 1]]
 const DESCANSO := 13.0
 const LA_MINA := Vector3(5.5, 0, -30.0)
 ## Hasta dónde lastima una granada.

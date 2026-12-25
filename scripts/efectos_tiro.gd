@@ -107,7 +107,7 @@ func fogonazo_ajeno(boca: Vector3, hacia: Vector3) -> void:
 	var f := _ajenos[_siguiente("ajeno", AJENOS)]
 	var lejos := boca.distance_to(get_viewport().get_camera_3d().global_position)
 	f.global_position = boca + hacia * 0.06
-	f.get_child(0).scale = Vector3.ONE * (1.5 + lejos * 0.045) * randf_range(0.8, 1.2)
+	f.get_child(0).scale = Vector3.ONE * (2.0 + lejos * 0.07) * randf_range(0.8, 1.2)
 	f.reset_physics_interpolation()
 	f.set_meta("cuadro", Engine.get_process_frames())
 	f.set_meta("hasta", Time.get_ticks_msec() + 45)
@@ -358,7 +358,7 @@ func _preparar_ajenos() -> void:
 		add_child(f)
 		_ajenos.append(f)
 	var raya := BoxMesh.new()
-	raya.size = Vector3(0.035, 0.035, 1.0)
+	raya.size = Vector3(0.05, 0.05, 1.0)
 	for i in TRAZADORAS:
 		var t := MeshInstance3D.new()
 		t.mesh = raya

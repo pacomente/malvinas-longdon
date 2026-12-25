@@ -6,7 +6,7 @@ signal oleada_vencida
 signal bajas(quedan: int)
 
 ## Cuántos pueden tirar a la vez. El resto espera agachado o corre.
-const TIRAN_A_LA_VEZ := 4
+const TIRAN_A_LA_VEZ := 5
 ## Metros entre un punto y otro al buscar rocas donde esconderse.
 const GRILLA := 1.3
 const TERRENO := Rect2(-30, -66, 60, 58)
@@ -72,7 +72,7 @@ func _tiene_roca(punto: Vector3) -> bool:
 ## Una oleada de parejas. flancos: por qué lado va cada una (-1 izquierda, 0 de frente, 1 derecha).
 func mandar(flancos: Array[int]) -> void:
 	for i in flancos.size():
-		var medio := Vector3(flancos[i] * 13.0 + randf_range(-4, 4), 0, randf_range(-41, -36) - i * 1.5)
+		var medio := Vector3(flancos[i] * 13.0 + randf_range(-4, 4), 0, randf_range(-37, -32) - i * 1.5)
 		var primero := _aparecer(medio + Vector3(-1.6, 0, 0), flancos[i])
 		var segundo := _aparecer(medio + Vector3(1.6, 0, -1.5), flancos[i])
 		primero.companero = segundo
