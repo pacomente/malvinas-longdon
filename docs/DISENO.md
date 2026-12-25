@@ -44,6 +44,21 @@ Objetivo visual (imagen de referencia, no es una captura del juego):
 
 Agregado al programarlo, no estaba en el diseño: entre los pasos 3 y 5 aparece el objetivo "Hablá con mamá o papá".
 
+## Misión de apertura: combate en Longdon
+Pedido del 25 de diciembre, con prioridad sobre la historia: "antes de seguir la historia, hacé 5 minutos de combate divertidos en primera persona. Esta misión abre el juego y después se amplía como batalla final". Reutiliza lo que ya existe. Por etapas, esperando la prueba de cada una. No se agrega historia hasta que disparar sea divertido.
+
+- **Etapa 1, disparar:** FAL con retroceso, recarga, trabas, impactos en tierra y roca, fogonazo y sonido con eco. Granadas. Agacharse, cuerpo a tierra y asomarse desde una cobertura.
+- **Etapa 2, enemigos:** soldados británicos que se cubren, avanzan por parejas, flanquean y tiran bengalas. De noche se los ve por fogonazos y siluetas. Que fallen los primeros tiros, para que el jugador reaccione.
+- **Etapa 3, la misión "Longdon":** 0:00 Martín se despierta en el pozo por una explosión. 0:30 defender el pozo de la primera oleada. 1:30 correr hasta la ametralladora MAG y cubrir a Beto. 2:30 se acaba la munición: buscar cajas entre el fuego. 3:30 Ramón grita desde la ladera: ir a buscarlo y cargarlo, disparando solo con una mano. 4:30 una explosión cercana: zumbido, negro, "Seis años antes".
+- **Etapa 4, compañeros:** Beto y Ramón disparan, se cubren y avisan por dónde vienen. Beto: "¡Izquierda, Martín! ¡Atrás de la piedra!" Sosa: "¡Nadie se queda atrás! ¡Nadie!" Ramón: "¡Martín! ¡Acá!"
+- **Etapa 5, ritmo:** tres dificultades, puntos de control cada minuto y nunca más de 40 segundos sin algo para hacer.
+
+**Imagen:** noche azulada, humo y bengalas cada 20 o 30 segundos. Subir el brillo de las siluetas para que se entienda la acción. Sin gore. 60 FPS.
+
+El pedido menciona C++ y pasos en el editor. Sigue valiendo la elección de Godot: se programa en GDScript y el autor no compila ni usa el editor.
+
+"El pueblo" (capítulo siete, parte 1) queda en pausa: los programas que hacen los soldados y las casas ya están en herramientas/ (generar_marcha.py, generar_pueblo.py, generar_texturas_pueblo.py), sin escena todavía.
+
 ## Mejoras del capítulo uno
 Pedidas el 24 de diciembre de 2026. Van en cinco etapas, una por vez; cada una se prueba antes de seguir. El capítulo dos no empieza hasta terminar estas. Objetivo general: 60 FPS.
 

@@ -128,8 +128,9 @@ def bvh(*mallas):
     bmesh.ops.triangulate(bm, faces=bm.faces); a = BVHTree.FromBMesh(bm); bm.free(); return a
 
 
-def vestir_soldado():
-    arm, P, camisa, pantalon, negro = uniforme('ema'); D = arm.data.bones; tela_campera = tela('Camisa', None, 'pliegues_normal', .93, CAMPERA); tela_pantalon = tela('Pantalon', None, 'pliegues_normal', .95, PANTALON)
+def vestir_soldado(base='ema', cabeza='casco', piel=(.95, .96, .98), pelo=(.30, .21, .16)):
+    """cabeza: 'casco', 'gorro' de lana o 'boina', los dos últimos sin insignia."""
+    arm, P, camisa, pantalon, negro = uniforme(base); D = arm.data.bones; tela_campera = tela('Camisa', None, 'pliegues_normal', .93, CAMPERA); tela_pantalon = tela('Pantalon', None, 'pliegues_normal', .95, PANTALON)
     drapear(camisa, arm, [(f'{h}_{l}', f'{q}_{l}', m, x) for l in 'lr' for h, q, m, x in (('upperarm', 'lowerarm', .010, .017), ('lowerarm', 'hand', .013, .018))], .010, .004)
     drapear(pantalon, arm, [(f'{h}_{l}', f'{q}_{l}', m, x) for l in 'lr' for h, q, m, x in (('thigh', 'calf', .009, .017), ('calf', 'foot', .012, .012))], .006, .009)
     tejer(camisa, tela_campera, TELA, 0); tejer(pantalon, tela_pantalon, TELA, 0)
@@ -212,20 +213,9 @@ def vestir_soldado():
         poner('Bolsillo', bolsa((.155, .034, .190), .32, 5., 0, 40. + s, .004), marco(Vector((c.x, c.y, z)) + d * (radio(V, z, d, Vector((c.x, c.y, 0)), .05) - .006), d), tela_pantalon, arm, hueso=f'thigh_{l}')
     # Casco de acero con su barbijo. Del pelo queda solo lo de abajo
     ojos = centro_ojos(P); borde = ojos.z + .034; c = Vector((0, ojos.y + .092, 0)); C = [v.co for v in P['Cuerpo'].data.vertices if v.co.z > ojos.z]; alto = max(v.z for v in C)
-    filas = []
-    for z, k in ((-.018, 1.285), (-.021, 1.305), (-.016, 1.310), (-.008, 1.270), (.006, 1.245), (.030, 1.205), (.054, 1.125), (.078, .985), (.098, .795), (.112, .565), (.120, .31), (.1225, .01)):
-        f = []
-        for j in range(48):
-            a = 2 * math.pi * j / 48; frente = max(0, -math.sin(a)); f.append(Vector((c.x + math.cos(a) * .0860 * k, c.y - .002 + math.sin(a) * .1030 * k * (1 + (.07 * frente if z < 0 else 0)), borde + z * (alto + .046 - borde) / .1225 + (.006 * frente if z < .02 else 0) - .022 * suave(.5 + .9 * math.sin(a)) * suave((.055 - z) / .05))))
-        filas.append(f)
-    bm = anillo(filas); bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=.0025); malla('Casco', bm, tela('casco', None, 'camisa_normal', .78, (.040, .048, .026)), arm, hueso='head', uv=.12)
-    piel = BVHTree.FromPolygons([v.co.copy() for v in P['Cuerpo'].data.vertices], [tuple(p.vertices) for p in P['Cuerpo'].data.polygons]); filas = []
-    for i in range(25):      # de oreja a oreja, por abajo del mentón
-        a = math.pi * i / 24; d = Vector((math.cos(a), -.10, -math.sin(a) * 1.0)); o0 = Vector((0, ojos.y + .055 - .030 * math.sin(a), ojos.z - .035)); h = piel.ray_cast(o0 + d.normalized() * .25, -d.normalized(), .25)[0] or o0 + d * .08; p = h + d.normalized() * .003
-        filas.append([p + Vector((0, -.007, 0)), p + Vector((0, .007, 0))])
-    filas = [[Vector((.092, ojos.y + .06 + s, borde + .012)) for s in (-.007, .007)]] + filas + [[Vector((-.092, ojos.y + .06 + s, borde + .012)) for s in (-.007, .007)]]
-    bm = anillo(filas, False); bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=.002); malla('Barbijo', bm, lona, arm, hueso='head')
-    pelo = P['Pelo']; bm = bmesh.new(); bm.from_mesh(pelo.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > borde + .004], context='VERTS'); bm.to_mesh(pelo.data); bm.free(); tenir(pelo, (.30, .21, .16)); tenir(P['Cuerpo'], (.95, .96, .98))
+    if cabeza == 'casco': borde = poner_casco(arm, P, ojos, borde, c, alto, lona)
+    else: borde = poner_gorro(arm, P, ojos, c, alto, cabeza)
+    melena = P['Pelo']; bm = bmesh.new(); bm.from_mesh(melena.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > borde + .004], context='VERTS'); bm.to_mesh(melena.data); bm.free(); tenir(melena, pelo); tenir(P['Cuerpo'], piel)
     # Borceguíes: caña con pliegues, cordones, puntera y suela
     cuero = tela('cuero_negro', None, 'camisa_normal', .50, (.013, .012, .012)); suela = tela('suela', None, None, .9, (.012, .011, .010)); cordon = tela('cordon', None, None, .8, (.035, .033, .030))
     for o in list(bpy.data.objects):
@@ -256,6 +246,38 @@ def vestir_soldado():
         bm.verts.ensure_lookup_table(); bm.faces.new(bm.verts[:48]); bm.faces.new(bm.verts[48:]); malla('Suela', bm, suela, arm, hueso=f'foot_{l}')
     vestir_mochila(arm, camisa, arbol, zc)
     return arm, P, camisa
+
+
+def poner_casco(arm, P, ojos, borde, c, alto, lona):
+    filas = []
+    for z, k in ((-.018, 1.285), (-.021, 1.305), (-.016, 1.310), (-.008, 1.270), (.006, 1.245), (.030, 1.205), (.054, 1.125), (.078, .985), (.098, .795), (.112, .565), (.120, .31), (.1225, .01)):
+        f = []
+        for j in range(48):
+            a = 2 * math.pi * j / 48; frente = max(0, -math.sin(a)); f.append(Vector((c.x + math.cos(a) * .0860 * k, c.y - .002 + math.sin(a) * .1030 * k * (1 + (.07 * frente if z < 0 else 0)), borde + z * (alto + .046 - borde) / .1225 + (.006 * frente if z < .02 else 0) - .022 * suave(.5 + .9 * math.sin(a)) * suave((.055 - z) / .05))))
+        filas.append(f)
+    bm = anillo(filas); bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=.0025); malla('Casco', bm, tela('casco', None, 'camisa_normal', .78, (.040, .048, .026)), arm, hueso='head', uv=.12)
+    piel = BVHTree.FromPolygons([v.co.copy() for v in P['Cuerpo'].data.vertices], [tuple(p.vertices) for p in P['Cuerpo'].data.polygons]); filas = []
+    for i in range(25):      # de oreja a oreja, por abajo del mentón
+        a = math.pi * i / 24; d = Vector((math.cos(a), -.10, -math.sin(a) * 1.0)); o0 = Vector((0, ojos.y + .055 - .030 * math.sin(a), ojos.z - .035)); h = piel.ray_cast(o0 + d.normalized() * .25, -d.normalized(), .25)[0] or o0 + d * .08; p = h + d.normalized() * .003
+        filas.append([p + Vector((0, -.007, 0)), p + Vector((0, .007, 0))])
+    filas = [[Vector((.092, ojos.y + .06 + s, borde + .012)) for s in (-.007, .007)]] + filas + [[Vector((-.092, ojos.y + .06 + s, borde + .012)) for s in (-.007, .007)]]
+    bm = anillo(filas, False); bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=.002); malla('Barbijo', bm, lona, arm, hueso='head')
+    return borde
+
+
+def poner_gorro(arm, P, ojos, c, alto, cual):
+    """Gorro de lana con la vuelta doblada, o boina volcada hacia un costado. Devuelve la altura del borde."""
+    boina = cual == 'boina'; V = [v.co for o in (P['Cuerpo'], P['Pelo']) for v in o.data.vertices if v.co.z > ojos.z + .01]; borde = ojos.z + (.052 if boina else .030); filas = []
+    for z, k, sale in (((0, 1, .004), (.004, 1, .010), (.022, 1, .010), (.026, 1, .008), (.046, 1.16, .012), (.060, 1.20, .010), (.074, 1.02, 0), (.080, .60, 0), (.082, .02, 0)) if boina else ((-.004, 1, .003), (.002, 1, .011), (.024, 1, .013), (.044, 1, .011), (.050, 1, .007), (.080, 1, .008), (.105, .98, .008), (.128, .86, .008), (.146, .60, .008), (.154, .28, .006), (.156, .02, 0))):
+        f = []
+        for j in range(48):
+            a = 2 * math.pi * j / 48; d = Vector((math.cos(a), math.sin(a), 0)); h = borde + z * (alto + .010 - borde) / (.082 if boina else .150); r = max((v - c).dot(d) for v in V if abs(v.z - min(h, borde + .030)) < .022) * k + sale
+            p = c + d * r; p.z = h - .020 * suave(.5 + .9 * math.sin(a)) * suave((.055 - z) / .05)
+            if boina and z > .03: p += Vector((-.018, .006, .010 * math.cos(a) - .012)) + d * .004 * noise.noise(p * 30)
+            f.append(p)
+        filas.append(f)
+    bm = anillo(filas); bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=.003)
+    malla('Casco', bm, tela('gorro', None, 'lana_gris_normal', 1., (.020, .030, .018) if boina else (.050, .054, .034)), arm, hueso='head', uv=.10); return borde
 
 
 def vestir_mochila(arm, camisa, arbol, zc):
