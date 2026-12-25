@@ -1,6 +1,7 @@
 """El uniforme y el equipo del soldado argentino, sin insignias. Sigue las siete imágenes que mandó el autor (docs/referencias/soldado_argentino_*.jpg) y los colores de docs/referencias/uniforme_malvinas.jpg.
 Lo usa generar_soldado.py. La mochila es una malla aparte, 'Mochila', para poder sacársela."""
 import math
+import numpy as np
 import bpy, bmesh
 from mathutils import Vector, Matrix, noise
 from mathutils.kdtree import KDTree
@@ -128,15 +129,15 @@ def bvh(*mallas):
     bmesh.ops.triangulate(bm, faces=bm.faces); a = BVHTree.FromBMesh(bm); bm.free(); return a
 
 
-def vestir_soldado(base='ema', cabeza='casco', piel=(.95, .96, .98), pelo=(.30, .21, .16)):
-    """cabeza: 'casco', 'gorro' de lana o 'boina', los dos últimos sin insignia."""
+def vestir_soldado(base='ema', cabeza='casco', piel=(.95, .96, .98), pelo=(.30, .21, .16), abrigado=False):
+    """cabeza: 'casco', 'gorro' de lana o 'boina', los dos últimos sin insignia. abrigado: como después de dos meses en el monte, con la campera larga, la capucha recogida, bufanda y la cara sucia."""
     arm, P, camisa, pantalon, negro = uniforme(base); D = arm.data.bones; tela_campera = tela('Camisa', None, 'pliegues_normal', .93, CAMPERA); tela_pantalon = tela('Pantalon', None, 'pliegues_normal', .95, PANTALON)
-    drapear(camisa, arm, [(f'{h}_{l}', f'{q}_{l}', m, x) for l in 'lr' for h, q, m, x in (('upperarm', 'lowerarm', .010, .017), ('lowerarm', 'hand', .013, .018))], .010, .004)
+    drapear(camisa, arm, [(f'{h}_{l}', f'{q}_{l}', m, x) for l in 'lr' for h, q, m, x in (('upperarm', 'lowerarm', .010, .017), ('lowerarm', 'hand', .013, .018))], .010, .011 if abrigado else .004)
     drapear(pantalon, arm, [(f'{h}_{l}', f'{q}_{l}', m, x) for l in 'lr' for h, q, m, x in (('thigh', 'calf', .009, .017), ('calf', 'foot', .012, .012))], .006, .009)
     tejer(camisa, tela_campera, TELA, 0); tejer(pantalon, tela_pantalon, TELA, 0)
     tronco = [v.co.copy() for v in camisa.data.vertices if abs(v.co.x) < .20 and v.co.z < 1.2] + [v.co.copy() for v in pantalon.data.vertices if v.co.z > .70]
     # Faldón corto, que asoma abajo del cinturón
-    z0 = D['pelvis'].head_local.z + .10; LARGO_F = .175; filas = []
+    z0 = D['pelvis'].head_local.z + .10; LARGO_F = .29 if abrigado else .175; filas = []
     for i in range(9):
         z = z0 - LARGO_F * i / 8; f = []
         for j in range(64):
@@ -145,7 +146,7 @@ def vestir_soldado(base='ema', cabeza='casco', piel=(.95, .96, .98), pelo=(.30, 
         filas.append(f)
     faldon = pieza('Faldon', anillo(filas), tela_campera, arm, 'pelvis'); faldon.vertex_groups.clear(); G = {n: faldon.vertex_groups.new(name=n) for n in ('pelvis', 'spine_01', 'thigh_l', 'thigh_r')}
     for v in faldon.data.vertices:
-        t = (z0 - v.co.z) / .235; m = .60 * suave(t); l = suave(.5 + v.co.x / .16); a = suave(t * 1.4); G['pelvis'].add([v.index], (1 - m) * a, 'REPLACE'); G['spine_01'].add([v.index], (1 - m) * (1 - a), 'REPLACE'); G['thigh_l'].add([v.index], m * l, 'REPLACE'); G['thigh_r'].add([v.index], m * (1 - l), 'REPLACE')
+        t = (z0 - v.co.z) / (.30 if abrigado else .235); m = (.82 if abrigado else .60) * suave(t); l = suave(.5 + v.co.x / .16); a = suave(t * 1.4); G['pelvis'].add([v.index], (1 - m) * a, 'REPLACE'); G['spine_01'].add([v.index], (1 - m) * (1 - a), 'REPLACE'); G['thigh_l'].add([v.index], m * l, 'REPLACE'); G['thigh_r'].add([v.index], m * (1 - l), 'REPLACE')
     tejer(faldon, tela_campera, TELA, 0)
     # El pantalón se infla sobre la caña del borceguí. Lo que quedaría adentro se saca
     bajo = D['foot_l'].head_local.z + .19; bm = bmesh.new(); bm.from_mesh(pantalon.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < bajo], context='VERTS'); bm.to_mesh(pantalon.data); bm.free()
@@ -245,7 +246,49 @@ def vestir_soldado(base='ema', cabeza='casco', piel=(.95, .96, .98), pelo=(.30, 
         contorno = [(x - w, y) for y, x, w in borde] + [(x + w, y) for y, x, w in borde[::-1]]; bm = anillo([[Vector((x, y, suelo + z_)) for x, y in contorno] for z_ in (-.004, .016)])
         bm.verts.ensure_lookup_table(); bm.faces.new(bm.verts[:48]); bm.faces.new(bm.verts[48:]); malla('Suela', bm, suela, arm, hueso=f'foot_{l}')
     vestir_mochila(arm, camisa, arbol, zc)
+    if abrigado: abrigar(arm, P, camisa, tela_campera, cabeza == 'casco')
     return arm, P, camisa
+
+
+def abrigar(arm, P, camisa, tela_campera, con_casco):
+    """La capucha de la campera, recogida atrás; la bufanda; la red del casco, y la mugre de la cara."""
+    D = arm.data.bones; cuello = D['neck_01'].head_local; V = [v.co.copy() for v in camisa.data.vertices if v.co.z > cuello.z - .12]; C = [v.co.copy() for v in P['Cuerpo'].data.vertices if abs(v.co.x) < .10]
+    def rosca(n, alto, gordo, grosor, sale, semilla, vueltas=1., pliegue=.20):
+        """Un rollo de tela alrededor del cuello. alto, gordo, grosor y sale dependen de cuánto está atrás (de 0 a 1)."""
+        filas = []
+        for i in range(n):
+            a = 2 * math.pi * i / n; d = Vector((math.cos(a), math.sin(a), 0)); atras = suave(.5 + .62 * math.sin(a)); z = cuello.z + alto(atras); c = Vector((0, cuello.y + (.012 if atras > .5 else 0), 0))
+            r = radio(C, z, d, c, .035) + sale(atras); f = []
+            for j in range(26):
+                g = 2 * math.pi * j / 26; p = Vector((math.cos(a) * 2.2, math.sin(a) * 2.2, g)); k = 1 + .16 * noise.noise(p * 1.3 + Vector((semilla, 0, 0))) - pliegue * (1 - min(1, abs(math.sin(g * 2 * vueltas + a * 1.5 + semilla + 1.4 * noise.noise(p))) * 2.4))
+                f.append(c + d * (r + grosor(atras) * (1 + math.cos(g) * k)) + Vector((0, 0, z + math.sin(g) * gordo(atras) * k)))
+            filas.append(f)
+        return anillo(filas + [filas[0]])
+    mezcla = lambda a, b: lambda t: a + (b - a) * t
+    bm = rosca(72, mezcla(-.020, .000), mezcla(.030, .068), mezcla(.016, .044), mezcla(.012, .004), 3.); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); malla('Capucha', bm, tela_campera, arm, hueso='spine_03', uv=TELA)
+    lana = tela('bufanda', None, 'lana_gris_normal', 1., (.085, .070, .045))
+    bm = rosca(96, mezcla(.004, .046), mezcla(.031, .032), mezcla(.013, .012), mezcla(.001, .002), 9., 1.5, .55); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); malla('Bufanda', bm, lana, arm, hueso='neck_01', uv=.12)
+    if con_casco: enredar(next(o for o in bpy.data.objects if o.name.startswith('Casco')))
+    ensuciar(P['Cuerpo'])
+
+
+def enredar(casco, lado=512):
+    """Funda de lona con la red de camuflaje atada arriba."""
+    azar = np.random.default_rng(3); y, x = np.mgrid[0:lado, 0:lado] / lado; f = np.fft.fftfreq(lado) * lado; fx, fy = np.meshgrid(f, f); n = np.fft.ifft2(np.fft.fft2(azar.normal(size=(lado, lado))) * np.exp(-(np.hypot(fx, fy) / 5) ** 2)).real; n /= n.std()
+    c = np.where((n > .5)[..., None], (.17, .13, .08), (.15, .17, .095)) * (1 + .12 * azar.normal(size=(lado, lado, 1)).clip(-1, 1)); q = 9; m = np.minimum(abs((x * q + y * q + .06 * n) % 1 - .5), abs((x * q - y * q + .06 * n) % 1 - .5)); hilo = np.clip((.105 - m) / .04, 0, 1)[..., None]; sombra = np.clip((.22 - m) / .10, 0, 1)[..., None]
+    c = c * (1 - .55 * sombra) * (1 - hilo) + np.array((.24, .22, .14)) * hilo
+    im = bpy.data.images.new('red_casco', lado, lado); im.pixels.foreach_set(np.dstack([c.clip(0, 1), np.ones((lado, lado))]).astype('f4').ravel()); im.file_format = 'JPEG'; im.pack()
+    nt = casco.data.materials[0].node_tree; t = nt.nodes.new('ShaderNodeTexImage'); t.image = im; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); nt.links.new(t.outputs[0], b.inputs['Base Color']); b.inputs['Roughness'].default_value = 1.
+
+
+def ensuciar(cuerpo):
+    """Tierra y humo sobre la piel: manchas anchas, chorreadas, que no tapan los ojos ni la boca."""
+    for n in cuerpo.data.materials[0].node_tree.nodes:
+        if n.type != 'TEX_IMAGE' or n.image.colorspace_settings.name == 'Non-Color': continue
+        w, h = n.image.size; px = np.empty(w * h * 4, 'f4'); n.image.pixels.foreach_get(px); px = px.reshape(h, w, 4); azar = np.random.default_rng(8); f = np.fft.fftfreq(256) * 256; fx, fy = np.meshgrid(f, f); capa = 0
+        for finas, peso in ((14, 1.), (34, .6), (90, .3)): m = np.fft.ifft2(np.fft.fft2(azar.normal(size=(256, 256))) * np.exp(-((np.hypot(fx * 1.3, fy * .8) - finas) / (finas * .6)) ** 2)).real; capa = capa + peso * m / m.std()
+        capa = np.clip((capa + .55) / 2.6, 0, 1) * .55; y = np.linspace(0, 255.99, h).astype(int); x = np.linspace(0, 255.99, w).astype(int); k = capa[y][:, x][..., None]
+        px[..., :3] = px[..., :3] * (1 - k) + (px[..., :3] * .25 + np.array((.045, .036, .028))) * k; n.image.pixels.foreach_set(px.ravel()); n.image.update(); n.image.pack()
 
 
 def poner_casco(arm, P, ojos, borde, c, alto, lona):

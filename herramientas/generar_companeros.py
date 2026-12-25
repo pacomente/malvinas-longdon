@@ -11,7 +11,7 @@ from uniforme_soldado import vestir_soldado
 from generar_soldado import armar, llevar, girado, grabar, limpiar, animar, juntar_equipo, exportar
 
 # Cuerpo, lo que lleva en la cabeza, piel y pelo: los mismos que tienen en los otros capítulos
-GENTE = {'beto_longdon': ('lucho', 'casco', (.88, .91, .94), (.30, .21, .16)), 'ramon_longdon': ('pibe', 'gorro', (.66, .60, .56), (.20, .16, .14)), 'sosa_longdon': ('oficinista', 'casco', (.85, .85, .85), (.16, .13, .11))}
+GENTE = {'beto_longdon': ('lucho', 'casco', (.88, .91, .94), (.30, .21, .16)), 'ramon_longdon': ('pibe', 'casco', (.66, .60, .56), (.20, .16, .14)), 'sosa_longdon': ('oficinista', 'casco', (.85, .85, .85), (.16, .13, .11))}
 
 
 
@@ -33,7 +33,7 @@ def malherido(arm, m):
 
 
 base, cabeza, piel, pelo = GENTE[QUIEN]
-arm, P, camisa = vestir_soldado(base, cabeza, piel, pelo)
+arm, P, camisa = vestir_soldado(base, cabeza, piel, pelo, True)
 for o in list(bpy.data.objects):
     if o.name.startswith(('Mochila', 'Pestanas')): bpy.data.objects.remove(o)
 if 'Trotar' not in bpy.data.actions:      # solo algunos modelos de base lo traen; los huesos son los mismos
