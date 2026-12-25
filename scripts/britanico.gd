@@ -11,7 +11,7 @@ const MODELO: PackedScene = preload("res://assets/modelos/britanico.glb")
 const SILUETA: Shader = preload("res://shaders/silueta.gdshader")
 ## Capa de choque de los británicos: las balas de Martín la ven, y ellos entre sí no.
 const CAPA := 16
-const RAPIDEZ := 3.3
+const RAPIDEZ := 3.8
 ## Metros por segundo a los que cada animación pisa sin patinar.
 const PASO := {"Trotar": 2.9, "AgachadoCaminar": 0.93}
 const ALTO := {Estado.CORRE: 1.7, Estado.CUBIERTO: 1.05, Estado.ASOMADO: 1.7}
@@ -27,9 +27,9 @@ const ESCONDIDO := Vector2(0.7, 2.2)
 ## Los primeros tiros de cada uno siempre pasan de largo: dan tiempo a reaccionar.
 const ERRADOS := 2
 ## Metros que puede errar a 30 m: al empezar a tirar y cuando ya afinó.
-const ERROR := Vector2(1.4, 0.32)
+const ERROR := Vector2(1.4, 0.5)
 const TIROS_PARA_AFINAR := 6.0
-const DANO := Vector2(15, 24)
+const DANO := Vector2(11, 18)
 ## Uno de cada tantos tiros es trazador.
 const TRAZADOR := 3
 

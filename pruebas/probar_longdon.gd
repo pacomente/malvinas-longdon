@@ -30,7 +30,7 @@ func _empezar() -> void:
 			break
 		await _esperar(0.1)
 	_revisar("0. la mina lo despierta y queda de pie en el pozo (%.2f)" % _t.global_position.y, _t.libre and _t.postura == Recluta.Postura.PARADO and _t.global_position.y < -0.4)
-	_revisar("0. ya suben %d" % _m._ataque.vivos.size(), _m.paso == Longdon.Paso.OLEADA and _m._ataque.vivos.size() == 4)
+	_revisar("0. ya suben %d" % _m._ataque.vivos.size(), _m.paso == Longdon.Paso.OLEADA and _m._ataque.vivos.size() == 6)
 
 
 func _mouse(boton: MouseButton, si: bool) -> void:
@@ -150,7 +150,7 @@ func _oleadas() -> void:
 		tiros_mios += 1
 	print("   ", visto, " tiros míos ", tiros_mios, " escondidos ", fallidos, " en ", reloj)
 	_revisar("2. pasó las tres oleadas (%d)" % _m.oleada, _m.paso == Longdon.Paso.FIN)
-	_revisar("2. cayeron los 18 (%d)" % a.todos.size(), a.todos.size() == 18 and a.todos.all(func(b: Britanico) -> bool: return not b.vivo()))
+	_revisar("2. cayeron los 24 (%d)" % a.todos.size(), a.todos.size() == 24 and a.todos.all(func(b: Britanico) -> bool: return not b.vivo()))
 	_revisar("2. a los británicos se les tira y se les pega", tiros_mios > 15)
 	_revisar("2. ellos también tiran, y silban", visto["tiros"] >= 3 and visto.get("silba", 0) > 5)
 	_revisar("2. y le aciertan alguna vez (%d)" % visto.get("aciertos", 0), visto.get("aciertos", 0) > 0)
@@ -176,7 +176,7 @@ func _herido() -> void:
 	await _esperar(0.5)
 	_revisar("3. cae", not _t.en_pie() and not _t.libre)
 	await _esperar(7.0)
-	_revisar("3. y vuelve a la misma oleada con todo (%.0f, %d)" % [_t.vida, a.vivos.size()], _t.vida > 60.0 and _t.libre and _m.oleada == 0 and a.vivos.size() == 4 and _t.postura == Recluta.Postura.PARADO)
+	_revisar("3. y vuelve a la misma oleada con todo (%.0f, %d)" % [_t.vida, a.vivos.size()], _t.vida > 60.0 and _t.libre and _m.oleada == 0 and a.vivos.size() == 6 and _t.postura == Recluta.Postura.PARADO)
 	# Sin moverse ni tirar, ¿cuánto aguanta de pie? ¿Y agachado?
 	for agachado: bool in [false, true]:
 		await _esperar(0.5)
@@ -194,7 +194,7 @@ func _herido() -> void:
 		if agachado:
 			_revisar("3. agachado atrás del parapeto aguanta más (%.0f s, vida mínima %.0f)" % [aguanta, menos], aguanta > 40.0)
 		else:
-			_revisar("3. parado sin hacer nada lo voltean (%.0f s)" % aguanta, aguanta > 15.0 and aguanta < 60.0)
+			_revisar("3. parado sin hacer nada lo voltean (%.0f s)" % aguanta, aguanta > 10.0 and aguanta < 60.0)
 			await _esperar(7.0)
 
 

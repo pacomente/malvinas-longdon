@@ -7,7 +7,7 @@ enum Paso { DESPERTAR, OLEADA, RESPIRO, FIN }
 
 const TITULO := "Monte Longdon, noche del 11 de junio de 1982"
 ## Por qué lado va cada pareja: -1 izquierda, 0 de frente, 1 derecha. Una lista por oleada.
-const OLEADAS: Array = [[0, 0], [0, -1, 0], [-1, 0, 1, 0]]
+const OLEADAS: Array = [[0, 0, 1], [0, -1, 0, 1], [-1, 0, 1, 0, 0]]
 const DESCANSO := 13.0
 const LA_MINA := Vector3(5.5, 0, -30.0)
 ## Hasta dónde lastima una granada.
@@ -15,6 +15,9 @@ const ALCANCE_GRANADA := 7.0
 ## Las bengalas salen cada tantos segundos: más seguido mientras atacan.
 const BENGALAS := Vector2(20, 30)
 const BENGALAS_ATACANDO := Vector2(13, 18)
+## Se pelea en todo el monte: cada cuánto se cruzan ráfagas en las posiciones de al lado.
+const VECINOS := Vector2(1.6, 4.5)
+const TRAZADORA_ARGENTINA := Color(1.0, 2.2, 0.9, 0.7)
 const ARTILLERIA := Vector2(11, 24)
 
 @export var suelo: Material
@@ -29,6 +32,7 @@ var _pozo := Vector3.ZERO
 @onready var _martin: Combatiente = $Jugador
 @onready var _tablero: TableroCombate = $Tablero
 @onready var _ataque: Ataque = $Ataque
+@onready var _efectos: EfectosTiro = $Efectos
 
 
 func _ready() -> void:
@@ -147,6 +151,7 @@ func _despertar() -> void:
 	Sonidos.parar(&"batalla_lejana", 6.0)
 	_bengalas()
 	_artilleria()
+	_pelea_al_lado()
 
 
 func _mandar_oleada() -> void:
@@ -283,6 +288,22 @@ func _bengalas() -> void:
 ## Una bengala sobre la ladera, detrás de los que suben: los deja a contraluz.
 func _alumbrar() -> void:
 	Bengala.lanzar(self, Vector3(randf_range(-22, 22), -6.0, randf_range(-85, -60)))
+
+
+## Las ametralladoras de los costados y lo que les contestan, siempre lejos de Martín.
+func _pelea_al_lado() -> void:
+	while is_inside_tree():
+		await _esperar(randf_range(VECINOS.x, VECINOS.y))
+		var lado: float = [-1, 1].pick_random()
+		var arriba := Vector3(lado * randf_range(36, 50), randf_range(3.0, 5.0), randf_range(-6, 4))
+		var abajo := Vector3(lado * randf_range(28, 55), randf_range(-9.0, -5.0), randf_range(-100, -70))
+		var nuestra := randf() < 0.5
+		var desde := arriba if nuestra else abajo
+		var hasta := abajo if nuestra else arriba
+		var color := TRAZADORA_ARGENTINA if nuestra else Ataque.COLOR_TRAZADORA
+		Sonidos.rafaga_mag(desde, func() -> void:
+			if randf() < 0.45:
+				_efectos.trazadora(desde, hasta + Vector3(randf_range(-4, 4), randf_range(-1.5, 3), 0), color))
 
 
 ## Impactos sueltos, siempre lejos de donde puede estar Martín.

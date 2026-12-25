@@ -176,7 +176,7 @@ fondo = -24.0
 physics_interpolation_mode = 1
 
 [node name="Jugador" parent="." node_paths=PackedStringArray("efectos", "sol") instance=ExtResource("jugador_tscn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, 0.1)
 script = ExtResource("combatiente_gd")
 efectos = NodePath("../Efectos")
 sol = NodePath("../Luna")

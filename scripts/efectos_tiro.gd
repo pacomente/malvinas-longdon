@@ -9,7 +9,7 @@ const SALPICADURAS := 8
 const SONIDO := 340.0
 ## Fogonazos y trazadoras de los demás que se pueden ver a la vez.
 const AJENOS := 6
-const TRAZADORAS := 10
+const TRAZADORAS := 28
 const RAPIDEZ_TRAZADORA := 260.0
 const LARGO_TRAZADORA := 5.0
 

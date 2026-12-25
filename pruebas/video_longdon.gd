@@ -8,7 +8,7 @@ var _meta := Vector2(-0.1, 0.0)
 
 
 func _ready() -> void:
-	get_viewport().scaling_3d_scale = 0.67
+	get_viewport().scaling_3d_scale = 0.6
 	var args := OS.get_cmdline_user_args()
 	seed(int(args[0]) * 7 + 4)
 	_m = (load("res://escenas/longdon.tscn") as PackedScene).instantiate()
@@ -98,7 +98,7 @@ func _pelear() -> void:
 		if (lejos < 16.0) != rafaga:
 			rafaga = not rafaga
 			await _tecla(KEY_B)
-		_boton(MOUSE_BUTTON_RIGHT, lejos > 13.0)
+		_boton(MOUSE_BUTTON_RIGHT, lejos > 26.0)
 		for i in 8:
 			if not b.vivo():
 				break

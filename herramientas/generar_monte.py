@@ -16,14 +16,15 @@ for args in (dict(nombre='suelo', color=(.1, .1, .07), rug=1.), dict(nombre='roc
 
 suave = lambda t: (lambda x: x * x * (3 - 2 * x))(max(0., min(1., t)))
 ruido = lambda x, y, f, s: noise.noise(Vector((x * f, y * f, s)))
-POZO, HONDO = 1.25, .82
+POZO, HONDO = 1.25, .66
 
 
 def base(x, y):
-    baja = -.115 * max(0, y) - 1.6 * suave((y - 34) / 12) - 2.2 * suave((y - 62) / 14) + .10 * max(0, -y) + 5.5 * suave((-y - 9) / 14)
+    # Baja fuerte al principio y después se aplana: desde el pozo se domina todo lo que sube
+    baja = -5.3 * (1 - math.exp(-max(0, y - 2) / 22)) - 2.2 * suave((y - 62) / 14) + .10 * max(0, -y) + 5.5 * suave((-y - 9) / 14)
     lados = 7 * suave((abs(x + 3 * ruido(x, y, .03, 1)) - 34) / 20)
     n = ruido(x, y, .055, 3) * 1.3 + ruido(x, y, .17, 7) * .38 + ruido(x, y, .6, 9) * .07
-    n *= 1 - .75 * suave((18 - abs(x)) / 8) * suave((36 - y) / 8) * (1 if y > 0 else 0)      # desde el pozo se tiene que ver el alambre
+    n *= 1 - .75 * suave((26 - abs(x)) / 8) * suave((58 - y) / 10) * (1 if y > 0 else 0)      # sin lomas en el medio que los tapen
     return baja + lados + n * suave((math.hypot(x, y) - 2) / 9)
 
 
@@ -100,7 +101,7 @@ for fila in range(2):
     for k in range(15 - fila * 2):
         a = math.radians(-18 + (216) * (k + .5 * fila) / 14); rr = POZO + .52 + random.uniform(-.05, .06) + fila * .03
         if fila and 62 < math.degrees(a) < 118: continue
-        x, y = math.cos(a) * rr, math.sin(a) * rr; n += 1; s = random.uniform(.15, .21); bm = roca((s * 1.35, s, s * .8), n)
+        x, y = math.cos(a) * rr, math.sin(a) * rr; n += 1; s = random.uniform(.15, .21) * (.62 if 52 < math.degrees(a) < 128 else 1); bm = roca((s * 1.35, s, s * .8), n)
         bmesh.ops.transform(bm, matrix=Matrix.Translation((x, y, altura(x, y) + .07 + fila * .24)) @ Matrix.Rotation(a + math.pi / 2 + random.uniform(-.2, .2), 4, 'Z'), verts=bm.verts); objeto('Roca', bm, 'roca', True, 1., None, 32)
 for x, y, z, g in ((1.72, -.9, .1, .3), (1.86, -1.35, .1, .2), (1.78, -1.12, .26, .3), (-1.75, -.95, .1, -.35), (-1.9, -1.42, .1, -.2)):
     o = caja('Bolsa', (x, y, altura(x, y) + z), (.52, .30, .17), 'arpillera', .075, .35, seg=4); o.rotation_euler.z = g + 1.2

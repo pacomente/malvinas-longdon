@@ -27,8 +27,8 @@ const HOLGURA := 0.16
 
 const VIDA := 100.0
 ## Segundos sin que le peguen hasta que empieza a reponerse, y cuánto repone por segundo.
-const RESPIRO := 5.0
-const REPONE := 16.0
+const RESPIRO := 4.0
+const REPONE := 22.0
 ## Cuánto lo sacude un tiro, en radianes.
 const SACUDON := 0.05
 

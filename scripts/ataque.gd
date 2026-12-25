@@ -13,7 +13,7 @@ const TERRENO := Rect2(-30, -66, 60, 58)
 ## Lo más cerca que llegan del pozo.
 const CERCA := 8.5
 const AVANZA := Vector2(7, 15)
-const CADA_AVANCE := Vector2(3.0, 6.0)
+const CADA_AVANCE := Vector2(2.0, 4.5)
 const MUNDO := 1
 const SUELO := 4
 const SUSTO := 1.3
@@ -72,7 +72,7 @@ func _tiene_roca(punto: Vector3) -> bool:
 ## Una oleada de parejas. flancos: por qué lado va cada una (-1 izquierda, 0 de frente, 1 derecha).
 func mandar(flancos: Array[int]) -> void:
 	for i in flancos.size():
-		var medio := Vector3(flancos[i] * 14.0 + randf_range(-4, 4), 0, randf_range(-50, -44) - i * 1.5)
+		var medio := Vector3(flancos[i] * 13.0 + randf_range(-4, 4), 0, randf_range(-41, -36) - i * 1.5)
 		var primero := _aparecer(medio + Vector3(-1.6, 0, 0), flancos[i])
 		var segundo := _aparecer(medio + Vector3(1.6, 0, -1.5), flancos[i])
 		primero.companero = segundo
