@@ -14,8 +14,6 @@ func _ready() -> void:
 func _probar_llegada() -> void:
 	_abrir("res://escenas/capitulo_4.tscn")
 	var cuartel := _escena as Capitulo4
-	var sigue: Array[String] = []
-	cuartel.sigue.connect(func(escena: String) -> void: sigue.append(escena))
 	var dichos: Array[String] = []
 	cuartel._dialogo.linea.connect(func(quien: String, texto: String) -> void: 
 		if texto != "":
@@ -56,7 +54,8 @@ func _probar_llegada() -> void:
 	await _esperar(11.0)
 	_revisar("5. termina rapado", is_equal_approx(cuartel._pelo.get_shader_parameter("corte"), 6.0) and not cuartel._maquina.playing)
 	await _esperar(9.0)
-	_revisar("6. cierra la etapa y sigue con el entrenamiento", cuartel.paso == Capitulo4.Paso.FIN and not cuartel._espejo.encendido and sigue == ["res://escenas/capitulo_4_pista.tscn"])
+	var siguiente: Button = cuartel.get_node("Pantalla/Pausa/Botones/Siguiente")
+	_revisar("6. cierra la etapa y ofrece el capítulo 5, sin pasar por el entrenamiento", cuartel.paso == Capitulo4.Paso.FIN and not cuartel._espejo.encendido and siguiente.is_visible_in_tree() and siguiente.text == "Capítulo 5")
 
 
 func _girar_mucho() -> void:

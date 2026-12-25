@@ -162,7 +162,9 @@ Cuartel de día, fila de conscriptos, corte de pelo frente al espejo. Es la prim
 
 Agregado al programarla, no estaba en el diseño: el título "El cuartel, 1981", los objetivos "Hablá con Beto" y "Es tu turno: entrá a la peluquería", el peluquero (no habla), dos conscriptos más en la fila, la bandera y el camión en el patio. La fila va de civil porque todavía no les dieron la ropa; Sosa lleva uniforme verde sin insignias.
 
-### Etapa 2: entrenamiento
+### Etapa 2: entrenamiento (fuera de la historia por ahora)
+Desde el 25 de diciembre de 2026 se juega solo desde el inicio: a los conscriptos los mandaron casi sin preparación, y el autor decide más adelante si la pista queda. La historia no puede dar por hecho que `AyudoARamon` tiene valor.
+
 Pista que enseña correr, agacharse, cuerpo a tierra y saltar, con barra de resistencia. Ramón se cae.
 
 - **Sosa:** ¡Nadie para! ¡Sigan!
@@ -198,6 +200,78 @@ Los tres se despiden en la puerta del cuartel.
 - **Ramón:** Eso dicen todos.
 
 Fundido a negro: "1982".
+
+## Capítulos cinco y seis: "1982"
+Un solo mapa de la plaza con dos versiones: represión y festejo. Cinco etapas, una por vez; cada una se prueba antes de seguir. Tono: sin bajar línea, cada personaje piensa distinto. Sin figuras históricas en pantalla. 60 FPS, multitud en capas.
+
+### Etapa 1: la plaza
+Plaza de Mayo simplificada: pirámide, palmeras, fachada de la Casa Rosada al fondo y dos calles de salida. Lo demás, tapado por edificios y humo.
+
+- **Medidas:** 97 metros de ancho entre edificios y unos 115 desde la entrada hasta la Casa Rosada. Las proporciones son de juego, no las reales. Las calles de salida miden 10 metros de ancho y 55 de largo.
+- **Zaguanes:** de 1,60 por 1,75 metros, varios en cada calle y algunos en los costados de la plaza. Ya se puede entrar en ellos, para la etapa 3.
+- **Las dos versiones** se eligen en `scripts/plaza.gd`. Lo que es solo de una va adentro del nodo `Represion` o del nodo `Festejo` de `escenas/plaza.tscn`.
+
+Agregado al programarla, no estaba en el diseño: faroles, bancos, fuentes, cercos y la bandera de la Casa Rosada. No están el Cabildo, la Catedral ni el monumento a Belgrano: en su lugar hay edificios inventados.
+
+### Etapa 2: la marcha (30 de marzo de 1982)
+Caminata con papá entre la gente. Carteles "Paz, pan y trabajo". Cánticos originales.
+
+- **Papá:** Seis años callado, Martín. Hoy no.
+- **Martín (elige):** "Vamos juntos" / "¿Y si nos agarran?" / "Mamá está asustada"
+
+### Etapa 3: la corrida
+Gases, caballos que se oyen antes de verse, gente que corre. Objetivo: "Salí de la plaza con papá". Esconderse en zaguanes y cruzar entre patrullas. El gas nubla la vista y hace toser. El jugador no tiene armas ni puede pelear. Si lo ven, reintenta desde el último zaguán. Papá tropieza y un muchacho pide ayuda: solo da tiempo a uno. Se guarda en `AQuienAyudo` (Papa, Muchacho).
+
+### Etapa 4: el festejo (2 de abril de 1982)
+Mismo mapa, de día, con banderas y papelitos. En el piso todavía queda un cartel pisoteado de la marcha: se puede levantar.
+
+- **Papá:** Hace tres días nos corrían de acá.
+- **Martín (elige):** "Pero las islas son nuestras" / "No entiendo nada" / (mirar la plaza)
+- **Papá:** Las dos cosas pueden ser ciertas, hijo.
+- Aparece Beto con una bandera. **Beto:** ¿Y si nos llaman?
+- **Martín:** Ya hicimos la colimba.
+- **Beto:** Por eso.
+
+### Etapa 5: la citación
+La cocina del capítulo uno, misma mesa y misma radio. Mamá tiene un papel en la mano y no habla. El jugador lo lee: "Preséntese en el Regimiento 7".
+
+- **Mamá:** Decime que es un error.
+
+Martín prepara el bolso y elige 3 objetos de 6: foto de Laura (siempre va), pulóver, libro, radio chica, cartas, chocolate, cuchillo de bolsillo. La lista se guarda en `Bolso` y cambia escenas en las islas. Fundido a negro: "Abril de 1982".
+
+## Capítulo siete: "La llegada"
+Cinco etapas, una por vez. Tono: humor nervioso, frío y espera. Sin combate. El mapa del monte es el mismo de la batalla: hay que dejarlo preparado. 60 FPS. Sin empezar.
+
+### Etapa 1: despedida y avión
+Un minuto en la puerta del cuartel. Mamá le acomoda el cuello a Martín.
+
+- **Mamá:** Escribime. Aunque sea una línea.
+
+Corte al avión: interior oscuro, soldados en el piso, turbulencia, luz roja.
+
+- **Beto:** Primera vez que vuelo y ni ventanilla me dieron.
+- **Ramón:** ¿Hace mucho frío allá?
+- **Martín (elige):** "Como en La Plata" / "Más del que pensás" / "Quedate cerca mío"
+
+### Etapa 2: la pista de aterrizaje
+Se abre la puerta: luz blanca, viento fuerte, llovizna de costado. Vuela una gorra.
+
+- **Ramón:** ¿Eso es el mar?
+- **Beto:** Eso es el mar. Y nosotros del lado equivocado.
+- **Sosa:** ¡A caminar! ¡El que se queda, se congela!
+
+### Etapa 3: la caminata
+Terreno abierto con pasto, turba y rocas. Sistema nuevo de frío: baja con viento y ropa mojada; sube con reparo, fuego o cerca de compañeros. Si es bajo, tiembla la mano y se empaña la vista. Se muestra en el cuerpo, sin barra en pantalla. Ramón se atrasa. Si `AyudoARamon` es verdadero, le pide ayuda a Martín; si no, la rechaza.
+
+### Etapa 4: el pozo
+Cavar entre tres con pala. A mitad de camino el pozo se llena de agua y hay que poner piedras y chapas. Aparecen los objetos de `Bolso`: pulóver, menos frío; radio chica, noticias; chocolate, se comparte; libro, escena con Ramón; cartas, escribir a casa; cuchillo, abrir latas. Sosa les deja una manta sin decir nada y se va.
+
+### Etapa 5: la primera noche
+Guardia. Oscuridad, viento y luces lejanas del pueblo. Un ruido: el jugador apunta. Es una oveja.
+
+- **Beto:** Casi matás la cena.
+
+Se ríen los tres. Martín mira la foto de Laura. Fundido a negro: "1 de mayo".
 
 ## Campo de tiro: prueba del soldado armado
 Pedido del 25 de diciembre: ver al soldado con un arma y comprobar movimientos, disparos y cambio de arma antes de seguir la historia. Es una escena aparte, fuera de los capítulos. Se abre desde el inicio.

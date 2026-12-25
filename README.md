@@ -10,7 +10,9 @@ Hecho en **Godot 4.8** (GDScript, Forward+), para Windows de 64 bits.
 
 **Capítulo tres, "1978", completo.** 25 de junio de 1978, la final del Mundial. Martín, de 15 años, sostiene la antena de la tele para que su papá vea el partido. Después sale a festejar a la calle con todo el barrio. Entre la gente está Elvira, quieta, con la foto de Laura.
 
-**Capítulo cuatro, "1981", etapas 1 y 2.** Martín, de 18 años, hace la fila en el patio del cuartel con Beto y Ramón, llega Sosa y le toca el corte de pelo. En el espejo de la peluquería se le ve la cara por primera vez. Después viene la pista de entrenamiento: correr, agacharse, arrastrarse bajo el alambre y saltar. Ramón se cae, y ayudarlo o seguir queda guardado.
+**Capítulo cuatro, "1981", etapas 1 y 2.** Martín, de 18 años, hace la fila en el patio del cuartel con Beto y Ramón, llega Sosa y le toca el corte de pelo. En el espejo de la peluquería se le ve la cara por primera vez. Aparte de la historia, desde el inicio, está la pista de entrenamiento: correr, agacharse, arrastrarse bajo el alambre y saltar. Ramón se cae, y ayudarlo o seguir queda guardado.
+
+**Capítulos cinco y seis, "1982", etapa 1.** La plaza para recorrer, sin gente todavía: pirámide, palmeras, Casa Rosada y dos calles de salida con zaguanes. Con 1 se ve como en la marcha y con 2 como en el festejo.
 
 **Prueba: el soldado y sus armas.** Un campo de tiro aparte de la historia, para ver al soldado, con y sin mochila, con el FAL, la pistola y el L1A1 británico: moverse, apuntar, disparar, recargar y cambiar de arma. Las teclas están escritas en pantalla.
 

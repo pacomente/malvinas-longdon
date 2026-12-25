@@ -1,0 +1,392 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/plaza.gd" id="plaza_gd"]
+[ext_resource type="PackedScene" path="res://assets/modelos/plaza.glb" id="plaza_glb"]
+[ext_resource type="Shader" path="res://shaders/bandera.gdshader" id="bandera_gdshader"]
+[ext_resource type="Script" path="res://scripts/piso.gd" id="piso_gd"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/pasos_vereda.tres" id="pasos_vereda_tres"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/plaza_marcha.wav" id="plaza_marcha_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/plaza_festejo.wav" id="plaza_festejo_wav"]
+[ext_resource type="Shader" path="res://shaders/humo.gdshader" id="humo_gdshader"]
+
+[sub_resource type="FastNoiseLite" id="nubes_r"]
+frequency = 0.004
+fractal_octaves = 6
+
+[sub_resource type="NoiseTexture2D" id="nubes"]
+width = 1024
+height = 512
+seamless = true
+generate_mipmaps = true
+noise = SubResource("nubes_r")
+
+[sub_resource type="ProceduralSkyMaterial" id="gris_m"]
+sky_top_color = Color(0.3, 0.33, 0.38, 1)
+sky_horizon_color = Color(0.72, 0.68, 0.63, 1)
+sky_curve = 0.22
+sky_energy_multiplier = 1.05
+sky_cover = SubResource("nubes")
+sky_cover_modulate = Color(0.34, 0.33, 0.33, 1)
+ground_horizon_color = Color(0.5, 0.48, 0.45, 1)
+ground_bottom_color = Color(0.16, 0.15, 0.14, 1)
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="gris"]
+sky_material = SubResource("gris_m")
+
+[sub_resource type="ProceduralSkyMaterial" id="sol_m"]
+sky_top_color = Color(0.17, 0.38, 0.74, 1)
+sky_horizon_color = Color(0.7, 0.79, 0.86, 1)
+sky_curve = 0.14
+sky_energy_multiplier = 1.25
+ground_horizon_color = Color(0.6, 0.58, 0.54, 1)
+ground_bottom_color = Color(0.2, 0.18, 0.16, 1)
+sun_angle_max = 9.0
+
+[sub_resource type="Sky" id="sol"]
+sky_material = SubResource("sol_m")
+
+[sub_resource type="Environment" id="a_represion"]
+sky = SubResource("gris")
+ambient_light_color = Color(0.8, 0.84, 0.92, 1)
+ambient_light_sky_contribution = 0.7
+ambient_light_energy = 1.15
+tonemap_exposure = 1.3
+glow_intensity = 0.3
+fog_enabled = true
+fog_light_color = Color(0.66, 0.64, 0.62, 1)
+fog_density = 0.0048
+fog_sky_affect = 0.12
+fog_aerial_perspective = 0.0
+adjustment_enabled = true
+adjustment_saturation = 0.86
+background_mode = 2
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 0.9
+ssao_intensity = 2.0
+glow_enabled = true
+glow_hdr_threshold = 1.2
+
+[sub_resource type="Environment" id="a_festejo"]
+sky = SubResource("sol")
+ambient_light_color = Color(1, 0.95, 0.88, 1)
+ambient_light_sky_contribution = 0.5
+ambient_light_energy = 0.8
+tonemap_exposure = 0.92
+glow_intensity = 0.35
+fog_enabled = true
+fog_light_color = Color(0.74, 0.8, 0.86, 1)
+fog_density = 0.0016
+fog_sky_affect = 0.0
+background_mode = 2
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 0.9
+ssao_intensity = 2.0
+glow_enabled = true
+glow_hdr_threshold = 1.2
+
+[sub_resource type="ShaderMaterial" id="bandera_m"]
+shader = ExtResource("bandera_gdshader")
+
+[sub_resource type="PlaneMesh" id="pano"]
+material = SubResource("bandera_m")
+size = Vector2(5.2, 3.2)
+subdivide_width = 30
+subdivide_depth = 10
+orientation = 2
+center_offset = Vector3(2.6, 0, 0)
+
+[sub_resource type="BoxShape3D" id="todo"]
+size = Vector3(230, 0.2, 150)
+
+[sub_resource type="FastNoiseLite" id="humo_r"]
+frequency = 0.012
+fractal_octaves = 5
+
+[sub_resource type="NoiseTexture2D" id="humo_t"]
+width = 512
+height = 512
+seamless = true
+generate_mipmaps = true
+noise = SubResource("humo_r")
+
+[sub_resource type="ShaderMaterial" id="humo_m"]
+render_priority = 1
+shader = ExtResource("humo_gdshader")
+shader_parameter/ruido = SubResource("humo_t")
+shader_parameter/densidad = 1.0
+shader_parameter/color = Color(0.7, 0.69, 0.67, 1)
+
+[sub_resource type="QuadMesh" id="nube"]
+material = SubResource("humo_m")
+size = Vector2(1, 1)
+
+[node name="Plaza" type="Node3D"]
+script = ExtResource("plaza_gd")
+cielos = Array[Environment]([SubResource("a_represion"), SubResource("a_festejo")])
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+
+
+[node name="Modelo" parent="." instance=ExtResource("plaza_glb")]
+
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+shadow_enabled = true
+shadow_blur = 1.2
+shadow_normal_bias = 2.5
+directional_shadow_max_distance = 130.0
+directional_shadow_split_1 = 0.06
+directional_shadow_split_2 = 0.18
+directional_shadow_split_3 = 0.45
+
+[node name="Bandera" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.93937, 0.00000, -0.34290, 0.00000, 1.00000, 0.00000, 0.34290, 0.00000, 0.93937, 0.06, 29, -118)
+mesh = SubResource("pano")
+extra_cull_margin = 1.0
+
+[node name="Piso" type="StaticBody3D" parent="."]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, -0.12, -55)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("piso_gd")
+pasos = ExtResource("pasos_vereda_tres")
+
+[node name="Forma" type="CollisionShape3D" parent="Piso"]
+shape = SubResource("todo")
+
+[node name="Represion" type="Node3D" parent="."]
+
+
+[node name="Festejo" type="Node3D" parent="."]
+
+
+[node name="Aire" type="AudioStreamPlayer" parent="Represion"]
+stream = ExtResource("plaza_marcha_wav")
+volume_db = -6.0
+
+[node name="Aire" type="AudioStreamPlayer" parent="Festejo"]
+stream = ExtResource("plaza_festejo_wav")
+volume_db = -6.0
+
+[node name="Nube1" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(13.48, 0, 0, 0, 11.42, 0, 0, 0, 13.48, -66.00, 3.48, -22.87)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube2" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(12.05, 0, 0, 0, 12.35, 0, 0, 0, 12.05, -75.00, 4.25, -24.30)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube3" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(15.98, 0, 0, 0, 10.88, 0, 0, 0, 15.98, -84.00, 3.52, -23.80)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube4" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(14.56, 0, 0, 0, 9.6, 0, 0, 0, 14.56, -93.00, 4.67, -23.07)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube5" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(14.09, 0, 0, 0, 11.97, 0, 0, 0, 14.09, -102.00, 4.27, -21.90)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube6" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(15.03, 0, 0, 0, 11.36, 0, 0, 0, 15.03, 66.00, 4.34, -72.31)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube7" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(15.46, 0, 0, 0, 10.89, 0, 0, 0, 15.46, 75.00, 3.60, -72.41)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube8" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(14.86, 0, 0, 0, 12.68, 0, 0, 0, 14.86, 84.00, 4.44, -69.86)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube9" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(13.78, 0, 0, 0, 12.74, 0, 0, 0, 13.78, 93.00, 3.79, -70.10)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube10" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(12.54, 0, 0, 0, 9.87, 0, 0, 0, 12.54, 102.00, 4.76, -72.21)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube11" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(21.39, 0, 0, 0, 10.51, 0, 0, 0, 21.39, -44.00, 5.90, -99.07)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube12" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(19.46, 0, 0, 0, 11.93, 0, 0, 0, 19.46, -33.00, 4.52, -99.53)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube13" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(21.77, 0, 0, 0, 13.64, 0, 0, 0, 21.77, -22.00, 4.75, -94.86)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube14" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(21.7, 0, 0, 0, 9.82, 0, 0, 0, 21.7, -11.00, 5.57, -94.08)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube15" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(23.33, 0, 0, 0, 11.85, 0, 0, 0, 23.33, 0.00, 5.58, -94.32)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube16" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(22.82, 0, 0, 0, 11.87, 0, 0, 0, 22.82, 11.00, 5.14, -101.10)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube17" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(22.98, 0, 0, 0, 13.95, 0, 0, 0, 22.98, 22.00, 3.85, -102.43)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube18" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(19.87, 0, 0, 0, 9.75, 0, 0, 0, 19.87, 33.00, 3.27, -95.79)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube19" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(23.11, 0, 0, 0, 9.22, 0, 0, 0, 23.11, 44.00, 3.88, -96.08)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube20" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(22.03, 0, 0, 0, 12.65, 0, 0, 0, 22.03, -42.00, 5.84, 6.22)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube21" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(20.54, 0, 0, 0, 15.99, 0, 0, 0, 20.54, -25.00, 6.64, 10.90)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube22" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(21.2, 0, 0, 0, 11.16, 0, 0, 0, 21.2, -8.00, 4.93, 6.38)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube23" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(21.27, 0, 0, 0, 11.78, 0, 0, 0, 21.27, 9.00, 4.59, 8.04)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube24" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(19.2, 0, 0, 0, 15.79, 0, 0, 0, 19.2, 26.00, 4.13, 10.34)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube25" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(20.22, 0, 0, 0, 13.6, 0, 0, 0, 20.22, 43.00, 6.69, 7.89)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube26" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(14.98, 0, 0, 0, 7.68, 0, 0, 0, 14.98, -30.00, 3.04, -62.00)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube27" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(16.7, 0, 0, 0, 7.52, 0, 0, 0, 16.7, 26.00, 3.01, -30.00)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube28" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(15.6, 0, 0, 0, 6.71, 0, 0, 0, 15.6, 12.00, 2.76, -78.00)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube29" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(16.89, 0, 0, 0, 7.56, 0, 0, 0, 16.89, -14.00, 2.59, -34.00)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube30" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(12.06, 0, 0, 0, 7.25, 0, 0, 0, 12.06, 33.00, 2.91, -54.00)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube31" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(12.1, 0, 0, 0, 7.85, 0, 0, 0, 12.1, -37.00, 2.95, -88.00)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube32" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(12.3, 0, 0, 0, 7.88, 0, 0, 0, 12.3, -18.00, 3.02, -20.00)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube33" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(15.4, 0, 0, 0, 7.06, 0, 0, 0, 15.4, 17.00, 2.81, -47.00)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube34" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(15.69, 0, 0, 0, 6.07, 0, 0, 0, 15.69, 38.00, 3.12, -18.00)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube35" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(15.38, 0, 0, 0, 8.89, 0, 0, 0, 15.38, -38.00, 2.28, -52.00)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0
+
+[node name="Nube36" type="MeshInstance3D" parent="Represion"]
+transform = Transform3D(14.28, 0, 0, 0, 7.78, 0, 0, 0, 14.28, 4.00, 2.53, -92.00)
+cast_shadow = 0
+mesh = SubResource("nube")
+gi_mode = 0

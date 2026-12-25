@@ -33,6 +33,11 @@ Grabaciones reales CC0 1.0 agregadas en la 0.8.1, recortadas en herramientas/son
 - hombres_discuten: "crowd ext medium loud walla Cuban men shouting arguing about basketball", kyles. En el juego suena detrás de una pared y no se entiende. https://freesound.org/s/362088/
 - respira: "Man breathing regularly then faster", exe2be. https://freesound.org/s/512741/
 - bandera_viento: "A flag flapping in the wind in the Mojave Desert", felix.blume. https://freesound.org/s/187364/
+- plaza_asuncion: "220130_Asuncion_PlazaDeLaIndependentia_Morning", blaukreuz. https://freesound.org/s/747197/
+- palomas: "pidgeons cooing city park.wav", pawsound. https://freesound.org/s/154865/
+- palomas_vuelan: "Calm square ambience with pigeons and birds at St Saturnin Les Apt, France", Raphael.Malfliet. https://freesound.org/s/690572/
+- plaza_nublada: "city square calm traffic wet quality and distant people in front of opera Marseille", kyles. https://freesound.org/s/451030/
+- marcha_lejana: "protestcrowd.aiff", klangfabrik. En el juego suena a varias cuadras y no se entiende. https://freesound.org/s/131613/
 - hinchada_calle: "Soccer Supporters in the Street.wav", Julien_Matthey. https://freesound.org/s/99496/
 - festejo_argentino: "festejos Final Mundial de Futbol 2022 Argentina Campeon", Atilio_Sanchez. https://freesound.org/s/722993/
 
