@@ -13,6 +13,9 @@ extends MultiMeshInstance3D
 @export var pelado := Rect2(-5.5, -3.5, 11.0, 200.0)
 ## Junto a lo que se camina, hasta esta distancia del medio, el pasto es más ralo y más bajo.
 @export var medio_gastado := 8.0
+## Entre qué alturas puede estar el terreno.
+@export var techo := 12.0
+@export var fondo := -3.0
 
 
 func _ready() -> void:
@@ -28,8 +31,8 @@ func _ready() -> void:
 		var z := -pow(azar.randf(), 1.7) * largo + desde_z
 		if pelado.has_point(Vector2(x, z)) or (absf(x) < medio_gastado and azar.randf() < 0.4):
 			continue
-		var toque := espacio.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(x, 12, z), Vector3(x, -3, z), 1))
-		if not toque or toque.normal.y < 0.6 or toque.collider.is_in_group("chapa") or toque.collider.is_in_group("madera") or toque.collider.is_in_group("cemento"):
+		var toque := espacio.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(x, techo, z), Vector3(x, fondo, z), 1))
+		if not toque or toque.normal.y < 0.6 or toque.collider.is_in_group("chapa") or toque.collider.is_in_group("madera") or toque.collider.is_in_group("cemento") or toque.collider.is_in_group("roca") or toque.collider is PhysicsBody3D and not toque.collider is StaticBody3D or toque.collider is Interactuable:
 			continue
 		var alto := azar.randf_range(0.6, 1.5) * (0.6 if absf(x) < medio_gastado else 1.0)
 		lugares.append(Transform3D(Basis(Vector3.UP, azar.randf() * TAU).scaled(Vector3(1.0, alto, 1.0)), toque.position - Vector3(0, 0.01, 0)))

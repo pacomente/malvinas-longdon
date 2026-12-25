@@ -10,7 +10,7 @@ from modelado import material, objeto, caja, torno, tubo, juntar, exportar
 SALIDA = Path(sys.argv[-1]); random.seed(1982)
 for args in (dict(nombre='suelo', color=(.1, .1, .07), rug=1.), dict(nombre='roca', color=(.3, .3, .29), rug=.95), dict(nombre='lejos', color=(.02, .025, .035), rug=1.),
              dict(nombre='tabla', tex='weathered_planks_diff', normal='weathered_planks_nor', trug='weathered_planks_rough'), dict(nombre='arpillera', color=(.23, .185, .115), rug=1., normal='lona_normal', fuerza=1.6),
-             dict(nombre='tambor', tex='worn_corrugated_iron_diff', trug='worn_corrugated_iron_rough', tinte=(.55, .62, .5), metal=.4), dict(nombre='lata', color=(.55, .54, .5), rug=.35, metal=.9), dict(nombre='alambre', color=(.2, .19, .18), rug=.5, metal=.8),
+             dict(nombre='tambor', tex='worn_corrugated_iron_diff', trug='worn_corrugated_iron_rough', tinte=(.55, .62, .5), metal=.4), dict(nombre='lata', color=(.78, .77, .72), rug=.4, metal=.35), dict(nombre='alambre', color=(.2, .19, .18), rug=.5, metal=.8),
              dict(nombre='verde_caja', color=(.07, .08, .04), rug=.7), dict(nombre='lona', color=(.09, .1, .055), rug=.95, normal='lona_normal')):
     material(**args)
 
@@ -20,9 +20,10 @@ POZO, HONDO = 1.25, .82
 
 
 def base(x, y):
-    baja = -.115 * max(0, y) - 1.6 * suave((y - 16) / 9) - 2.2 * suave((y - 62) / 14) + .10 * max(0, -y) + 5.5 * suave((-y - 9) / 14)
+    baja = -.115 * max(0, y) - 1.6 * suave((y - 34) / 12) - 2.2 * suave((y - 62) / 14) + .10 * max(0, -y) + 5.5 * suave((-y - 9) / 14)
     lados = 7 * suave((abs(x + 3 * ruido(x, y, .03, 1)) - 34) / 20)
     n = ruido(x, y, .055, 3) * 1.3 + ruido(x, y, .17, 7) * .38 + ruido(x, y, .6, 9) * .07
+    n *= 1 - .75 * suave((18 - abs(x)) / 8) * suave((36 - y) / 8) * (1 if y > 0 else 0)      # desde el pozo se tiene que ver el alambre
     return baja + lados + n * suave((math.hypot(x, y) - 2) / 9)
 
 
@@ -77,7 +78,7 @@ def poner_roca(x, y, medida, semilla, giro=None, hundida=.35, inclina=.2, nombre
 
 n = 0
 # Coberturas cerca del pozo, puestas a mano: x, y, medio ancho, medio fondo, medio alto
-for x, y, a, b, c in ((3.9, 3.2, 1.0, .6, 1.05), (-4.6, 4.6, 1.3, .7, .75), (6.8, 9.5, 1.5, .9, 1.2), (-8.2, 10.5, 1.1, .8, 1.25), (.6, 12.5, 1.5, .7, .62), (-3.6, 17, 1.0, .7, 1.1), (4.6, 20, 1.2, .9, .8), (11.5, 16, 1.6, 1.2, 1.6),
+for x, y, a, b, c in ((3.9, 3.2, 1.0, .6, 1.05), (-4.6, 4.6, 1.3, .7, .75), (6.8, 9.5, 1.5, .9, 1.2), (-8.2, 10.5, 1.1, .8, 1.25), (.6, 12.5, 1.5, .7, .42), (-9.4, 17, 1.0, .7, 1.1), (8.6, 20, 1.2, .9, .8), (11.5, 16, 1.6, 1.2, 1.6),
                       (-13, 19, 1.9, 1.2, 1.7), (-5.2, -2.6, 1.4, 1.0, 1.35), (4.4, -4.0, 1.7, 1.0, 1.5), (-9, 27, 1.4, .9, .9), (1.2, 30, 1.7, .9, 1.0), (9.5, 32, 1.3, .8, 1.1)):
     n += 1; poner_roca(x, y, (a, b, c), n, giro=random.uniform(-.35, .35), hundida=.3, inclina=.14)
 # Crestas: lajas paradas en fila, como en Longdon
@@ -88,7 +89,7 @@ for cx, cy, largo, rumbo, alto in ((-20, 6, 16, 1.25, 2.6), (21, 4, 18, 1.85, 3.
 # Bloques sueltos y pedregal
 for k in range(90):
     x, y = random.uniform(-40, 40), random.uniform(5, 125); s = random.uniform(.35, 1.3)
-    if abs(x) < 3 and y < 26: continue
+    if abs(x) < 1.5 + 8 * y / 24 and y < 29: continue      # la vista del pozo al alambre queda libre
     n += 1; poner_roca(x, y, (s * random.uniform(.8, 1.4), s * random.uniform(.6, 1), s * random.uniform(.5, .9)), n, inclina=.3)
 for k in range(170):
     a, d = random.uniform(0, 6.283), 1.9 + random.random() ** .6 * 28; x, y = math.cos(a) * d, math.sin(a) * d
@@ -116,7 +117,7 @@ for (a, b), (c, d) in zip(postes, postes[1:]):
     P = [(a + (c - a) * t, b + (d - b) * t, base(a, b) * (1 - t) + base(c, d) * t + .95 - .13 * math.sin(math.pi * t)) for t in (0, .25, .5, .75, 1)]
     tubo('Alambre', P, .004, 'alambre', 5); latas += [P[1], P[3]] if len(latas) < 7 else [P[2]]
 for x, y, z in latas:
-    o = torno('Lata', [(0, -.055), (.037, -.055), (.038, -.05), (.036, 0), (.038, .05), (.037, .055), (.034, .053), (.034, -.04), (0, -.045)], (x, y, z - .15), 'lata', 18); o.rotation_euler = (random.uniform(-.15, .15), 0, random.uniform(0, 6))
+    o = torno('Lata', [(r * 1.9, h * 1.9) for r, h in [(0, -.055), (.037, -.055), (.038, -.05), (.036, 0), (.038, .05), (.037, .055), (.034, .053), (.034, -.04), (0, -.045)]], (x, y, z - .20), 'lata', 18); o.rotation_euler = (random.uniform(-.15, .15), 0, random.uniform(0, 6))
     tubo('Alambre', [(x, y, z), (x, y, z - .09)], .002, 'alambre', 4, suavizar=0)
 
 

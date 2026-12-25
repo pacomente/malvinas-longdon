@@ -5,12 +5,20 @@ extends Node3D
 const SEGUNDOS := 9.0
 
 
+## Una granada de mano es más chica y aturde solo de cerca.
+const DE_MANO := 0.5
+const ATURDE_DE_MANO := 9.0
+
+var _medida := 1.0
+
+
 ## Explota en ese punto, con su sonido.
-static func en(mundo: Node3D, donde: Vector3) -> Explosion:
+static func en(mundo: Node3D, donde: Vector3, de_mano := false) -> Explosion:
 	var nueva := Explosion.new()
+	nueva._medida = DE_MANO if de_mano else 1.0
 	nueva.position = mundo.global_transform.affine_inverse() * donde
 	mundo.add_child(nueva)
-	Sonidos.explosion(donde)
+	Sonidos.explosion(donde, ATURDE_DE_MANO if de_mano else Sonidos.EXPLOSION_CERCA)
 	return nueva
 
 
@@ -27,7 +35,7 @@ func _destello() -> void:
 	var luz := OmniLight3D.new()
 	luz.light_color = Color(1.0, 0.62, 0.28)
 	luz.light_energy = 55.0
-	luz.omni_range = 70.0
+	luz.omni_range = 70.0 * _medida
 	luz.position.y = 1.2
 	add_child(luz)
 	var bola := MeshInstance3D.new()
@@ -51,7 +59,7 @@ func _destello() -> void:
 	bola.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	bola.position.y = 0.9
 	# De lejos lo que se ve es el resplandor en la bruma, por encima de las lomas
-	var resplandor := maxf(1.0, global_position.distance_to(Sonidos.oyente()) * 0.03)
+	var resplandor := maxf(1.0, global_position.distance_to(Sonidos.oyente()) * 0.03) * _medida
 	bola.scale = Vector3.ONE * resplandor
 	add_child(bola)
 	var t := create_tween().set_parallel()
@@ -68,8 +76,8 @@ func _nube(cuantas: int, duran: float, medida: float, rapidez: Vector2, cae: flo
 	m.emission_sphere_radius = 0.7
 	m.direction = Vector3.UP
 	m.spread = abre
-	m.initial_velocity_min = rapidez.x
-	m.initial_velocity_max = rapidez.y
+	m.initial_velocity_min = rapidez.x * sqrt(_medida)
+	m.initial_velocity_max = rapidez.y * sqrt(_medida)
 	m.gravity = Vector3(0.5 if frena else 0.0, cae, 0)
 	m.damping_min = 2.0 if frena else 0.0
 	m.damping_max = 4.0 if frena else 0.0
@@ -81,7 +89,7 @@ func _nube(cuantas: int, duran: float, medida: float, rapidez: Vector2, cae: flo
 		m.scale_curve = _curva([Vector2(0, 0.25), Vector2(0.25, 0.8), Vector2(1, 1.0)])
 	m.alpha_curve = _curva([Vector2(0, 1), Vector2(0.35, 0.8), Vector2(1, 0)])
 	var cuadro := QuadMesh.new()
-	cuadro.size = Vector2.ONE * medida
+	cuadro.size = Vector2.ONE * medida * _medida
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA

@@ -53,6 +53,8 @@ Pedido del 25 de diciembre, con prioridad sobre la historia: "antes de seguir la
 - **Etapa 4, compañeros:** Beto y Ramón disparan, se cubren y avisan por dónde vienen. Beto: "¡Izquierda, Martín! ¡Atrás de la piedra!" Sosa: "¡Nadie se queda atrás! ¡Nadie!" Ramón: "¡Martín! ¡Acá!"
 - **Etapa 5, ritmo:** tres dificultades, puntos de control cada minuto y nunca más de 40 segundos sin algo para hacer.
 
+**Etapa 1 hecha (0.15.0):** "Longdon, 1982", lo primero del menú (escenas/longdon.tscn). Martín se despierta en el pozo por una explosión, de noche y sin enemigos. El fusil es el modelo animado que eligió el autor; se llama FAL y también tira en ráfaga. Lo que eligió Claude y falta probar: 5 cargadores y 4 granadas; una traba cada unos 55 tiros, que se saca con R; asomarse con Q y E; granada con G y culatazo con V; el eco del monte; y el orden de los objetivos (latas del alambre, tambores con una granada, cubrirse, cajas de munición). A Martín todavía no lo hieren ni las explosiones.
+
 **Imagen:** noche azulada, humo y bengalas cada 20 o 30 segundos. Subir el brillo de las siluetas para que se entienda la acción. Sin gore. 60 FPS.
 
 El pedido menciona C++ y pasos en el editor. Sigue valiendo la elección de Godot: se programa en GDScript y el autor no compila ni usa el editor.

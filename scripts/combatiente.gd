@@ -1,0 +1,223 @@
+class_name Combatiente
+extends Tirador
+## Martín en combate. Suma a Tirador las municiones contadas, las trabas del fusil, las granadas y asomarse de una cobertura.
+
+signal avisar(texto: String)
+signal lanzo(granada: Granada)
+signal se_asomo
+
+const CARGADORES := 5
+const GRANADAS := 4
+## Cada cuántos tiros puede trabarse, como mínimo, y con qué probabilidad después.
+const TIROS_SIN_TRABA := 18
+const TRABA := 0.025
+const SEGUNDOS_LANZAR := 0.9
+const SUELTA := 0.42
+const FUERZA := 15.0
+## Cuánto saca la cabeza al costado, en metros y radianes.
+const ASOMA := 0.48
+const INCLINA := 0.2
+## Metros que le quedan libres a la cámara antes de tocar una pared.
+const HOLGURA := 0.16
+
+var reserva := 0
+var granadas := GRANADAS
+var trabado := false
+
+var _limpios := 0
+var _destrabando := false
+var _lanzando := 0.0
+var _tiro_la_granada := true
+var _lado := 0.0
+var _temblor := Temblor.new()
+
+
+func _init() -> void:
+	armas = [Arma.fal_de_combate()]
+	arma = armas[0]
+	reserva = arma.capacidad * CARGADORES
+
+
+func _ready() -> void:
+	super()
+	add_child(_temblor)
+
+
+func _atender(evento: InputEvent) -> void:
+	if evento.is_action_pressed("recargar"):
+		recargar()
+	elif evento.is_action_pressed("culatazo"):
+		golpear()
+	elif evento.is_action_pressed("granada"):
+		lanzar()
+	elif evento.is_action_pressed("selector"):
+		arma.cambiar_modo()
+		_sonar("selector", -4.0)
+		cambio.emit()
+
+
+# --- Munición y trabas
+
+func reabastecer() -> void:
+	reserva = arma.capacidad * CARGADORES
+	granadas = GRANADAS
+	_sonar("cambio", 0.0)
+	cambio.emit()
+
+
+func recargar() -> void:
+	if _lanzando > 0.0:
+		return
+	if trabado and not recargando() and not golpeando():
+		_destrabando = true
+		_recargando = arma.segundos_sacar
+		_recarga = "Sacar"
+		_reproducir(_recarga)
+		_sonar("sacar_" + arma.id, 2.0)
+		cambio.emit()
+	elif not trabado and reserva > 0:
+		super()
+	elif reserva == 0 and arma.cartuchos < arma.capacidad:
+		avisar.emit("No te quedan cargadores: buscá una caja")
+
+
+func _cargar() -> void:
+	if _destrabando:
+		# Al tirar del cerrojo salta el cartucho que quedó mal
+		_destrabando = false
+		trabado = false
+		_limpios = 0
+		arma.cartuchos = maxi(0, arma.cartuchos - 1)
+		return
+	var pasan := mini(arma.capacidad - arma.cartuchos, reserva)
+	arma.cartuchos += pasan
+	reserva -= pasan
+
+
+func puede_disparar() -> bool:
+	return super() and _lanzando <= 0.0
+
+
+func _puede_correr() -> bool:
+	return super() and _lanzando <= 0.0
+
+
+func _gatillo(delta: float) -> void:
+	if not trabado:
+		super(delta)
+		return
+	_espera -= delta
+	var aprieta := Input.is_action_pressed("disparar")
+	if aprieta and _solto and puede_disparar():
+		_sonar("seco", -2.0)
+		avisar.emit("El fusil se trabó: apretá R")
+	_solto = not aprieta
+
+
+func _disparar() -> void:
+	super()
+	_limpios += 1
+	if _limpios > TIROS_SIN_TRABA and arma.cartuchos > 0 and randf() < TRABA:
+		trabar()
+
+
+func trabar() -> void:
+	trabado = true
+	_solto = false
+	_sonar("seco", 0.0)
+	avisar.emit("El fusil se trabó: apretá R")
+	cambio.emit()
+
+
+func _estampido() -> void:
+	Sonidos.disparo_propio(punto_del_arma(arma.boca), -_ojos.global_basis.z)
+
+
+## El culatazo empuja lo que tenga adelante.
+func golpear() -> void:
+	if golpeando():
+		return
+	super()
+	if golpeando():
+		await get_tree().create_timer(arma.segundos_golpe * 0.4, false).timeout
+		var desde := _ojos.global_position
+		var hacia := -_ojos.global_basis.z
+		var toque := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(desde, desde + hacia * 1.7, 1, [get_rid()]))
+		if toque:
+			_empujar(toque.collider, toque.position, hacia * 6.0)
+
+
+# --- Granadas
+
+func lanzar() -> void:
+	if _lanzando > 0.0 or recargando() or golpeando():
+		return
+	if granadas == 0:
+		avisar.emit("No te quedan granadas: buscá una caja")
+		return
+	_lanzando = SEGUNDOS_LANZAR
+	_tiro_la_granada = false
+	_sonar("espoleta", 2.0)
+
+
+func _physics_process(delta: float) -> void:
+	super(delta)
+	if _lanzando > 0.0:
+		_lanzando = maxf(0.0, _lanzando - delta)
+		_bajada = sin(PI * _lanzando / SEGUNDOS_LANZAR)
+		if not _tiro_la_granada and _lanzando <= SEGUNDOS_LANZAR - SUELTA:
+			_soltar_granada()
+
+
+func _soltar_granada() -> void:
+	_tiro_la_granada = true
+	granadas -= 1
+	var mira := _ojos.global_basis
+	var desde := _ojos.global_position + mira.x * 0.2 - mira.z * 0.3
+	# Con la cabeza contra una piedra la suelta ahí mismo, no del otro lado
+	var tope := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(_ojos.global_position, desde, 1, [get_rid()]))
+	if tope:
+		desde = _ojos.global_position
+	lanzo.emit(Granada.lanzar(get_parent(), desde, -mira.z * FUERZA + Vector3.UP * 3.2 + velocity * 0.6))
+	cambio.emit()
+
+
+# --- Asomarse y lo que siente la cámara
+
+func _process(delta: float) -> void:
+	var meta := 0.0
+	if libre and not ocupado and not _corriendo and enfocado() == null:
+		meta = Input.get_axis("asomar_izquierda", "asomar_derecha")
+	if meta != 0.0 and absf(_lado) < 0.05:
+		se_asomo.emit()
+	_lado = lerpf(_lado, meta * _lugar_al_costado(meta), 1.0 - exp(-11.0 * delta))
+	super(delta)
+
+
+func asomado() -> float:
+	return _lado
+
+
+## De 0 a 1: cuánto puede sacar la cabeza hacia ese lado sin meterla en una piedra.
+func _lugar_al_costado(lado: float) -> float:
+	if lado == 0.0:
+		return 0.0
+	var medio := get_global_transform_interpolated().origin + Vector3(0, altura_ojos, 0)
+	var hacia := global_basis.x * signf(lado)
+	var tope := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(medio, medio + hacia * (ASOMA + HOLGURA), 1, [get_rid()]))
+	return clampf((medio.distance_to(tope.position) - HOLGURA) / ASOMA, 0.0, 1.0) if tope else 1.0
+
+
+func _seguir_cuerpo() -> void:
+	super()
+	var alcance := 0.5 if postura == Postura.TIERRA else 1.0
+	_ojos.global_position += global_basis.x * _lado * ASOMA * alcance + Vector3.DOWN * absf(_lado) * 0.06
+	_ojos.rotation.z = -_lado * INCLINA * alcance
+
+
+func _balancear(delta: float) -> void:
+	super(delta)
+	_camara.rotation.x = _temblor.rotation.x
+	_camara.rotation.y = _temblor.rotation.y
+	_camara.rotation.z += _temblor.rotation.z
+	_camara.position += _temblor.position

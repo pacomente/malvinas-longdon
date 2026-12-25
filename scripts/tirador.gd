@@ -12,6 +12,8 @@ enum Vista { PROPIA, ATRAS, COSTADO, FRENTE }
 const PASO := {"Caminar": 1.1, "CaminarAtras": 1.1, "Trotar": 2.9, "Lateral": 0.7, "LateralDerecha": 0.7, "AgachadoCaminar": 0.93, "AgachadoAtras": 0.93, "Arrastrarse": 0.5, "ArrastrarseAtras": 0.5}
 const CAMPO := 62.0
 const ALCANCE := 400.0
+## Kilos por metro por segundo que un tiro le deja a lo que golpea.
+const EMPUJE := 2.2
 ## Capa de dibujo de los brazos: los alumbra una copia del sol sin sombras, porque la sombra del propio cuerpo los llenaría de puntos.
 const CAPA_MANOS := 1 << 11
 
@@ -104,8 +106,12 @@ func _alumbrar_manos(delta: float) -> void:
 
 func _unhandled_input(evento: InputEvent) -> void:
 	super(evento)
-	if ocupado or not libre:
-		return
+	if not ocupado and libre:
+		_atender(evento)
+
+
+## Las teclas del arma.
+func _atender(evento: InputEvent) -> void:
 	if evento.is_action_pressed("recargar"):
 		recargar()
 	elif evento.is_action_pressed("arma_1"):
@@ -241,7 +247,7 @@ func _avanzar_acciones(delta: float) -> void:
 	if _recargando > 0.0:
 		_recargando -= delta
 		if _recargando <= 0.0:
-			arma.cartuchos = arma.capacidad
+			_cargar()
 			cambio.emit()
 	if _proxima:
 		_cambiando -= delta
@@ -263,6 +269,11 @@ func _avanzar_acciones(delta: float) -> void:
 		var reproductor: AnimationPlayer = _brazos[arma.id].reproductor
 		if not (reproductor.is_playing() and reproductor.current_animation == "Disparar") or _corriendo:
 			_reproducir("Correr" if _corriendo else "Apuntar" if punteria > 0.0 and reproductor.has_animation("Apuntar") else "Quieto")
+
+
+## Lo que queda en el cargador al terminar de recargar.
+func _cargar() -> void:
+	arma.cartuchos = arma.capacidad
 
 
 func _mostrar_arma() -> void:
@@ -317,9 +328,10 @@ func _disparar() -> void:
 	if toque:
 		var contra: Node3D = toque.collider
 		var blanco := contra as Blanco
-		efectos.impacto(toque.position, toque.normal, contra, "madera" if contra.is_in_group("madera") or (blanco and not blanco.de_chapa) else "chapa" if blanco or contra.is_in_group("chapa") else "tierra")
+		efectos.impacto(toque.position, toque.normal, contra, "madera" if contra.is_in_group("madera") or (blanco and not blanco.de_chapa) else "chapa" if blanco or contra.is_in_group("chapa") else "roca" if contra.is_in_group("roca") else "tierra")
 		if blanco:
 			blanco.recibir(toque.position)
+		_empujar(contra, toque.position, hacia)
 		impacto.emit(contra)
 	var afirmado := lerpf(1.0, 0.7, punteria) * {Postura.PARADO: 1.0, Postura.AGACHADO: 0.8, Postura.TIERRA: 0.55}[postura] as float
 	var sube := randf_range(0.8, 1.2) * arma.retroceso.y * afirmado
@@ -329,13 +341,25 @@ func _disparar() -> void:
 	_patada = 1.0
 	_soldado.sacudir()
 	_reproducir("Disparar")
-	_tiro.stream = sonidos["tiro_" + arma.id]
-	_tiro.pitch_scale = randf_range(0.97, 1.03)
-	_tiro.play()
+	_estampido()
 	var boca := punto_del_arma(arma.boca)
 	efectos.fogonazo(boca, hacia, arma.fogonazo * (0.55 if vista == Vista.PROPIA and punteria > 0.5 else 1.0))
 	efectos.vaina(punto_del_arma(arma.expulsion), velocity + mira.x * randf_range(1.8, 2.8) + mira.y * randf_range(1.0, 1.8) - mira.z * randf_range(-0.5, 0.3), arma.largo_vaina)
 	cambio.emit()
+
+
+func _estampido() -> void:
+	_tiro.stream = sonidos["tiro_" + arma.id]
+	_tiro.pitch_scale = randf_range(0.97, 1.03)
+	_tiro.play()
+
+
+## Un tiro voltea lo que está suelto.
+func _empujar(contra: Node3D, punto: Vector3, hacia: Vector3) -> void:
+	if contra is RigidBody3D:
+		var suelto := contra as RigidBody3D
+		suelto.freeze = false
+		suelto.apply_impulse(hacia * EMPUJE, punto - suelto.global_position)
 
 
 ## Un punto del arma en el mundo: de los brazos en primera persona, o del soldado visto de afuera.

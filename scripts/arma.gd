@@ -102,6 +102,16 @@ static func l1a1() -> Arma:
 	return a
 
 
+## El fusil de la misión: el modelo animado del L1A1, que por fuera es casi igual, con la ráfaga del FAL argentino.
+static func fal_de_combate() -> Arma:
+	var a := l1a1()
+	a.nombre = "FAL"
+	a.modos = [Modo.TIRO_A_TIRO, Modo.RAFAGA]
+	a.cadencia = 60.0 / 650.0
+	a.fogonazo = 1.5
+	return a
+
+
 func cambiar_modo() -> void:
 	modo = modos[(modos.find(modo) + 1) % modos.size()]
 

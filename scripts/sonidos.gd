@@ -10,6 +10,8 @@ signal temblo(fuerza: float)
 const VELOCIDAD := 340.0
 const FAL_LEJOS := 150.0
 const EXPLOSION_CERCA := 40.0
+## Segundos que tarda cada eco en volver y hacia qué lado, en radianes.
+const ECOS: Array[Vector2] = [Vector2(0.42, 0.7), Vector2(0.85, -1.1)]
 const TIROS_MAG := 12
 const CADA_TIRO_MAG := 0.085
 const BALA_CERCA := 2.0
@@ -110,16 +112,29 @@ func rafaga_mag(desde: Vector3, cada_tiro: Callable) -> void:
 		_en(demora + i * cada, cada_tiro)
 
 
-func explosion(donde: Vector3) -> void:
+## Un tiro propio: el estampido y dos ecos que devuelve el monte.
+func disparo_propio(desde: Vector3, hacia: Vector3) -> void:
+	disparo_fal(desde)
+	for eco: Vector2 in ECOS:
+		_en(eco.x, _eco.bind(desde + hacia.rotated(Vector3.UP, eco.y) * eco.x * VELOCIDAD / 2.0))
+
+
+func _eco(donde: Vector3) -> void:
+	tocar_en(&"eco_monte", donde)
+
+
+## Hasta a_cuanto metros deja aturdido. Una granada de mano aturde solo de muy cerca.
+func explosion(donde: Vector3, a_cuanto := EXPLOSION_CERCA) -> void:
 	var lejos := oyente().distance_to(donde)
 	if lejos > EXPLOSION_CERCA:
 		_en(lejos / VELOCIDAD, tocar_en.bind(&"explosion_lejos", donde))
 		return
 	tocar_en(&"explosion_cerca", donde)
 	_en(0.6, tocar_en.bind(&"tierra_cayendo", donde))
-	tocar(&"zumbido_oido")
 	temblo.emit(clampf(1.0 - lejos / EXPLOSION_CERCA, 0.25, 1.0))
-	_aturdir()
+	if lejos <= a_cuanto:
+		tocar(&"zumbido_oido")
+		_aturdir()
 
 
 ## Un tiro ajeno, desde donde salió hasta donde pegó. Devuelve si pasó tan cerca que silbó.

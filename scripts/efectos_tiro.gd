@@ -11,6 +11,7 @@ const SONIDO := 340.0
 @export var golpe_tierra: AudioStream
 @export var golpe_chapa: AudioStream
 @export var golpe_madera: AudioStream
+@export var golpe_roca: AudioStream
 @export var vaina_cae: AudioStream
 
 var _agujeros: Array[MeshInstance3D] = []
@@ -18,6 +19,7 @@ var _vainas: Array[RigidBody3D] = []
 var _salpicaduras: Array[GPUParticles3D] = []
 var _turno := {"agujero": 0, "vaina": 0, "salpicadura": 0}
 var _fogonazo: MeshInstance3D
+var _chispas: GPUParticles3D
 var _luz: OmniLight3D
 var _humo: GPUParticles3D
 var _apagar := 0.0
@@ -42,6 +44,14 @@ func _ready() -> void:
 	_preparar_vainas()
 	for i in SALPICADURAS:
 		_salpicaduras.append(_particulas(26, 0.9))
+	_chispas = _particulas(14, 0.3)
+	var c := _chispas.process_material as ParticleProcessMaterial
+	c.color = Color(4.0, 2.4, 0.9, 1.0)
+	c.initial_velocity_min = 2.5
+	c.initial_velocity_max = 8.0
+	c.spread = 55.0
+	c.scale_min = 0.12
+	c.scale_max = 0.28
 	_preparar_fogonazo()
 
 
@@ -70,6 +80,13 @@ func fogonazo(boca: Vector3, hacia: Vector3, tamano: float) -> void:
 	_humo.restart()
 
 
+## La bala saca chispas de la piedra: de noche es lo que muestra dónde pegó.
+func _chispear(punto: Vector3, normal: Vector3) -> void:
+	_chispas.global_position = punto
+	(_chispas.process_material as ParticleProcessMaterial).direction = normal
+	_chispas.restart()
+
+
 func vaina(desde: Vector3, empuje: Vector3, largo: float) -> void:
 	var v := _vainas[_siguiente("vaina", VAINAS)]
 	v.freeze = false
@@ -95,15 +112,17 @@ func impacto(punto: Vector3, normal: Vector3, contra: Node3D, tipo: String) -> v
 	s.global_position = punto + normal * 0.03
 	var m := s.process_material as ParticleProcessMaterial
 	m.direction = normal
-	m.color = {"tierra": Color(0.17, 0.12, 0.075, 0.9), "chapa": Color(3.0, 1.9, 0.8, 1.0), "madera": Color(0.42, 0.32, 0.2, 0.9)}[tipo]
-	m.initial_velocity_max = 5.0 if tipo == "chapa" else 3.2
+	m.color = {"tierra": Color(0.17, 0.12, 0.075, 0.9), "chapa": Color(3.0, 1.9, 0.8, 1.0), "madera": Color(0.42, 0.32, 0.2, 0.9), "roca": Color(0.55, 0.53, 0.5, 0.9)}[tipo]
+	m.initial_velocity_max = 5.0 if tipo in ["chapa", "roca"] else 3.2
 	m.scale_min = 0.15 if tipo == "chapa" else 0.5
 	m.scale_max = 0.3 if tipo == "chapa" else 1.6
 	s.lifetime = 0.35 if tipo == "chapa" else 0.9
 	s.restart()
+	if tipo == "roca":
+		_chispear(punto + normal * 0.02, normal)
 	var lejos := punto.distance_to(get_viewport().get_camera_3d().global_position)
 	await get_tree().create_timer(lejos / SONIDO, false).timeout
-	_sonar({"tierra": golpe_tierra, "chapa": golpe_chapa, "madera": golpe_madera}[tipo], punto, 14.0 if tipo == "chapa" else 6.0, 0.0)
+	_sonar({"tierra": golpe_tierra, "chapa": golpe_chapa, "madera": golpe_madera, "roca": golpe_roca}[tipo], punto, 14.0 if tipo == "chapa" else 6.0, 0.0)
 
 
 func _sonar(sonido: AudioStream, donde: Vector3, alcance: float, volumen: float) -> void:
