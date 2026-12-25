@@ -22,9 +22,9 @@ def pieza(nombre, bm, mat, arm, hueso):
 def centro_ojos(P): return sum((v.co for v in P['Ojos'].data.vertices), Vector()) / len(P['Ojos'].data.vertices)
 
 
-def sosa():
-    """Suboficial: camisa y pantalón verde oliva metido en los borceguíes, cinturón y gorra. Sin insignias ni nombre de fuerza."""
-    otro, Q = importar('vecino_mayor'); arm, P = importar('oficinista'); sin_acciones(arm); sin_acciones(otro)
+def uniforme(quien):
+    """Camisa y pantalón verde oliva metido en los borceguíes, sobre el cuerpo de quien."""
+    otro, Q = importar('vecino_mayor'); arm, P = importar(quien); sin_acciones(arm); sin_acciones(otro)
     A, D = otro.data.bones, arm.data.bones; k = D['head'].head_local.z / A['head'].head_local.z
     ropa = Q['Ropa']; nombres = {g.index: g.name for g in ropa.vertex_groups}
     for v in ropa.data.vertices:
@@ -59,6 +59,12 @@ def sosa():
             for j in range(24): bm.faces.new((filas[i][j], filas[i][(j + 1) % 24], filas[i + 1][(j + 1) % 24], filas[i + 1][j]))
         pieza('Cana', bm, negro, arm, f'calf_{l}')
     tenir(P['Zapatillas'], (.10, .09, .08))
+    return arm, P, camisa, pantalon, negro
+
+
+def sosa():
+    """Suboficial, con cinturón y gorra. Sin insignias ni nombre de fuerza."""
+    arm, P, camisa, pantalon, negro = uniforme('oficinista'); D = arm.data.bones
     # Cinturón y gorra
     z = D['pelvis'].head_local.z + .075; V = [v.co for v in camisa.data.vertices if abs(v.co.z - z) < .03] + [v.co for v in pantalon.data.vertices if abs(v.co.z - z) < .03]; bm = bmesh.new(); filas = [[], []]
     for j in range(40):

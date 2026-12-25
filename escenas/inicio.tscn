@@ -61,6 +61,10 @@ text = "Capítulo 3: 1978"
 layout_mode = 2
 text = "Capítulo 4: 1981 (primera parte)"
 
+[node name="CampoDeTiro" type="Button" parent="Botones"]
+layout_mode = 2
+text = "Prueba: el soldado y sus armas"
+
 [node name="Salir" type="Button" parent="Botones"]
 layout_mode = 2
 text = "Salir"

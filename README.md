@@ -12,6 +12,8 @@ Hecho en **Godot 4.8** (GDScript, Forward+), para Windows de 64 bits.
 
 **Capítulo cuatro, "1981", primera parte.** Martín, de 18 años, hace la fila en el patio del cuartel con Beto y Ramón, llega Sosa y le toca el corte de pelo. En el espejo de la peluquería se le ve la cara por primera vez.
 
+**Prueba: el soldado y sus armas.** Un campo de tiro aparte de la historia, para ver al soldado con el FAL y la pistola: moverse, apuntar, disparar, recargar y cambiar de arma. Las teclas están escritas en pantalla.
+
 | Tecla | Acción |
 |---|---|
 | W A S D o flechas | Caminar |
@@ -26,6 +28,18 @@ En la pausa se puede apagar el balanceo de cámara. La elección queda guardada.
 
 También anda con joystick: palancas, **A** para usar, **Y** para el inventario y **Start** para la pausa.
 
+En el campo de tiro:
+
+| Tecla | Acción |
+|---|---|
+| Clic izquierdo / derecho | Disparar / apuntar |
+| R | Recargar |
+| 1, 2 o la rueda | FAL, pistola |
+| B | Tiro a tiro o ráfaga (FAL) |
+| Ctrl o C | Agacharse |
+| Z | Cuerpo a tierra |
+| V | Cambiar de cámara |
+
 ## Falta
 - Todas las voces: la lista para grabar está en [docs/VOCES.md](docs/VOCES.md).
 - La voz del locutor: por ahora la radio hace solo estática y el texto va en subtítulos.
@@ -34,9 +48,10 @@ También anda con joystick: palancas, **A** para usar, **Y** para el inventario 
 ## Para trabajar en el proyecto
 - `escenas/inicio.tscn`: elegir capítulo. `escenas/capitulo_1.tscn` y `capitulo_2.tscn`: las escenas, con sus luces. `scripts/capitulo.gd`: lo que comparten. `scripts/interactuable.gd`: la base de todo lo que se usa con E (radio, ventana, personajes). `scripts/capitulo_1.gd`: el orden de la historia.
 - `scripts/jugador.gd`: velocidad, aceleración, altura y balanceo, todo en constantes al principio. Para un piso con otro sonido, agregá un nodo `Piso` con su forma y su `pasos`.
+- Campo de tiro: `scripts/tirador.gd` (movimiento, puntería y disparo), `arma.gd` (datos de cada arma), `soldado.gd` (el cuerpo visto de afuera), `efectos_tiro.gd` y `blanco.gd`.
 - Los diálogos están en `datos/dialogos.csv` y `datos/dialogos_2.csv`. Cómo editarlos: [datos/LEEME.md](datos/LEEME.md).
 - Los textos de la radio y su duración están en `datos/radio_comunicado_1.json`.
-- Pruebas: `godot --headless --fixed-fps 60 --path . res://pruebas/probar.tscn` (y `probar_2`, `probar_2_noche`, `probar_2_manana`, `probar_3`, `probar_3_calle` y `probar_4` para los otros capítulos)
+- Pruebas: `godot --headless --fixed-fps 60 --path . res://pruebas/probar.tscn` (y `probar_2`, `probar_2_noche`, `probar_2_manana`, `probar_3`, `probar_3_calle` y `probar_4` para los otros capítulos, y `probar_tiro` para el campo de tiro)
 - Capturas: `godot --path . res://pruebas/fotos.tscn -- <carpeta>`
 - Video de una caminata: `godot --path . --fixed-fps 30 --write-movie salida.avi res://pruebas/video.tscn`
 - Los modelos, texturas y sonidos se generan con los scripts de `herramientas/`. Si cambia la casa, hay que volver a correr `herramientas/hornear_luz.tscn`.

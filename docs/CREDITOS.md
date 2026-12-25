@@ -15,6 +15,7 @@ Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar
 - bark_platanus: Dimitrios Savva, Poly Haven. CC0 1.0 - https://polyhaven.com/a/bark_platanus
 - brick_wall_006: Jan Burghardt, Poly Haven. CC0 1.0 - https://polyhaven.com/a/brick_wall_006
 - worn_plaster_wall: Dimitrios Savva, Poly Haven. CC0 1.0 - https://polyhaven.com/a/worn_plaster_wall
+- leafy_grass, sparse_grass, weathered_planks y worn_corrugated_iron: Poly Haven. CC0 1.0 - https://polyhaven.com/textures
 - hojas.png: hecha para Bahía Brava, del mismo autor de este proyecto.
 - foto_laura.jpg y retrato_laura.jpg: capturas del propio juego (herramientas/revelar_foto.py). No es la foto de una persona real.
 - Las demás: hechas para este proyecto (herramientas/generar_texturas.py).
@@ -35,6 +36,20 @@ Grabaciones reales CC0 1.0 agregadas en la 0.8.1, recortadas en herramientas/son
 - hinchada_calle: "Soccer Supporters in the Street.wav", Julien_Matthey. https://freesound.org/s/99496/
 - festejo_argentino: "festejos Final Mundial de Futbol 2022 Argentina Campeon", Atilio_Sanchez. https://freesound.org/s/722993/
 
+## Sonidos del campo de tiro
+Grabaciones reales CC0 1.0 de freesound.org, recortadas en herramientas/sonidos_base y mezcladas con herramientas/mezclar_tiro.py:
+- fusil_308: "308. calliber gun shots", Christian.Combrinck. Es el mismo cartucho del FAL, 7,62 x 51. https://freesound.org/s/764954/
+- fusil_g3: "Heckler & Koch G3", areniporgen. https://freesound.org/s/712577/
+- fusil_lejos: "Gun_Shot_87", SignatureSoundsOrg. https://freesound.org/s/876006/
+- pistola_9mm: "9mm Pistol Gunshots", DledeSOUND. https://freesound.org/s/731942/
+- recarga_fusil, manipular_fusil, gatillo_seco: "An M16 Rifle being reloaded while empty", "A rifle being moved around and handled" y "A rifle being dry fired once", serøutōnin--deprivəd. https://freesound.org/s/725397/ https://freesound.org/s/725403/ https://freesound.org/s/725402/
+- recarga_pistola: "A generic 9mm pistol being reloaded once", serøutōnin--deprivəd. https://freesound.org/s/854499/
+- vaina_cae: "Brass bullet shell casing drop onto concrete", GrayJoy. https://freesound.org/s/210102/
+- tiro_en_tierra: "Single Rock hit Dirt.wav", worthahep88. https://freesound.org/s/319222/
+- tiro_en_chapa: "S31-15 Shooting gallery; hitting metal targets.wav", craigsmith. https://freesound.org/s/675951/
+- arrastre: "pine-forest--ww2-soldier--crawl--grass.wav", elonen. https://freesound.org/s/478381/
+- pasos_pasto: "Hiking Boot Footsteps on Grass", Fission9. https://freesound.org/s/521587/
+
 ## Tipografía (assets/fuentes)
 - Barlow Condensed, © 2017 The Barlow Project Authors. SIL Open Font License 1.1 (ver OFL.txt)
 
@@ -50,6 +65,7 @@ Grabaciones reales CC0 1.0 agregadas en la 0.8.1, recortadas en herramientas/son
 
 - Bandera, bombo, papelitos y letra de los cánticos del festejo: originales.
 - Cuartel, peluquería y personajes del capítulo cuatro: hechos con herramientas/generar_cuartel.py y generar_conscriptos.py, sobre los mismos modelos de personas de arriba. Lugar y personas inventados, sin insignias.
+- Soldado, FAL, pistola 9 mm y campo de tiro: hechos con herramientas/generar_soldado.py, generar_armas.py y generar_campo.py. El uniforme sigue la imagen que mandó el autor (docs/referencias/uniforme_malvinas.jpg), sin insignias. Los modelos de Sketchfab que se miraron como referencia no se usaron. Caminar y trotar parten de la "Universal Animation Library"; las demás posturas y las recargas son originales.
 - Living y televisor del capítulo tres: modelados con herramientas/generar_living.py. La tele es inventada, sin marca. El relato del partido es original.
 
 ## Motor

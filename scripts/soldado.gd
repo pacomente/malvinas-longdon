@@ -1,0 +1,132 @@
+class_name Soldado
+extends Node3D
+## El soldado visto de afuera. Las piernas y el torso se animan por separado, así puede caminar y recargar a la vez.
+
+const PIERNAS: Array[String] = ["Quieto", "Caminar", "CaminarAtras", "Trotar", "Lateral", "LateralDerecha", "Agachado", "AgachadoCaminar", "AgachadoAtras", "Tierra", "Arrastrarse", "ArrastrarseAtras"]
+const AL_REVES := {"CaminarAtras": "Caminar", "LateralDerecha": "Lateral", "AgachadoAtras": "AgachadoCaminar", "ArrastrarseAtras": "Arrastrarse"}
+const TORSOS: Array[String] = ["Apuntar", "Bajo", "Correr", "Recargar", "Tierra", "TierraRecargar", "Arrastrar"]
+const DE_UNA_VEZ: Array[String] = ["Recargar", "TierraRecargar"]
+
+var _arbol := AnimationTree.new()
+var _punteria := Punteria.new()
+var _piernas := ""
+var _torso := ""
+var _esqueleto: Skeleton3D
+var _reproductor: AnimationPlayer
+
+
+func _ready() -> void:
+	_esqueleto = find_children("*", "Skeleton3D", true, false)[0]
+	_reproductor = find_children("*", "AnimationPlayer", true, false)[0]
+	for nombre in _reproductor.get_animation_list():
+		if DE_UNA_VEZ.all(func(corte: String) -> bool: return not nombre.ends_with(corte)):
+			_reproductor.get_animation(nombre).loop_mode = Animation.LOOP_LINEAR
+	_armar_arbol()
+	_esqueleto.add_child(_punteria)
+	poner_arma("fal")
+	mover("Quieto", 1.0)
+	posar("fal_Bajo")
+
+
+func _armar_arbol() -> void:
+	var raiz := AnimationNodeBlendTree.new()
+	var piernas := AnimationNodeTransition.new()
+	piernas.xfade_time = 0.22
+	raiz.add_node("piernas", piernas)
+	for i in PIERNAS.size():
+		var nombre := PIERNAS[i]
+		piernas.add_input(nombre)
+		piernas.set_input_reset(i, false)
+		var animacion := AnimationNodeAnimation.new()
+		animacion.animation = AL_REVES.get(nombre, nombre)
+		if nombre in AL_REVES:
+			animacion.play_mode = AnimationNodeAnimation.PLAY_MODE_BACKWARD
+		raiz.add_node("p_" + nombre, animacion)
+		raiz.connect_node("piernas", i, "p_" + nombre)
+	raiz.add_node("ritmo", AnimationNodeTimeScale.new())
+	raiz.connect_node("ritmo", 0, "piernas")
+	var torso := AnimationNodeTransition.new()
+	torso.xfade_time = 0.2
+	raiz.add_node("torso", torso)
+	var i := 0
+	for arma: String in ["fal", "pistola"]:
+		for pose in TORSOS:
+			var nombre := arma + "_" + pose
+			torso.add_input(nombre)
+			var animacion := AnimationNodeAnimation.new()
+			animacion.animation = nombre
+			raiz.add_node("t_" + nombre, animacion)
+			raiz.connect_node("torso", i, "t_" + nombre)
+			i += 1
+	# Del pecho para arriba manda el torso; de la cintura para abajo, las piernas
+	var mezcla := AnimationNodeBlend2.new()
+	mezcla.filter_enabled = true
+	var pecho := _esqueleto.find_bone("spine_03")
+	var camino := str(_reproductor.get_node(_reproductor.root_node).get_path_to(_esqueleto))
+	for hueso in _esqueleto.get_bone_count():
+		var h := hueso
+		while h != -1 and h != pecho:
+			h = _esqueleto.get_bone_parent(h)
+		if h == pecho:
+			mezcla.set_filter_path(NodePath(camino + ":" + _esqueleto.get_bone_name(hueso)), true)
+	raiz.add_node("mezcla", mezcla)
+	raiz.connect_node("mezcla", 0, "ritmo")
+	raiz.connect_node("mezcla", 1, "torso")
+	raiz.connect_node("output", 0, "mezcla")
+	_arbol.tree_root = raiz
+	_reproductor.get_parent().add_child(_arbol)
+	_arbol.anim_player = _arbol.get_path_to(_reproductor)
+	_arbol.set("parameters/mezcla/blend_amount", 1.0)
+	_arbol.active = true
+
+
+## Qué hacen las piernas y a qué ritmo.
+func mover(nombre: String, ritmo: float) -> void:
+	_arbol.set("parameters/ritmo/scale", ritmo)
+	if nombre != _piernas:
+		_piernas = nombre
+		_arbol.set("parameters/piernas/transition_request", nombre)
+
+
+## Qué hacen los brazos: arma y pose, por ejemplo "fal_Apuntar".
+func posar(nombre: String) -> void:
+	if nombre != _torso:
+		_torso = nombre
+		_arbol.set("parameters/torso/transition_request", nombre)
+
+
+func piernas() -> String:
+	return _piernas
+
+
+func torso() -> String:
+	return _torso
+
+
+## Inclina el torso hacia donde mira. En radianes, para arriba es positivo.
+func apuntar_a(altura: float) -> void:
+	_punteria.altura = altura
+
+
+func sacudir() -> void:
+	_punteria.sacudon = 1.0
+
+
+## Muestra el arma que lleva en las manos. El FAL, si no lo usa, va cruzado en la espalda.
+func poner_arma(id: String) -> void:
+	for malla: MeshInstance3D in _esqueleto.find_children("*", "MeshInstance3D", false, false):
+		if malla.name.begins_with("Arma_"):
+			malla.visible = malla.name.begins_with("Arma_" + id)
+		elif malla.name.begins_with("FalEspalda"):
+			malla.visible = id != "fal"
+
+
+## En primera persona queda solo su sombra.
+func solo_sombra(si: bool) -> void:
+	for malla: MeshInstance3D in _esqueleto.find_children("*", "MeshInstance3D", false, false):
+		malla.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if si else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+
+## Un punto del arma que lleva, en el mundo.
+func punto_del_arma(id: String, punto: Vector3) -> Vector3:
+	return _esqueleto.global_transform * Punteria.donde(_esqueleto, id) * punto

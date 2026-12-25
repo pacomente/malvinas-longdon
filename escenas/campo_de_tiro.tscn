@@ -1,0 +1,679 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/campo_de_tiro.gd" id="campo_de_tiro_gd"]
+[ext_resource type="PackedScene" path="res://assets/modelos/campo.glb" id="campo_glb"]
+[ext_resource type="Shader" path="res://shaders/pasto.gdshader" id="pasto_gdshader"]
+[ext_resource type="Texture2D" path="res://assets/texturas/leafy_grass_diff.jpg" id="leafy_grass_diff_jpg"]
+[ext_resource type="Texture2D" path="res://assets/texturas/sparse_grass_diff.jpg" id="sparse_grass_diff_jpg"]
+[ext_resource type="Texture2D" path="res://assets/texturas/leafy_grass_nor.jpg" id="leafy_grass_nor_jpg"]
+[ext_resource type="Texture2D" path="res://assets/texturas/sparse_grass_nor.jpg" id="sparse_grass_nor_jpg"]
+[ext_resource type="Shader" path="res://shaders/mata.gdshader" id="mata_gdshader"]
+[ext_resource type="Script" path="res://scripts/pastizal.gd" id="pastizal_gd"]
+[ext_resource type="Shader" path="res://shaders/bandera.gdshader" id="bandera_gdshader"]
+[ext_resource type="Script" path="res://scripts/piso.gd" id="piso_gd"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/pasos_pasto.tres" id="pasos_pasto_tres"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/pasos_vereda.tres" id="pasos_vereda_tres"]
+[ext_resource type="Script" path="res://scripts/blanco.gd" id="blanco_gd"]
+[ext_resource type="PackedScene" path="res://assets/modelos/blanco_chapa.glb" id="blanco_chapa_glb"]
+[ext_resource type="PackedScene" path="res://assets/modelos/blanco_papel.glb" id="blanco_papel_glb"]
+[ext_resource type="FontFile" path="res://assets/fuentes/barlow_700.woff2" id="barlow_700_woff2"]
+[ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="jugador_tscn"]
+[ext_resource type="Script" path="res://scripts/tirador.gd" id="tirador_gd"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/tiros_fal.tres" id="tiros_fal_tres"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/tiros_pistola.tres" id="tiros_pistola_tres"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/recarga_fal.wav" id="recarga_fal_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/recarga_pistola.wav" id="recarga_pistola_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/cambio.wav" id="cambio_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/selector.wav" id="selector_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/seco.wav" id="seco_wav"]
+[ext_resource type="PackedScene" path="res://assets/modelos/soldado.glb" id="soldado_glb"]
+[ext_resource type="Script" path="res://scripts/soldado.gd" id="soldado_gd"]
+[ext_resource type="PackedScene" path="res://assets/modelos/brazos_fal.glb" id="brazos_fal_glb"]
+[ext_resource type="PackedScene" path="res://assets/modelos/brazos_pistola.glb" id="brazos_pistola_glb"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/arrastre.wav" id="arrastre_wav"]
+[ext_resource type="Script" path="res://scripts/efectos_tiro.gd" id="efectos_tiro_gd"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/tiro_en_tierra.wav" id="tiro_en_tierra_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/tiros_en_chapa.tres" id="tiros_en_chapa_tres"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/tiro_en_madera.wav" id="tiro_en_madera_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/vainas.tres" id="vainas_tres"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/campo.wav" id="campo_wav"]
+[ext_resource type="PackedScene" path="res://escenas/pantalla.tscn" id="pantalla_tscn"]
+[ext_resource type="FontFile" path="res://assets/fuentes/barlow_500.woff2" id="barlow_500_woff2"]
+[ext_resource type="Script" path="res://scripts/tablero.gd" id="tablero_gd"]
+[ext_resource type="Script" path="res://scripts/dialogo.gd" id="dialogo_gd"]
+
+[sub_resource type="ProceduralSkyMaterial" id="cielo_m"]
+sky_top_color = Color(0.36, 0.46, 0.58, 1)
+sky_energy_multiplier = 1.15
+sky_horizon_color = Color(0.74, 0.77, 0.79, 1)
+sky_curve = 0.22
+ground_bottom_color = Color(0.16, 0.15, 0.11, 1)
+ground_horizon_color = Color(0.62, 0.64, 0.62, 1)
+sun_angle_max = 14.0
+
+[sub_resource type="Sky" id="cielo"]
+sky_material = SubResource("cielo_m")
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 2
+sky = SubResource("cielo")
+ambient_light_source = 3
+ambient_light_color = Color(0.86, 0.92, 1, 1)
+ambient_light_sky_contribution = 0.6
+ambient_light_energy = 0.85
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 0.95
+ssao_enabled = true
+ssao_radius = 0.7
+ssao_intensity = 2.0
+glow_enabled = true
+glow_intensity = 0.4
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.72, 0.76, 0.78, 1)
+fog_density = 0.0026
+fog_sky_affect = 0.0
+
+[sub_resource type="FastNoiseLite" id="ruido"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="manchas"]
+width = 512
+height = 512
+seamless = true
+generate_mipmaps = true
+noise = SubResource("ruido")
+
+[sub_resource type="ShaderMaterial" id="suelo"]
+shader = ExtResource("pasto_gdshader")
+shader_parameter/tupido = ExtResource("leafy_grass_diff_jpg")
+shader_parameter/ralo = ExtResource("sparse_grass_diff_jpg")
+shader_parameter/tupido_normal = ExtResource("leafy_grass_nor_jpg")
+shader_parameter/ralo_normal = ExtResource("sparse_grass_nor_jpg")
+shader_parameter/manchas = SubResource("manchas")
+
+[sub_resource type="ShaderMaterial" id="mata"]
+shader = ExtResource("mata_gdshader")
+
+[sub_resource type="ShaderMaterial" id="roja"]
+shader = ExtResource("bandera_gdshader")
+shader_parameter/franjas = Color(0.62, 0.07, 0.05, 1)
+shader_parameter/centro = Color(0.62, 0.07, 0.05, 1)
+
+[sub_resource type="PlaneMesh" id="pano"]
+material = SubResource("roja")
+size = Vector2(1.1, 0.7)
+subdivide_width = 22
+subdivide_depth = 6
+orientation = 2
+center_offset = Vector3(0.55, 0, 0)
+
+[sub_resource type="BoxShape3D" id="p_todo"]
+size = Vector3(100, 0.2, 170)
+
+[sub_resource type="BoxShape3D" id="p_losa"]
+size = Vector3(9, 0.5, 6.9)
+
+[sub_resource type="BoxShape3D" id="torso"]
+size = Vector3(0.48, 0.80, 0.03)
+
+[sub_resource type="BoxShape3D" id="papel"]
+size = Vector3(0.70, 1.02, 0.04)
+
+[sub_resource type="BoxShape3D" id="cabeza"]
+size = Vector3(0.22, 0.26, 0.03)
+
+[sub_resource type="Theme" id="tema"]
+default_font = ExtResource("barlow_500_woff2")
+default_font_size = 30
+
+[node name="CampoDeTiro" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("campo_de_tiro_gd")
+suelo = SubResource("suelo")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.73169, -0.44946, 0.51246, 0.00000, 0.75181, 0.65938, -0.68164, -0.48246, 0.55009, 0, 10, 0)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 2.1
+light_angular_distance = 0.6
+shadow_enabled = true
+shadow_blur = 1.1
+directional_shadow_max_distance = 60.0
+directional_shadow_split_1 = 0.08
+directional_shadow_split_2 = 0.2
+directional_shadow_split_3 = 0.45
+
+[node name="Campo" parent="." instance=ExtResource("campo_glb")]
+
+
+[node name="Pastizal" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("pastizal_gd")
+cast_shadow = 0
+material = SubResource("mata")
+
+[node name="BanderaRoja" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.87758, 0.00000, 0.47943, 0.00000, 1.00000, 0.00000, -0.47943, 0.00000, 0.87758, -7.38, 3.8, 2)
+mesh = SubResource("pano")
+extra_cull_margin = 0.5
+
+[node name="Pasto" type="StaticBody3D" parent="."]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, -0.05, -50)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("piso_gd")
+pasos = ExtResource("pasos_pasto_tres")
+
+[node name="Forma" type="CollisionShape3D" parent="Pasto"]
+shape = SubResource("p_todo")
+
+[node name="Cemento" type="StaticBody3D" parent="."]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, -0.1, 3.4)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("piso_gd")
+pasos = ExtResource("pasos_vereda_tres")
+
+[node name="Forma" type="CollisionShape3D" parent="Cemento"]
+shape = SubResource("p_losa")
+
+[node name="Blancos" type="Node3D" parent="."]
+
+
+[node name="Blanco1" type="StaticBody3D" parent="Blancos"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -1.6, 0, -10)
+script = ExtResource("blanco_gd")
+de_chapa = true
+metros = 10
+
+[node name="Modelo" parent="Blancos/Blanco1" instance=ExtResource("blanco_chapa_glb")]
+
+
+[node name="Forma" type="CollisionShape3D" parent="Blancos/Blanco1"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.87, -0.007)
+shape = SubResource("torso")
+
+[node name="Cabeza" type="CollisionShape3D" parent="Blancos/Blanco1"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 1.34, -0.007)
+shape = SubResource("cabeza")
+
+[node name="Blanco2" type="StaticBody3D" parent="Blancos"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 1.9, 0, -10)
+script = ExtResource("blanco_gd")
+de_chapa = true
+metros = 10
+
+[node name="Modelo" parent="Blancos/Blanco2" instance=ExtResource("blanco_chapa_glb")]
+
+
+[node name="Forma" type="CollisionShape3D" parent="Blancos/Blanco2"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.87, -0.007)
+shape = SubResource("torso")
+
+[node name="Cabeza" type="CollisionShape3D" parent="Blancos/Blanco2"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 1.34, -0.007)
+shape = SubResource("cabeza")
+
+[node name="Blanco3" type="StaticBody3D" parent="Blancos"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -4.2, 0, -15)
+script = ExtResource("blanco_gd")
+de_chapa = false
+metros = 15
+
+[node name="Modelo" parent="Blancos/Blanco3" instance=ExtResource("blanco_papel_glb")]
+
+
+[node name="Forma" type="CollisionShape3D" parent="Blancos/Blanco3"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 1.06, -0.012)
+shape = SubResource("papel")
+
+[node name="Blanco4" type="StaticBody3D" parent="Blancos"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 4.4, 0, -15)
+script = ExtResource("blanco_gd")
+de_chapa = false
+metros = 15
+
+[node name="Modelo" parent="Blancos/Blanco4" instance=ExtResource("blanco_papel_glb")]
+
+
+[node name="Forma" type="CollisionShape3D" parent="Blancos/Blanco4"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 1.06, -0.012)
+shape = SubResource("papel")
+
+[node name="Blanco5" type="StaticBody3D" parent="Blancos"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -3.4, 0, -25)
+script = ExtResource("blanco_gd")
+de_chapa = true
+metros = 25
+
+[node name="Modelo" parent="Blancos/Blanco5" instance=ExtResource("blanco_chapa_glb")]
+
+
+[node name="Forma" type="CollisionShape3D" parent="Blancos/Blanco5"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.87, -0.007)
+shape = SubResource("torso")
+
+[node name="Cabeza" type="CollisionShape3D" parent="Blancos/Blanco5"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 1.34, -0.007)
+shape = SubResource("cabeza")
+
+[node name="Blanco6" type="StaticBody3D" parent="Blancos"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.3, 0, -25)
+script = ExtResource("blanco_gd")
+de_chapa = true
+metros = 25
+
+[node name="Modelo" parent="Blancos/Blanco6" instance=ExtResource("blanco_chapa_glb")]
+
+
+[node name="Forma" type="CollisionShape3D" parent="Blancos/Blanco6"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.87, -0.007)
+shape = SubResource("torso")
+
+[node name="Cabeza" type="CollisionShape3D" parent="Blancos/Blanco6"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 1.34, -0.007)
+shape = SubResource("cabeza")
+
+[node name="Blanco7" type="StaticBody3D" parent="Blancos"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 3.6, 0, -25)
+script = ExtResource("blanco_gd")
+de_chapa = true
+metros = 25
+
+[node name="Modelo" parent="Blancos/Blanco7" instance=ExtResource("blanco_chapa_glb")]
+
+
+[node name="Forma" type="CollisionShape3D" parent="Blancos/Blanco7"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.87, -0.007)
+shape = SubResource("torso")
+
+[node name="Cabeza" type="CollisionShape3D" parent="Blancos/Blanco7"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 1.34, -0.007)
+shape = SubResource("cabeza")
+
+[node name="Blanco8" type="StaticBody3D" parent="Blancos"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -5, 0, -50)
+script = ExtResource("blanco_gd")
+de_chapa = true
+metros = 50
+
+[node name="Modelo" parent="Blancos/Blanco8" instance=ExtResource("blanco_chapa_glb")]
+
+
+[node name="Forma" type="CollisionShape3D" parent="Blancos/Blanco8"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.87, -0.007)
+shape = SubResource("torso")
+
+[node name="Cabeza" type="CollisionShape3D" parent="Blancos/Blanco8"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 1.34, -0.007)
+shape = SubResource("cabeza")
+
+[node name="Blanco9" type="StaticBody3D" parent="Blancos"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -0.8, 0, -50)
+script = ExtResource("blanco_gd")
+de_chapa = true
+metros = 50
+
+[node name="Modelo" parent="Blancos/Blanco9" instance=ExtResource("blanco_chapa_glb")]
+
+
+[node name="Forma" type="CollisionShape3D" parent="Blancos/Blanco9"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.87, -0.007)
+shape = SubResource("torso")
+
+[node name="Cabeza" type="CollisionShape3D" parent="Blancos/Blanco9"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 1.34, -0.007)
+shape = SubResource("cabeza")
+
+[node name="Blanco10" type="StaticBody3D" parent="Blancos"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 4.2, 0, -50)
+script = ExtResource("blanco_gd")
+de_chapa = true
+metros = 50
+
+[node name="Modelo" parent="Blancos/Blanco10" instance=ExtResource("blanco_chapa_glb")]
+
+
+[node name="Forma" type="CollisionShape3D" parent="Blancos/Blanco10"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.87, -0.007)
+shape = SubResource("torso")
+
+[node name="Cabeza" type="CollisionShape3D" parent="Blancos/Blanco10"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 1.34, -0.007)
+shape = SubResource("cabeza")
+
+[node name="Blanco11" type="StaticBody3D" parent="Blancos"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -2.6, 0, -100)
+script = ExtResource("blanco_gd")
+de_chapa = true
+metros = 100
+
+[node name="Modelo" parent="Blancos/Blanco11" instance=ExtResource("blanco_chapa_glb")]
+
+
+[node name="Forma" type="CollisionShape3D" parent="Blancos/Blanco11"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.87, -0.007)
+shape = SubResource("torso")
+
+[node name="Cabeza" type="CollisionShape3D" parent="Blancos/Blanco11"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 1.34, -0.007)
+shape = SubResource("cabeza")
+
+[node name="Blanco12" type="StaticBody3D" parent="Blancos"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 2.8, 0, -100)
+script = ExtResource("blanco_gd")
+de_chapa = true
+metros = 100
+
+[node name="Modelo" parent="Blancos/Blanco12" instance=ExtResource("blanco_chapa_glb")]
+
+
+[node name="Forma" type="CollisionShape3D" parent="Blancos/Blanco12"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.87, -0.007)
+shape = SubResource("torso")
+
+[node name="Cabeza" type="CollisionShape3D" parent="Blancos/Blanco12"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 1.34, -0.007)
+shape = SubResource("cabeza")
+
+[node name="Carteles" type="Node3D" parent="."]
+
+
+[node name="M10_i" type="Label3D" parent="Carteles"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -9, 1, -9.91)
+text = "10"
+pixel_size = 0.004
+font_size = 78
+outline_size = 0
+modulate = Color(0.06, 0.06, 0.05, 1)
+shaded = true
+font = ExtResource("barlow_700_woff2")
+
+[node name="M10_d" type="Label3D" parent="Carteles"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 9, 1, -9.91)
+text = "10"
+pixel_size = 0.004
+font_size = 78
+outline_size = 0
+modulate = Color(0.06, 0.06, 0.05, 1)
+shaded = true
+font = ExtResource("barlow_700_woff2")
+
+[node name="M25_i" type="Label3D" parent="Carteles"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -9, 1, -24.91)
+text = "25"
+pixel_size = 0.004
+font_size = 78
+outline_size = 0
+modulate = Color(0.06, 0.06, 0.05, 1)
+shaded = true
+font = ExtResource("barlow_700_woff2")
+
+[node name="M25_d" type="Label3D" parent="Carteles"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 9, 1, -24.91)
+text = "25"
+pixel_size = 0.004
+font_size = 78
+outline_size = 0
+modulate = Color(0.06, 0.06, 0.05, 1)
+shaded = true
+font = ExtResource("barlow_700_woff2")
+
+[node name="M50_i" type="Label3D" parent="Carteles"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -9, 1, -49.91)
+text = "50"
+pixel_size = 0.004
+font_size = 78
+outline_size = 0
+modulate = Color(0.06, 0.06, 0.05, 1)
+shaded = true
+font = ExtResource("barlow_700_woff2")
+
+[node name="M50_d" type="Label3D" parent="Carteles"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 9, 1, -49.91)
+text = "50"
+pixel_size = 0.004
+font_size = 78
+outline_size = 0
+modulate = Color(0.06, 0.06, 0.05, 1)
+shaded = true
+font = ExtResource("barlow_700_woff2")
+
+[node name="M100_i" type="Label3D" parent="Carteles"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -9, 1, -99.91)
+text = "100"
+pixel_size = 0.004
+font_size = 78
+outline_size = 0
+modulate = Color(0.06, 0.06, 0.05, 1)
+shaded = true
+font = ExtResource("barlow_700_woff2")
+
+[node name="M100_d" type="Label3D" parent="Carteles"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 9, 1, -99.91)
+text = "100"
+pixel_size = 0.004
+font_size = 78
+outline_size = 0
+modulate = Color(0.06, 0.06, 0.05, 1)
+shaded = true
+font = ExtResource("barlow_700_woff2")
+
+[node name="Jugador" parent="." node_paths=PackedStringArray("efectos", "sol") instance=ExtResource("jugador_tscn")]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.12, 0.2)
+script = ExtResource("tirador_gd")
+efectos = NodePath("../Efectos")
+sol = NodePath("../Sol")
+sonidos = Dictionary[String, AudioStream]({"tiro_fal": ExtResource("tiros_fal_tres"), "tiro_pistola": ExtResource("tiros_pistola_tres"), "recarga_fal": ExtResource("recarga_fal_wav"), "recarga_pistola": ExtResource("recarga_pistola_wav"), "cambio": ExtResource("cambio_wav"), "selector": ExtResource("selector_wav"), "seco": ExtResource("seco_wav")})
+
+[node name="Soldado" parent="Jugador" instance=ExtResource("soldado_glb")]
+transform = Transform3D(-1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -0.00000, 0.00000, -1.00000, 0, 0, 0)
+script = ExtResource("soldado_gd")
+
+[node name="Manos" type="Node3D" parent="Jugador/Ojos/Camara"]
+
+
+[node name="fal" parent="Jugador/Ojos/Camara/Manos" instance=ExtResource("brazos_fal_glb")]
+transform = Transform3D(-1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -0.00000, 0.00000, -1.00000, 0, 0, 0)
+
+[node name="pistola" parent="Jugador/Ojos/Camara/Manos" instance=ExtResource("brazos_pistola_glb")]
+transform = Transform3D(-1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -0.00000, 0.00000, -1.00000, 0, 0, 0)
+
+[node name="Afuera" type="Camera3D" parent="Jugador"]
+physics_interpolation_mode = 2
+top_level = true
+fov = 55.0
+near = 0.05
+far = 500.0
+
+[node name="Relleno" type="OmniLight3D" parent="Jugador/Afuera"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.5, 0.6, 0)
+visible = false
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 2.4
+light_specular = 0.1
+omni_range = 5.0
+omni_attenuation = 0.7
+
+[node name="Tiro" type="AudioStreamPlayer" parent="Jugador"]
+volume_db = -1.0
+max_polyphony = 6
+
+[node name="Ruido" type="AudioStreamPlayer" parent="Jugador"]
+
+
+[node name="Roce" type="AudioStreamPlayer" parent="Jugador"]
+stream = ExtResource("arrastre_wav")
+
+[node name="Efectos" type="Node3D" parent="."]
+physics_interpolation_mode = 2
+script = ExtResource("efectos_tiro_gd")
+golpe_tierra = ExtResource("tiro_en_tierra_wav")
+golpe_chapa = ExtResource("tiros_en_chapa_tres")
+golpe_madera = ExtResource("tiro_en_madera_wav")
+vaina_cae = ExtResource("vainas_tres")
+
+[node name="Viento" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("campo_wav")
+volume_db = -8.0
+autoplay = true
+
+[node name="Pantalla" parent="." instance=ExtResource("pantalla_tscn")]
+
+
+[node name="Tablero" type="CanvasLayer" parent="." node_paths=PackedStringArray("tirador")]
+layer = 0
+script = ExtResource("tablero_gd")
+tirador = NodePath("../Jugador")
+
+[node name="Reticula" type="Control" parent="Tablero"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Arma" type="Label" parent="Tablero"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -520
+offset_top = -196
+offset_right = -64
+offset_bottom = -150
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(0.96, 0.94, 0.89, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 34
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Cartuchos" type="Label" parent="Tablero"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -520
+offset_top = -150
+offset_right = -64
+offset_bottom = -84
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(0.96, 0.94, 0.89, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 56
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Modo" type="Label" parent="Tablero"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -520
+offset_top = -88
+offset_right = -64
+offset_bottom = -48
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(1, 0.82, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Vista" type="Label" parent="Tablero"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -520
+offset_top = 48
+offset_right = -64
+offset_bottom = 88
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(0.78, 0.76, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Aviso" type="Label" parent="Tablero"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -500
+offset_top = 120
+offset_right = 500
+offset_bottom = 170
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(1, 0.82, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 36
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Golpe" type="Label" parent="Tablero"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -500
+offset_top = 60
+offset_right = 500
+offset_bottom = 110
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(1, 0.82, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 38
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ayuda" type="Label" parent="Tablero"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 64
+offset_top = -176
+offset_right = 1300
+offset_bottom = -48
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(0.86, 0.83, 0.76, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 25
+text = "W A S D  mover      Mayús  correr      Ctrl  agacharse      Z  cuerpo a tierra\nClic izquierdo  disparar      Clic derecho  apuntar      R  recargar      B  ráfaga\n1  FAL      2  pistola      Rueda  cambiar de arma      V  cámara      Esc  pausa"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Dialogo" type="Node" parent="."]
+script = ExtResource("dialogo_gd")
+archivo = "res://datos/dialogos_4.csv"
+
+[node name="Reloj" type="Timer" parent="Dialogo"]
+one_shot = true
+
+[node name="CamaraGuion" type="Camera3D" parent="."]
+fov = 58.0
+near = 0.03
+far = 500.0
+
+[editable path="Jugador"]

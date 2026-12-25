@@ -192,3 +192,15 @@ Los tres se despiden en la puerta del cuartel.
 - **Ramón:** Eso dicen todos.
 
 Fundido a negro: "1982".
+
+## Campo de tiro: prueba del soldado armado
+Pedido del 25 de diciembre: ver al soldado con un arma y comprobar movimientos, disparos y cambio de arma antes de seguir la historia. Es una escena aparte, fuera de los capítulos. Se abre desde el inicio.
+
+- **Movimiento:** caminar 1,7 m/s, correr 4, agachado 1, cuerpo a tierra 0,55.
+- **FAL:** 20 cartuchos, 650 por minuto, tiro a tiro o ráfaga. Recarga de 3 segundos.
+- **Pistola 9 mm:** 13 cartuchos, tiro a tiro. Recarga de 2,2 segundos. Mientras se usa, el FAL va en la espalda.
+- **Puntería:** la mira real del arma, sin retícula. Desde la cadera el tiro se abre; agachado o cuerpo a tierra se abre y patea menos.
+- **Cámaras:** primera persona, desde atrás, de costado y de frente.
+- **Blancos:** chapas a 10, 25, 50 y 100 metros, que caen y se levantan, y papel a 15.
+
+Elegido al programarlo, para confirmar: la pistola como segunda arma, los cartuchos sin límite y la ráfaga. Los FAL militares salían de fábrica con ráfaga, a diferencia del SLR británico, que era solo de tiro a tiro ([American Rifleman](https://www.americanrifleman.org/articles/2017/3/16/when-argentina-had-to-choose-a-new-service-rifle), [gunsopedia](https://gunsopedia.com/FAL)).
