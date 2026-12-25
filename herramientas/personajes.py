@@ -90,6 +90,12 @@ def apuntar(h, hijo, meta):
     b.matrix = Matrix.Translation(p) @ q.to_matrix().to_4x4() @ Matrix.Translation(-p) @ b.matrix; act()
 
 
+def pata(l, tobillo, polo):
+    """Lleva el tobillo a su lugar, con la rodilla hacia polo."""
+    th = B[f'thigh_{l}'].matrix.translation.copy(); v = tobillo - th; l1, l2 = largo(f'thigh_{l}', f'calf_{l}'), largo(f'calf_{l}', f'foot_{l}'); D = min(v.length, l1 + l2 - .002); n = v.normalized(); a = (l1 ** 2 - l2 ** 2 + D * D) / (2 * D); p = Vector(polo); p = (p - n * p.dot(n)).normalized()
+    apuntar(f'thigh_{l}', f'calf_{l}', th + n * a + p * math.sqrt(max(0, l1 ** 2 - a * a))); apuntar(f'calf_{l}', f'foot_{l}', th + n * D)
+
+
 def brazo(s, muneca, polo, dedos, palma, curva=(12, 18, 12), abre=0.):
     """Lleva la muñeca a su lugar, con el codo hacia polo, los dedos hacia dedos y la palma hacia palma."""
     ua, la, ha = f'upperarm_{s}', f'lowerarm_{s}', f'hand_{s}'; hom = B[ua].matrix.translation.copy(); l1, l2 = largo(ua, la), largo(la, ha)

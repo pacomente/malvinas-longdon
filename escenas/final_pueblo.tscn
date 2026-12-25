@@ -1,0 +1,219 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/final_pueblo.gd" id="capitulo"]
+[ext_resource type="PackedScene" path="res://assets/modelos/pueblo.glb" id="pueblo"]
+[ext_resource type="PackedScene" path="res://assets/modelos/camion.glb" id="camion"]
+[ext_resource type="Script" path="res://scripts/caminante.gd" id="caminante"]
+[ext_resource type="Script" path="res://scripts/humareda.gd" id="humareda"]
+[ext_resource type="Script" path="res://scripts/nieve.gd" id="nieve"]
+[ext_resource type="PackedScene" path="res://assets/modelos/entrega.glb" id="entrega"]
+[ext_resource type="PackedScene" path="res://assets/modelos/ramon_longdon.glb" id="ramon"]
+[ext_resource type="PackedScene" path="res://assets/modelos/beto_longdon.glb" id="beto"]
+[ext_resource type="PackedScene" path="res://assets/modelos/sosa_longdon.glb" id="sosa"]
+[ext_resource type="PackedScene" path="res://assets/modelos/beto_marcha.glb" id="beto_marcha"]
+[ext_resource type="PackedScene" path="res://assets/modelos/marcha_1.glb" id="marcha_1"]
+[ext_resource type="PackedScene" path="res://assets/modelos/marcha_2.glb" id="marcha_2"]
+[ext_resource type="PackedScene" path="res://assets/modelos/marcha_3.glb" id="marcha_3"]
+[ext_resource type="PackedScene" path="res://assets/modelos/marcha_4.glb" id="marcha_4"]
+[ext_resource type="Shader" path="res://shaders/calle_mojada.gdshader" id="calle_mojada"]
+[ext_resource type="Shader" path="res://shaders/bahia.gdshader" id="bahia"]
+[ext_resource type="Shader" path="res://shaders/pasto_pueblo.gdshader" id="pasto_pueblo"]
+[ext_resource type="Texture2D" path="res://assets/texturas/calle_color.jpg" id="calle_color"]
+[ext_resource type="Texture2D" path="res://assets/texturas/calle_normal.jpg" id="calle_normal"]
+[ext_resource type="Texture2D" path="res://assets/texturas/calle_agua.jpg" id="calle_agua"]
+[ext_resource type="Texture2D" path="res://assets/texturas/cielo_malvinas.jpg" id="cielo_malvinas"]
+[ext_resource type="Texture2D" path="res://assets/texturas/leafy_grass_diff.jpg" id="leafy_grass_diff"]
+[ext_resource type="Texture2D" path="res://assets/texturas/sparse_grass_diff.jpg" id="sparse_grass_diff"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/pasos_vereda.tres" id="pasos"]
+[ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="jugador"]
+[ext_resource type="PackedScene" path="res://escenas/pantalla.tscn" id="pantalla"]
+[ext_resource type="Script" path="res://scripts/dialogo.gd" id="dialogo"]
+
+[sub_resource type="PanoramaSkyMaterial" id="cielo_m"]
+panorama = ExtResource("cielo_malvinas")
+energy_multiplier = 1.15
+
+[sub_resource type="Sky" id="cielo"]
+sky_material = SubResource("cielo_m")
+radiance_size = 4
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 2
+sky = SubResource("cielo")
+sky_rotation = Vector3(0, 0, 0)
+ambient_light_source = 3
+ambient_light_energy = 0.52
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.25
+ssr_enabled = true
+ssr_max_steps = 72
+ssr_fade_out = 1.2
+ssao_enabled = true
+ssao_radius = 0.8
+ssao_intensity = 1.6
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.04
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.66, 0.64, 0.7, 1)
+fog_density = 0.004
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_saturation = 0.62
+adjustment_contrast = 1.18
+
+[sub_resource type="FastNoiseLite" id="ruido"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="manchas"]
+width = 512
+height = 512
+seamless = true
+generate_mipmaps = true
+noise = SubResource("ruido")
+
+[sub_resource type="FastNoiseLite" id="ruido_olas"]
+frequency = 0.02
+fractal_octaves = 5
+
+[sub_resource type="NoiseTexture2D" id="olas"]
+width = 512
+height = 512
+seamless = true
+generate_mipmaps = true
+as_normal_map = true
+bump_strength = 6.0
+noise = SubResource("ruido_olas")
+
+[sub_resource type="ShaderMaterial" id="calle"]
+shader = ExtResource("calle_mojada")
+shader_parameter/color = ExtResource("calle_color")
+shader_parameter/relieve = ExtResource("calle_normal")
+shader_parameter/agua = ExtResource("calle_agua")
+
+[sub_resource type="ShaderMaterial" id="pasto"]
+shader = ExtResource("pasto_pueblo")
+shader_parameter/tupido = ExtResource("leafy_grass_diff")
+shader_parameter/ralo = ExtResource("sparse_grass_diff")
+shader_parameter/manchas = SubResource("manchas")
+
+[sub_resource type="ShaderMaterial" id="agua"]
+shader = ExtResource("bahia")
+shader_parameter/olas = SubResource("olas")
+
+[sub_resource type="StandardMaterial3D" id="mata"]
+albedo_color = Color(0.36, 0.4, 0.3, 1)
+albedo_texture = ExtResource("leafy_grass_diff")
+roughness = 0.95
+uv1_scale = Vector3(1.1, 1.1, 1.1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="PlaneMesh" id="plano"]
+material = SubResource("agua")
+size = Vector2(2600, 2600)
+
+[node name="FinalPueblo" type="Node3D"]
+script = ExtResource("capitulo")
+calle = SubResource("calle")
+pasto = SubResource("pasto")
+mata = SubResource("mata")
+pisadas = ExtResource("pasos")
+modelos = Dictionary[String, PackedScene]({"beto": ExtResource("beto_marcha"), "1": ExtResource("marcha_1"), "2": ExtResource("marcha_2"), "3": ExtResource("marcha_3"), "4": ExtResource("marcha_4")})
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Claridad" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8, -0.5, 0.33, 0, 0.55, 0.835, -0.6, -0.668, 0.44, 0, 20, 0)
+light_color = Color(0.86, 0.82, 1, 1)
+light_energy = 0.65
+light_angular_distance = 12.0
+light_specular = 0.2
+shadow_enabled = true
+shadow_blur = 2.5
+directional_shadow_max_distance = 70.0
+
+[node name="Pueblo" parent="." instance=ExtResource("pueblo")]
+
+[node name="Bahia" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 700, -1.6, -400)
+mesh = SubResource("plano")
+cast_shadow = 0
+
+[node name="Mirada" type="Marker3D" parent="Bahia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -580, 6, 170)
+
+[node name="Camion" parent="." instance=ExtResource("camion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 5.42, -32)
+
+[node name="CamionDelBajo" parent="." instance=ExtResource("camion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.1, -163)
+
+[node name="Ramon" type="Node3D" parent="."]
+script = ExtResource("caminante")
+nombre = "Ramón"
+modelo = ExtResource("ramon")
+
+[node name="Beto" type="Node3D" parent="."]
+script = ExtResource("caminante")
+nombre = "Beto"
+modelo = ExtResource("beto")
+
+[node name="Sosa" type="Node3D" parent="."]
+script = ExtResource("caminante")
+nombre = "Sosa"
+modelo = ExtResource("sosa")
+
+[node name="Gente" type="Node3D" parent="."]
+
+[node name="Entrega" parent="." instance=ExtResource("entrega")]
+
+[node name="Nieve" type="GPUParticles3D" parent="."]
+script = ExtResource("nieve")
+
+[node name="Humo1" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 7, -70)
+script = ExtResource("humareda")
+alto = 60.0
+ancho = 7.0
+
+[node name="Humo2" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 2, -150)
+script = ExtResource("humareda")
+alto = 80.0
+ancho = 9.0
+
+[node name="Humo3" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -175)
+script = ExtResource("humareda")
+alto = 45.0
+ancho = 5.0
+
+[node name="Humo4" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2, -215)
+script = ExtResource("humareda")
+alto = 70.0
+ancho = 8.0
+
+[node name="Jugador" parent="." instance=ExtResource("jugador")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 7.6, 24)
+altura_ojos = 1.58
+soltura = 0.88
+
+[node name="Dialogo" type="Node" parent="."]
+script = ExtResource("dialogo")
+archivo = "res://datos/dialogos_final.csv"
+
+[node name="Reloj" type="Timer" parent="Dialogo"]
+one_shot = true
+
+[node name="CamaraGuion" type="Camera3D" parent="."]
+fov = 58.0
+near = 0.03
+far = 2500.0
+
+[node name="Pantalla" parent="." instance=ExtResource("pantalla")]

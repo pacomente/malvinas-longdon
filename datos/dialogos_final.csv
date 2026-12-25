@@ -1,0 +1,137 @@
+id,personaje,texto,segundos,sigue,voz
+despierta_1,Sosa,Martín.,2,despierta_2,fin_001_sosa_martin
+despierta_2,Sosa,Martín. ¿Me escuchás?,2.5,,fin_002_sosa_martin_me_escuchas
+orden_1,Sosa,Dieron la orden. Nos replegamos al pueblo.,,orden_2,fin_003_sosa_dieron_la_orden_nos
+orden_2,Beto,¿A pie?,1.8,orden_3,fin_004_beto_a_pie
+orden_3,Sosa,A pie. Y antes de que aclare del todo.,,orden_4,fin_005_sosa_a_pie_y_antes
+orden_4,Beto,Yo había pedido un taxi. Dicen que hoy no trabajan.,,,fin_006_beto_yo_habia_pedido_un
+ramon_1,Ramón,Vayan. Yo los alcanzo.,,ramon_2,fin_007_ramon_vayan_yo_los_alcanzo
+ramon_2,Martín,Callate y dame el brazo.,,ramon_3,fin_008_martin_callate_y_dame_el
+ramon_3,Sosa,Con todo eso encima no llegás. Algo tenés que dejar.,,,fin_009_sosa_con_todo_eso_encima
+deja_1,Martín,Dejo el fusil.,,deja_fusil,fin_010_martin_dejo_el_fusil
+deja_1,Martín,"Dejo la mochila, con la manta y la comida.",,deja_mochila,fin_011_martin_dejo_la_mochila_con
+deja_1,Martín,No dejo nada.,,deja_nada,fin_012_martin_no_dejo_nada
+deja_fusil,Sosa,Yo no vi nada.,,,fin_013_sosa_yo_no_vi_nada
+deja_mochila,Beto,Ahí iba el chocolate.,,,fin_014_beto_ahi_iba_el_chocolate
+deja_nada,Sosa,Después no me digas que no te avisé.,,,fin_015_sosa_despues_no_me_digas
+levanta_1,Martín,A la de tres.,2,levanta_2,fin_016_martin_a_la_de_tres
+levanta_2,Ramón,¿A la de tres o después de tres?,,levanta_3,fin_017_ramon_a_la_de_tres
+levanta_3,Martín,Tres.,1.5,,fin_018_martin_tres
+camino_1,Beto,¿Alguien sabe cuánto falta?,,camino_1b,fin_019_beto_alguien_sabe_cuanto_falta
+camino_1b,Sosa,Menos que ayer.,,,fin_020_sosa_menos_que_ayer
+camino_2,Ramón,No siento el pie.,,camino_2b,fin_021_ramon_no_siento_el_pie
+camino_2b,Martín,Mejor. Así no te quejás.,,,fin_022_martin_mejor_asi_no_te
+camino_3,Ramón,Pesás más vos que yo.,,camino_3b,fin_023_ramon_pesas_mas_vos_que
+camino_3b,Martín,Seguí hablando. No te duermas.,,,fin_024_martin_segui_hablando_no_te
+camino_4,Beto,"Cuando llegue me como un puchero entero, con olla y todo.",,camino_4b,fin_025_beto_cuando_llegue_me_como
+camino_4b,Ramón,Dejame el caracú.,,,fin_026_ramon_dejame_el_caracu
+bomba_1,Sosa,¡Artillería! ¡A las piedras!,2.5,bomba_1b,fin_027_sosa_artilleria_a_las_piedras
+bomba_1b,Beto,¡Martín! ¡Por acá!,2,,fin_028_beto_martin_por_aca
+bomba_2,Sosa,¡Ahí viene otra! ¡A las piedras!,2.5,bomba_2b,fin_029_sosa_ahi_viene_otra_a
+bomba_2b,Ramón,"Dejame acá, Martín.",2.5,bomba_2c,fin_030_ramon_dejame_aca_martin
+bomba_2c,Martín,¡Ni loco!,2,,fin_031_martin_ni_loco
+bomba_3,Beto,¡Otra vez! ¡Corran!,2,,fin_032_beto_otra_vez_corran
+pasa_1,Sosa,Corrigen el tiro. ¡Ahora! ¡Vamos!,2.5,,fin_033_sosa_corrigen_el_tiro_ahora
+pasa_3,Sosa,Ya está. Ya no nos ven. Sigan.,3,,fin_034_sosa_ya_esta_ya_no
+descanso_1,Ramón,Pará. Pará un minuto.,,descanso_1b,fin_035_ramon_para_para_un_minuto
+descanso_1b,Sosa,Un minuto. Ni uno más.,,,fin_036_sosa_un_minuto_ni_uno
+deja_2,Martín,Dejo el fusil. No doy más.,,deja_fusil,fin_037_martin_dejo_el_fusil_no
+deja_2,Martín,Dejo la mochila. No doy más.,,deja_mochila,fin_038_martin_dejo_la_mochila_no
+descanso_fusil,Martín,"Tomá. La manta, y medio chocolate.",,descanso_fusil_2,fin_039_martin_toma_la_manta_y
+descanso_fusil_2,Ramón,¿Y tu mitad?,,descanso_fusil_3,fin_040_ramon_y_tu_mitad
+descanso_fusil_3,Martín,Ya la comí.,,,fin_041_martin_ya_la_comi
+descanso_mochila,Ramón,Tengo frío.,,descanso_mochila_2,fin_042_ramon_tengo_frio
+descanso_mochila_2,Martín,Tomá mi campera.,,descanso_mochila_3,fin_043_martin_toma_mi_campera
+descanso_mochila_3,Ramón,¿Y vos?,1.8,descanso_mochila_4,fin_044_ramon_y_vos
+descanso_mochila_4,Martín,Yo tengo calor. Peso el doble.,,,fin_045_martin_yo_tengo_calor_peso
+la_plata_1,Ramón,Contame algo. De tu casa.,,la_plata_2,fin_046_ramon_contame_algo_de_tu
+la_plata_2,Martín,En mi cuadra hay tilos. En noviembre no se puede respirar del olor.,,la_plata_3,fin_047_martin_en_mi_cuadra_hay
+la_plata_3,Ramón,En mi pueblo hay un algarrobo. Uno solo.,,la_plata_4,fin_048_ramon_en_mi_pueblo_hay
+la_plata_4,Martín,Me lo tenés que mostrar.,,la_plata_5,fin_049_martin_me_lo_tenes_que
+la_plata_5,Sosa,Arriba. Se acabó el minuto.,,,fin_050_sosa_arriba_se_acabo_el
+pueblo_1,Beto,Miren.,2,pueblo_2,fin_051_beto_miren
+pueblo_2,Ramón,¿Eso es el pueblo?,,pueblo_3,fin_052_ramon_eso_es_el_pueblo
+pueblo_3,Martín,Es el pueblo.,2.2,pueblo_4,fin_053_martin_es_el_pueblo
+pueblo_4,Ramón,Tenía otro color.,,,fin_054_ramon_tenia_otro_color
+calle_1,Beto,Es la misma calle.,,calle_1b,fin_055_beto_es_la_misma_calle
+calle_1b,Martín,En abril entramos por acá.,,calle_1c,fin_056_martin_en_abril_entramos_por
+calle_1c,Beto,Con la mochila llena y sin saber para qué lado quedaba el mar.,,,fin_057_beto_con_la_mochila_llena
+calle_2,Ramón,¿Qué miran?,,calle_2b,fin_058_ramon_que_miran
+calle_2b,Martín,Nada. Descansan.,,,fin_059_martin_nada_descansan
+calle_3,Soldado,¿De dónde vienen?,,calle_3b,fin_060_soldado_de_donde_vienen
+calle_3b,Sosa,De Longdon.,,calle_3c,fin_061_sosa_de_longdon
+calle_3c,Soldado,Sanidad es la casa del trapo blanco. Hay lugar en el piso.,,,fin_062_soldado_sanidad_es_la_casa
+sanidad_1,Enfermero,Apoyalo ahí. Despacio.,,sanidad_2,fin_063_enfermero_apoyalo_ahi_despacio
+sanidad_2,Ramón,¿Te vas?,1.8,sanidad_3,fin_064_ramon_te_vas
+sanidad_3,Martín,Voy a estar acá afuera.,,,fin_065_martin_voy_a_estar_aca
+sanidad_fusil,Ramón,"Medio chocolate no es nada. Era entero, ¿no?",,sanidad_fusil_2,fin_066_ramon_medio_chocolate_no_es
+sanidad_fusil_2,Martín,Era medio.,,,fin_067_martin_era_medio
+sanidad_mochila,Ramón,Llevate la campera.,,sanidad_mochila_2,fin_068_ramon_llevate_la_campera
+sanidad_mochila_2,Martín,Después me la devolvés.,,,fin_069_martin_despues_me_la_devolves
+adios_1,Ramón,Martín.,1.6,adios_2,fin_070_ramon_martin
+adios_2,Ramón,El algarrobo. Es fácil: hay uno solo.,,adios_3,fin_071_ramon_el_algarrobo_es_facil
+adios_3,Martín,Voy a ir.,2.2,,fin_072_martin_voy_a_ir
+silencio_1,Beto,¿Escuchás?,1.8,silencio_2,fin_073_beto_escuchas
+silencio_2,Martín,¿Qué cosa?,1.8,silencio_3,fin_074_martin_que_cosa
+silencio_3,Beto,Nada. No tiran más.,,silencio_4,fin_075_beto_nada_no_tiran_mas
+silencio_4,Sosa,Se terminó. Hay que formar y entregar todo.,,,fin_076_sosa_se_termino_hay_que
+entrega_1,Sosa,El fusil ahí. El casco al lado.,,,fin_077_sosa_el_fusil_ahi_el
+entrega_sin,Sosa,¿Y el tuyo?,1.8,entrega_sin_2,fin_078_sosa_y_el_tuyo
+entrega_sin_2,Martín,Quedó en Longdon.,,entrega_sin_3,fin_079_martin_quedo_en_longdon
+entrega_sin_3,Sosa,"Dejá el casco, entonces.",,,fin_080_sosa_deja_el_casco_entonces
+oficial_1,Oficial,Muchachos. Esto se terminó.,,oficial_2,fin_081_oficial_muchachos_esto_se_termino
+oficial_2,Oficial,En unos días los van a llevar a sus casas.,,oficial_3,fin_082_oficial_en_unos_dias_los
+oficial_3,Beto,¿Y qué decimos cuando nos pregunten?,,oficial_4,fin_083_beto_y_que_decimos_cuando
+oficial_4,Oficial,Que cumplieron.,,oficial_5,fin_084_oficial_que_cumplieron
+oficial_5,Oficial,Abríguense. Pueden romper filas.,,,fin_085_oficial_abriguense_pueden_romper_filas
+cuantos_1,Sosa,De mi grupo subieron doce al monte.,,cuantos_2,fin_086_sosa_de_mi_grupo_subieron
+cuantos_2,Martín,¿Y cuántos somos?,,cuantos_3,fin_087_martin_y_cuantos_somos
+cuantos_3,Sosa,"Siete, con Ramón.",,,fin_088_sosa_siete_con_ramon
+barco_1,Beto,A Ramón lo subieron al buque hospital. Preguntó por vos.,,barco_2,fin_089_beto_a_ramon_lo_subieron
+barco_2,Martín,¿Qué dijo?,1.8,,fin_090_martin_que_dijo
+barco_fusil,Beto,Que le debés medio chocolate.,,,fin_091_beto_que_le_debes_medio
+barco_mochila,Beto,Que la campera te la devuelve allá.,,,fin_092_beto_que_la_campera_te
+casa_1,Beto,¿Qué es lo primero que vas a hacer?,,casa_2,fin_093_beto_que_es_lo_primero
+casa_2,Martín,Caminar por mi cuadra.,,casa_3,fin_094_martin_caminar_por_mi_cuadra
+casa_3,Beto,¿Y después?,1.8,casa_4,fin_095_beto_y_despues
+casa_4,Martín,No sé.,3,,fin_096_martin_no_se
+ganado_1,Oficial,"Esto ya está ganado, muchachos.",,ganado_2,fin_097_oficial_esto_ya_esta_ganado
+ganado_2,Oficial,Aguanten acá. En dos semanas los relevan.,,ganado_3,fin_098_oficial_aguanten_aca_en_dos
+ganado_3,Beto,Pregunta. ¿Y cuándo se come?,,ganado_4,fin_099_beto_pregunta_y_cuando_se
+ganado_4,Oficial,Cuando llegue la cocina.,,ganado_5,fin_100_oficial_cuando_llegue_la_cocina
+ganado_5,Beto,¿Y la cocina sabe dónde estamos?,,,fin_101_beto_y_la_cocina_sabe
+guardia_1,Ramón,¿Cuántos grados hará?,,guardia_2,fin_102_ramon_cuantos_grados_hara
+guardia_2,Martín,No quiero saber.,,guardia_3,fin_103_martin_no_quiero_saber
+guardia_3,Beto,"Andá a dormir, La Plata. Me toca a mí.",,,fin_104_beto_anda_a_dormir_la
+agua_1,Ramón,Otra vez se llenó.,,agua_2,fin_105_ramon_otra_vez_se_lleno
+agua_2,Martín,Dame el jarro.,1.8,,fin_106_martin_dame_el_jarro
+lata_1,Beto,Conseguí una lata.,,lata_2,fin_107_beto_consegui_una_lata
+lata_2,Ramón,¿Una para cada uno?,,lata_3,fin_108_ramon_una_para_cada_uno
+lata_3,Beto,Una.,1.8,,fin_109_beto_una
+reparte_1,Martín,En tres partes. Iguales.,,reparte_iguales,fin_110_martin_en_tres_partes_iguales
+reparte_1,Martín,Que coma Ramón primero.,,reparte_ramon,fin_111_martin_que_coma_ramon_primero
+reparte_1,Martín,Guardémosla para mañana.,,reparte_manana,fin_112_martin_guardemosla_para_manana
+reparte_iguales,Beto,La tuya es más grande.,,reparte_iguales_2,fin_113_beto_la_tuya_es_mas
+reparte_iguales_2,Martín,"Es una cucharada, Beto.",,,fin_114_martin_es_una_cucharada_beto
+reparte_ramon,Ramón,No. O comemos todos o no come nadie.,,reparte_ramon_2,fin_115_ramon_no_o_comemos_todos
+reparte_ramon_2,Beto,Entonces comemos todos. Rápido.,,,fin_116_beto_entonces_comemos_todos_rapido
+reparte_manana,Beto,Mañana puede no haber mañana. Dame.,,reparte_manana_2,fin_117_beto_manana_puede_no_haber
+reparte_manana_2,Ramón,No digas eso.,,,fin_118_ramon_no_digas_eso
+carta_1,Mamá,"Martín: acá también hace frío, y yo pienso en el que hace allá.",,carta_2,fin_119_mama_martin_aca_tambien_hace
+carta_2,Mamá,Te tejí un par de medias. No sé si llegan.,,carta_3,fin_120_mama_te_teji_un_par
+carta_3,Mamá,Tu papá escucha la radio todo el día. Dicen que vamos ganando.,,carta_4,fin_121_mama_tu_papa_escucha_la
+carta_4,Mamá,Yo la apago cuando se duerme.,,carta_5,fin_122_mama_yo_la_apago_cuando
+carta_5,Mamá,Contame si comés.,3,,fin_123_mama_contame_si_comes
+carta_6,Ramón,¿Qué dice?,1.8,carta_7,fin_124_ramon_que_dice
+carta_7,Martín,Que me mandó medias.,,carta_8,fin_125_martin_que_me_mando_medias
+carta_8,Beto,¿Llegaron?,1.8,carta_9,fin_126_beto_llegaron
+carta_9,Martín,Llegó la carta.,,,fin_127_martin_llego_la_carta
+once_1,Sosa,Esta noche duerme uno solo por vez.,,once_2,fin_128_sosa_esta_noche_duerme_uno
+once_2,Beto,¿Por qué? Si no se escucha nada.,,once_3,fin_129_beto_por_que_si_no
+once_3,Sosa,Por eso.,2,,fin_130_sosa_por_eso
+once_4,Ramón,¿Vos creés que vienen?,,once_5,fin_131_ramon_vos_crees_que_vienen
+once_5,Martín,No sé.,1.8,once_6,fin_132_martin_no_se
+once_6,Ramón,Si pasa algo...,,once_7,fin_133_ramon_si_pasa_algo
+once_7,Martín,No pasa nada. Dormí.,,once_8,fin_134_martin_no_pasa_nada_dormi
+once_8,Ramón,"Si pasa algo, no me dejes acá.",,once_9,fin_135_ramon_si_pasa_algo_no
+once_9,Martín,No te voy a dejar.,2.6,,fin_136_martin_no_te_voy_a

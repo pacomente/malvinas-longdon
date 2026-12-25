@@ -5,7 +5,7 @@ import math
 import bpy
 from mathutils import Vector, Matrix
 import personajes
-from personajes import QUIEN, importar, esqueleto, act, girar, apuntar, brazo, largo
+from personajes import QUIEN, importar, esqueleto, act, girar, brazo, pata
 from generar_vecinos import sin_acciones, achicar
 from uniforme_soldado import vestir_soldado
 from generar_soldado import armar, llevar, girado, grabar, limpiar, animar, juntar_equipo, exportar
@@ -18,9 +18,6 @@ GENTE = {'beto_longdon': ('lucho', 'casco', (.88, .91, .94), (.30, .21, .16)), '
 def malherido(arm, m):
     """Para el que no puede seguir solo: sentado en el suelo, agarrándose la pierna, y del hombro de otro, que va a su derecha."""
     B = personajes.B
-    def pata(l, tobillo, polo):
-        th = B[f'thigh_{l}'].matrix.translation.copy(); v = tobillo - th; l1, l2 = largo(f'thigh_{l}', f'calf_{l}'), largo(f'calf_{l}', f'foot_{l}'); D = min(v.length, l1 + l2 - .002); n = v.normalized(); a = (l1 ** 2 - l2 ** 2 + D * D) / (2 * D); p = Vector(polo); p = (p - n * p.dot(n)).normalized()
-        apuntar(f'thigh_{l}', f'calf_{l}', th + n * a + p * math.sqrt(max(0, l1 ** 2 - a * a))); apuntar(f'calf_{l}', f'foot_{l}', th + n * D)
     def sentado(t):
         u = math.sin(2 * math.pi * t / 3.2); limpiar(); b = B['pelvis']; q = b.bone.matrix_local.copy(); q.translation = Vector(); b.matrix = Matrix.Translation((0, .10, .14)) @ girado(-16, 0, 0) @ q; act()
         pata('l', Vector((.16, -.74, .085)), (.25, 0, 1)); pata('r', Vector((-.20, -.42, .09)), (-.35, 0, 1))

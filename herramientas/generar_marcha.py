@@ -5,9 +5,9 @@ import math
 import bpy, bmesh
 from mathutils import Vector, Matrix
 import personajes
-from personajes import QUIEN, esqueleto, girar, brazo, act, tela, importar
+from personajes import QUIEN, esqueleto, girar, brazo, pata, act, tela, importar
 from generar_vecinos import achicar, sin_acciones
-from generar_soldado import armar, llevar, movimientos, grabar, exportar, girado
+from generar_soldado import armar, llevar, movimientos, grabar, exportar, girado, limpiar
 from uniforme_soldado import vestir_soldado, malla, anillo, arruga, bulto, redondeada, unir, MOCHILA, TELA
 
 # Modelo de base, qué lleva en la cabeza, tono de piel, color del rollo, cuánto pesa en la espalda (grados) y triángulos que se guardan
@@ -81,11 +81,28 @@ def parado(izquierda):
     return f
 
 
+def descansa(t):
+    """Sentado en el suelo contra la mochila, con los brazos sobre las rodillas y la cabeza baja."""
+    u = math.sin(2 * math.pi * t / 3.2); limpiar(); b = B['pelvis']; q = b.bone.matrix_local.copy(); q.translation = Vector(); b.matrix = Matrix.Translation((0, .10, .14)) @ girado(-14, 0, 0) @ q; act()
+    pata('l', Vector((.15, -.44, .09)), (.12, 0, 1)); pata('r', Vector((-.19, -.40, .09)), (-.18, 0, 1)); girar('spine_02', (1, 0, 0), 16 + 1.2 * u); girar('spine_03', (1, 0, 0), 12); girar('neck_01', (1, 0, 0), 16 - u); girar('head', (1, 0, 0), 12); act()
+    llevar('fal', Matrix.Translation((-.52, -.10, .04)) @ girado(4, 88, 8))
+    for s, l in (('l', 1), ('r', -1)): brazo(s, B[f'calf_{s}'].matrix.translation + Vector((-.05 * l, -.10, .055)), (l, .3, -.3), (-.35 * l, -.6, -.75), (0, .5, -1), curva=(20, 28, 18))
+
+
+SIN_FUSIL = Matrix.Translation((0, 0, -4))
+def sin_fusil(que):
+    """Los mismos movimientos después de entregar el arma: el FAL queda enterrado, donde no se ve."""
+    def f(t):
+        que(t); llevar('fal', SIN_FUSIL); h = hombro('r'); v = B['hand_l'].matrix.translation.y - hombro('l').y; brazo('r', h + Vector((-.095, -.07 - v, -.480)), (-.4, 1, 0), (0, -.22, -1), (1, .15, 0), (28, 36, 24), 5)
+    return f
+
+
 # El brazo izquierdo va adelante cuando la pierna derecha va adelante
 andar(0); act(); pasos = []
 for k in range(24): andar(ciclo * k / 24); act(); pasos.append(B['foot_r'].matrix.translation.y)
 FASE = .25 - min(range(24), key=lambda k: pasos[k]) / 24
 grabar('Marcha', ciclo, marcha(suelta)); grabar('MarchaCorrea', ciclo, marcha(en_la_correa)); grabar('Parado', 3.2, parado(suelta), 6); grabar('ParadoCorrea', 3.2, parado(en_la_correa), 6)
+grabar('Sentado', 3.2, descansa, 6); grabar('ParadoSin', 3.2, sin_fusil(parado(suelta)), 6); grabar('MarchaSin', ciclo, sin_fusil(marcha(suelta)))
 
 for o in list(bpy.data.objects):      # poco peso para dibujar: van de a muchos
     if o.type == 'MESH' and detalle < 1 and len(o.data.polygons) > 600 and not o.name.startswith(('Cuerpo', 'Ojos')):

@@ -12,6 +12,10 @@ const MOSTRO_LA_FOTO := "MostroLaFoto"
 const AYUDO_A_RAMON := "AyudoARamon"
 ## Vecina, Llevaron o Callo: qué contestó Martín en la cuadra cuando Beto vio la foto de Laura.
 const HABLO_DE_LAURA := "HabloDeLaura"
+## Fusil, Mochila o Nada: qué soltó Martín para poder llevar a Ramón en el repliegue.
+const QUE_DEJO := "QueDejo"
+## Iguales, Ramon o Manana: qué propuso Martín hacer con la única lata que había en el pozo.
+const LA_LATA := "LaLata"
 
 var _datos := ConfigFile.new()
 

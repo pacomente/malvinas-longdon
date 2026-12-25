@@ -1,0 +1,153 @@
+"""Modela el camino del repliegue: la huella que baja de Longdon, las piedras donde cubrirse, los cráteres, lo que fueron dejando y, al fondo, el pueblo y la bahía.
+Uso: python generar_huella.py <carpeta de texturas> <huella.glb>
+Y = hacia adelante, hacia el pueblo; Z = arriba. La huella pasa por x = medio(y): la misma cuenta está en repliegue.gd. Lo que termina en -col choca.
+Sin texturas: el pasto y la roca los pone el juego, los mismos del monte."""
+import sys, math, random
+from pathlib import Path
+import bpy, bmesh
+from mathutils import Vector, Matrix, noise
+from modelado import material, objeto, caja, torno, juntar, exportar
+
+SALIDA = Path(sys.argv[-1]); random.seed(1406)
+for args in (dict(nombre='suelo', color=(.1, .1, .07), rug=1.), dict(nombre='roca', color=(.3, .3, .29), rug=.95), dict(nombre='lejos', color=(.05, .055, .062), rug=1.), dict(nombre='tabla', color=(.17, .14, .10), rug=.95),
+             dict(nombre='verde', color=(.07, .08, .04), rug=.6), dict(nombre='lona', color=(.10, .11, .06), rug=1.), dict(nombre='pared', color=(.42, .42, .41), rug=.9), dict(nombre='pared_2', color=(.25, .27, .27), rug=.9),
+             dict(nombre='techo_rojo', color=(.22, .05, .035), rug=.7), dict(nombre='techo_verde', color=(.045, .10, .07), rug=.7), dict(nombre='techo_gris', color=(.14, .15, .16), rug=.7)):
+    material(**args)
+
+suave = lambda t: (lambda x: x * x * (3 - 2 * x))(max(0., min(1., t)))
+ruido = lambda x, y, f, s: noise.noise(Vector((x * f, y * f, s)))
+medio = lambda y: 5 * math.sin(y / 23) + 2.2 * math.sin(y / 11)
+LOMA = 146          # desde acá se ve el pueblo
+# Cráteres: x respecto de la huella, y, radio
+CRATERES = [(3.4, 14, 1.5), (-4.6, 24, 2.1), (5.6, 33, 1.7), (-2.6, 56, 1.3), (6.8, 61, 2.4), (-6.2, 68, 1.8), (3.0, 92, 1.4), (-5.0, 99, 2.2), (7.5, 105, 1.9), (-3.4, 128, 1.6), (5.0, 134, 2.0), (-9, 44, 2.3), (10, 84, 2.2), (-11, 118, 2.4)]
+
+
+def base(x, y):
+    baja = -.085 * max(0, min(y, 120)) + 3.0 * suave((y - 122) / (LOMA - 122)) - 23 * suave((y - LOMA - 2) / 120)
+    lado = x - medio(max(-20, min(y, 170))); orilla = suave((abs(lado) - 1.2) / 5)
+    n = ruido(x, y, .04, 3) * 1.7 + ruido(x, y, .14, 7) * .5 + ruido(x, y, .5, 9) * .09
+    lados = 4.5 * suave((abs(lado) - 20) / 22) * (1 - suave((y - 120) / 40)) + 5 * suave((-y - 8) / 14)
+    return baja + n * orilla * (1 - .7 * suave((y - 170) / 40)) + lados + .035 * ruido(x, y, .9, 2) - .07 * math.exp(-((abs(lado) - .55) / .22) ** 2)
+
+
+def altura(x, y):
+    h = base(x, y)
+    for cx, cy, r in CRATERES:
+        d = math.hypot(x - medio(cy) - cx, y - cy) / r
+        if d < 2: h += (-.42 * r * (1 - suave(d / .95)) + .16 * r * math.exp(-((d - 1.1) / .25) ** 2)) * (1 + .5 * ruido(x, y, 1.6, 5))
+    return h
+
+
+def tramo(a, b, n, k):
+    """Puntos entre a y b, apretados cerca de cero."""
+    f = lambda u: math.sinh(k * u) / math.sinh(k)
+    return [a * f(1 - i / (n * .35)) if i < n * .35 else b * f((i - n * .35) / (n - n * .35)) for i in range(n + 1)]
+
+
+X = [90 * math.sinh(2.6 * u) / math.sinh(2.6) for u in ((i / 75 - 1) for i in range(151))]
+Y = [-24 + i * .75 for i in range(264)]
+bm = bmesh.new(); V = [[bm.verts.new((x + medio(max(-20, min(y, 170))) * math.exp(-(x / 40) ** 2), y, 0)) for x in X] for y in Y]
+for f in V:
+    for v in f: v.co.z = altura(v.co.x, v.co.y)
+for j in range(len(Y) - 1):
+    for i in range(len(X) - 1): bm.faces.new((V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i]))
+objeto('Suelo-col', bm, 'suelo', True, 1., None, 180)
+# De ahí al agua, más grueso
+bm = bmesh.new(); V = [[bm.verts.new((x * 9 - 40, 172 + j * 12, base(x * 9 - 40, 172 + j * 12) - .25)) for x in range(-45, 54)] for j in range(27)]
+for j in range(26):
+    for i in range(98): bm.faces.new((V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i]))
+lejos = objeto('SueloLejos', bm, 'suelo', True, 1., None, 180)
+if lejos.data.polygons[0].normal.z < 0: lejos.data.flip_normals()
+
+
+def roca(medida, semilla, achatada=1.):
+    """Un bloque de cuarcita: caras planas, aristas gastadas y una inclinación."""
+    r = random.Random(semilla); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2)
+    for k in range(9):
+        n = Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-.5, 1))).normalized()
+        g = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        corte = bmesh.ops.bisect_plane(bm, geom=g, plane_co=n * r.uniform(.72, 1.02), plane_no=n, clear_outer=True)
+        bordes = [e for e in corte['geom_cut'] if isinstance(e, bmesh.types.BMEdge)]
+        if bordes: bmesh.ops.holes_fill(bm, edges=bordes, sides=0)
+    bmesh.ops.scale(bm, vec=medida, verts=bm.verts)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    for _ in range(3):
+        largas = [e for e in bm.edges if e.calc_length() > max(.28, max(medida) * .30)]
+        if largas: bmesh.ops.subdivide_edges(bm, edges=largas, cuts=1); bmesh.ops.triangulate(bm, faces=bm.faces)
+    bm.normal_update()
+    for v in bm.verts: v.co += v.normal * (noise.noise(v.co * 1.7 + Vector((semilla, 0, 0))) * .13 + noise.noise(v.co * 5 + Vector((0, semilla, 0))) * .035) * min(1.5, max(medida))
+    return bm
+
+
+def poner_roca(x, y, medida, semilla, giro=None, hundida=.35, inclina=.2, nombre='Roca'):
+    r = random.Random(semilla * 7 + 1); bm = roca(medida, semilla)
+    M = Matrix.Translation((x, y, base(x, y) + medida[2] * (1 - hundida * 2))) @ Matrix.Rotation(giro if giro is not None else r.uniform(0, 6.3), 4, 'Z') @ Matrix.Rotation(r.uniform(-inclina, inclina), 4, 'X') @ Matrix.Rotation(r.uniform(-inclina, inclina), 4, 'Y')
+    bmesh.ops.transform(bm, matrix=M, verts=bm.verts)
+    return objeto(nombre, bm, 'roca', True, 1., None, 32)
+
+
+n = 0
+# Donde cubrirse: tres pares de piedras grandes, un poco después de cada tramo descubierto
+for y in (40, 80, 114):
+    for lado, a, b, c in ((-2.9, 1.5, .8, 1.15), (3.1, 1.3, .8, 1.05)): n += 1; poner_roca(medio(y) + lado, y, (a, b, c), n + 300, giro=random.uniform(-.3, .3), hundida=.24, inclina=.1)
+# El final del afloramiento de Longdon, atrás y a los costados de la salida
+for cx, cy, largo, rumbo, alto in ((-16, -6, 22, .35, 3.0), (17, -4, 22, 2.8, 3.4), (0, -20, 34, .05, 4.2), (-24, 22, 20, 1.3, 2.4), (26, 34, 22, 1.8, 2.6), (-27, 74, 18, 1.5, 2.0)):
+    for k in range(int(largo / 1.5)):
+        t = (k / (largo / 1.5) - .5) * largo; n += 1; h = alto * random.uniform(.5, 1.15)
+        poner_roca(cx + math.cos(rumbo) * t + random.uniform(-.8, .8), cy + math.sin(rumbo) * t + random.uniform(-.8, .8), (random.uniform(.9, 1.7), random.uniform(.45, .9), h), n, giro=rumbo + random.uniform(-.25, .25), hundida=.27, inclina=.24)
+for k in range(110):
+    y = random.uniform(-10, 165) ; x = medio(y) + random.choice((-1, 1)) * random.uniform(5.5, 45); s = random.uniform(.3, 1.1) * (1.2 - y / 220)
+    n += 1; poner_roca(x, y, (s * random.uniform(.8, 1.4), s * random.uniform(.6, 1), s * random.uniform(.5, .9)), n, inclina=.3)
+for k in range(260):
+    y = random.uniform(-12, 165); x = medio(y) + random.choice((-1, 1)) * random.uniform(1.1, 16); s = random.uniform(.05, .18)
+    n += 1; poner_roca(x, y, (s * 1.3, s, s * .8), n, hundida=.25, nombre='Piedra')
+for cx, cy, r in CRATERES:
+    for k in range(14):
+        a = random.uniform(0, 6.283); d = r * random.uniform(.9, 2.1); x, y = medio(cy) + cx + math.cos(a) * d, cy + math.sin(a) * d; s = random.uniform(.04, .13); n += 1
+        if abs(x - medio(y)) > .9: poner_roca(x, y, (s, s, s * .7), n, hundida=.2, nombre='Terron')
+
+
+# Lo que fueron dejando los que pasaron antes
+def casco(x, y, giro):
+    perfil = [(0, .155), (.05, .151), (.09, .132), (.118, .10), (.132, .055), (.138, .0), (.142, -.012), (.134, -.01), (.126, .05), (.10, .108), (.05, .142), (0, .146)]
+    o = torno('Casco', perfil, (x, y, altura(x, y) + .06), 'verde', 24); o.rotation_euler = (random.uniform(2.3, 3.6), random.uniform(-.4, .4), giro)
+def cajon(x, y, g, echado=0.):
+    o = caja('Cajon', (x, y, altura(x, y) + (.16 if not echado else .2)), (.72, .36, .30), 'verde', .008); o.rotation_euler = (echado, 0, g)
+def bulto(x, y, g):
+    o = caja('Bulto', (x, y, altura(x, y) + .13), (.42, .60, .28), 'lona', .11, seg=4); o.rotation_euler = (random.uniform(-.15, .15), random.uniform(-.2, .2), g)
+for lado, y in ((1.5, 9), (-1.8, 27), (1.9, 47), (-1.4, 63), (2.2, 87), (-2.0, 107), (1.6, 126), (-1.7, 138)): casco(medio(y) + lado, y, random.uniform(0, 6))
+for lado, y, g, e in ((-2.4, 18, .4, 0), (-2.9, 19, 1.3, 1.5), (2.6, 53, .9, 0), (-2.6, 90, .2, 1.4), (3.2, 121, 1.1, 0)): cajon(medio(y) + lado, y, g, e)
+for lado, y in ((1.9, 21), (-2.1, 36), (2.4, 66), (-1.9, 76), (-2.8, 103), (2.1, 131), (2.7, 131.6)): bulto(medio(y) + lado, y, random.uniform(0, 3))
+# El alambrado que acompaña el último tramo
+for k in range(13):
+    y = 100 + k * 4.2; x = medio(y) + 6.5; o = caja('Poste', (x, y, altura(x, y) + .5), (.09, .09, 1.2), 'tabla', .008); o.rotation_euler = (random.uniform(-.12, .12), random.uniform(-.12, .12), 0)
+
+# El pueblo, a trescientos metros: cajas con techo a dos aguas, en filas que bajan hacia el agua
+random.seed(33)
+def casa(x, y, a, b, h, g, pared, techo):
+    z = base(x, y) - .6; bm = bmesh.new(); P = [(-a, -b), (a, -b), (a, b), (-a, b)]; M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(g, 4, 'Z'); q = lambda *p: bm.verts.new(M @ Vector(p))
+    ab, ar = [q(*p, 0) for p in P], [q(*p, h) for p in P]
+    for i in range(4): bm.faces.new((ab[i], ab[(i + 1) % 4], ar[(i + 1) % 4], ar[i]))
+    c1, c2 = q(-a, 0, h + b * .75), q(a, 0, h + b * .75); bm.faces.new((ar[3], ar[0], c1)); bm.faces.new((ar[1], ar[2], c2)); objeto('Pared', bm, pared, False)
+    bm = bmesh.new(); s = .35; c1, c2 = q(-a - s, 0, h + b * .75 + .05), q(a + s, 0, h + b * .75 + .05)
+    for l in (-1, 1): bm.faces.new((q(-a - s, l * (b + s), h - .2), q(a + s, l * (b + s), h - .2), c2, c1))
+    objeto('Techo', bm, techo, False)
+for fila in range(8):
+    y = 318 + fila * 19
+    for k in range(-13, 17):
+        if random.random() < .22: continue
+        casa(k * 15 + random.uniform(-3, 3) - 20, y + random.uniform(-3, 3), random.uniform(3.2, 5.5), random.uniform(2.6, 3.6), random.uniform(2.6, 3.4) + (2 if random.random() < .12 else 0), random.choice((0, math.pi / 2)) + random.uniform(-.06, .06), random.choice(('pared', 'pared', 'pared_2')), random.choice(('techo_rojo', 'techo_verde', 'techo_gris', 'techo_gris')))
+
+# Los cerros: a los costados, y del otro lado de la bahía
+bm = bmesh.new(); f = []
+for i in range(181):
+    a = 2 * math.pi * i / 180; r = 900; cerca = lambda f, z: noise.noise(Vector((math.cos(a) * f, math.sin(a) * f, z))); al_pueblo = suave((math.sin(a) - .55) / .3)
+    h = (-8 + 95 * suave(.5 + 1.0 * cerca(1.7, 0)) + 22 * (1 - min(1, 3 * abs(cerca(4.5, 4)))) ** 2) * (1 - .62 * al_pueblo) + 6 * cerca(16, 2) + 2 * cerca(40, 2)
+    f.append((bm.verts.new((math.cos(a) * r, 60 + math.sin(a) * r, -90)), bm.verts.new((math.cos(a) * r, 60 + math.sin(a) * r, h))))
+for a, b in zip(f, f[1:]): bm.faces.new((a[0], a[1], b[1], b[0]))
+objeto('Lejos', bm, 'lejos', True)
+
+nombre = lambda o: o.name.split('.')[0]
+juntar(('Suelo-col', 'SueloLejos', 'Lejos'), lambda o: {'Roca': 'Rocas-col', 'Piedra': 'Piedras', 'Terron': 'Terrones', 'Pared': 'Pueblo', 'Techo': 'Pueblo', 'Cajon': 'Dejado-col'}.get(nombre(o), 'Resto'))
+print('alturas', [round(altura(medio(y), y), 2) for y in (0, 40, 80, 114, 146, 170)], 'agua', base(0, 480))
+exportar(str(SALIDA))

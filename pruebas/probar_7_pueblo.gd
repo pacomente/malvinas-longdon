@@ -53,7 +53,7 @@ func _ready() -> void:
 	_revisar("4. pisa la calle todo el camino (%.2f)" % hundido, hundido < 0.2)
 	_revisar("4. Ramón y Beto miran la bahía", miraron)
 	await _esperar(8.5)
-	_revisar("5. cierra la parte uno", (pueblo.get_node("Pantalla/Pausa") as Control).is_visible_in_tree() and not (pueblo.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).visible)
+	_revisar("5. cierra la parte uno y sigue en el pozo", (pueblo.get_node("Pantalla/Pausa") as Control).is_visible_in_tree() and pueblo._pantalla._siguiente == Capitulo7Pueblo.SIGUE)
 	print("   volumen %f, viento %s" % [pueblo._audio.volume_linear, Sonidos.sonando(&"viento_suave")])
 	_revisar("5. el audio se apagó", pueblo._audio.volume_linear < 0.02 and not Sonidos.sonando(&"viento_suave"))
 	terminar()
