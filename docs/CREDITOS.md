@@ -74,7 +74,7 @@ Grabaciones reales CC0 1.0 de freesound.org, recortadas en herramientas/sonidos_
 
 ## Sonidos del combate (assets/audio)
 - Combate y Ambiente (19 archivos): los mandó el autor el 25/12/2026 en Sonidos_Malvinas.zip. Según su LEEME, están sintetizados desde cero para este proyecto y no salen de películas ni de bancos de sonido.
-- Archivo_Rotondo (5 archivos): recortes del video de Eduardo Rotondo, mandados por el autor, que dijo tener los derechos. El LEEME pide usarlos solo si el permiso escrito cubre también el audio. Son para el capítulo 7; por ahora se escuchan únicamente en la sala de prueba.
+- Archivo_Rotondo (5 archivos): recortes del video de Eduardo Rotondo, mandados por el autor, que dijo tener los derechos. El LEEME pide usarlos solo si el permiso escrito cubre también el audio. "columna_en_el_pueblo" suena en el capítulo 7, parte 1; los otros cuatro todavía no se usan.
   Crédito: Audio de archivo: Eduardo Rotondo. Usado con autorización.
 
 ## Hecho para este proyecto
@@ -87,6 +87,7 @@ Grabaciones reales CC0 1.0 de freesound.org, recortadas en herramientas/sonidos_
 - Cuartel, peluquería y personajes del capítulo cuatro: hechos con herramientas/generar_cuartel.py y generar_conscriptos.py, sobre los mismos modelos de personas de arriba. Lugar y personas inventados, sin insignias.
 - La cuadra, los que duermen, Ramón, Beto y las manos de Martín en la etapa de la noche: hechos con herramientas/generar_cuadra.py y generar_gente_cuadra.py, sobre los mismos modelos de personas. Las posturas y animaciones son originales. La carta se dibuja con herramientas/generar_carta.py.
 - Pista de entrenamiento y conscriptos de uniforme: hechos con herramientas/generar_pista.py y generar_reclutas.py, sobre los mismos modelos de personas. El trote y la caminata parten de la "Universal Animation Library"; las demás animaciones son originales.
+- El pueblo, los cerros, los vehículos, los soldados que marchan, la calle mojada y el cielo del capítulo siete: hechos con herramientas/generar_pueblo.py, generar_marcha.py y generar_texturas_pueblo.py. El video de Eduardo Rotondo se usó de guía para el lugar; las caras son de los mismos modelos de personas, no de quienes aparecen en él. Sin marcas, letras ni patentes.
 - Soldado, FAL, pistola 9 mm y campo de tiro: hechos con herramientas/generar_soldado.py, generar_armas.py y generar_campo.py. El uniforme y la mochila siguen las imágenes que mandó el autor (docs/referencias/uniforme_malvinas.jpg y soldado_argentino_1 a 7.jpg), sin insignias. Son un modelo propio: de esas imágenes no se copió ninguna malla. Los modelos de Sketchfab que se miraron como referencia no se usaron. Caminar y trotar parten de la "Universal Animation Library"; las demás posturas y las recargas son originales.
 
 ## Fusil L1A1 (assets/modelos: brazos_l1a1.glb, el L1A1 de soldado.glb y sus texturas)

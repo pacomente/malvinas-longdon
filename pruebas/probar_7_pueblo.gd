@@ -10,6 +10,7 @@ func _ready() -> void:
 	var fila: Columna = pueblo._columna
 	await _esperar(1.0)
 	_revisar("1. empieza sin poder moverse, con el audio de la columna", not _jugador.libre and pueblo._audio.playing and pueblo._audio.stream.resource_path.contains("columna_en_el_pueblo"))
+	_revisar("1. se ven los cerros del otro lado de la bahía", _jugador.camara().far > 1500.0)
 	_revisar("1. se oye el viento", Sonidos.sonando(&"viento_suave"))
 	await _esperar(7.0)
 	_revisar("1. puede caminar, con el objetivo", _jugador.libre and _se_ve_objetivo("Seguí a la fila"))

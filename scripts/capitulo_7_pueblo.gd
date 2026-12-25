@@ -11,6 +11,8 @@ const MIRAN_LA_BAHIA := 7.0
 const VOLUMEN := 4.0
 ## La grabación dura un minuto y el cruce casi tres: se empalma consigo misma, fundiendo estos segundos.
 const EMPALME := 4.0
+## Hasta dónde ve: los cerros del otro lado de la bahía están a más de un kilómetro.
+const VISTA := 2500.0
 
 @export var calle: Material
 @export var pasto: Material
@@ -75,6 +77,8 @@ func _estacionar(cual: MeshInstance3D, donde: Vector3, grados: float) -> void:
 
 func _empezar() -> void:
 	_jugador.libre = false
+	_jugador.camara().near = 0.05
+	_jugador.camara().far = VISTA
 	_jugador.global_position = Columna.en_la_calle(_columna.arranque, 2.6) + Vector3(0, 0.05, 0)
 	_jugador.reset_physics_interpolation()
 	_pantalla.mostrar_titulo(TITULO)

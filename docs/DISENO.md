@@ -66,11 +66,11 @@ Segundo texto del 25 de diciembre. Da por hecha la misión, así que va después
 - **Etapa 4, sensación:** temblor de cámara, tierra en la pantalla, visión borrosa al ser alcanzado y sonido apagado tras una explosión. Todo se puede reducir en opciones.
 - **Etapa 5, ritmo:** picos de acción y pausas de 15 segundos para respirar. 60 FPS.
 
-**Sonidos (25/12/2026):** el autor mandó 24 archivos y la forma de conectarlos. Están en assets/audio, la tabla en datos/sonidos.csv y la lógica en scripts/sonidos.gd. Se escuchan en la sala de prueba (escenas/sala_de_sonidos.tscn). Nada de combate sigue hasta que los apruebe. Reglas suyas: FAL al azar entre tres, con variación de tono, y fal_lejos a más de 150 m; MAG con un fogonazo cada 0,085 s; explosión cercana con temblor, zumbido y el resto bajo por 3 s; la lejana llega a 340 m por segundo; silba el tiro que pasa a menos de 2 m; la bengala se prende a los 2,2 s; viento siempre y batalla lejana antes de cada ataque. "Cercana" es a menos de 40 m: ese número lo eligió Claude.
+**Sonidos (25/12/2026):** el autor mandó 24 archivos y la forma de conectarlos. Están en assets/audio, la tabla en datos/sonidos.csv y la lógica en scripts/sonidos.gd. El 25/12 el autor pidió no más salas de prueba ("estamos haciendo un juego"): la sala salió del menú y del juego exportado, y el combate usa estos sonidos sin esperar otra aprobación. Reglas suyas: FAL al azar entre tres, con variación de tono, y fal_lejos a más de 150 m; MAG con un fogonazo cada 0,085 s; explosión cercana con temblor, zumbido y el resto bajo por 3 s; la lejana llega a 340 m por segundo; silba el tiro que pasa a menos de 2 m; la bengala se prende a los 2,2 s; viento siempre y batalla lejana antes de cada ataque. "Cercana" es a menos de 40 m: ese número lo eligió Claude.
 
 En Godot, MetaSounds y Sound Classes son canales de audio (buses) y la Data Table es datos/sonidos.csv.
 
-"El pueblo" (capítulo siete, parte 1) queda en pausa: los programas que hacen los soldados y las casas ya están en herramientas/ (generar_marcha.py, generar_pueblo.py, generar_texturas_pueblo.py), sin escena todavía.
+Orden del 25/12: primero "El pueblo" (capítulo siete, parte 1) y después la etapa 1 de esta misión, que va a abrir el juego.
 
 ## Mejoras del capítulo uno
 Pedidas el 24 de diciembre de 2026. Van en cinco etapas, una por vez; cada una se prueba antes de seguir. El capítulo dos no empieza hasta terminar estas. Objetivo general: 60 FPS.
@@ -281,6 +281,8 @@ Imagen: cielo gris rosado, colores lavados y luz fría. Personajes ficticios: no
 
 ### Parte 1: el pueblo
 Calle asfaltada y mojada que refleja el cielo, casas de madera blanca con techos de color, cercos, postes y la bahía al costado. Dos filas de soldados caminan por los bordes con mochilas muy cargadas. Martín va en la fila; se oyen botas, viento y pocas palabras.
+
+**Hecho (0.14.0)**, desde el inicio, "Capítulo 7: el pueblo" (escenas/capitulo_7_pueblo.tscn). Sigue la marcha del video: el edificio blanco, el buzón y la señal, las casas, el chalet de techo rojo, el cerco y la bahía, la máquina amarilla. El sonido de la columna es el del video. Son 30 soldados; Ramón y Beto van justo delante de Martín. Lo que agregó Claude: el título "Puerto Argentino, abril de 1982", el objetivo "Seguí a la fila", que la fila espere a Martín si se queda, y que Ramón y Beto giren la cabeza hacia la bahía. Nadie habla con subtítulos: las palabras son las de la grabación. La mochila de Martín no se ve, pero camina más lento.
 
 ### Parte 2: el campo
 Pasto amarillento junto al agua, tambores rojos, mochilas en el piso, un arco de fútbol, camión con lona, helicóptero y un edificio blanco con cruz roja. Grupos que charlan, fuman, leen y se ríen.
