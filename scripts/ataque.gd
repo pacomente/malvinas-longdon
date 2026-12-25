@@ -11,12 +11,17 @@ const TIRAN_A_LA_VEZ := 5
 const GRILLA := 1.3
 const TERRENO := Rect2(-30, -66, 60, 58)
 ## Lo más cerca que llegan del pozo.
-const CERCA := 8.5
+const CERCA := 10.0
 const AVANZA := Vector2(7, 15)
 const CADA_AVANCE := Vector2(2.0, 4.5)
 const MUNDO := 1
 const SUELO := 4
 const SUSTO := 1.3
+## Con qué probabilidad se agacha el que siente pasar un tiro: de Martín o de un compañero.
+const SE_AGACHA := 0.55
+const SE_AGACHA_CON_OTROS := 0.2
+## Cuántas veces le tiran a Martín, si lo ven, en lugar de a un compañero.
+const A_MARTIN := 0.62
 const COLOR_TRAZADORA := Color(2.6, 0.9, 0.45, 0.85)
 
 @export var martin: Combatiente
@@ -25,6 +30,8 @@ const COLOR_TRAZADORA := Color(2.6, 0.9, 0.45, 0.85)
 
 var vivos: Array[Britanico] = []
 var todos: Array[Britanico] = []
+## Los que pelean al lado de Martín.
+var companeros: Array[Companero] = []
 
 var _region := NavigationRegion3D.new()
 ## Lugares con una roca al lado.
@@ -67,6 +74,10 @@ func _tiene_roca(punto: Vector3) -> bool:
 	return false
 
 
+func camino(desde: Vector3, hasta: Vector3) -> PackedVector3Array:
+	return NavigationServer3D.map_get_path(_mapa(), desde, hasta, true)
+
+
 # --- Oleadas
 
 ## Una oleada de parejas. flancos: por qué lado va cada una (-1 izquierda, 0 de frente, 1 derecha).
@@ -99,6 +110,8 @@ func _aparecer(donde: Vector3, flanco: int) -> Britanico:
 
 ## Saca a todos, para volver a empezar.
 func limpiar() -> void:
+	for c in companeros:
+		c.olvidar()
 	for b in todos:
 		b.queue_free()
 	todos.clear()
@@ -132,7 +145,7 @@ func _physics_process(delta: float) -> void:
 		var meta := _elegir_roca(b)
 		if meta != Vector3.INF:
 			_ocupadas[b] = meta
-			b.correr_por(NavigationServer3D.map_get_path(_mapa(), b.global_position, meta, true))
+			b.correr_por(camino(b.global_position, meta))
 
 
 ## La mejor roca entre las que lo acercan: que lo tape agachado, que parado le deje tirar y que quede de su lado.
@@ -175,11 +188,25 @@ func _plano(p: Vector3) -> Vector2:
 
 # --- Turnos para tirar
 
+## Si le toca, además le dice a quién tirarle.
 func pedir_turno(b: Britanico) -> bool:
-	if _tirando.size() >= TIRAN_A_LA_VEZ or not martin.en_pie() or not (se_ve(b.global_position + Vector3.UP * Britanico.OJOS_PARADO, blanco()) or se_ve(b.global_position + Vector3.UP * Britanico.OJOS_AGACHADO, blanco())):
+	if _tirando.size() >= TIRAN_A_LA_VEZ or not martin.en_pie():
+		return false
+	var a_la_vista: Array[CharacterBody3D] = []
+	a_la_vista.assign(companeros.filter(func(c: Companero) -> bool: return not c.herido() and _lo_ve(b, c.pecho())))
+	var ve_a_martin := _lo_ve(b, blanco())
+	if ve_a_martin and (a_la_vista.is_empty() or randf() < A_MARTIN):
+		b.objetivo = martin
+	elif not a_la_vista.is_empty():
+		b.objetivo = a_la_vista.pick_random()
+	else:
 		return false
 	_tirando.append(b)
 	return true
+
+
+func _lo_ve(b: Britanico, punto: Vector3) -> bool:
+	return se_ve(b.global_position + Vector3.UP * Britanico.OJOS_PARADO, punto) or se_ve(b.global_position + Vector3.UP * Britanico.OJOS_AGACHADO, punto)
 
 
 func soltar_turno(b: Britanico) -> void:
@@ -188,11 +215,11 @@ func soltar_turno(b: Britanico) -> void:
 
 # --- Tiros de ida y de vuelta
 
-## Un tiro contra Martín: silba, pega en la roca o lo lastima.
+## Un tiro británico: silba, pega en la roca o lastima a Martín o a un compañero.
 func tiro_de(quien: Britanico, desde: Vector3, hacia: Vector3, trazador: bool) -> void:
 	var rumbo := (hacia - desde).normalized()
 	var hasta := desde + rumbo * Tirador.ALCANCE
-	var toque := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(desde, hasta, MUNDO))
+	var toque := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(desde, hasta, MUNDO | Companero.CAPA))
 	if toque:
 		hasta = toque.position
 	efectos.fogonazo_ajeno(desde, rumbo)
@@ -203,15 +230,40 @@ func tiro_de(quien: Britanico, desde: Vector3, hacia: Vector3, trazador: bool) -
 		martin.herir(randf_range(Britanico.DANO.x, Britanico.DANO.y), quien.global_position)
 		return
 	Sonidos.pasa_bala(desde, hasta)
-	if toque:
+	if toque and toque.collider is Companero:
+		(toque.collider as Companero).herir(randf_range(Britanico.DANO.x, Britanico.DANO.y) * Companero.AGUANTE)
+		efectos.polvo(toque.position, toque.normal)
+	elif toque:
 		efectos.impacto(toque.position, toque.normal, toque.collider, EfectosTiro.material_de(toque.collider))
 
 
-## Por dónde pasó un tiro de Martín: los que lo sienten cerca se agachan.
-func paso_un_tiro(desde: Vector3, hasta: Vector3) -> void:
+## Un tiro de un compañero de Martín.
+func tiro_nuestro(quien: Companero, desde: Vector3, hacia: Vector3, trazador: bool) -> void:
+	var rumbo := (hacia - desde).normalized()
+	var hasta := desde + rumbo * Tirador.ALCANCE
+	var toque := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(desde, hasta, MUNDO | Britanico.CAPA, [martin.get_rid()]))
+	if toque:
+		hasta = toque.position
+	efectos.fogonazo_ajeno(desde, rumbo)
+	Sonidos.disparo_fal(desde)
+	if trazador:
+		efectos.trazadora(desde, hasta, Companero.COLOR_TRAZADORA)
+	if toque and toque.collider is Britanico:
+		var b := toque.collider as Britanico
+		b.recibir(toque.position, quien.global_position)
+		efectos.polvo(toque.position, toque.normal)
+		if not b.vivo():
+			quien.bajas += 1
+	elif toque:
+		efectos.impacto(toque.position, toque.normal, toque.collider, EfectosTiro.material_de(toque.collider))
+	paso_un_tiro(desde, hasta, SE_AGACHA_CON_OTROS)
+
+
+## Por dónde pasó un tiro de Martín o de los suyos: los que lo sienten cerca se agachan.
+func paso_un_tiro(desde: Vector3, hasta: Vector3, probabilidad := SE_AGACHA) -> void:
 	for b in vivos:
 		var pecho := b.global_position + Vector3.UP * 1.2
-		if Geometry3D.get_closest_point_to_segment(pecho, desde, hasta).distance_to(pecho) < SUSTO and randf() < 0.55:
+		if Geometry3D.get_closest_point_to_segment(pecho, desde, hasta).distance_to(pecho) < SUSTO and randf() < probabilidad:
 			b.asustar()
 
 
@@ -230,8 +282,10 @@ func blanco() -> Vector3:
 	return martin.pecho()
 
 
-## Más chico y más quieto, más difícil de pegarle.
-func dificultad_del_blanco() -> float:
+## Cuanto más agachado o más rápido, más cuesta pegarle.
+func dificultad_de(quien: CharacterBody3D) -> float:
+	if quien is Companero:
+		return 1.0 if (quien as Companero).estado != Infante.Estado.CUBIERTO else 1.3
 	var v := Vector2(martin.velocity.x, martin.velocity.z).length()
 	return {Recluta.Postura.PARADO: 1.0, Recluta.Postura.AGACHADO: 1.15, Recluta.Postura.TIERRA: 1.35}[martin.postura] + v * 0.18
 

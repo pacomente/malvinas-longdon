@@ -4,11 +4,11 @@ extends Node3D
 
 const AGUJEROS := 80
 const VAINAS := 30
-const SALPICADURAS := 8
+const SALPICADURAS := 12
 ## Metros por segundo: el golpe de un tiro lejano se escucha después.
 const SONIDO := 340.0
 ## Fogonazos y trazadoras de los demás que se pueden ver a la vez.
-const AJENOS := 6
+const AJENOS := 10
 const TRAZADORAS := 28
 const RAPIDEZ_TRAZADORA := 260.0
 const LARGO_TRAZADORA := 5.0

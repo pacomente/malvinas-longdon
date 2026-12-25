@@ -32,6 +32,10 @@
 [ext_resource type="AudioStream" path="res://assets/sonidos/espoleta.wav" id="espoleta_wav"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/tiros_en_roca.tres" id="tiros_en_roca_tres"]
 [ext_resource type="Script" path="res://scripts/ataque.gd" id="ataque_gd"]
+[ext_resource type="Script" path="res://scripts/companero.gd" id="companero_gd"]
+[ext_resource type="PackedScene" path="res://assets/modelos/beto_longdon.glb" id="beto_glb"]
+[ext_resource type="PackedScene" path="res://assets/modelos/ramon_longdon.glb" id="ramon_glb"]
+[ext_resource type="PackedScene" path="res://assets/modelos/sosa_longdon.glb" id="sosa_glb"]
 [ext_resource type="NavigationMesh" path="res://assets/modelos/monte_caminos.res" id="monte_caminos_res"]
 
 [sub_resource type="FastNoiseLite" id="ruido_nubes"]
@@ -234,6 +238,27 @@ martin = NodePath("../Jugador")
 efectos = NodePath("../Efectos")
 caminos = ExtResource("monte_caminos_res")
 
+[node name="Companeros" type="Node3D" parent="."]
+physics_interpolation_mode = 1
+
+[node name="Beto" type="CharacterBody3D" parent="Companeros"]
+script = ExtResource("companero_gd")
+nombre = "Beto"
+modelo = ExtResource("beto_glb")
+puestos = Array[Vector3]([Vector3(-2.95, 0, -3.15)])
+
+[node name="Ramon" type="CharacterBody3D" parent="Companeros"]
+script = ExtResource("companero_gd")
+nombre = "Ramón"
+modelo = ExtResource("ramon_glb")
+puestos = Array[Vector3]([Vector3(4.5, 0, -4.55)])
+
+[node name="Sosa" type="CharacterBody3D" parent="Companeros"]
+script = ExtResource("companero_gd")
+nombre = "Sosa"
+modelo = ExtResource("sosa_glb")
+puestos = Array[Vector3]([Vector3(-7.6, 0, -2.65), Vector3(7.7, 0, -2.25)])
+
 [node name="Pantalla" parent="." instance=ExtResource("pantalla_tscn")]
 
 
@@ -377,7 +402,8 @@ vertical_alignment = 1
 
 [node name="Dialogo" type="Node" parent="."]
 script = ExtResource("dialogo_gd")
-archivo = "res://datos/dialogos_4.csv"
+saltable = false
+archivo = "res://datos/dialogos_longdon.csv"
 
 [node name="Reloj" type="Timer" parent="Dialogo"]
 one_shot = true

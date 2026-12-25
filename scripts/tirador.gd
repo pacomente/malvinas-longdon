@@ -5,6 +5,7 @@ extends Recluta
 
 signal impacto(contra: Node3D)
 signal sin_cartuchos
+signal recarga
 
 enum Vista { PROPIA, ATRAS, COSTADO, FRENTE }
 
@@ -161,6 +162,7 @@ func recargar() -> void:
 	_reproducir(_recarga)
 	_sonar("recarga_" + arma.id + ("_vacia" if vacia else ""), 0.0)
 	cambio.emit()
+	recarga.emit()
 
 
 ## Golpe con el fusil. Solo lo tienen las armas que traen esa animación.

@@ -105,6 +105,13 @@ for fila in range(2):
         bmesh.ops.transform(bm, matrix=Matrix.Translation((x, y, altura(x, y) + .07 + fila * .24)) @ Matrix.Rotation(a + math.pi / 2 + random.uniform(-.2, .2), 4, 'Z'), verts=bm.verts); objeto('Roca', bm, 'roca', True, 1., None, 32)
 for x, y, z, g in ((1.72, -.9, .1, .3), (1.86, -1.35, .1, .2), (1.78, -1.12, .26, .3), (-1.75, -.95, .1, -.35), (-1.9, -1.42, .1, -.2)):
     o = caja('Bolsa', (x, y, altura(x, y) + z), (.52, .30, .17), 'arpillera', .075, .35, seg=4); o.rotation_euler.z = g + 1.2
+# Los puestos de Beto, Ramón y Sosa (que tiene dos): piedras apiladas en arco. Si cambian, cambiarlos también en longdon.tscn
+azar = random.Random(7)
+for px, py in ((-2.95, 3.3), (4.5, 4.7), (-7.6, 2.8), (7.7, 2.4)):
+    for fila in range(2):
+        for k in range(8 - fila):
+            a = math.radians(14 + 152 * (k + .5 * fila) / 7); s = azar.uniform(.19, .25); x, y = px + math.cos(a) * 1.12, py + math.sin(a) * 1.02; bm = roca((s * 1.35, s, s * .85), 5000 + k + 10 * fila + int(px * 100))
+            bmesh.ops.transform(bm, matrix=Matrix.Translation((x, y, altura(x, y) + .10 + fila * .31)) @ Matrix.Rotation(a + math.pi / 2 + azar.uniform(-.2, .2), 4, 'Z'), verts=bm.verts); objeto('Roca', bm, 'roca', True, 1., None, 32)
 # Adentro del pozo: cajón de munición y una manta
 p = altura(0, 0)
 o = caja('CajonPozo', (.82, -.28, p + .13), (.52, .30, .24), 'verde_caja', .008, .4); o.rotation_euler.z = 1.25

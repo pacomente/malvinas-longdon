@@ -18,6 +18,10 @@ func _ready() -> void:
 	get_tree().create_timer(float(args[1])).timeout.connect(get_tree().quit)
 	while not _t.libre:
 		await get_tree().process_frame
+	# Mira quién está al lado antes de empezar
+	for c in [_m._companeros[0], _m._companeros[1]]:
+		_mirar_a(c.global_position + Vector3.UP * 1.2)
+		await _pasa(1.3)
 	await _pelear()
 
 

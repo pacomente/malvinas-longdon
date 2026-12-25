@@ -1,0 +1,229 @@
+class_name Companero
+extends Infante
+## Beto, Ramón o Sosa en Longdon: pelean al lado de Martín. Se asoman, les tiran a los que ven, recargan y avisan.
+## Los pueden herir: quedan un rato agachados y vuelven a tirar. No se mueren, porque la historia los necesita.
+
+## Le pasó algo que se grita: "recargo" o "herido".
+signal grita(quien: Companero, que: String)
+
+## Capa de choque propia: las balas de Martín pasan de largo y las británicas no.
+const CAPA := 32
+const CAMBIA_DE_PUNTERIA := Vector2(0.7, 1.9)
+const CADENCIA := Vector2(0.4, 1.1)
+const TIROS := Vector2i(3, 6)
+const CARGADOR := 20
+const SEGUNDOS_RECARGA := 2.7
+## Metros que puede errar a 30 m. Ayudan, pero la pelea la gana Martín.
+const ERROR := 2.6
+const ALCANCE := 48.0
+const TRAZADOR := 3
+const COLOR_TRAZADORA := Color(1.0, 2.2, 0.9, 0.7)
+const REPONE := 6.0
+const SEGUNDOS_HERIDO := 9.0
+## Cuánto de cada tiro les hace daño: si cayeran seguido, Martín se quedaría solo.
+const AGUANTE := 0.45
+## El nombre aparece si Martín lo mira: a qué distancia y cuán derecho (coseno).
+const NOMBRE_HASTA := 16.0
+const NOMBRE_MIRADA := 0.985
+
+@export var nombre := ""
+@export var modelo: PackedScene
+## Dónde pelea, atrás de un parapeto. Si tiene dos lugares, cambia en cada respiro.
+@export var puestos: Array[Vector3] = []
+
+var cartuchos := CARGADOR
+var bajas := 0
+
+var _cual := 0
+var _blanco: Britanico
+var _herido := 0.0
+var _recargando := 0.0
+var _tirados := 0
+var _cartel := Label3D.new()
+
+
+func _init() -> void:
+	super()
+	collision_layer = CAPA
+
+
+func _ready() -> void:
+	_vestir(modelo)
+	_cartel.text = nombre
+	_cartel.font = preload("res://assets/fuentes/barlow_500.woff2")
+	_cartel.font_size = 40
+	_cartel.pixel_size = 0.0035
+	_cartel.outline_size = 10
+	_cartel.modulate = Color(0.96, 0.94, 0.89, 0.0)
+	_cartel.outline_modulate = Color(0, 0, 0, 0)
+	_cartel.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_cartel.no_depth_test = true
+	add_child(_cartel)
+	set_physics_process(false)
+
+
+## Se pone en su primer puesto. Hay que llamarla cuando el monte ya tiene sus choques.
+func ubicar() -> void:
+	global_position = Vector3(puestos[0].x, ataque.suelo_en(puestos[0]), puestos[0].z)
+	reset_physics_interpolation()
+	_espera = randf_range(1.0, 3.0)
+	set_physics_process(true)
+
+
+func pecho() -> Vector3:
+	return global_position + Vector3.UP * (1.2 if estado != Estado.CUBIERTO else 0.7)
+
+
+func herido() -> bool:
+	return _herido > 0.0
+
+
+func recargando() -> bool:
+	return _recargando > 0.0
+
+
+## Corre al otro puesto, si tiene más de uno.
+func cambiar_de_puesto() -> void:
+	if puestos.size() < 2 or herido():
+		return
+	_cual = (_cual + 1) % puestos.size()
+	var hasta := ataque.camino(global_position, puestos[_cual])
+	# Los caminos no llegan hasta bien pegado al parapeto
+	hasta.append(puestos[_cual])
+	correr_por(hasta)
+
+
+## Deja de apuntarle al que tenía. Hay que llamarla antes de sacar a los británicos.
+func olvidar() -> void:
+	_blanco = null
+	agacharse(0.0)
+
+
+## Como nuevo, para volver a empezar la oleada.
+func reponer() -> void:
+	vida = VIDA
+	_herido = 0.0
+	_recargando = 0.0
+	cartuchos = CARGADOR
+	_pasar_a(Estado.CUBIERTO)
+
+
+## Baja la cabeza: hay una granada en el aire.
+func agacharse(segundos: float) -> void:
+	if estado != Estado.CORRE:
+		_pasar_a(Estado.CUBIERTO)
+		_espera = maxf(_espera, segundos)
+
+
+# --- Cada paso
+
+func _process(delta: float) -> void:
+	var camara := get_viewport().get_camera_3d()
+	var hacia := global_position + Vector3.UP * 1.1 - camara.global_position
+	var se_lee := hacia.length() < NOMBRE_HASTA and hacia.normalized().dot(-camara.global_basis.z) > lerpf(0.93, NOMBRE_MIRADA, clampf(hacia.length() / 10.0, 0, 1))
+	_cartel.modulate.a = move_toward(_cartel.modulate.a, 0.9 if se_lee else 0.0, delta * 4.0)
+	_cartel.outline_modulate.a = _cartel.modulate.a * 0.7
+	_cartel.position.y = (1.4 if estado == Estado.CUBIERTO else 1.92)
+
+
+func _physics_process(delta: float) -> void:
+	_espera -= delta
+	_herido = maxf(0.0, _herido - delta)
+	if not herido():
+		vida = minf(VIDA, vida + REPONE * delta)
+	match estado:
+		Estado.CORRE: _correr(delta)
+		Estado.CUBIERTO: _esconderse(delta)
+		Estado.ASOMADO: _tirar(delta)
+	_pisar_el_suelo(delta)
+
+
+func _esconderse(delta: float) -> void:
+	_girar(Vector3(0, 0, -1), delta, 4.0)
+	if recargando():
+		_recargando -= delta
+		if not recargando():
+			cartuchos = CARGADOR
+			_soldado.posar("l1a1_Bajo")
+		return
+	if cartuchos == 0:
+		_recargando = SEGUNDOS_RECARGA
+		_soldado.posar("l1a1_Recargar")
+		grita.emit(self, "recargo")
+		return
+	if _espera > 0.0 or herido():
+		return
+	_blanco = _elegir_blanco()
+	if _blanco:
+		_pasar_a(Estado.ASOMADO)
+	else:
+		_espera = randf_range(0.4, 0.9)
+
+
+func _tirar(delta: float) -> void:
+	if not is_instance_valid(_blanco) or not _blanco.vivo():
+		_blanco = _elegir_blanco()
+	if not _blanco or _quedan == 0 or cartuchos == 0:
+		_pasar_a(Estado.CUBIERTO)
+		return
+	var meta := _blanco.global_position + Vector3.UP * 0.85
+	_girar(meta - global_position, delta, 7.0)
+	_apuntar(global_position + Vector3.UP * OJOS_PARADO, meta)
+	if _espera > 0.0:
+		return
+	_disparar(meta)
+	_espera = randf_range(CADENCIA.x, CADENCIA.y)
+
+
+## Uno de los más cercanos que se ven desde donde se asoma.
+func _elegir_blanco() -> Britanico:
+	var ojos := global_position + Vector3.UP * OJOS_PARADO
+	var a_la_vista: Array[Britanico] = ataque.vivos.filter(func(b: Britanico) -> bool:
+		return b.global_position.distance_to(ojos) < ALCANCE and ataque.se_ve(ojos, b.global_position + Vector3.UP * 0.9))
+	a_la_vista.sort_custom(func(a: Britanico, b: Britanico) -> bool: return a.global_position.distance_squared_to(ojos) < b.global_position.distance_squared_to(ojos))
+	return a_la_vista[randi() % mini(3, a_la_vista.size())] if a_la_vista else null
+
+
+func _pasar_a(nuevo: Estado) -> void:
+	super(nuevo)
+	_soldado.apuntar_a(0.0)
+	_poner_alto(ALTO[estado])
+	match estado:
+		Estado.CORRE:
+			_recargando = 0.0
+			_soldado.mover("Trotar", RAPIDEZ / PASO["Trotar"])
+			_soldado.posar("l1a1_Correr")
+		Estado.CUBIERTO:
+			_espera = randf_range(CAMBIA_DE_PUNTERIA.x, CAMBIA_DE_PUNTERIA.y)
+			_soldado.mover("Agachado", 1.0)
+			_soldado.posar("l1a1_Bajo")
+		Estado.ASOMADO:
+			_soldado.mover("Quieto", 1.0)
+			_soldado.posar("l1a1_Apuntar")
+			_quedan = randi_range(TIROS.x, TIROS.y)
+			_espera = randf_range(0.7, 1.1)
+
+
+func _disparar(meta: Vector3) -> void:
+	_soldado.sacudir()
+	cartuchos -= 1
+	_quedan -= 1
+	_tirados += 1
+	var boca := _soldado.punto_del_arma("l1a1", _boca)
+	var corre := Vector2.from_angle(randf() * TAU) * ERROR * clampf(boca.distance_to(meta) / 30.0, 0.4, 1.5) * sqrt(randf())
+	ataque.tiro_nuestro(self, boca, _desviar(boca, meta, corre), _tirados % TRAZADOR == 0)
+
+
+# --- Que le peguen
+
+func herir(cuanto: float) -> void:
+	if herido():
+		return
+	vida -= cuanto
+	_soldado.sacudir()
+	if estado == Estado.ASOMADO:
+		_pasar_a(Estado.CUBIERTO)
+	if vida <= 0.0:
+		vida = VIDA * 0.5
+		_herido = SEGUNDOS_HERIDO
+		grita.emit(self, "herido")

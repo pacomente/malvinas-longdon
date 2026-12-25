@@ -1,6 +1,6 @@
 class_name Longdon
 extends Capitulo
-## La misión que abre el juego: Martín solo en el pozo, de noche, y los británicos que suben por la ladera.
+## La misión que abre el juego: Martín en el pozo, de noche, con Beto, Ramón y Sosa en las piedras de al lado, y los británicos que suben por la ladera.
 ## El monte domina el acceso a Puerto Argentino, que queda atrás: por eso hay que aguantar. Atacaron en silencio, hasta que uno pisó una mina.
 
 enum Paso { DESPERTAR, OLEADA, RESPIRO, FIN }
@@ -17,8 +17,11 @@ const BENGALAS := Vector2(20, 30)
 const BENGALAS_ATACANDO := Vector2(13, 18)
 ## Se pelea en todo el monte: cada cuánto se cruzan ráfagas en las posiciones de al lado.
 const VECINOS := Vector2(1.6, 4.5)
-const TRAZADORA_ARGENTINA := Color(1.0, 2.2, 0.9, 0.7)
 const ARTILLERIA := Vector2(11, 24)
+## Los compañeros avisan si uno se les va por el costado: a qué distancia y cuántos radianes afuera de donde mira Martín.
+const AVISAN_A := 27.0
+const AFUERA_DE_LA_VISTA := 0.45
+const GRANADA_CERCA := 14.0
 
 @export var suelo: Material
 @export var roca: Material
@@ -28,6 +31,8 @@ var paso := Paso.DESPERTAR
 var oleada := 0
 
 var _pozo := Vector3.ZERO
+var _gritos := Gritos.new()
+var _companeros: Array[Companero] = []
 
 @onready var _martin: Combatiente = $Jugador
 @onready var _tablero: TableroCombate = $Tablero
@@ -39,7 +44,7 @@ func _ready() -> void:
 	preparar([[Vector3(-36, 0, -30), Vector3(1, 60, 130)], [Vector3(36, 0, -30), Vector3(1, 60, 130)], [Vector3(0, 0, 13), Vector3(90, 60, 1)], [Vector3(0, 0, -72), Vector3(90, 60, 1)]] as Array[Array])
 	# Los límites frenan a Martín pero no a las balas
 	($Choques as StaticBody3D).collision_layer = 8
-	_martin.collision_mask |= 8
+	_martin.collision_mask |= 8 | Companero.CAPA
 	_pozo = _martin.global_position
 	_preparar_monte()
 	_humear()
@@ -49,6 +54,7 @@ func _ready() -> void:
 	_martin.cayo.connect(_al_caer_martin)
 	_ataque.bajas.connect(_contar)
 	_ataque.oleada_vencida.connect(_al_vencer)
+	_presentar_companeros()
 	# Al empezar de nuevo, los choques de la partida anterior duran un paso más y lo corren de lugar
 	for i in 2:
 		await get_tree().physics_frame
@@ -56,9 +62,63 @@ func _ready() -> void:
 	_martin.velocity = Vector3.ZERO
 	_martin.reset_physics_interpolation()
 	await _ataque.reconocer()
+	for c in _companeros:
+		c.ubicar()
 	($Pantalla/Punto as Control).modulate.a = 0.0
 	if not has_meta("quieto"):
 		_despertar()
+
+
+# --- Los compañeros
+
+func _presentar_companeros() -> void:
+	_gritos.dialogo = _dialogo
+	_gritos.puede_hablar = func(quien: String) -> bool: return _companeros.all(func(c: Companero) -> bool: return c.nombre != quien or not c.herido())
+	add_child(_gritos)
+	for c: Companero in $Companeros.get_children():
+		c.ataque = _ataque
+		c.grita.connect(_al_gritar)
+		_companeros.append(c)
+		_dialogo.lugares[c.nombre] = c
+	_ataque.companeros = _companeros
+	_martin.herido.connect(func(_desde: Vector3) -> void:
+		if _martin.vida < 50.0:
+			_gritos.gritar("golpeado", "", true))
+	_martin.recarga.connect(func() -> void:
+		if paso == Paso.OLEADA:
+			_gritos.gritar("recargo", "Martín"))
+	_martin.lanzo.connect(func(_g: Granada) -> void:
+		_gritos.gritar("granada", "", true)
+		for c in _companeros:
+			if c.global_position.distance_to(_martin.global_position) < GRANADA_CERCA:
+				c.agacharse(1.8))
+	_martin.avisar.connect(func(_texto: String) -> void:
+		if _martin.reserva == 0 and _martin.arma.cartuchos == 0:
+			_gritos.gritar("sin_balas"))
+	_vigilar()
+
+
+func _al_gritar(quien: Companero, que: String) -> void:
+	# Al herido no lo tapa nadie: su grito es lo que avisa que dejó de tirar
+	_gritos.puede_hablar = func(_q: String) -> bool: return true
+	_gritos.gritar(que, quien.nombre, que == "herido")
+	_gritos.puede_hablar = func(q: String) -> bool: return _companeros.all(func(c: Companero) -> bool: return c.nombre != q or not c.herido())
+
+
+## Una vez por segundo se fijan si alguno rodea por donde Martín no está mirando.
+func _vigilar() -> void:
+	while is_inside_tree():
+		await _esperar(1.0)
+		if paso != Paso.OLEADA or not _martin.libre:
+			continue
+		for b in _ataque.vivos:
+			if b.has_meta("avisado") or b.global_position.distance_to(_martin.global_position) > AVISAN_A:
+				continue
+			var hacia := _martin.to_local(b.global_position)
+			var costado := atan2(hacia.x, -hacia.z)
+			if absf(costado) > AFUERA_DE_LA_VISTA and absf(costado) < 2.4 and _gritos.gritar("derecha" if costado > 0 else "izquierda"):
+				b.set_meta("avisado", true)
+				break
 
 
 # --- El monte
@@ -147,6 +207,7 @@ func _despertar() -> void:
 	Explosion.en(self, Vector3(LA_MINA.x, _ataque.suelo_en(LA_MINA), LA_MINA.z))
 	await _pantalla.abrir_telon(1.1)
 	_mandar_oleada()
+	_gritos.charlar("despierta_1")
 	await _esperar(1.2)
 	_martin.ponerse(Recluta.Postura.PARADO)
 	create_tween().tween_property(_martin._ojos, "rotation:x", -0.12, 1.4).set_trans(Tween.TRANS_SINE)
@@ -168,6 +229,7 @@ func _mandar_oleada() -> void:
 	if oleada > 0:
 		_alumbrar()
 		_pantalla.mostrar_mensaje("Suben de nuevo", 3.0)
+		_gritos.charlar("oleada_%d" % oleada)
 
 
 func _contar(quedan: int) -> void:
@@ -185,6 +247,10 @@ func _al_vencer() -> void:
 	paso = Paso.RESPIRO
 	_pantalla.mostrar_objetivo("Recargá y juntá munición del cajón del pozo: van a volver")
 	Sonidos.antes_del_ataque()
+	await _esperar(1.5)
+	_gritos.charlar("respiro_%d" % oleada)
+	for c in _companeros:
+		c.cambiar_de_puesto()
 	await _esperar(DESCANSO)
 	if paso == Paso.RESPIRO:
 		Sonidos.parar(&"batalla_lejana", 4.0)
@@ -195,7 +261,9 @@ func _terminar() -> void:
 	paso = Paso.FIN
 	_pantalla.mostrar_objetivo("")
 	Sonidos.antes_del_ataque()
-	await _esperar(3.0)
+	await _esperar(1.5)
+	_gritos.charlar("final_1")
+	await _esperar(6.0)
 	_pantalla.mostrar_titulo("Aguantaste. Todavía falta para que amanezca.")
 	await _pantalla.cerrar_telon(2.5)
 	_martin.libre = false
@@ -206,11 +274,14 @@ func _terminar() -> void:
 ## Cae, se hace de noche y vuelve al principio de esa oleada.
 func _al_caer_martin() -> void:
 	paso = Paso.RESPIRO
+	_dialogo.cortar()
 	_martin.ponerse(Recluta.Postura.TIERRA)
 	_pantalla.mostrar_titulo("Te dieron. Agachate atrás del parapeto cuando te tiren.")
 	await _pantalla.cerrar_telon(1.6)
 	await _esperar(2.2)
 	_ataque.limpiar()
+	for c in _companeros:
+		c.reponer()
 	_martin.global_position = _pozo
 	_martin.velocity = Vector3.ZERO
 	_martin.rotation.y = 0.0
@@ -306,7 +377,7 @@ func _pelea_al_lado() -> void:
 		var nuestra := randf() < 0.5
 		var desde := arriba if nuestra else abajo
 		var hasta := abajo if nuestra else arriba
-		var color := TRAZADORA_ARGENTINA if nuestra else Ataque.COLOR_TRAZADORA
+		var color := Companero.COLOR_TRAZADORA if nuestra else Ataque.COLOR_TRAZADORA
 		Sonidos.rafaga_mag(desde, func() -> void:
 			if randf() < 0.45:
 				_efectos.trazadora(desde, hasta + Vector3(randf_range(-4, 4), randf_range(-1.5, 3), 0), color))

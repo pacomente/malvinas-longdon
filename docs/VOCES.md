@@ -8,6 +8,41 @@ Todavía no hay ninguna grabada. Mientras falta una, el subtítulo dura lo que t
 
 **Regla:** voces de actores o conocidos que estén de acuerdo. Nada de voces clonadas de personas reales.
 
+## Longdon: los gritos del combate (ya funciona en el juego)
+Grabar los gritos lejos del micrófono, a un metro o más, para que no saturen.
+
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `lg_01_beto_arriba` | Beto | ¡Martín, arriba! ¡Están acá nomás! | Gritado, urgente |
+| `lg_02_sosa_fuego` | Sosa | ¡Fuego! ¡Que no lleguen a la cresta! | Gritado, urgente |
+| `lg_03_ramon_suben` | Ramón | ¡Suben otra vez! ¡Allá abajo! | Gritado hacia todos |
+| `lg_04_sosa_vuelven` | Sosa | ¡Arriba todos! ¡Vuelven! | Gritado hacia todos |
+| `lg_05_beto_izquierda` | Beto | ¡Izquierda, Martín! ¡Atrás de la piedra! | Gritado, aviso corto |
+| `lg_06_beto_te_rodean` | Beto | ¡Por la izquierda, Martín! ¡Te rodean! | Gritado, aviso corto |
+| `lg_07_sosa_izquierda` | Sosa | ¡Cuidado a la izquierda! | Gritado, aviso corto |
+| `lg_08_ramon_derecha` | Ramón | ¡Ahí vienen, a la derecha! | Gritado, aviso corto |
+| `lg_09_ramon_piedras` | Ramón | ¡A la derecha! ¡Entre las piedras! | Gritado, aviso corto |
+| `lg_10_sosa_derecha` | Sosa | ¡Ojo, a la derecha! | Gritado, aviso corto |
+| `lg_11_beto_cargando` | Beto | ¡Cubrime, estoy cargando! | Gritado, apurado |
+| `lg_12_ramon_cargo` | Ramón | ¡Cargo! ¡Cubrime, Martín! | Gritado, apurado |
+| `lg_13_sosa_cargador` | Sosa | ¡Cambio cargador! | Gritado, apurado |
+| `lg_14_martin_cargando` | Martín | ¡Cubrime, Beto, estoy cargando! | Gritado, apurado |
+| `lg_15_ramon_me_dieron` | Ramón | ¡Me dieron! ¡No me dejen! | Dolor y miedo, sin exagerar |
+| `lg_16_beto_me_dieron` | Beto | ¡Me dieron! ¡Estoy bien, estoy bien! | Dolor y miedo, sin exagerar |
+| `lg_17_sosa_me_rozo` | Sosa | ¡Me rozó! ¡Sigan tirando! | Dolor y miedo, sin exagerar |
+| `lg_18_ramon_agachate` | Ramón | ¡Martín! ¡Agachate! | Gritado, asustado por él |
+| `lg_19_beto_abajo` | Beto | ¡Abajo, Martín! ¡Bajá la cabeza! | Gritado, asustado por él |
+| `lg_20_martin_granada` | Martín | ¡Granada! ¡Al piso! | Orden gritada |
+| `lg_21_martin_nada` | Martín | ¡No me queda nada! | Desesperado |
+| `lg_22_sosa_recarguen` | Sosa | ¡Alto el fuego! Recarguen, que van a volver. | Bajo, sin aire, después del tiroteo |
+| `lg_23_beto_entero` | Beto | ¿Estás entero, Martín? | Bajo, sin aire, después del tiroteo |
+| `lg_24_martin_creo_que_si` | Martín | Sí. Creo que sí. | Bajo, sin aire, después del tiroteo |
+| `lg_25_ramon_manos` | Ramón | No siento las manos. | Bajo, sin aire, después del tiroteo |
+| `lg_26_beto_piernas` | Beto | Yo no siento las piernas, y acá me ves. | Bajo, sin aire, después del tiroteo |
+| `lg_27_sosa_municion` | Sosa | Agarren munición. Esto no terminó. | Bajo, sin aire, después del tiroteo |
+| `lg_28_sosa_nadie` | Sosa | ¡Nadie se queda atrás! ¡Nadie! | Cansado, sosteniéndose |
+| `lg_29_beto_los_cuatro` | Beto | Acá estamos. Los cuatro. | Cansado, sosteniéndose |
+
 ## Capítulo 4
 
 ### Etapa 1: la llegada (ya funciona en el juego)

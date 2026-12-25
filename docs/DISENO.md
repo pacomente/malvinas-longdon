@@ -63,6 +63,13 @@ Pedido del 25 de diciembre, con prioridad sobre la historia: "antes de seguir la
 - A Martín cada tiro le saca entre 11 y 18 de 100. Los bordes de la pantalla se oscurecen y un arco marca de dónde vino. A los 4 segundos sin golpes se repone. Si cae, vuelve al principio de esa oleada.
 - Todos esos números los eligió Claude y falta que el autor los pruebe.
 
+**Etapa 4, los compañeros (0.17.0):** adelantada porque el autor la pidió después de la 0.16.0 ("¿Y tus compañeros?"). Beto pelea a la izquierda del pozo, Ramón adelante a la derecha y Sosa más lejos; en cada respiro Sosa corre al otro costado. Cada uno tiene su parapeto de piedras.
+- Se asoman, les tiran a los que ven, se agachan, recargan y se cubren cuando Martín tira una granada (scripts/companero.gd). Ayudan sin ganar la pelea: en la prueba, solos no terminan la primera oleada en 40 segundos.
+- Los británicos reparten los tiros: a Martín le toca un poco más de la mitad. A los compañeros los pueden herir; quedan 9 segundos agachados y vuelven. No mueren, porque la historia los necesita.
+- Avisan solo si es verdad: cuando uno rodea por un lado que Martín no está mirando (scripts/gritos.gd). Ninguna línea se repite antes de 30 segundos. Por ahora son subtítulos.
+- Las líneas están en datos/dialogos_longdon.csv. Son del autor: "¡Izquierda, Martín! ¡Atrás de la piedra!", "¡Ahí vienen, a la derecha!", "¡Cubrime, estoy cargando!", "¡Me dieron! ¡No me dejen!", "¡Granada! ¡Al piso!", "¡No me queda nada!" y "¡Nadie se queda atrás! ¡Nadie!". Las demás las escribió Claude y falta que el autor las apruebe. "¡Martín! ¡Acá!" se guarda para cuando hieren a Ramón.
+- Si Martín los mira de cerca, aparece el nombre.
+
 **Imagen:** noche azulada, humo y bengalas cada 20 o 30 segundos. Subir el brillo de las siluetas para que se entienda la acción. Sin gore. 60 FPS.
 
 El pedido menciona C++ y pasos en el editor. Sigue valiendo la elección de Godot: se programa en GDScript y el autor no compila ni usa el editor.
@@ -81,6 +88,16 @@ Segundo texto del 25 de diciembre. Da por hecha la misión, así que va después
 En Godot, MetaSounds y Sound Classes son canales de audio (buses) y la Data Table es datos/sonidos.csv.
 
 Orden del 25/12: primero "El pueblo" (capítulo siete, parte 1) y después la etapa 1 de esta misión, que va a abrir el juego.
+
+### Cómo sigue la historia después de Longdon (propuesta)
+El 25 de diciembre el autor mandó un video de 20 minutos ("La Guerra De Malvina Representacion") "para que haga la historia". Es un montaje de la película *Iluminados por el fuego* (Tristán Bauer, 2005). De ahí se toma el recorrido: la arenga, el hambre y el maltrato, el combate de noche, el amigo herido, el repliegue y el final en el pueblo. Las escenas, los personajes y los diálogos del juego son propios, como pidió el autor ("no copies ninguna película"). El audio de la película no se usa hasta que confirme que tiene el permiso escrito de sus dueños.
+
+1. **El pozo (antes del ataque):** días de frío, hambre y espera. Un oficial promete que ya está ganado; Beto, por lo bajo, pregunta cuándo se come. Martín, Beto y Ramón reparten lo poco que tienen.
+2. **La noche del 11 de junio:** el combate, con Beto, Ramón y Sosa al lado. Ya empezado: es la misión Longdon.
+3. **"¡Martín! ¡Acá!":** a Ramón lo hieren ladera abajo. Hay que ir a buscarlo y cargarlo, tirando con una sola mano.
+4. **El repliegue:** al amanecer bajan hacia Puerto Argentino con Ramón a cuestas, entre humo y artillería. Martín elige con qué se queda y qué deja para poder llevarlo.
+5. **El pueblo otra vez:** la misma calle del capítulo siete, ahora con humo, heridos y silencio.
+6. **La mañana del 14 de junio:** empieza a nevar. Dejan los fusiles y los cascos. Un oficial les habla del regreso, y Martín mira a los que están y a los que faltan.
 
 ## Mejoras del capítulo uno
 Pedidas el 24 de diciembre de 2026. Van en cinco etapas, una por vez; cada una se prueba antes de seguir. El capítulo dos no empieza hasta terminar estas. Objetivo general: 60 FPS.

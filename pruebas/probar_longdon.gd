@@ -1,6 +1,6 @@
 extends Prueba
 ## Juega la misión con teclas y mouse simulados. Termina rápido: cada parte arma lo que necesita.
-## godot --headless --fixed-fps 60 --path . res://pruebas/probar_longdon.tscn -- [fusil|oleadas|herido|granada]
+## godot --headless --fixed-fps 60 --path . res://pruebas/probar_longdon.tscn -- [companeros|fusil|oleadas|herido|granada]
 
 var _m: Longdon
 var _t: Combatiente
@@ -9,7 +9,7 @@ var _t: Combatiente
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	seed(3)
-	var partes := {"fusil": _fusil, "oleadas": _oleadas, "herido": _herido, "granada": _granada}
+	var partes := {"companeros": _companeros, "fusil": _fusil, "oleadas": _oleadas, "herido": _herido, "granada": _granada}
 	var pedidas := OS.get_cmdline_user_args()
 	for parte: String in partes:
 		if pedidas.is_empty() or parte in pedidas:
@@ -30,7 +30,7 @@ func _empezar() -> void:
 			break
 		await _esperar(0.1)
 	_revisar("0. la mina lo despierta y queda de pie en el pozo (%.2f)" % _t.global_position.y, _t.libre and _t.postura == Recluta.Postura.PARADO and _t.global_position.y < -0.4 and _t.global_position.y > -0.8)
-	_revisar("0. ya suben %d" % _m._ataque.vivos.size(), _m.paso == Longdon.Paso.OLEADA and _m._ataque.vivos.size() == 8)
+	_revisar("0. ya suben %d" % _m._ataque.todos.size(), _m.paso == Longdon.Paso.OLEADA and _m._ataque.todos.size() == 8)
 
 
 func _mouse(boton: MouseButton, si: bool) -> void:
@@ -57,6 +57,56 @@ func _apuntar_a(punto: Vector3) -> void:
 
 func _a_la_vista() -> Array[Britanico]:
 	return _m._ataque.vivos.filter(func(b: Britanico) -> bool: return _m._ataque.se_ve(_t._ojos.global_position, b.global_position + Vector3.UP * 0.8))
+
+
+## Los tres pelean al lado de Martín, que esta vez no tira ni se cubre.
+func _companeros() -> void:
+	var ellos := _m._companeros
+	var dicho: Array[String] = []
+	_m._dialogo.linea.connect(func(quien: String, texto: String) -> void: dicho.append(quien + ": " + texto))
+	_revisar("5. la tabla de gritos no tiene errores", _m._dialogo.tabla.errores.is_empty())
+	_revisar("5. Beto, Ramón y Sosa están en sus puestos", ellos.map(func(c: Companero) -> String: return c.nombre) == ["Beto", "Ramón", "Sosa"] and ellos.all(func(c: Companero) -> bool: return c.global_position.distance_to(_t.global_position) < 9.0))
+	var tiraron := {}
+	var recargaron := false
+	for i in 400:
+		_t.vida = Combatiente.VIDA
+		await _esperar(0.1)
+		for c in ellos:
+			tiraron[c.nombre] = maxi(tiraron.get(c.nombre, 0), c._tirados)
+			recargaron = recargaron or c.recargando()
+	var bajas: int = ellos.reduce(func(suma: int, c: Companero) -> int: return suma + c.bajas, 0)
+	print("   tiros ", tiraron, " bajas ", bajas, " quedan ", _m._ataque.vivos.size())
+	_revisar("5. tiran los tres", tiraron.values().all(func(n: int) -> bool: return n >= 5))
+	_revisar("5. recargan", recargaron)
+	_revisar("5. ayudan, pero solos no ganan la oleada", _m.oleada == 0 and bajas < 8)
+	# Uno se mete por un costado que Martín no mira
+	_m._gritos._dicho.clear()
+	dicho.clear()
+	_t.rotation.y = -0.9
+	for b in _m._ataque.vivos:
+		b.remove_meta("avisado")
+		b.set_physics_process(false)
+		b.global_position = Vector3(-14, _m._ataque.suelo_en(Vector3(-14, 0, -14)), -14)
+	await _esperar(9.0)
+	print("   ", dicho)
+	_revisar("5. le avisan que vienen por la izquierda", dicho.any(func(l: String) -> bool: return l.to_lower().contains("izquierda")) and not dicho.any(func(l: String) -> bool: return l.to_lower().contains("derecha")))
+	dicho.clear()
+	ellos[1].herir(300.0)
+	await _esperar(0.3)
+	_revisar("5. a Ramón le dan y grita", ellos[1].herido() and dicho.any(func(l: String) -> bool: return l.begins_with("Ramón: ¡Me dieron!")))
+	await _esperar(Companero.SEGUNDOS_HERIDO + 1.0)
+	_revisar("5. y vuelve a pelear", not ellos[1].herido())
+	# Reiniciar la oleada mientras apuntan
+	for i in 3:
+		await _esperar(3.0)
+		_m._ataque.limpiar()
+		_m._mandar_oleada()
+	await _esperar(3.0)
+	_revisar("5. siguen tirando después de empezar de nuevo", ellos.all(func(c: Companero) -> bool: return c.is_physics_processing()))
+	var antes := ellos[2].global_position
+	ellos[2].cambiar_de_puesto()
+	await _esperar(9.0)
+	_revisar("5. Sosa corre al otro lado (%.1f m)" % antes.distance_to(ellos[2].global_position), antes.distance_to(ellos[2].global_position) > 12.0 and ellos[2].puestos[1].distance_to(Vector3(ellos[2].global_position.x, 0, ellos[2].global_position.z)) < 0.6)
 
 
 func _fusil() -> void:
@@ -151,7 +201,7 @@ func _oleadas() -> void:
 	print("   ", visto, " tiros míos ", tiros_mios, " escondidos ", fallidos, " en ", reloj)
 	_revisar("2. pasó las tres oleadas (%d)" % _m.oleada, _m.paso == Longdon.Paso.FIN)
 	_revisar("2. cayeron los 30 (%d)" % a.todos.size(), a.todos.size() == 30 and a.todos.all(func(b: Britanico) -> bool: return not b.vivo()))
-	_revisar("2. a los británicos se les tira y se les pega", tiros_mios > 15)
+	_revisar("2. a los británicos se les tira y se les pega", tiros_mios > 10)
 	_revisar("2. ellos también tiran, y silban", visto["tiros"] >= 3 and visto.get("silba", 0) > 5)
 	_revisar("2. y le aciertan alguna vez (%d)" % visto.get("aciertos", 0), visto.get("aciertos", 0) > 0)
 	_revisar("2. nunca tiran más de 5 a la vez", visto["tiran"] <= Ataque.TIRAN_A_LA_VEZ)
@@ -159,7 +209,7 @@ func _oleadas() -> void:
 	_revisar("2. rodean por los dos lados", visto["izquierda"] and visto["derecha"])
 	_revisar("2. se acercan sin meterse en el pozo (%.1f m)" % visto["cerca"], visto["cerca"] > 6.0 and visto["cerca"] < 22.0)
 	_revisar("2. quedaron apoyados en el suelo", a.todos.all(func(b: Britanico) -> bool: return absf(b.global_position.y - a.suelo_en(b.global_position)) < 0.1))
-	await _esperar(9.0)
+	await _esperar(14.0)
 	_revisar("2. final con botones", (_m.get_node("Pantalla/Pausa") as Control).visible)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
