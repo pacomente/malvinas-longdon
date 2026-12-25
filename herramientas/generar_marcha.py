@@ -12,9 +12,9 @@ from uniforme_soldado import vestir_soldado, malla, anillo, arruga, bulto, redon
 
 # Modelo de base, qué lleva en la cabeza, tono de piel, color del rollo, cuánto pesa en la espalda (grados) y triángulos que se guardan
 CLARO, TRIGO = (.92, .94, .96), (.66, .60, .56)
-GENTE = {'ramon_marcha': ('pibe', 'gorro', TRIGO, (.085, .080, .062), 13, 1.), 'beto_marcha': ('lucho', 'casco', CLARO, (.050, .056, .036), 9, 1.),
-         'marcha_1': ('ema', 'casco', CLARO, (.075, .066, .044), 10, .4), 'marcha_2': ('cocinero', 'gorro', (.80, .80, .80), (.042, .050, .040), 12, .4),
-         'marcha_3': ('pibe', 'casco', CLARO, (.090, .084, .070), 9, .4), 'marcha_4': ('oficinista', 'boina', (.85, .85, .85), (.055, .058, .034), 8, .4)}
+GENTE = {'ramon_marcha': ('pibe', 'gorro', TRIGO, (.085, .080, .062), 7, 1.), 'beto_marcha': ('lucho', 'casco', CLARO, (.050, .056, .036), 6, 1.),
+         'marcha_1': ('ema', 'boina', CLARO, (.075, .066, .044), 6, .4), 'marcha_2': ('cocinero', 'boina', (.80, .80, .80), (.042, .050, .040), 7, .4),
+         'marcha_3': ('pibe', 'gorro', CLARO, (.090, .084, .070), 5, .4), 'marcha_4': ('oficinista', 'boina', (.85, .85, .85), (.055, .058, .034), 6, .4)}
 base, cabeza, piel, color, carga, detalle = GENTE[QUIEN]
 
 
@@ -39,8 +39,11 @@ for v in cuerpo.data.vertices:
     if h.startswith(('upperarm', 'lowerarm')) and (v.co - mano).length > .075: fuera.append(bm.verts[v.index])
 bmesh.ops.delete(bm, geom=fuera, context='VERTS'); bm.to_mesh(cuerpo.data); bm.free()
 # La carga: un rollo grande arriba, otro abajo, la marmita y, en algunos, un bolso
-M = [v.co for v in bpy.data.objects['Mochila'].data.vertices]; techo, piso, fondo = max(v.z for v in M), min(v.z for v in M), max(v.y for v in M); medio = sum(v.y for v in M) / len(M); frazada = tela('frazada_rollo', None, 'pliegues_normal', .98, color)
-rollo('Carga', Vector((0, medio + .085, techo + .030)), .62, .108, frazada, 3 + len(QUIEN)); rollo('Carga', Vector((0, medio + .03, piso - .045)), .46, .072, tela('poncho', None, 'pliegues_normal', .85, MOCHILA), 8)
+# La mochila va más baja que la de fábrica, para que por atrás asome la cabeza
+V = bpy.data.objects['Mochila'].data.vertices; abajo = min(v.co.z for v in V); atras = min(v.co.y for v in V) + .5 * (max(v.co.y for v in V) - min(v.co.y for v in V))
+for v in V: t = min(1, max(0, (v.co.y - atras + .06) / .10)); v.co.z -= .26 * (v.co.z - abajo) * t * t * (3 - 2 * t)
+M = [v.co for v in V if v.co.y > atras]; techo, piso, fondo = max(v.z for v in M), min(v.z for v in M), max(v.y for v in M); medio = sum(v.y for v in M) / len(M); frazada = tela('frazada_rollo', None, 'pliegues_normal', .98, color)
+rollo('Carga', Vector((0, medio + .060, techo - .045)), .54, .084, frazada, 3 + len(QUIEN)); rollo('Carga', Vector((0, medio + .03, piso - .045)), .46, .072, tela('poncho', None, 'pliegues_normal', .85, MOCHILA), 8)
 bm = redondeada((.115, .075, .140), 5., 7, .001); bmesh.ops.transform(bm, matrix=Matrix.Translation((-.205, fondo - .045, piso + .055)) @ Matrix.Rotation(.18, 4, 'Y'), verts=bm.verts); malla('Carga', bm, tela('marmita', None, 'camisa_normal', .45, (.060, .064, .050)), arm, hueso='spine_03')
 
 if 'Trotar' not in bpy.data.actions:      # solo algunos modelos de base lo traen; los huesos son los mismos

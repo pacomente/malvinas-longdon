@@ -23,6 +23,8 @@ const BALANCEO_GIRO := 0.0035
 
 ## A los 13 años mide 1,55 m, así que los ojos quedan a 1,43.
 @export var altura_ojos := 1.43
+## Cuánto lo frena lo que lleva encima: 1 es sin carga.
+@export var soltura := 1.0
 
 ## En falso no camina ni usa cosas: durante charlas y escenas.
 var libre := true
@@ -103,7 +105,7 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	var entrada := Input.get_vector("izquierda", "derecha", "adelante", "atras") if libre and not ocupado else Vector2.ZERO
-	var rapidez := lerpf(VELOCIDAD_CORRIENDO if corriendo() else VELOCIDAD, VELOCIDAD_ATRAS, clampf(entrada.y, 0.0, 1.0))
+	var rapidez := lerpf(VELOCIDAD_CORRIENDO if corriendo() else VELOCIDAD, VELOCIDAD_ATRAS, clampf(entrada.y, 0.0, 1.0)) * soltura
 	var meta := global_basis * Vector3(entrada.x, 0.0, entrada.y) * rapidez
 	var plana := Vector3(velocity.x, 0.0, velocity.z)
 	plana = plana.move_toward(meta, (ACELERACION if entrada != Vector2.ZERO else FRENADO) * delta)

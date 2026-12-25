@@ -16,7 +16,7 @@ for args in (
     dict(nombre='calle', color=(.1, .1, .1), rug=.3), dict(nombre='vereda', tex='asphalt_04_diff', normal='asphalt_04_nor', trug='asphalt_04_rough', tinte=(.62, .61, .62)), dict(nombre='cordon', color=(.115, .112, .110), rug=.42), dict(nombre='pasto', color=(.1, .1, .05), rug=.9),
     dict(nombre='blanco', color=(.62, .62, .60), rug=.42), dict(nombre='verde', color=(.030, .085, .055), rug=.38), dict(nombre='marron', color=(.115, .060, .035), rug=.5), dict(nombre='gris', color=(.17, .18, .185), rug=.5), dict(nombre='vidrio', color=(.020, .024, .028), rug=.07), dict(nombre='cortina', color=(.50, .48, .44), rug=.95),
     dict(nombre='poste', tex='weathered_planks_diff', normal='weathered_planks_nor', trug='weathered_planks_rough', tinte=(.62, .60, .58)), dict(nombre='hierro', color=(.030, .032, .034), rug=.5, metal=.4), dict(nombre='mata', color=(.022, .030, .014), rug=.95), dict(nombre='farol', color=(.62, .64, .62), rug=.25),
-    dict(nombre='jeep', color=(.155, .165, .165), rug=.35), dict(nombre='goma', color=(.012, .012, .012), rug=.85), dict(nombre='cerro', color=(.115, .115, .105), rug=1.), dict(nombre='piedra', color=(.16, .155, .15), rug=.9)):
+    dict(nombre='amarillo', color=(.62, .36, .03), rug=.45), dict(nombre='buzon', color=(.42, .03, .03), rug=.35), dict(nombre='jeep', color=(.155, .165, .165), rug=.35), dict(nombre='goma', color=(.012, .012, .012), rug=.85), dict(nombre='cerro', color=(.115, .115, .105), rug=1.), dict(nombre='piedra', color=(.16, .155, .15), rug=.9)):
     material(**args)
 
 MEDIA, VER = 3.6, 1.75                    # media calzada y ancho de la vereda
@@ -150,8 +150,8 @@ S.cerrar(50)
 
 T = Lote('Terreno'); XD = [0, .6, 1.5, 3, 5, 8, 11, 15, 20, 26, 33, 42, 55, 75]
 for s in (-1, 1):
-    X = [s * (MEDIA + (VER if True else 0) + d) for d in XD] + ([s * 120, s * 190] if s < 0 else [])
     for a, b in zip(YS[::2], YS[2::2]):
+        X = [s * (MEDIA + (VER if s > 0 or a < 146 else .16) + d) for d in XD] + ([s * 120, s * 190] if s < 0 else [])
         for p, q in zip(X, X[1:]): f = [(p, a, suelo(p, a)), (q, a, suelo(q, a)), (q, b, suelo(q, b)), (p, b, suelo(p, b))]; T.cara('pasto', f if s > 0 else f[::-1])
 T.cerrar(180)
 
@@ -237,10 +237,10 @@ Q.cerrar()
 
 def mata(L, c, r, semilla, h=1.):
     """Arbusto oscuro y achaparrado por el viento."""
-    n, m = 14, 7; F = []
+    n, m = 26, 11; F = []
     for i in range(m + 1):
         t = i / m * math.pi * .5; f = []
-        for k in range(n): a = 2 * math.pi * k / n; d = Vector((math.cos(a) * math.cos(t), math.sin(a) * math.cos(t), math.sin(t) * h)); q = 1 + .55 * noise.noise(d * 2.3 + Vector((semilla, 0, 0))) + .30 * noise.noise(d * 6 + Vector((0, semilla, 0))); f.append(Vector(c) + d * r * q - Vector((0, 0, .15)))
+        for k in range(n): a = 2 * math.pi * k / n; d = Vector((math.cos(a) * math.cos(t), math.sin(a) * math.cos(t), math.sin(t) * h)); q = 1 + .55 * noise.noise(d * 2.3 + Vector((semilla, 0, 0))) + .22 * noise.noise(d * 6 + Vector((0, semilla, 0))); f.append(Vector(c) + d * r * q - Vector((0, 0, .15)))
         F.append(f)
     for a, b in zip(F, F[1:]):
         for k in range(n): L.cara('mata', [a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]])
@@ -262,11 +262,24 @@ for s in (-1, 1):
 J.cara('vidrio', [(-.72, -.905, 1.24), (.72, -.905, 1.24), (.70, -.645, 1.80), (-.70, -.645, 1.80)][::-1]); J.cara('vidrio', [(.62, 1.955, 1.30), (-.62, 1.955, 1.30), (-.62, 1.95, 1.76), (.62, 1.95, 1.76)][::-1]); J.caja('hierro', -.38, .38, -2.02, -2.0, .72, 1.02); J.caja('hierro', -w, w, -2.14, -2.02, .50, .62, True); J.caja('hierro', -w, w, 1.95, 2.05, .50, .62, True); J.caja('hierro', -.6, .6, -1.8, 1.8, .35, .56, True); J.barra('goma', (0, 1.96, 1.0), (0, 2.14, 1.0), .34, 16)
 J.cerrar(35)
 
+# ---------- Buzón rojo, señal redonda y la máquina amarilla del bajo, sin letras ni marcas
+B = Lote('Buzon'); z = alto(38.6) + .1; b = lambda m, r, a, c, r2=None: B.barra(m, (X0 + .75, 38.6, z + a), (X0 + .75, 38.6, z + c), r, 24, r2)
+b('hierro', .25, -.1, .16); b('buzon', .23, .16, 1.38); b('buzon', .27, 1.38, 1.45); b('buzon', .27, 1.45, 1.56, .08); B.caja('hierro', X0 + .75 - .245, X0 + .75 - .22, 38.5, 38.7, z + 1.18, z + 1.21, True)
+z = alto(39.7) + .1; B.barra('poste', (X0 + .12, 39.7, z - .2), (X0 + .12, 39.7, z + 2.5), .035, 8); B.barra('buzon', (X0 + .12, 39.66, z + 2.4), (X0 + .12, 39.70, z + 2.4), .30, 24); B.cerrar(40)
+N = Lote('Maquina'); N.caja('amarillo', -1.0, 1.0, -1.7, 1.3, .75, 1.25, True); N.caja('amarillo', -.55, .55, 1.3, 2.5, .75, 1.55, True)
+for x in (-.9, .9):
+    for y in (-.5, 1.2): N.barra('amarillo', (x, y, 1.25), (x, y, 2.6), .05, 6)
+N.caja('amarillo', -1.0, 1.0, -.6, 1.3, 2.6, 2.7, True); N.caja('vidrio', -.86, .86, -.46, 1.16, 1.3, 2.55)
+for x in (-1.05, 1.05):
+    for y, r in ((-1.05, .72), (1.9, .48)): N.barra('goma', (x - .2, y, r), (x + .2, y, r), r, 20); N.barra('amarillo', (x - .215, y, r), (x + .215, y, r), r * .5, 14)
+for x in (-.6, .6): N.barra('amarillo', (x, 1.0, 1.4), (x, 3.5, .7), .09, 6)
+N.caja('hierro', -1.15, 1.15, 3.4, 4.1, .25, .95, True); N.barra('amarillo', (0, -1.7, 1.1), (0, -2.5, 3.6), .13, 6); N.barra('amarillo', (0, -2.5, 3.6), (0, -3.6, 1.7), .10, 6); N.caja('hierro', -.3, .3, -3.95, -3.4, 1.2, 1.8, True); N.cerrar(35)
+
 # ---------- Los cerros del otro lado de la bahía
 K = Lote('Cerros')
 for r, h, f, s in ((620, 26, 2.2, 0), (900, 58, 3.1, 7), (1300, 95, 4.0, 19)):
     n = 120; A = []
-    for i in range(n + 1): a = math.radians(-60 + 175 * i / n); q = h * (.45 + .75 * (.5 + noise.noise(Vector((a * f, s, 0)))) + .16 * noise.noise(Vector((a * f * 5, s, 3)))); d = Vector((math.cos(a) * r, 150 + math.sin(a) * r, 0)); A.append((d + Vector((0, 0, AGUA - 3)), d * 1.06 + Vector((0, 0, max(2, q) * .55)), d * 1.16 + Vector((0, 0, max(3, q)))))
+    for i in range(n + 1): a = math.radians(-60 + 285 * i / n); q = h * (.45 + .75 * (.5 + noise.noise(Vector((a * f, s, 0)))) + .16 * noise.noise(Vector((a * f * 5, s, 3)))); d = Vector((math.cos(a) * r, 150 + math.sin(a) * r, 0)); A.append((d + Vector((0, 0, AGUA - 3)), d * 1.06 + Vector((0, 0, max(2, q) * .55)), d * 1.16 + Vector((0, 0, max(3, q)))))
     for a, b in zip(A, A[1:]):
         for k in (0, 1): K.cara('cerro', [b[k], a[k], a[k + 1], b[k + 1]])
 K.cerrar(180)

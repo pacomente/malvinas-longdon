@@ -8,9 +8,9 @@ func _ready() -> void:
 	($Botones/Capitulo3 as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_3.tscn"))
 	($Botones/Capitulo4 as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_4.tscn"))
 	($Botones/Noche as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_4_noche.tscn"))
+	($Botones/Pueblo as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_7_pueblo.tscn"))
 	($Botones/Entrenamiento as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_4_pista.tscn"))
 	($Botones/CampoDeTiro as Button).pressed.connect(_abrir.bind("res://escenas/campo_de_tiro.tscn"))
-	($Botones/Sonidos as Button).pressed.connect(_abrir.bind("res://escenas/sala_de_sonidos.tscn"))
 	($Botones/Salir as Button).pressed.connect(get_tree().quit)
 	($Botones/Capitulo1 as Button).grab_focus()
 

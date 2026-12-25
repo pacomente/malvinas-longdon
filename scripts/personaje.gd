@@ -81,26 +81,6 @@ func sonreir(cuanto: float, segundos: float) -> void:
 ## La cabeza acompaña a ese punto, sin girar más de lo que puede un cuello. Con null vuelve a su lugar.
 func seguir_con_la_mirada(a_quien: Node3D) -> void:
 	if _cabeza == null:
-		var huesos: Skeleton3D = modelo.find_children("*", "Skeleton3D")[0]
-		_cabeza = LookAtModifier3D.new()
-		_cabeza.bone_name = "head"
-		_cabeza.forward_axis = _eje_de_la_cara(huesos)
-		_cabeza.primary_rotation_axis = Vector3.AXIS_Y
-		_cabeza.use_angle_limitation = true
-		_cabeza.symmetry_limitation = true
-		_cabeza.primary_limit_angle = deg_to_rad(110.0)
-		_cabeza.secondary_limit_angle = deg_to_rad(50.0)
-		_cabeza.duration = 0.6
-		_cabeza.transition_type = Tween.TRANS_SINE
-		_cabeza.influence = 1.0
-		huesos.add_child(_cabeza)
+		_cabeza = Cuello.en(modelo.find_children("*", "Skeleton3D")[0])
 	_cabeza.target_node = _cabeza.get_path_to(a_quien) if a_quien else NodePath()
 
-
-## Los modelos miran hacia +Z: busca qué eje del hueso de la cabeza apunta para ese lado.
-func _eje_de_la_cara(huesos: Skeleton3D) -> SkeletonModifier3D.BoneAxis:
-	var d := huesos.get_bone_global_rest(huesos.find_bone("head")).basis.orthonormalized().inverse() * Vector3.BACK
-	match d.abs().max_axis_index():
-		Vector3.AXIS_X: return SkeletonModifier3D.BONE_AXIS_PLUS_X if d.x > 0.0 else SkeletonModifier3D.BONE_AXIS_MINUS_X
-		Vector3.AXIS_Y: return SkeletonModifier3D.BONE_AXIS_PLUS_Y if d.y > 0.0 else SkeletonModifier3D.BONE_AXIS_MINUS_Y
-		_: return SkeletonModifier3D.BONE_AXIS_PLUS_Z if d.z > 0.0 else SkeletonModifier3D.BONE_AXIS_MINUS_Z
