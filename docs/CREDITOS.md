@@ -66,6 +66,14 @@ Grabaciones reales CC0 1.0 de freesound.org, recortadas en herramientas/sonidos_
 - Bandera, bombo, papelitos y letra de los cánticos del festejo: originales.
 - Cuartel, peluquería y personajes del capítulo cuatro: hechos con herramientas/generar_cuartel.py y generar_conscriptos.py, sobre los mismos modelos de personas de arriba. Lugar y personas inventados, sin insignias.
 - Soldado, FAL, pistola 9 mm y campo de tiro: hechos con herramientas/generar_soldado.py, generar_armas.py y generar_campo.py. El uniforme sigue la imagen que mandó el autor (docs/referencias/uniforme_malvinas.jpg), sin insignias. Los modelos de Sketchfab que se miraron como referencia no se usaron. Caminar y trotar parten de la "Universal Animation Library"; las demás posturas y las recargas son originales.
+
+## Fusil L1A1 (assets/modelos: brazos_l1a1.glb, el L1A1 de soldado.glb y sus texturas)
+
+- "L1A1 SLR - Animated", de user77, licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). https://sketchfab.com/3d-models/l1a1-slr-animated-a7bf6558c54443e7ab9a75e07eb0a1cd
+- Ese modelo parte de otros dos: los brazos y las animaciones de "battle rifle animated", de DJMaesen (bumstrum), CC BY-SA 4.0, https://sketchfab.com/3d-models/battle-rifle-animated-83307e082fe14162960712d22d25b5e4; y el fusil de "[FREE - Modular] L1A1 SLR", de Apeture_Aerospace, CC BY 4.0, https://sketchfab.com/3d-models/free-modular-l1a1-slr-d63c3e0d97464bc5b2a58cadf35e52f5
+- Cambios (herramientas/preparar_l1a1.py): tamaño real, texturas más chicas, manga del color de la campera del soldado, una pose para correr y las animaciones separadas por movimiento. Los archivos modificados siguen con la licencia CC BY-SA 4.0.
+- Los tiros del L1A1 salen de las mismas grabaciones del FAL, porque usa el mismo cartucho.
+
 - Living y televisor del capítulo tres: modelados con herramientas/generar_living.py. La tele es inventada, sin marca. El relato del partido es original.
 
 ## Motor

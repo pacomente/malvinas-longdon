@@ -4,8 +4,8 @@ extends Node3D
 
 const PIERNAS: Array[String] = ["Quieto", "Caminar", "CaminarAtras", "Trotar", "Lateral", "LateralDerecha", "Agachado", "AgachadoCaminar", "AgachadoAtras", "Tierra", "Arrastrarse", "ArrastrarseAtras"]
 const AL_REVES := {"CaminarAtras": "Caminar", "LateralDerecha": "Lateral", "AgachadoAtras": "AgachadoCaminar", "ArrastrarseAtras": "Arrastrarse"}
-const TORSOS: Array[String] = ["Apuntar", "Bajo", "Correr", "Recargar", "Tierra", "TierraRecargar", "Arrastrar"]
-const DE_UNA_VEZ: Array[String] = ["Recargar", "TierraRecargar"]
+const TORSOS: Array[String] = ["Apuntar", "Bajo", "Correr", "Recargar", "Tierra", "TierraRecargar", "Arrastrar", "Golpe"]
+const DE_UNA_VEZ: Array[String] = ["Recargar", "TierraRecargar", "Golpe"]
 
 var _arbol := AnimationTree.new()
 var _punteria := Punteria.new()
@@ -49,9 +49,11 @@ func _armar_arbol() -> void:
 	torso.xfade_time = 0.2
 	raiz.add_node("torso", torso)
 	var i := 0
-	for arma: String in ["fal", "pistola"]:
+	for arma: String in ["fal", "pistola", "l1a1"]:
 		for pose in TORSOS:
 			var nombre := arma + "_" + pose
+			if not _reproductor.has_animation(nombre):
+				continue
 			torso.add_input(nombre)
 			var animacion := AnimationNodeAnimation.new()
 			animacion.animation = nombre

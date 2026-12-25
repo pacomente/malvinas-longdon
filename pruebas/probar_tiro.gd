@@ -18,6 +18,7 @@ func _ready() -> void:
 	await _probar_disparos()
 	await _probar_recarga()
 	await _probar_cambio()
+	await _probar_l1a1()
 	await _probar_vistas()
 	await _probar_blancos()
 	terminar()
@@ -165,6 +166,53 @@ func _probar_cambio() -> void:
 	_revisar("la rueda también cambia de arma", _t.arma.id == "pistola")
 	await _tecla(KEY_1)
 	await _esperar(0.9)
+
+
+func _animacion() -> String:
+	return (_t._brazos[_t.arma.id].reproductor as AnimationPlayer).current_animation
+
+
+## Cuánto se corrió esa pieza respecto del fusil, en centímetros.
+func _corrida(pieza: String) -> float:
+	var e: Skeleton3D = _t._brazos["l1a1"].esqueleto
+	return (e.get_bone_global_pose(e.find_bone("l1a1")).affine_inverse() * e.get_bone_global_pose(e.find_bone("l1a1_" + pieza))).origin.length() * 100.0
+
+
+func _probar_l1a1() -> void:
+	await _tecla(KEY_3)
+	await _esperar(0.25)
+	_revisar("la tecla 3 saca el L1A1 con su animación (%s)" % _animacion(), _t.arma.id == "l1a1" and _animacion() == "Sacar" and (_t._manos.get_node("l1a1") as Node3D).visible)
+	var tira := 0.0
+	for i in 60:
+		await get_tree().physics_frame
+		tira = maxf(tira, _corrida("cerrojo"))
+	_revisar("al sacarlo tira del cerrojo (%.1f cm)" % tira, tira > 6.0)
+	await _esperar(0.5)
+	await _tecla(KEY_B)
+	await _clic(0.6)
+	_revisar("tira solo de a uno (%d) y suena distinto del FAL" % (20 - _t.arma.cartuchos), _t.arma.cartuchos == 19 and _t._tiro.stream == _t.sonidos["tiro_l1a1"])
+	await _tecla(KEY_R)
+	await _esperar(0.9)
+	_revisar("con balas, cambia el cargador (%s, a %.0f cm)" % [_animacion(), _corrida("cargador")], _animacion() == "Recargar" and _corrida("cargador") > 10.0)
+	await _esperar(1.3)
+	_revisar("recarga a los 2 segundos (%d)" % _t.arma.cartuchos, _t.arma.cartuchos == 20)
+	_t.arma.cartuchos = 0
+	await _tecla(KEY_R)
+	await _esperar(2.0)
+	_revisar("vacío, además tira del cerrojo (%s, %.1f cm)" % [_animacion(), _corrida("cerrojo")], _animacion() == "RecargarVacio" and _corrida("cerrojo") > 5.0 and _t.arma.cartuchos == 0)
+	await _esperar(0.9)
+	_revisar("y queda cargado (%d)" % _t.arma.cartuchos, _t.arma.cartuchos == 20)
+	await _tecla(KEY_G)
+	await _esperar(0.2)
+	await _clic()
+	_revisar("golpe con el fusil, sin disparar (%s, %s)" % [_animacion(), _t._soldado.torso()], _animacion() == "Golpe" and _t._soldado.torso() == "l1a1_Golpe" and _t.arma.cartuchos == 20)
+	await _esperar(0.7)
+	await _tecla(KEY_1)
+	await _esperar(0.2)
+	_revisar("lo guarda con su animación (%s)" % _animacion(), _animacion() == "Guardar")
+	await _esperar(0.8)
+	await _tecla(KEY_G)
+	_revisar("vuelve al FAL, que no tiene golpe", _t.arma.id == "fal" and not _t.golpeando())
 
 
 func _probar_vistas() -> void:

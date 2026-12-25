@@ -1,6 +1,7 @@
 extends Node
 ## Graba al soldado armado, en tres partes para poder correrlas a la vez.
-## godot --path . --fixed-fps 24 --write-movie salida.avi res://pruebas/video_tiro.tscn -- propia|afuera|frente
+## godot --path . --fixed-fps 24 --write-movie salida.avi res://pruebas/video_tiro.tscn -- propia|afuera|frente|fal|l1a1|l1a1_afuera
+## fal y l1a1 hacen lo mismo con cada fusil, para compararlos.
 
 var _campo: CampoDeTiro
 var _t: Tirador
@@ -19,6 +20,12 @@ func _ready() -> void:
 		await _afuera()
 	elif "frente" in OS.get_cmdline_user_args():
 		await _frente()
+	elif "fal" in OS.get_cmdline_user_args():
+		await _comparar(0)
+	elif "l1a1" in OS.get_cmdline_user_args():
+		await _comparar(2)
+	elif "l1a1_afuera" in OS.get_cmdline_user_args():
+		await _l1a1_afuera()
 	else:
 		await _propia()
 	get_tree().quit()
@@ -70,6 +77,53 @@ func _propia() -> void:
 	await _andar(["adelante"], 1.8)
 	Input.action_release("correr")
 	await _esperar(0.3)
+
+
+func _comparar(cual: int) -> void:
+	_t.cambiar_a(_t.armas[1 if cual == 0 else 0])
+	_t.cambiar_a(_t.armas[cual])
+	await _esperar(1.8)
+	for n: int in [1, 2]:
+		await _mirar(_blanco(n), 0.5)
+		await _tirar()
+		await _esperar(0.4)
+	Input.action_press("apuntar")
+	await _mirar(_blanco(6), 0.8)
+	await _esperar(0.4)
+	await _tirar()
+	await _esperar(0.7)
+	Input.action_release("apuntar")
+	_t.recargar()
+	await _esperar(3.2)
+	_t.arma.cartuchos = 0
+	_t.recargar()
+	await _esperar(3.2)
+	if cual == 2:
+		_t.golpear()
+		await _esperar(1.0)
+	Input.action_press("correr")
+	await _andar(["adelante"], 1.2)
+	Input.action_release("correr")
+	await _esperar(0.5)
+
+
+func _l1a1_afuera() -> void:
+	_t.cambiar_a(_t.armas[2])
+	_t.ver(Tirador.Vista.COSTADO)
+	await _esperar(1.8)
+	await _andar(["adelante"], 1.0)
+	Input.action_press("apuntar")
+	await _esperar(0.6)
+	for i in 2:
+		await _tirar()
+		await _esperar(0.35)
+	Input.action_release("apuntar")
+	_t.recargar()
+	await _esperar(2.4)
+	_t.golpear()
+	await _esperar(1.0)
+	_t.ver(Tirador.Vista.FRENTE)
+	await _esperar(1.5)
 
 
 func _afuera() -> void:

@@ -1,6 +1,6 @@
 """El soldado del campo de tiro, con el uniforme de docs/referencias/uniforme_malvinas.jpg, sin insignias: entero para verlo de afuera, y solo los brazos para la primera persona.
 Uso: python generar_soldado.py <carpeta de personajes> <carpeta de texturas> <carpeta de salida> [soldado|brazos_fal|brazos_pistola]
-fal.glb y pistola.glb (generar_armas.py) tienen que estar en la carpeta de salida. Las armas van en huesos propios (fal, pistola y sus piezas), así los movimientos las llevan."""
+fal.glb y pistola.glb (generar_armas.py) y l1a1.glb (preparar_l1a1.py) tienen que estar en la carpeta de salida. Las armas van en huesos propios (fal, pistola y sus piezas), así los movimientos las llevan."""
 import math
 import bpy, bmesh
 from mathutils import Vector, Matrix, noise
@@ -13,7 +13,8 @@ from generar_conscriptos import uniforme, pieza, centro_ojos
 
 CAMPERA, PANTALON, LONA = (.058, .070, .040), (.050, .054, .026), (.075, .070, .034)
 CUADROS = 30
-MOVILES = {'fal': ('Cargador', 'Cerrojo', 'Palanca', 'Gatillo'), 'pistola': ('Cargador', 'Corredera', 'Martillo', 'Gatillo')}
+MOVILES = {'fal': ('Cargador', 'Cerrojo', 'Palanca', 'Gatillo'), 'pistola': ('Cargador', 'Corredera', 'Martillo', 'Gatillo'), 'l1a1': ('Cargador', 'Cerrojo', 'Manija', 'Traba', 'Gatillo')}
+LARGAS = ('fal', 'l1a1')
 suave = lambda t: (lambda x: x * x * (3 - 2 * x))(max(0., min(1., t)))
 
 
@@ -176,6 +177,8 @@ def llevar(w, M, **piezas):
 DERECHA = {'fal': (Vector((-.031, .068, .002)), Vector((.16, -.93, -.30)), Vector((1, .20, .02)), (52, 74, 48)), 'pistola': (Vector((-.028, .066, .012)), Vector((.15, -.95, -.22)), Vector((1, .18, .02)), (52, 78, 50))}
 IZQUIERDA = {'fal': (Vector((.050, -.262, .030)), Vector((-.40, -.88, .16)), Vector((-.42, .10, 1)), (34, 58, 40)), 'pistola': (Vector((.052, .040, -.030)), Vector((-.52, -.82, .05)), Vector((-1, .45, .10)), (44, 62, 40))}
 
+DERECHA['l1a1'], IZQUIERDA['l1a1'] = DERECHA['fal'], IZQUIERDA['fal']
+
 
 def mano(s, M, donde, polo):
     p, d, q, c = donde; R = M.to_3x3(); brazo(s, M @ p, polo, R @ d, R @ q, c, 2)
@@ -200,13 +203,13 @@ def camino(claves, t):
     return claves[-1][1]
 
 
-RECARGA = {'fal': 3.0, 'pistola': 2.2}
+RECARGA = {'fal': 3.0, 'pistola': 2.2, 'l1a1': 2.7}
 
 
 def recargar(w, M, t, polo_l, bolsillo, vuelco=16, sube=0.):
     """Suelta el cargador, busca otro en el cinturón, lo pone y carga. bolsillo: dónde está el cargador nuevo, en el sistema del arma."""
-    apoyo = IZQUIERDA[w]
-    if w == 'fal':
+    apoyo = IZQUIERDA[w]; t *= {'l1a1': 3.0 / 2.7}.get(w, 1)      # el L1A1 hace lo mismo que el FAL, al ritmo de su animación en primera persona
+    if w in LARGAS:
         toma = (Vector((.040, -.110, -.075)), Vector((-.45, -.55, .35)), Vector((-1, .1, .1)), (48, 60, 40)); carga = (Vector((.075, -.165, .085)), Vector((-.55, -.75, .05)), Vector((-.2, .75, -.5)), (55, 60, 30)); sale = Matrix.Rotation(math.radians(-22), 4, 'X')
         abajo = Vector((0, -.030, -.075)); atras = Vector((0, .085, 0)); T = (.0, .30, .42, .62, 1.00, 1.18, 1.62, 1.84, 2.0, 2.26, 2.40, 2.52, 3.0)
     else:
@@ -215,11 +218,11 @@ def recargar(w, M, t, polo_l, bolsillo, vuelco=16, sube=0.):
     mover = lambda h, v: (h[0] + v,) + h[1:]; lejos = bolsillo - toma[0]
     izq = camino([(T[0], apoyo), (T[1], toma), (T[2], toma), (T[3], mover(toma, abajo)), (T[4], mover(toma, lejos)), (T[5], mover(toma, lejos)), (T[6], mover(toma, abajo)), (T[7], toma), (T[8], carga), (T[9] - .12, carga), (T[9], mover(carga, atras)), (T[10], mover(carga, atras * .9)), (T[11], mover(carga, atras * .5 + Vector((.03, 0, 0)))), (T[12], apoyo)], t)
     c = camino([(0, Vector()), (T[2], Vector()), (T[3], abajo), (T[4], lejos), (T[5], lejos), (T[6], abajo), (T[7], Vector()), (T[12], Vector())], t); g = camino([(0, 0.), (T[2], 0.), (T[3], 1.), (T[6], 1.), (T[7], 0.), (T[12], 0.)], t)
-    pivote = Vector((0, -.170, .015)); G = Matrix.Translation(pivote) @ Matrix.Rotation(math.radians(-24 * g if w == 'fal' else 0), 4, 'X') @ Matrix.Translation(-pivote)
-    p = camino([(0, 0.), (T[8] + .10, 0.), (T[9], 1.), (T[10], 1.), (T[10] + .06, 0.), (T[12], 0.)], t) if w == 'fal' else 1. if t < T[10] else max(0., 1 - (t - T[10]) / .05)
+    pivote = Vector((0, -.170, .015)); G = Matrix.Translation(pivote) @ Matrix.Rotation(math.radians(-24 * g if w in LARGAS else 0), 4, 'X') @ Matrix.Translation(-pivote)
+    p = camino([(0, 0.), (T[8] + .10, 0.), (T[9], 1.), (T[10], 1.), (T[10] + .06, 0.), (T[12], 0.)], t) if w in LARGAS else 1. if t < T[10] else max(0., 1 - (t - T[10]) / .05)
     inclina = camino([(0, 0.), (T[2], 1.), (T[7], 1.), (T[8], .5), (T[10], .5), (T[12], 0.)], t)
     M = Matrix.Translation((0, 0, sube * inclina)) @ M @ Matrix.Rotation(math.radians(-vuelco * inclina), 4, 'Y') @ Matrix.Rotation(math.radians(-9 * inclina), 4, 'X')
-    corre = Matrix.Translation(Vector((0, (.078 if w == 'fal' else .032) * p, 0))); llevar(w, M, cargador=Matrix.Translation(c) @ G, palanca=corre, cerrojo=corre, corredera=corre, martillo=Matrix())
+    corre = Matrix.Translation(Vector((0, (.078 if w in LARGAS else .032) * p, 0))); llevar(w, M, cargador=Matrix.Translation(c) @ G, palanca=corre, cerrojo=corre, corredera=corre, martillo=Matrix())
     mano('r', M, DERECHA[w], POLO_R); dedo_gatillo(); mano('l', M, izq, polo_l)
 
 
@@ -228,7 +231,7 @@ girado = lambda x=0., y=0., z=0.: (Matrix.Rotation(math.radians(z), 4, 'Z') @ Ma
 
 
 def empunar(w, M, polo_r=POLO_R, polo_l=POLO_L, aprieta=0., atras=0.):
-    corre = Matrix.Translation(Vector((0, (.078 if w == 'fal' else .032) * atras, 0))); llevar(w, M, cerrojo=corre, corredera=corre); mano('r', M, DERECHA[w], polo_r); dedo_gatillo(aprieta); mano('l', M, IZQUIERDA[w], polo_l)
+    corre = Matrix.Translation(Vector((0, (.078 if w in LARGAS else .032) * atras, 0))); llevar(w, M, cerrojo=corre, corredera=corre); mano('r', M, DERECHA[w], polo_r); dedo_gatillo(aprieta); mano('l', M, IZQUIERDA[w], polo_l)
 
 
 # --- Grabar
@@ -273,21 +276,21 @@ def brazos(w):
     for o in list(bpy.data.objects):
         if o.type == 'MESH' and o not in (camisa, P['Cuerpo']): bpy.data.objects.remove(o)
     armar(arm, [w]); esqueleto(arm); sin_acciones(arm); achicar(1024)
-    O = Vector((-.115, -.30, ojos.z - .225)) if w == 'fal' else Vector((-.075, -.43, ojos.z - .165)); quieta = Matrix.Translation(O) @ girado(z=1.5 if w == 'fal' else 1); bolsillo = Vector((.10, .20, -.34)) if w == 'fal' else Vector((.12, .28, -.32))
-    polo_r, polo_l = (Vector((-.9, .3, -.9)), Vector((.7, .1, -1))) if w == 'fal' else (Vector((-.35, 0, -1)), Vector((.45, 0, -1)))
+    O = Vector((-.115, -.30, ojos.z - .225)) if w in LARGAS else Vector((-.075, -.43, ojos.z - .165)); quieta = Matrix.Translation(O) @ girado(z=1.5 if w in LARGAS else 1); bolsillo = Vector((.10, .20, -.34)) if w in LARGAS else Vector((.12, .28, -.32))
+    polo_r, polo_l = (Vector((-.9, .3, -.9)), Vector((.7, .1, -1))) if w in LARGAS else (Vector((-.35, 0, -1)), Vector((.45, 0, -1)))
     def cuerpo_listo():
-        limpiar(); girar('spine_03', (0, 0, 1), -34 if w == 'fal' else 0); girar('clavicle_l', (0, 0, 1), -14); act()
+        limpiar(); girar('spine_03', (0, 0, 1), -34 if w in LARGAS else 0); girar('clavicle_l', (0, 0, 1), -14); act()
     def quieto(t): cuerpo_listo(); empunar(w, quieta, polo_r, polo_l)
-    dura = .30 if w == 'fal' else .22
+    dura = .30 if w in LARGAS else .22
     def tiro(t): cuerpo_listo(); empunar(w, quieta, polo_r, polo_l, 1 - suave(t / dura), max(0, 1 - abs(t - .05) / .05) if t < .1 else 0)
-    def recarga(t): cuerpo_listo(); recargar(w, quieta, t, polo_l, bolsillo, 34, .10 if w == 'fal' else .07)
-    def corre(t): cuerpo_listo(); empunar(w, Matrix.Translation(O + Vector((.035, .06, -.02))) @ girado(-28 if w == 'fal' else 18, 12 if w == 'fal' else 0, 34 if w == 'fal' else 8), polo_r, polo_l)
+    def recarga(t): cuerpo_listo(); recargar(w, quieta, t, polo_l, bolsillo, 34, .10 if w in LARGAS else .07)
+    def corre(t): cuerpo_listo(); empunar(w, Matrix.Translation(O + Vector((.035, .06, -.02))) @ girado(-28 if w in LARGAS else 18, 12 if w in LARGAS else 0, 34 if w in LARGAS else 8), polo_r, polo_l)
     grabar('Quieto', .2, quieto); grabar('Disparar', dura, tiro, 1); grabar('Recargar', RECARGA[w], recarga); grabar('Correr', .2, corre)
     arm.location = -ojos; exportar(arm)
 
 
 def soldado():
-    arm, P, camisa = vestir_soldado(); armar(arm, ['fal', 'pistola']); esqueleto(arm); sin_acciones(arm); achicar(1024); B = personajes.B; act()
+    arm, P, camisa = vestir_soldado(); armar(arm, ['fal', 'pistola', 'l1a1']); esqueleto(arm); sin_acciones(arm); achicar(1024); B = personajes.B; act()
     # Copias que se ven cuando el arma no está en la mano: el FAL en la espalda y la pistola en su funda
     alto_pie = arm.data.bones['foot_l'].head_local.z; H = largo('thigh_l', 'calf_l') + largo('calf_l', 'foot_l') + alto_pie; hombros = arm.data.bones['upperarm_r'].head_local
     ESPALDA = Matrix.Translation((-.045, .200, 1.06)) @ Matrix.Rotation(math.radians(30), 4, 'Y') @ girado(-86, 0, 0) @ girado(0, 90, 0)
@@ -356,22 +359,25 @@ def soldado():
     grabar('Lateral', .62, marcha(H - .05, .13, .05, .62, 3, Vector((-1, 0, 0)))); grabar('Agachado', 3.2, rodilla, 6); grabar('AgachadoCaminar', 1.0, marcha(.60, .28, .09, 1.0, 30, Vector((0, 1, 0)))); grabar('Tierra', 3.2, tierra, 6); grabar('Arrastrarse', 1.4, arrastre)
 
     # Del pecho para arriba, para cada arma. Con el FAL el pecho gira y el hombro izquierdo va adelante; la cabeza lo compensa y se acuesta sobre la culata
-    pecho = lambda: B['spine_03'].matrix.translation.copy(); GIRO = {'fal': 40, 'pistola': 6}; Z = (0, 0, 1)
+    pecho = lambda: B['spine_03'].matrix.translation.copy(); GIRO = {'fal': 40, 'pistola': 6, 'l1a1': 40}; Z = (0, 0, 1)
     def torcer(w, k=1., apunta=True):
-        g = GIRO[w] * k; girar('spine_03', Z, -g); girar('clavicle_l', Z, -14 * k if w == 'fal' else -8 * k); girar('clavicle_r', Z, 0 if w == 'fal' else 8 * k); girar('neck_01', Z, g * .5); girar('head', Z, g * .5)
-        if apunta: girar('neck_01', (1, 0, 0), 14 if w == 'fal' else 3)
-        if apunta and w == 'fal': girar('neck_01', (0, 1, 0), -8); girar('head', (0, 1, 0), -9); girar('head', (1, 0, 0), 2)
-    for w in ('fal', 'pistola'):
-        ESP = {'fal': Vector((-.095, -.335, hombros.z + .035)), 'pistola': Vector((-.030, -.44, hombros.z + .085))}[w]; bolsa = {'fal': Vector((.13, .22, -.36)), 'pistola': Vector((.12, .34, -.36))}[w]
+        g = GIRO[w] * k; girar('spine_03', Z, -g); girar('clavicle_l', Z, -14 * k if w in LARGAS else -8 * k); girar('clavicle_r', Z, 0 if w in LARGAS else 8 * k); girar('neck_01', Z, g * .5); girar('head', Z, g * .5)
+        if apunta: girar('neck_01', (1, 0, 0), 14 if w in LARGAS else 3)
+        if apunta and w in LARGAS: girar('neck_01', (0, 1, 0), -8); girar('head', (0, 1, 0), -9); girar('head', (1, 0, 0), 2)
+    for w in ('fal', 'pistola', 'l1a1'):
+        c = 'fal' if w in LARGAS else w; ESP = {'fal': Vector((-.095, -.335, hombros.z + .035)), 'pistola': Vector((-.030, -.44, hombros.z + .085))}[c]; bolsa = {'fal': Vector((.13, .22, -.36)), 'pistola': Vector((.12, .34, -.36))}[c]
         def lugar(): p = pecho(); return Vector((ESP.x + p.x, ESP.y + p.y, ESP.z + p.z - arm.data.bones['spine_03'].head_local.z))
         def apunta(t): firme(0); torcer(w); empunar(w, Matrix.Translation(lugar()))
-        def baja(t): firme(t); torcer(w, .8, False); empunar(w, Matrix.Translation(lugar() + (Vector((.03, .04, -.17)) if w == 'fal' else Vector((.0, .10, -.24)))) @ girado(24 if w == 'fal' else 38, 0, 14 if w == 'fal' else 0))
-        def corre(t): firme(0); torcer(w, .4, False); empunar(w, Matrix.Translation(pecho() + (Vector((-.10, -.235, .02)) if w == 'fal' else Vector((-.07, -.30, .06)))) @ (girado(-38, 0, 52) if w == 'fal' else girado(-35, 0, 10)))
+        def baja(t): firme(t); torcer(w, .8, False); empunar(w, Matrix.Translation(lugar() + (Vector((.03, .04, -.17)) if w in LARGAS else Vector((.0, .10, -.24)))) @ girado(24 if w in LARGAS else 38, 0, 14 if w in LARGAS else 0))
+        def corre(t): firme(0); torcer(w, .4, False); empunar(w, Matrix.Translation(pecho() + (Vector((-.10, -.235, .02)) if w in LARGAS else Vector((-.07, -.30, .06)))) @ (girado(-38, 0, 52) if w in LARGAS else girado(-35, 0, 10)))
         def recarga(t): firme(0); torcer(w, .8, False); recargar(w, Matrix.Translation(lugar() + Vector((.0, .03, -.09))), t, POLO_L, bolsa)
-        suelo = {'fal': Vector((-.085, -.12, .245)), 'pistola': Vector((-.02, -.235, .245))}[w]; ancho = Vector((-1, -.15, -.75)), Vector((1, -.15, -.75))
+        suelo = {'fal': Vector((-.085, -.12, .245)), 'pistola': Vector((-.02, -.235, .245))}[c]; ancho = Vector((-1, -.15, -.75)), Vector((1, -.15, -.75))
         def echado(t): tierra(0); torcer(w, .6, False); empunar(w, Matrix.Translation(suelo), *ancho)
         def echado_recarga(t): tierra(0); torcer(w, .6, False); recargar(w, Matrix.Translation(suelo + Vector((0, 0, .03))), t, ancho[1], Vector((.20, .10, -.12)))
         def repta(t): tierra(0); torcer(w, .6, False); u = math.sin(2 * math.pi * t / 1.4); empunar(w, Matrix.Translation(suelo + Vector((.02, -.05 * u, .015 + .015 * abs(u)))) @ girado(0, 14 * u, 10 * u), *ancho)
+        def golpea(t):
+            k = camino([(0, 0.), (.18, 1.), (.38, 1.), (.68, 0.)], t); firme(0); torcer(w, 1 - .5 * k, False); empunar(w, Matrix.Translation(lugar() + Vector((.09, -.13, -.05)) * k) @ girado(-20 * k, 0, 62 * k))
+        if w == 'l1a1': grabar('l1a1_Golpe', .7, golpea)
         for n, d, f in (('Apuntar', .2, apunta), ('Bajo', 3.2, baja), ('Correr', .2, corre), ('Recargar', RECARGA[w], recarga), ('Tierra', .2, echado), ('TierraRecargar', RECARGA[w], echado_recarga), ('Arrastrar', 1.4, repta)): grabar(f'{w}_{n}', d, f, 6 if d == 3.2 else 2)
     equipo = [o for o in bpy.data.objects if o.name.startswith(('Cordon', 'Cartuchera', 'Bolsillo', 'Tirante', 'Barbijo', 'Hebilla', 'Cinturon', 'Pistolera'))]; bpy.ops.object.select_all(action='DESELECT')
     for o in equipo: o.select_set(True)

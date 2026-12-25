@@ -17,6 +17,16 @@ var retroceso: Vector2
 ## Cuánto se abre el tiro desde la cadera, en radianes. Apuntando, casi nada.
 var abertura: float
 var segundos_recarga: float
+## Con el cargador vacío también hay que tirar del cerrojo. Cero si la recarga es siempre la misma.
+var segundos_recarga_vacia := 0.0
+var segundos_guardar := 0.28
+var segundos_sacar := 0.36
+## El modelo trae sus animaciones Guardar, Sacar y Golpe. Si no, el arma solo baja y sube.
+var anima_cambio := false
+var segundos_golpe := 0.0
+## Tamaño del fogonazo y largo de la vaina.
+var fogonazo := 1.0
+var largo_vaina := 0.05
 var boca: Vector3
 var expulsion: Vector3
 var alza: Vector3
@@ -57,10 +67,37 @@ static func pistola() -> Arma:
 	a.segundos_recarga = 2.2
 	a.boca = Vector3(0, 0.066, 0.146)
 	a.expulsion = Vector3(-0.013, 0.078, 0.036)
+	a.fogonazo = 0.6
+	a.largo_vaina = 0.019
 	a.alza = Vector3(0, 0.0885, -0.046)
 	a.punto_mira = Vector3(0, 0.0878, 0.128)
 	a.distancia_ojo = 0.50
 	a.campo_apuntando = 48.0
+	a.cartuchos = a.capacidad
+	return a
+
+
+## El fusil británico, pariente del FAL: tira solo de a un tiro.
+static func l1a1() -> Arma:
+	var a := Arma.new()
+	a.id = "l1a1"
+	a.nombre = "L1A1"
+	a.capacidad = 20
+	a.cadencia = 0.13
+	a.retroceso = Vector2(0.0075, 0.023)
+	a.abertura = 0.030
+	a.segundos_recarga = 2.05
+	a.segundos_recarga_vacia = 2.68
+	a.anima_cambio = true
+	a.segundos_guardar = 0.37
+	a.segundos_sacar = 1.2
+	a.segundos_golpe = 0.68
+	a.boca = Vector3(0, 0.0815, 0.817)
+	a.expulsion = Vector3(-0.022, 0.094, 0.15)
+	a.alza = Vector3(0, 0.1328, -0.0594)
+	a.punto_mira = Vector3(0, 0.1328, 0.4882)
+	a.distancia_ojo = 0.11
+	a.campo_apuntando = 40.0
 	a.cartuchos = a.capacidad
 	return a
 

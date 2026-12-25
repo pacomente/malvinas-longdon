@@ -17,8 +17,6 @@ const RAPIDEZ_CORRIENDO := 4.0
 ## Metros por segundo a los que cada animación pisa sin patinar.
 const PASO := {"Caminar": 1.1, "CaminarAtras": 1.1, "Trotar": 2.9, "Lateral": 0.7, "LateralDerecha": 0.7, "AgachadoCaminar": 0.93, "AgachadoAtras": 0.93, "Arrastrarse": 0.5, "ArrastrarseAtras": 0.5}
 const CAMPO := 62.0
-const SEGUNDOS_GUARDAR := 0.28
-const SEGUNDOS_SACAR := 0.36
 const ALCANCE := 400.0
 ## Capa de dibujo de los brazos: los alumbra una copia del sol sin sombras, porque la sombra del propio cuerpo los llenaría de puntos.
 const CAPA_MANOS := 1 << 11
@@ -27,7 +25,7 @@ const CAPA_MANOS := 1 << 11
 @export var efectos: EfectosTiro
 @export var sol: DirectionalLight3D
 
-var armas: Array[Arma] = [Arma.fal(), Arma.pistola()]
+var armas: Array[Arma] = [Arma.fal(), Arma.pistola(), Arma.l1a1()]
 var arma: Arma = armas[0]
 var postura := Postura.PARADO
 var vista := Vista.PROPIA
@@ -37,6 +35,8 @@ var punteria := 0.0
 var _espera := 0.0
 var _recargando := 0.0
 var _cambiando := 0.0
+var _golpeando := 0.0
+var _recarga := "Recargar"
 var _proxima: Arma
 var _solto := true
 var _bajada := 0.0
@@ -82,7 +82,8 @@ func _preparar_brazos(a: Arma) -> void:
 		malla.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		malla.layers = CAPA_MANOS
 	reproductor.playback_default_blend_time = 0.12
-	reproductor.play("Quieto")
+	reproductor.get_animation("Quieto").loop_mode = Animation.LOOP_LINEAR
+	reproductor.play("Apuntar" if reproductor.has_animation("Apuntar") else "Quieto")
 	reproductor.seek(0.0, true)
 	esqueleto.force_update_all_bone_transforms()
 	var en_mano := _manos.global_transform.affine_inverse() * esqueleto.global_transform * Punteria.donde(esqueleto, a.id)
@@ -125,6 +126,10 @@ func _unhandled_input(evento: InputEvent) -> void:
 		cambiar_a(armas[0])
 	elif evento.is_action_pressed("arma_2"):
 		cambiar_a(armas[1])
+	elif evento.is_action_pressed("arma_3"):
+		cambiar_a(armas[2])
+	elif evento.is_action_pressed("golpear"):
+		golpear()
 	elif evento.is_action_pressed("arma_otra"):
 		cambiar_a(armas[(armas.find(arma) + 1) % armas.size()])
 	elif evento.is_action_pressed("agacharse"):
@@ -175,12 +180,27 @@ func ver(nueva: Vista) -> void:
 
 
 func recargar() -> void:
-	if _recargando > 0.0 or _proxima or arma.cartuchos == arma.capacidad:
+	if _recargando > 0.0 or cambiando() or _golpeando > 0.0 or arma.cartuchos == arma.capacidad:
 		return
-	_recargando = arma.segundos_recarga
-	_reproducir("Recargar")
-	_sonar("recarga_" + arma.id, 0.0)
+	var vacia := arma.cartuchos == 0 and arma.segundos_recarga_vacia > 0.0
+	_recargando = arma.segundos_recarga_vacia if vacia else arma.segundos_recarga
+	_recarga = "RecargarVacio" if vacia else "Recargar"
+	_reproducir(_recarga)
+	_sonar("recarga_" + arma.id + ("_vacia" if vacia else ""), 0.0)
 	cambio.emit()
+
+
+## Golpe con el fusil. Solo lo tienen las armas que traen esa animación.
+func golpear() -> void:
+	if arma.segundos_golpe == 0.0 or _golpeando > 0.0 or recargando() or cambiando() or _corriendo:
+		return
+	_golpeando = arma.segundos_golpe
+	_reproducir("Golpe")
+	_sonar("cambio", -6.0)
+
+
+func golpeando() -> bool:
+	return _golpeando > 0.0
 
 
 func cambiar_a(otra: Arma) -> void:
@@ -189,7 +209,10 @@ func cambiar_a(otra: Arma) -> void:
 	_recargando = 0.0
 	_ruido.stop()
 	_proxima = otra
-	_cambiando = SEGUNDOS_GUARDAR
+	_golpeando = 0.0
+	_cambiando = arma.segundos_guardar
+	if arma.anima_cambio:
+		_reproducir("Guardar")
 	_sonar("cambio", -4.0)
 
 
@@ -205,7 +228,7 @@ func cambiando() -> bool:
 
 func _process(delta: float) -> void:
 	super(delta)
-	var quiere := Input.is_action_pressed("apuntar") and libre and not ocupado and not _corriendo and not recargando() and _proxima == null
+	var quiere := Input.is_action_pressed("apuntar") and libre and not ocupado and not _corriendo and not recargando() and not golpeando() and _proxima == null and not (cambiando() and arma.anima_cambio)
 	punteria = move_toward(punteria, 1.0 if quiere else 0.0, delta / 0.22)
 	var suave := smoothstep(0.0, 1.0, punteria)
 	_camara.fov = lerpf(CAMPO, arma.campo_apuntando, suave)
@@ -236,7 +259,7 @@ func _acomodar_manos(suave: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	var entrada := Input.get_vector("izquierda", "derecha", "adelante", "atras") if libre and not ocupado else Vector2.ZERO
-	_corriendo = Input.is_action_pressed("correr") and entrada.y < -0.5 and libre and not ocupado and not recargando()
+	_corriendo = Input.is_action_pressed("correr") and entrada.y < -0.5 and libre and not ocupado and not recargando() and not golpeando()
 	if _corriendo and postura != Postura.PARADO:
 		ponerse(Postura.PARADO)
 	var rapidez: float = RAPIDEZ_CORRIENDO if _corriendo else RAPIDEZ[postura] * lerpf(1.0, 0.6, punteria) * (0.7 if entrada.y > 0.1 else 1.0)
@@ -271,20 +294,24 @@ func _avanzar_acciones(delta: float) -> void:
 			cambio.emit()
 	if _proxima:
 		_cambiando -= delta
-		_bajada = clampf(1.0 - _cambiando / SEGUNDOS_GUARDAR, 0.0, 1.0)
+		_bajada = 0.0 if arma.anima_cambio else clampf(1.0 - _cambiando / arma.segundos_guardar, 0.0, 1.0)
 		if _cambiando <= 0.0:
 			arma = _proxima
 			_proxima = null
-			_cambiando = SEGUNDOS_SACAR
+			_cambiando = arma.segundos_sacar
 			_mostrar_arma()
+			if arma.anima_cambio:
+				_reproducir("Sacar")
+				_sonar("sacar_" + arma.id, 0.0)
 			cambio.emit()
 	elif _cambiando > 0.0:
 		_cambiando = maxf(0.0, _cambiando - delta)
-		_bajada = _cambiando / SEGUNDOS_SACAR
-	if not recargando():
+		_bajada = 0.0 if arma.anima_cambio else _cambiando / arma.segundos_sacar
+	_golpeando = maxf(0.0, _golpeando - delta)
+	if not recargando() and not golpeando() and not (cambiando() and arma.anima_cambio):
 		var reproductor: AnimationPlayer = _brazos[arma.id].reproductor
 		if not (reproductor.is_playing() and reproductor.current_animation == "Disparar") or _corriendo:
-			_reproducir("Correr" if _corriendo else "Quieto")
+			_reproducir("Correr" if _corriendo else "Apuntar" if punteria > 0.0 and reproductor.has_animation("Apuntar") else "Quieto")
 
 
 func _mostrar_arma() -> void:
@@ -295,16 +322,17 @@ func _mostrar_arma() -> void:
 
 func _reproducir(nombre: String) -> void:
 	var reproductor: AnimationPlayer = _brazos[arma.id].reproductor
-	if nombre == "Disparar":
+	var de_golpe := nombre in ["Disparar", "Sacar"]
+	if de_golpe:
 		reproductor.stop()
 	if reproductor.current_animation != nombre:
-		reproductor.play(nombre, 0.0 if nombre == "Disparar" else 0.15)
+		reproductor.play(nombre, 0.0 if de_golpe else 0.15)
 
 
 # --- Disparo
 
 func puede_disparar() -> bool:
-	return libre and not ocupado and not recargando() and not cambiando() and not _corriendo
+	return libre and not ocupado and not recargando() and not cambiando() and not golpeando() and not _corriendo
 
 
 func _gatillo(delta: float) -> void:
@@ -354,8 +382,8 @@ func _disparar() -> void:
 	_tiro.pitch_scale = randf_range(0.97, 1.03)
 	_tiro.play()
 	var boca := punto_del_arma(arma.boca)
-	efectos.fogonazo(boca, hacia, (1.0 if arma.id == "fal" else 0.6) * (0.55 if vista == Vista.PROPIA and punteria > 0.5 else 1.0))
-	efectos.vaina(punto_del_arma(arma.expulsion), velocity + mira.x * randf_range(1.8, 2.8) + mira.y * randf_range(1.0, 1.8) - mira.z * randf_range(-0.5, 0.3), 0.05 if arma.id == "fal" else 0.019)
+	efectos.fogonazo(boca, hacia, arma.fogonazo * (0.55 if vista == Vista.PROPIA and punteria > 0.5 else 1.0))
+	efectos.vaina(punto_del_arma(arma.expulsion), velocity + mira.x * randf_range(1.8, 2.8) + mira.y * randf_range(1.0, 1.8) - mira.z * randf_range(-0.5, 0.3), arma.largo_vaina)
 	cambio.emit()
 
 
@@ -391,6 +419,8 @@ func _mover_soldado() -> void:
 	var brazos := "Bajo"
 	if recargando():
 		brazos = "TierraRecargar" if postura == Postura.TIERRA else "Recargar"
+	elif golpeando() and postura != Postura.TIERRA:
+		brazos = "Golpe"
 	elif postura == Postura.TIERRA:
 		brazos = "Arrastrar" if anda else "Tierra"
 	elif _corriendo:

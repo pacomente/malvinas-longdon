@@ -199,6 +199,7 @@ Pedido del 25 de diciembre: ver al soldado con un arma y comprobar movimientos, 
 - **Movimiento:** caminar 1,7 m/s, correr 4, agachado 1, cuerpo a tierra 0,55.
 - **FAL:** 20 cartuchos, 650 por minuto, tiro a tiro o ráfaga. Recarga de 3 segundos.
 - **Pistola 9 mm:** 13 cartuchos, tiro a tiro. Recarga de 2,2 segundos. Mientras se usa, el FAL va en la espalda.
+- **L1A1:** el fusil de los británicos, pariente del FAL. Modelo y animaciones de Sketchfab, elegidos por el autor (ver CREDITOS.md). 20 cartuchos, solo tiro a tiro. Recarga de 2 segundos, o 2,7 si quedó vacío, porque además tira del cerrojo. Golpe con la G. Está para compararlo con el FAL.
 - **Puntería:** la mira real del arma, sin retícula. Desde la cadera el tiro se abre; agachado o cuerpo a tierra se abre y patea menos.
 - **Cámaras:** primera persona, desde atrás, de costado y de frente.
 - **Blancos:** chapas a 10, 25, 50 y 100 metros, que caen y se levantan, y papel a 15.

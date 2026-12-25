@@ -23,6 +23,11 @@
 [ext_resource type="AudioStream" path="res://assets/sonidos/tiros_pistola.tres" id="tiros_pistola_tres"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/recarga_fal.wav" id="recarga_fal_wav"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/recarga_pistola.wav" id="recarga_pistola_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/tiros_l1a1.tres" id="tiros_l1a1_tres"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/recarga_l1a1.wav" id="recarga_l1a1_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/recarga_l1a1_vacia.wav" id="recarga_l1a1_vacia_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/sacar_l1a1.wav" id="sacar_l1a1_wav"]
+[ext_resource type="PackedScene" path="res://assets/modelos/brazos_l1a1.glb" id="brazos_l1a1_glb"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/cambio.wav" id="cambio_wav"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/selector.wav" id="selector_wav"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/seco.wav" id="seco_wav"]
@@ -469,7 +474,7 @@ transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.
 script = ExtResource("tirador_gd")
 efectos = NodePath("../Efectos")
 sol = NodePath("../Sol")
-sonidos = Dictionary[String, AudioStream]({"tiro_fal": ExtResource("tiros_fal_tres"), "tiro_pistola": ExtResource("tiros_pistola_tres"), "recarga_fal": ExtResource("recarga_fal_wav"), "recarga_pistola": ExtResource("recarga_pistola_wav"), "cambio": ExtResource("cambio_wav"), "selector": ExtResource("selector_wav"), "seco": ExtResource("seco_wav")})
+sonidos = Dictionary[String, AudioStream]({"tiro_fal": ExtResource("tiros_fal_tres"), "tiro_pistola": ExtResource("tiros_pistola_tres"), "recarga_fal": ExtResource("recarga_fal_wav"), "recarga_pistola": ExtResource("recarga_pistola_wav"), "tiro_l1a1": ExtResource("tiros_l1a1_tres"), "recarga_l1a1": ExtResource("recarga_l1a1_wav"), "recarga_l1a1_vacia": ExtResource("recarga_l1a1_vacia_wav"), "sacar_l1a1": ExtResource("sacar_l1a1_wav"), "cambio": ExtResource("cambio_wav"), "selector": ExtResource("selector_wav"), "seco": ExtResource("seco_wav")})
 
 [node name="Soldado" parent="Jugador" instance=ExtResource("soldado_glb")]
 transform = Transform3D(-1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -0.00000, 0.00000, -1.00000, 0, 0, 0)
@@ -482,6 +487,9 @@ script = ExtResource("soldado_gd")
 transform = Transform3D(-1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -0.00000, 0.00000, -1.00000, 0, 0, 0)
 
 [node name="pistola" parent="Jugador/Ojos/Camara/Manos" instance=ExtResource("brazos_pistola_glb")]
+transform = Transform3D(-1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -0.00000, 0.00000, -1.00000, 0, 0, 0)
+
+[node name="l1a1" parent="Jugador/Ojos/Camara/Manos" instance=ExtResource("brazos_l1a1_glb")]
 transform = Transform3D(-1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -0.00000, 0.00000, -1.00000, 0, 0, 0)
 
 [node name="Afuera" type="Camera3D" parent="Jugador"]
@@ -660,7 +668,7 @@ theme_override_colors/font_color = Color(0.86, 0.83, 0.76, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 25
-text = "W A S D  mover      Mayús  correr      Ctrl  agacharse      Z  cuerpo a tierra\nClic izquierdo  disparar      Clic derecho  apuntar      R  recargar      B  ráfaga\n1  FAL      2  pistola      Rueda  cambiar de arma      V  cámara      Esc  pausa"
+text = "W A S D  mover      Mayús  correr      Ctrl  agacharse      Z  cuerpo a tierra\nClic izquierdo  disparar      Clic derecho  apuntar      R  recargar      B  ráfaga (FAL)\n1  FAL      2  pistola      3  L1A1      G  golpe (L1A1)      Rueda  cambiar de arma      V  cámara      Esc  pausa"
 horizontal_alignment = 0
 vertical_alignment = 1
 

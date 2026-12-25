@@ -33,6 +33,9 @@ def disparo(capas, largo, saturar):
 f308, g3, campo = leer('fusil_308'), leer('fusil_g3'), leer('fusil_lejos')
 for i, (a, b) in enumerate(((.1, .6), (1.5, 1.9), (2.0, 2.5)), 1):
     t = golpe(f308, a, b); guardar(f'tiro_fal_{i}', disparo(((filtro(f308, 'low', 9000), t, .75, .10), (filtro(g3, 'high', 150), golpe(g3, 0, .5), .45, .14), (filtro(campo, 'low', 160, 3), golpe(filtro(campo, 'low', 160, 3), 0, .6), .62, .13), (filtro(campo, 'low', 2500), golpe(campo, 0, .5), .30, .55)), 1.9, 2.2), .97)
+# L1A1: es el mismo cartucho, así que salen de los mismos tiros, con más golpe seco y menos cuerpo
+for i, (a, b) in enumerate(((1.5, 1.9), (2.0, 2.5), (.1, .6)), 1):
+    t = golpe(f308, a, b); guardar(f'tiro_l1a1_{i}', disparo(((filtro(f308, 'low', 11000), t, .95, .12), (filtro(g3, 'high', 400), golpe(g3, 0, .5), .30, .10), (filtro(campo, 'low', 190, 3), golpe(filtro(campo, 'low', 190, 3), 0, .6), .50, .12), (filtro(campo, 'low', 3000), golpe(campo, 0, .5), .34, .60)), 1.9, 2.0), .97)
 nueve = leer('pistola_9mm')
 for i, (a, b) in enumerate(((.1, .5), (3.0, 3.4), (4.9, 5.3)), 1):
     t = golpe(nueve, a, b); guardar(f'tiro_pistola_{i}', disparo(((nueve, t, 1., .16), (filtro(campo, 'low', 260, 3), golpe(filtro(campo, 'low', 260, 3), 0, .6), .40, .07), (filtro(campo, 'low', 3000), golpe(campo, 0, .5), .14, .40)), 1.3, 1.7), .80)
@@ -41,6 +44,12 @@ for i, (a, b) in enumerate(((.1, .5), (3.0, 3.4), (4.9, 5.3)), 1):
 r = leer('recarga_fusil'); pista = np.zeros(3 * R)
 for a, b, pega, en in ((.15, .85, (.4, .6), .40), (2.1, 2.8, (2.4, 2.6), 1.82), (4.2, 4.52, (4.25, 4.45), 2.24), (4.8, 5.25, (4.85, 5.0), 2.42)): sumar(pista, corte(r, a, b), en - (golpe(r, *pega) - a))
 guardar('recarga_fal', pista, .6)
+# L1A1: los momentos salen de su animación (preparar_l1a1.py dice cuándo se mueven el cargador y el cerrojo)
+saca, pone, tira, suelta = (.15, .85, (.4, .6)), (2.1, 2.8, (2.4, 2.6)), (4.2, 4.52, (4.25, 4.45)), (4.8, 5.25, (4.85, 5.0))
+for nombre, largo, ruidos in (('recarga_l1a1', 2.1, ((saca, .62), (pone, 1.38))), ('recarga_l1a1_vacia', 2.8, ((saca, .62), (pone, 1.38), (tira, 1.93), (suelta, 2.18))), ('sacar_l1a1', 1.2, ((tira, .43), (suelta, .74)))):
+    pista = np.zeros(int(largo * R))
+    for (a, b, pega), en in ruidos: sumar(pista, corte(r, a, b), max(0, en - (golpe(r, *pega) - a)))
+    guardar(nombre, pista, .6)
 r = leer('recarga_pistola'); pista = np.zeros(int(2.2 * R))
 for a, b, pega, en in ((.28, .62, (.3, .45), .20), (1.25, 1.85, (1.55, 1.8), 1.30), (2.25, 2.52, (2.35, 2.5), 1.66), (2.5, 2.9, (2.5, 2.7), 1.78)): sumar(pista, corte(r, a, b), max(0, en - (golpe(r, *pega) - a)))
 guardar('recarga_pistola', pista, .5)

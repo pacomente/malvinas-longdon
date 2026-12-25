@@ -12,7 +12,7 @@ Hecho en **Godot 4.8** (GDScript, Forward+), para Windows de 64 bits.
 
 **Capítulo cuatro, "1981", primera parte.** Martín, de 18 años, hace la fila en el patio del cuartel con Beto y Ramón, llega Sosa y le toca el corte de pelo. En el espejo de la peluquería se le ve la cara por primera vez.
 
-**Prueba: el soldado y sus armas.** Un campo de tiro aparte de la historia, para ver al soldado con el FAL y la pistola: moverse, apuntar, disparar, recargar y cambiar de arma. Las teclas están escritas en pantalla.
+**Prueba: el soldado y sus armas.** Un campo de tiro aparte de la historia, para ver al soldado con el FAL, la pistola y el L1A1 británico: moverse, apuntar, disparar, recargar y cambiar de arma. Las teclas están escritas en pantalla.
 
 | Tecla | Acción |
 |---|---|
@@ -34,7 +34,8 @@ En el campo de tiro:
 |---|---|
 | Clic izquierdo / derecho | Disparar / apuntar |
 | R | Recargar |
-| 1, 2 o la rueda | FAL, pistola |
+| 1, 2, 3 o la rueda | FAL, pistola, L1A1 |
+| G | Golpe con el L1A1 |
 | B | Tiro a tiro o ráfaga (FAL) |
 | Ctrl o C | Agacharse |
 | Z | Cuerpo a tierra |
