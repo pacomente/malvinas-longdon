@@ -4,10 +4,10 @@ extends Node3D
 
 const PIERNAS: Array[String] = ["Quieto", "Caminar", "CaminarAtras", "Trotar", "Lateral", "LateralDerecha", "Agachado", "AgachadoCaminar", "AgachadoAtras", "Tierra", "Arrastrarse", "ArrastrarseAtras"]
 const AL_REVES := {"CaminarAtras": "Caminar", "LateralDerecha": "Lateral", "AgachadoAtras": "AgachadoCaminar", "ArrastrarseAtras": "Arrastrarse"}
-const TORSOS: Array[String] = ["Apuntar", "Bajo", "Correr", "Recargar", "Tierra", "TierraRecargar", "Arrastrar", "Golpe"]
+const TORSOS: Array[String] = ["Apuntar", "Bajo", "Correr", "Recargar", "Tierra", "TierraRecargar", "Arrastrar", "Golpe", "DelHombro"]
 const DE_UNA_VEZ: Array[String] = ["Recargar", "TierraRecargar", "Golpe", "CaerAtras", "CaerAdelante"]
 ## De cuerpo entero. No los tienen todos los modelos.
-const CAIDAS: Array[String] = ["CaerAtras", "CaerAdelante"]
+const CAIDAS: Array[String] = ["CaerAtras", "CaerAdelante", "Herido"]
 
 ## La que lleva en las manos al empezar.
 @export var arma_inicial := "fal"
@@ -117,10 +117,14 @@ func posar(nombre: String) -> void:
 		_arbol.set("parameters/torso/transition_request", nombre)
 
 
-## Se desploma y queda tirado. De la caída no vuelve.
+## Se desploma y queda tirado, hasta levantarse().
 func caer(nombre: String) -> void:
 	_punteria.altura = 0.0
 	_arbol.set("parameters/cuerpo/transition_request", nombre)
+
+
+func levantarse() -> void:
+	_arbol.set("parameters/cuerpo/transition_request", "Vivo")
 
 
 func piernas() -> String:

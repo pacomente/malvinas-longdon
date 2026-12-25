@@ -35,7 +35,11 @@ const SACUDON := 0.05
 var vida := VIDA
 var reserva := 0
 var granadas := GRANADAS
+## Al cerrar una escena ya no lo pueden tocar.
+var invulnerable := false
 var trabado := false
+## A quién lleva del hombro. Mientras tanto va despacio y tira con una sola mano, sin apuntar ni recargar.
+var lleva: Companero
 
 var _limpios := 0
 var _destrabando := false
@@ -44,6 +48,7 @@ var _tiro_la_granada := true
 var _lado := 0.0
 var _temblor := Temblor.new()
 var _sin_golpes := 0.0
+var _una_mano: UnaMano
 
 
 func _init() -> void:
@@ -66,7 +71,7 @@ func _atender(evento: InputEvent) -> void:
 		golpear()
 	elif evento.is_action_pressed("granada"):
 		lanzar()
-	elif evento.is_action_pressed("selector"):
+	elif evento.is_action_pressed("selector") and not lleva:
 		arma.cambiar_modo()
 		_sonar("selector", -4.0)
 		cambio.emit()
@@ -84,7 +89,7 @@ func pecho() -> Vector3:
 
 
 func herir(cuanto: float, desde: Vector3) -> void:
-	if not en_pie():
+	if not en_pie() or invulnerable:
 		return
 	vida = maxf(0.0, vida - cuanto)
 	_sin_golpes = 0.0
@@ -121,7 +126,7 @@ func reabastecer() -> void:
 
 
 func recargar() -> void:
-	if _lanzando > 0.0:
+	if _lanzando > 0.0 or _con_las_manos_ocupadas("recargar"):
 		return
 	if trabado and not recargando() and not golpeando():
 		_destrabando = true
@@ -154,7 +159,7 @@ func puede_disparar() -> bool:
 
 
 func _puede_correr() -> bool:
-	return super() and _lanzando <= 0.0
+	return super() and _lanzando <= 0.0 and not lleva
 
 
 func _gatillo(delta: float) -> void:
@@ -172,7 +177,7 @@ func _gatillo(delta: float) -> void:
 func _disparar() -> void:
 	super()
 	_limpios += 1
-	if _limpios > TIROS_SIN_TRABA and arma.cartuchos > 0 and randf() < TRABA:
+	if not lleva and _limpios > TIROS_SIN_TRABA and arma.cartuchos > 0 and randf() < TRABA:
 		trabar()
 
 
@@ -203,7 +208,7 @@ func _estampido() -> void:
 
 ## El culatazo empuja lo que tenga adelante.
 func golpear() -> void:
-	if golpeando():
+	if golpeando() or lleva:
 		return
 	super()
 	if golpeando():
@@ -221,7 +226,7 @@ func golpear() -> void:
 # --- Granadas
 
 func lanzar() -> void:
-	if _lanzando > 0.0 or recargando() or golpeando():
+	if _lanzando > 0.0 or recargando() or golpeando() or _con_las_manos_ocupadas("tirar granadas"):
 		return
 	if granadas == 0:
 		avisar.emit("No te quedan granadas: buscá una caja")
@@ -252,6 +257,54 @@ func _soltar_granada() -> void:
 		desde = _ojos.global_position
 	lanzo.emit(Granada.lanzar(get_parent(), desde, -mira.z * FUERZA + Vector3.UP * 4.6 + velocity * 0.6))
 	cambio.emit()
+
+
+# --- Llevar a un herido
+
+func llevar(quien: Companero) -> void:
+	ponerse(Postura.PARADO)
+	_recargando = 0.0
+	trabado = false
+	arma.modo = Arma.Modo.TIRO_A_TIRO
+	# Lo que quede de este cargador es lo que tiene para volver
+	arma.cartuchos = arma.capacidad
+	lleva = quien
+	puede_saltar = false
+	_una_mano = UnaMano.new()
+	(_brazos[arma.id].esqueleto as Skeleton3D).add_child(_una_mano)
+	quien.apoyarse_en(self)
+	cambio.emit()
+
+
+func soltar() -> void:
+	if not lleva:
+		return
+	lleva = null
+	puede_saltar = true
+	_una_mano.queue_free()
+
+
+func _con_las_manos_ocupadas(para: String) -> bool:
+	if lleva:
+		avisar.emit("Con %s del hombro no podés %s" % [lleva.nombre, para])
+	return lleva != null
+
+
+func ponerse(nueva: Postura) -> void:
+	if not lleva:
+		super(nueva)
+
+
+func _freno() -> float:
+	return super() * (0.6 if lleva else 1.0)
+
+
+func _puede_apuntar() -> bool:
+	return super() and not lleva
+
+
+func _abre_de_mas() -> float:
+	return 1.7 if lleva else 1.0
 
 
 # --- Asomarse y lo que siente la cámara

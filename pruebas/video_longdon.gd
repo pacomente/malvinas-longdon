@@ -1,6 +1,6 @@
 extends Node
 ## Juega la misión sola, para filmarla: mueve la vista de a poco, como una mano en el mouse, y le tira al que se asoma.
-## godot --path . --write-movie x.avi --fixed-fps 30 res://pruebas/video_longdon.tscn -- <oleada> <segundos>
+## godot --path . --write-movie x.avi --fixed-fps 30 res://pruebas/video_longdon.tscn -- <oleada> <segundos>   (oleada 3: el rescate de Ramón)
 
 var _m: Longdon
 var _t: Combatiente
@@ -12,17 +12,74 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	seed(int(args[0]) * 7 + 4)
 	_m = (load("res://escenas/longdon.tscn") as PackedScene).instantiate()
-	_m.oleada = int(args[0])
+	_m.oleada = mini(int(args[0]), Longdon.OLEADAS.size() - 1)
 	add_child(_m)
 	_t = _m._martin
 	get_tree().create_timer(float(args[1])).timeout.connect(get_tree().quit)
-	while not _t.libre:
+	while _m.paso == Longdon.Paso.DESPERTAR or not _t.libre:
 		await get_tree().process_frame
+	if int(args[0]) == Longdon.OLEADAS.size():
+		await _buscar_a_ramon()
+		return
 	# Mira quién está al lado antes de empezar
 	for c in [_m._companeros[0], _m._companeros[1]]:
 		_mirar_a(c.global_position + Vector3.UP * 1.2)
 		await _pasa(1.3)
 	await _pelear()
+
+
+## Baja hasta él, lo levanta y lo trae, tirando a los que se le cruzan.
+func _buscar_a_ramon() -> void:
+	_m._ataque.limpiar()
+	_m.oleada = Longdon.OLEADAS.size()
+	_m._baja_ramon()
+	while _m.paso != Longdon.Paso.RESCATE:
+		_mirar_a(_m._ramon.global_position + Vector3.UP)
+		await _pasa(0.1)
+	await _pasa(4.0)
+	_mirar_a(_m._pozo + Vector3(0, 1.0, 6.0))
+	await _pasa(0.7)
+	_apretar(KEY_W, true)
+	await _pasa(2.0)
+	_apretar(KEY_SHIFT, true)
+	await _caminar(_m._ramon.global_position, 1.3)
+	_apretar(KEY_SHIFT, false)
+	_apretar(KEY_W, false)
+	_mirar_a(_m._ramon.global_position + Vector3.UP * 0.5)
+	await _pasa(1.6)
+	await _tecla(KEY_E)
+	await _pasa(1.0)
+	_apretar(KEY_W, true)
+	await _caminar(_m._pozo, Longdon.A_SALVO)
+	_apretar(KEY_W, false)
+	print("llegó a los %.0f s" % (Engine.get_process_frames() / 30.0))
+
+
+func _caminar(meta: Vector3, cerca: float) -> void:
+	var tiros := 0.0
+	while Vector2(_t.global_position.x - meta.x, _t.global_position.z - meta.z).length() > cerca and _m.paso == Longdon.Paso.RESCATE:
+		_t.vida = Combatiente.VIDA
+		var b := _objetivo()
+		tiros += 0.1
+		if _t.lleva and b and tiros > 2.0 and _t.arma.cartuchos > 0:
+			tiros = 0.0
+			_mirar_a(b.global_position + Vector3.UP * 0.8)
+			await _pasa(0.5)
+			await _tirar()
+			await _pasa(0.3)
+		for p in _m._ataque.camino(_t.global_position, meta):
+			if Vector2(p.x - _t.global_position.x, p.z - _t.global_position.z).length() > 0.6:
+				_mirar_a(p + Vector3.UP * 1.2)
+				break
+		await _pasa(0.1)
+
+
+func _apretar(cual: Key, si: bool) -> void:
+	var e := InputEventKey.new()
+	e.physical_keycode = cual
+	e.keycode = cual
+	e.pressed = si
+	Input.parse_input_event(e)
 
 
 func _process(delta: float) -> void:

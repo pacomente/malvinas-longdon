@@ -26,5 +26,15 @@ respiro_1c,Martín,Sí. Creo que sí.,,,lg_24_martin_creo_que_si
 respiro_2,Ramón,No siento las manos.,,respiro_2b,lg_25_ramon_manos
 respiro_2b,Beto,"Yo no siento las piernas, y acá me ves.",,respiro_2c,lg_26_beto_piernas
 respiro_2c,Sosa,Agarren munición. Esto no terminó.,,,lg_27_sosa_municion
-final_1,Sosa,¡Nadie se queda atrás! ¡Nadie!,,final_1b,lg_28_sosa_nadie
-final_1b,Beto,Acá estamos. Los cuatro.,,,lg_29_beto_los_cuatro
+municion_1,Beto,¡Me quedan dos cargadores!,,municion_1b,lg_28_beto_dos_cargadores
+municion_1b,Ramón,Hay un cajón ahí abajo. Voy yo.,,,lg_29_ramon_voy_yo
+cae_1,Ramón,¡Me dieron! ¡No me dejen!,,cae_1b,lg_15_ramon_me_dieron
+cae_1b,Beto,¡Es Ramón! ¡Le dieron a Ramón!,,cae_1c,lg_30_beto_es_ramon
+cae_1c,Ramón,¡Martín! ¡Acá!,,cae_1d,lg_31_ramon_aca
+cae_1d,Sosa,"¡Andá, Martín! ¡Nosotros te cubrimos!",,,lg_32_sosa_anda
+llama_1,Ramón,¡Martín! ¡Acá!,,,lg_31_ramon_aca
+levanta_1,Martín,Agarrate de mí. Vamos.,,levanta_1b,lg_33_martin_agarrate
+levanta_1b,Ramón,"No me sueltes, Martín.",,levanta_1c,lg_34_ramon_no_me_sueltes
+levanta_1c,Martín,No te suelto.,,,lg_35_martin_no_te_suelto
+final_1,Sosa,¡Nadie se queda atrás! ¡Nadie!,,final_1b,lg_36_sosa_nadie
+final_1b,Beto,Acá estamos. Los cuatro.,,,lg_37_beto_los_cuatro

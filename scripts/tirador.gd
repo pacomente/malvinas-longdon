@@ -203,7 +203,7 @@ func cambiando() -> bool:
 
 func _process(delta: float) -> void:
 	super(delta)
-	var quiere := Input.is_action_pressed("apuntar") and libre and not ocupado and not _corriendo and not recargando() and not golpeando() and _proxima == null and not (cambiando() and arma.anima_cambio)
+	var quiere := Input.is_action_pressed("apuntar") and _puede_apuntar() and not recargando() and not golpeando() and _proxima == null and not (cambiando() and arma.anima_cambio)
 	punteria = move_toward(punteria, 1.0 if quiere else 0.0, delta / 0.22)
 	var suave := smoothstep(0.0, 1.0, punteria)
 	_camara.fov = lerpf(CAMPO, arma.campo_apuntando, suave)
@@ -216,6 +216,15 @@ func _process(delta: float) -> void:
 	_acomodar_manos(suave)
 	_mover_soldado()
 	_seguir_de_afuera(delta)
+
+
+func _puede_apuntar() -> bool:
+	return libre and not ocupado and not _corriendo
+
+
+## Cuánto más se abren los tiros.
+func _abre_de_mas() -> float:
+	return 1.0
 
 
 func _acomodar_manos(suave: float) -> void:
@@ -322,7 +331,7 @@ func _gatillo(delta: float) -> void:
 
 func _disparar() -> void:
 	arma.cartuchos -= 1
-	var abre := arma.abertura * lerpf(1.0, 0.03, punteria) * (1.0 + _ritmo) * (0.6 if postura != Postura.PARADO else 1.0)
+	var abre := arma.abertura * lerpf(1.0, 0.03, punteria) * (1.0 + _ritmo) * (0.6 if postura != Postura.PARADO else 1.0) * _abre_de_mas()
 	var azar := Vector2.from_angle(randf() * TAU) * sqrt(randf()) * abre
 	var mira := _ojos.global_basis
 	var hacia := (-mira.z + mira.x * azar.x + mira.y * azar.y).normalized()

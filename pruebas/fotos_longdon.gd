@@ -6,6 +6,7 @@ const VISTAS := {
 	"pozo": [0.0, 0.1, 4.0, -8.0, 0, false, true], "mira": [0.0, 0.1, 0.0, -7.0, 0, true, true], "tiroteo": [0.0, 0.1, 0.0, -7.0, 0, false, false],
 	"cerca": [0.0, -10.0, 0.0, -8.0, 0, false, true], "caidos": [0.0, -10.0, 0.0, -16.0, 0, false, true], "herido": [0.0, 0.1, 0.0, -7.0, 0, false, true],
 	"beto": [0.0, 0.1, 43.0, -9.0, 0, false, true], "ramon": [0.0, 0.1, -45.0, -9.0, 0, false, true], "sosa": [-4.6, -0.4, 52.0, -8.0, 0, false, true], "juntos": [0.4, 3.6, 0.0, -10.0, 0, false, true], "caras": [-2.6, -4.9, 192.0, -4.0, 0, false, true],
+	"tirado": [6.6, -16.6, -52.0, -30.0, 0, false, true], "hombro": [6.5, -14.5, 158.0, -2.0, 0, false, true], "alado": [6.5, -14.5, 205.0, -12.0, 0, false, true],
 }
 ## Dónde poner a los británicos en cada vista (x, z) y qué hacen.
 const PUESTOS := {
@@ -13,6 +14,7 @@ const PUESTOS := {
 	"pozo": [[-3.0, -17.0, "corre"], [2.6, -15.0, "tira"], [6.0, -22.0, "tira"], [-7.0, -21.0, "corre"]], "mira": [[0.4, -16.5, "tira"], [-1.6, -22.0, "corre"]],
 	"tiroteo": [[-3.0, -14.0, "tira"], [2.6, -13.0, "tira"], [6.0, -19.0, "tira"], [-7.0, -19.0, "corre"]], "herido": [[-3.0, -14.0, "tira"], [2.6, -13.0, "tira"]],
 	"beto": [[-9.0, -16.0, "tira"], [-12.0, -19.0, "corre"]], "ramon": [[12.0, -17.0, "tira"]], "sosa": [], "juntos": [[-3.0, -17.0, "tira"], [2.6, -15.0, "tira"]], "caras": [],
+	"tirado": [], "hombro": [], "alado": [],
 }
 
 
@@ -59,6 +61,12 @@ func _foto(carpeta: String, nombre: String, v: Array) -> void:
 				b._soldado.caer(p[2])
 				var normal := m._ataque.pendiente_en(b.global_position)
 				b.global_basis = Basis.looking_at((-b.global_basis.z).slide(normal), normal)
+	if nombre in ["tirado", "hombro", "alado"]:
+		m._ramon.global_position = m._en_el_suelo(Longdon.DONDE_CAE)
+		m._ramon.reset_physics_interpolation()
+		m._ramon.desplomarse()
+		if nombre != "tirado":
+			martin.llevar(m._ramon)
 	if v[5]:
 		Input.action_press("apuntar")
 	if v[6]:
@@ -66,6 +74,8 @@ func _foto(carpeta: String, nombre: String, v: Array) -> void:
 		b._prender()
 		b._tiempo = 3.0
 	for c in m._companeros:
+		if not c.vivo() or c == martin.lleva:
+			continue
 		c._espera = 0.0
 		c._blanco = ellos[0] if ellos else null
 		c.set_physics_process(false)

@@ -3,7 +3,7 @@ extends Capitulo
 ## La misión que abre el juego: Martín en el pozo, de noche, con Beto, Ramón y Sosa en las piedras de al lado, y los británicos que suben por la ladera.
 ## El monte domina el acceso a Puerto Argentino, que queda atrás: por eso hay que aguantar. Atacaron en silencio, hasta que uno pisó una mina.
 
-enum Paso { DESPERTAR, OLEADA, RESPIRO, FIN }
+enum Paso { DESPERTAR, OLEADA, RESPIRO, RESCATE, FIN }
 
 const TITULO := "Monte Longdon, noche del 11 de junio de 1982"
 ## Por qué lado va cada pareja: -1 izquierda, 0 de frente, 1 derecha. Una lista por oleada.
@@ -22,6 +22,12 @@ const ARTILLERIA := Vector2(11, 24)
 const AVISAN_A := 27.0
 const AFUERA_DE_LA_VISTA := 0.45
 const GRANADA_CERCA := 14.0
+## Hasta dónde baja Ramón a buscar munición, atrás de una roca, y los que suben mientras Martín lo trae.
+const DONDE_CAE := Vector3(8.3, 0, -18.0)
+const SUBEN_EN_EL_RESCATE: Array[int] = [0, 1]
+const CADA_LLAMADO := 11.0
+## A cuántos metros del pozo ya está a salvo.
+const A_SALVO := 3.2
 
 @export var suelo: Material
 @export var roca: Material
@@ -33,6 +39,8 @@ var oleada := 0
 var _pozo := Vector3.ZERO
 var _gritos := Gritos.new()
 var _companeros: Array[Companero] = []
+var _ramon: Companero
+var _herido: Herido
 
 @onready var _martin: Combatiente = $Jugador
 @onready var _tablero: TableroCombate = $Tablero
@@ -80,12 +88,13 @@ func _presentar_companeros() -> void:
 		c.grita.connect(_al_gritar)
 		_companeros.append(c)
 		_dialogo.lugares[c.nombre] = c
+	_ramon = $Companeros/Ramon
 	_ataque.companeros = _companeros
 	_martin.herido.connect(func(_desde: Vector3) -> void:
 		if _martin.vida < 50.0:
 			_gritos.gritar("golpeado", "", true))
 	_martin.recarga.connect(func() -> void:
-		if paso == Paso.OLEADA:
+		if paso in [Paso.OLEADA, Paso.RESCATE]:
 			_gritos.gritar("recargo", "Martín"))
 	_martin.lanzo.connect(func(_g: Granada) -> void:
 		_gritos.gritar("granada", "", true)
@@ -109,7 +118,7 @@ func _al_gritar(quien: Companero, que: String) -> void:
 func _vigilar() -> void:
 	while is_inside_tree():
 		await _esperar(1.0)
-		if paso != Paso.OLEADA or not _martin.libre:
+		if not paso in [Paso.OLEADA, Paso.RESCATE] or not _martin.libre:
 			continue
 		for b in _ataque.vivos:
 			if b.has_meta("avisado") or b.global_position.distance_to(_martin.global_position) > AVISAN_A:
@@ -241,8 +250,11 @@ func _al_vencer() -> void:
 	if not _martin.en_pie():
 		return
 	oleada += 1
-	if oleada >= OLEADAS.size():
-		_terminar()
+	if paso == Paso.RESCATE or oleada > OLEADAS.size():
+		oleada = OLEADAS.size()
+		return
+	if oleada == OLEADAS.size():
+		_baja_ramon()
 		return
 	paso = Paso.RESPIRO
 	_pantalla.mostrar_objetivo("Recargá y juntá munición del cajón del pozo: van a volver")
@@ -257,18 +269,81 @@ func _al_vencer() -> void:
 		_mandar_oleada()
 
 
+# --- Ramón
+
+## No queda munición: Ramón baja a buscar y una explosión lo deja tirado en la ladera.
+func _baja_ramon() -> void:
+	paso = Paso.RESPIRO
+	_pantalla.mostrar_objetivo("Recargá con el cajón del pozo")
+	Sonidos.antes_del_ataque()
+	await _esperar(1.5)
+	_gritos.charlar("municion_1")
+	await _esperar(5.0)
+	_ramon.reponer()
+	_ramon.correr_a(_en_el_suelo(DONDE_CAE))
+	await _ramon.llego
+	Explosion.en(self, _en_el_suelo(DONDE_CAE + Vector3(2.5, 0, -5.5)))
+	_rescatar()
+
+
+func _en_el_suelo(punto: Vector3) -> Vector3:
+	return Vector3(punto.x, _ataque.suelo_en(punto), punto.z)
+
+
+## Martín tiene que bajar a buscarlo.
+func _rescatar() -> void:
+	paso = Paso.RESCATE
+	_ramon.desplomarse()
+	Sonidos.parar(&"batalla_lejana", 4.0)
+	_gritos.charlar("cae_1")
+	_pantalla.mostrar_objetivo("Bajá a buscar a Ramón. Del pozo se sale por atrás")
+	_ataque.mandar(SUBEN_EN_EL_RESCATE)
+	_alumbrar()
+	if _herido:
+		_herido.queue_free()
+	_herido = Herido.new()
+	_herido.quien = _ramon.nombre
+	_herido.levantado.connect(_levantar_a_ramon)
+	add_child(_herido)
+	_herido.global_position = _ramon.global_position
+	var este := _herido
+	while is_instance_valid(este) and paso == Paso.RESCATE:
+		await _esperar(CADA_LLAMADO)
+		if is_instance_valid(este) and paso == Paso.RESCATE and not _martin.lleva and not _dialogo.activo():
+			_gritos.charlar("llama_1")
+
+
+func _levantar_a_ramon() -> void:
+	_herido.queue_free()
+	_martin.llevar(_ramon)
+	_gritos.charlar("levanta_1")
+	_pantalla.mostrar_objetivo("Llevá a Ramón al pozo. Con él del hombro tirás con una sola mano")
+	while _martin.lleva and Vector2(_martin.global_position.x - _pozo.x, _martin.global_position.z - _pozo.z).length() > A_SALVO:
+		await get_tree().physics_frame
+	if _martin.lleva and _martin.en_pie():
+		_terminar()
+
+
+## Cuando ya están los cuatro, una explosión cae al lado y la historia vuelve atrás.
 func _terminar() -> void:
 	paso = Paso.FIN
 	_pantalla.mostrar_objetivo("")
-	Sonidos.antes_del_ataque()
-	await _esperar(1.5)
+	_martin.soltar()
+	_ramon.desplomarse()
+	_martin.invulnerable = true
 	_gritos.charlar("final_1")
-	await _esperar(6.0)
-	_pantalla.mostrar_titulo("Aguantaste. Todavía falta para que amanezca.")
-	await _pantalla.cerrar_telon(2.5)
+	while _dialogo.activo():
+		await get_tree().process_frame
+	await _esperar(1.2)
+	Explosion.en(self, _en_el_suelo(_martin.global_position - _martin.global_basis.z * 6.0))
 	_martin.libre = false
-	await _esperar(2.5)
-	_pantalla.mostrar_final()
+	await _pantalla.cerrar_telon(0.35)
+	_tablero.hide()
+	await _esperar(3.0)
+	_pantalla.mostrar_titulo("Seis años antes")
+	Sonidos.parar(&"viento_fuerte", 3.0)
+	await _esperar(3.0)
+	_pantalla.mostrar_final("La Plata, 1976", "res://escenas/capitulo_1.tscn")
 
 
 ## Cae, se hace de noche y vuelve al principio de esa oleada.
@@ -276,9 +351,10 @@ func _al_caer_martin() -> void:
 	paso = Paso.RESPIRO
 	_dialogo.cortar()
 	_martin.ponerse(Recluta.Postura.TIERRA)
-	_pantalla.mostrar_titulo("Te dieron. Agachate atrás del parapeto cuando te tiren.")
+	_pantalla.mostrar_titulo("Te dieron. Agachate atrás del parapeto cuando te tiren." if oleada < OLEADAS.size() else "Te dieron. Ramón sigue ahí abajo: andá de piedra en piedra.")
 	await _pantalla.cerrar_telon(1.6)
 	await _esperar(2.2)
+	_martin.soltar()
 	_ataque.limpiar()
 	for c in _companeros:
 		c.reponer()
@@ -291,7 +367,12 @@ func _al_caer_martin() -> void:
 	_martin.ponerse(Recluta.Postura.PARADO)
 	await _pantalla.abrir_telon(1.2)
 	_martin.libre = true
-	_mandar_oleada()
+	if oleada < OLEADAS.size():
+		_mandar_oleada()
+	else:
+		_ramon.global_position = _en_el_suelo(DONDE_CAE)
+		_ramon.reset_physics_interpolation()
+		_rescatar()
 
 
 func _al_pegar(contra: Node3D) -> void:

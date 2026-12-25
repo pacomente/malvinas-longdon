@@ -1,6 +1,6 @@
 extends Prueba
 ## Juega la misión con teclas y mouse simulados. Termina rápido: cada parte arma lo que necesita.
-## godot --headless --fixed-fps 60 --path . res://pruebas/probar_longdon.tscn -- [companeros|fusil|oleadas|herido|granada]
+## godot --headless --fixed-fps 60 --path . res://pruebas/probar_longdon.tscn -- [companeros|fusil|oleadas|herido|granada|rescate]
 
 var _m: Longdon
 var _t: Combatiente
@@ -9,7 +9,7 @@ var _t: Combatiente
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	seed(3)
-	var partes := {"companeros": _companeros, "fusil": _fusil, "oleadas": _oleadas, "herido": _herido, "granada": _granada}
+	var partes := {"companeros": _companeros, "fusil": _fusil, "oleadas": _oleadas, "herido": _herido, "granada": _granada, "rescate": _rescate}
 	var pedidas := OS.get_cmdline_user_args()
 	for parte: String in partes:
 		if pedidas.is_empty() or parte in pedidas:
@@ -163,7 +163,7 @@ func _oleadas() -> void:
 	var ultima := -1
 	var tiros_mios := 0
 	var fallidos := 0
-	while _m.paso != Longdon.Paso.FIN and reloj < 330.0:
+	while _m.oleada < Longdon.OLEADAS.size() and reloj < 330.0:
 		_t.vida = Combatiente.VIDA
 		if _m.oleada != ultima:
 			ultima = _m.oleada
@@ -200,7 +200,7 @@ func _oleadas() -> void:
 		await _clic()
 		tiros_mios += 1
 	print("   ", visto, " tiros míos ", tiros_mios, " escondidos ", fallidos, " en ", reloj)
-	_revisar("2. pasó las tres oleadas (%d)" % _m.oleada, _m.paso == Longdon.Paso.FIN)
+	_revisar("2. pasó las tres oleadas (%d)" % _m.oleada, _m.oleada == Longdon.OLEADAS.size())
 	_revisar("2. cayeron los 30 (%d)" % a.todos.size(), a.todos.size() == 30 and a.todos.all(func(b: Britanico) -> bool: return not b.vivo()))
 	_revisar("2. a los británicos se les tira y se les pega", tiros_mios > 10)
 	_revisar("2. ellos también tiran, y silban", visto["tiros"] >= 3 and visto.get("silba", 0) > 5)
@@ -210,9 +210,6 @@ func _oleadas() -> void:
 	_revisar("2. rodean por los dos lados", visto["izquierda"] and visto["derecha"])
 	_revisar("2. se acercan sin meterse en el pozo (%.1f m)" % visto["cerca"], visto["cerca"] > 6.0 and visto["cerca"] < 22.0)
 	_revisar("2. quedaron apoyados en el suelo", a.todos.all(func(b: Britanico) -> bool: return absf(b.global_position.y - a.suelo_en(b.global_position)) < 0.1))
-	await _esperar(14.0)
-	_revisar("2. final con botones", (_m.get_node("Pantalla/Pausa") as Control).visible)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _herido() -> void:
@@ -273,3 +270,79 @@ func _granada() -> void:
 	await _tecla(KEY_V)
 	await _esperar(0.7)
 	_revisar("4. un culatazo de cerca lo tira", not cerca.vivo())
+
+
+## Va por el camino que calcula el juego, con W, como un jugador. Devuelve los segundos que tardó.
+func _ir_a(meta: Vector3, cerca: float) -> float:
+	var a := _m._ataque
+	var tardo := 0.0
+	var golpes := 0.0
+	var trabado := 0.0
+	var antes := _t.global_position
+	_apretar(KEY_W, true)
+	while Vector2(_t.global_position.x - meta.x, _t.global_position.z - meta.z).length() > cerca and tardo < 60.0 and _m.paso == Longdon.Paso.RESCATE:
+		var camino := a.camino(_t.global_position, meta)
+		var punto := camino[0]
+		for p in camino:
+			punto = p
+			if Vector2(p.x - _t.global_position.x, p.z - _t.global_position.z).length() > 0.25:
+				break
+		var d := punto - _t.global_position
+		_t.rotation.y = atan2(-d.x, -d.z)
+		for i in 6:
+			await get_tree().physics_frame
+		tardo += 0.1
+		# Para medir cuánto le pegan sin que lo volteen
+		golpes += Combatiente.VIDA - _t.vida
+		_t.vida = Combatiente.VIDA
+		trabado = trabado + 0.1 if _t.global_position.distance_to(antes) < 0.02 else 0.0
+		if trabado > 0.6:
+			print("   trabado en ", _t.global_position)
+			await _tecla(KEY_SPACE)
+			trabado = 0.0
+		antes = _t.global_position
+	_apretar(KEY_W, false)
+	print("   le sacaron %.1f vidas en %.0f s" % [golpes / Combatiente.VIDA, tardo])
+	return tardo
+
+
+func _rescate() -> void:
+	var a := _m._ataque
+	var ramon := _m._ramon
+	a.limpiar()
+	_m.oleada = 3
+	_m._baja_ramon()
+	for i in 200:
+		_t.vida = Combatiente.VIDA
+		await _esperar(0.1)
+		if _m.paso == Longdon.Paso.RESCATE:
+			break
+	_revisar("6. Ramón baja y queda herido (%.1f m)" % ramon.global_position.distance_to(_t.global_position), _m.paso == Longdon.Paso.RESCATE and not ramon.vivo() and ramon.global_position.distance_to(Vector3(8.3, ramon.global_position.y, -18.0)) < 0.7)
+	_revisar("6. suben cuatro más", a.vivos.size() == 4)
+	# Si le dan en el camino, la vuelve a empezar
+	_t.herir(500.0, Vector3.ZERO)
+	await _esperar(7.0)
+	_revisar("6. si cae, Ramón sigue ahí", _t.en_pie() and _m.paso == Longdon.Paso.RESCATE and not ramon.vivo() and a.vivos.size() == 4 and is_instance_valid(_m._herido))
+	# Del pozo se sale por la rampa de atrás
+	_t.rotation.y = PI
+	_apretar(KEY_W, true)
+	await _esperar(2.2)
+	_apretar(KEY_W, false)
+	_revisar("6. sale del pozo por atrás", _t.global_position.z > 2.2)
+	var ida := await _ir_a(ramon.global_position, 1.1)
+	await _mirar_a(ramon.global_position + Vector3.UP * 0.3)
+	_revisar("6. llega hasta él en %.0f s: %s" % [ida, _cartel.text], _cartel.visible and _cartel.text == "E   Levantar a Ramón")
+	await _tecla(KEY_E)
+	_revisar("6. lo lleva del hombro", _t.lleva == ramon and _t.arma.cartuchos == 20)
+	await _tecla(KEY_G)
+	await _tecla(KEY_R)
+	await _tecla(KEY_CTRL)
+	_revisar("6. sin granadas, sin recargar y sin agacharse", not _t.recargando() and _t.granadas > 0 and _t._lanzando == 0.0 and _t.postura == Recluta.Postura.PARADO)
+	await _clic()
+	_revisar("6. tira con una mano", _t.arma.cartuchos == 19)
+	var vuelta := await _ir_a(_m._pozo, Longdon.A_SALVO)
+	await _esperar(0.2)
+	_revisar("6. vuelve en %.0f s y lo deja" % vuelta, vuelta > ida and _m.paso == Longdon.Paso.FIN and not _t.lleva)
+	await _esperar(20.0)
+	_revisar("6. seis años antes, y sigue en La Plata", _titulo.text == "Seis años antes" and (_m.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).visible)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

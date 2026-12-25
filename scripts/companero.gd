@@ -4,6 +4,8 @@ extends Infante
 ## Los pueden herir: quedan un rato agachados y vuelven a tirar. No se mueren, porque la historia los necesita.
 
 ## Le pasó algo que se grita: "recargo" o "herido".
+## Llegó al final de una corrida.
+signal llego
 signal grita(quien: Companero, que: String)
 
 ## Capa de choque propia: las balas de Martín pasan de largo y las británicas no.
@@ -22,6 +24,8 @@ const REPONE := 6.0
 const SEGUNDOS_HERIDO := 9.0
 ## Cuánto de cada tiro les hace daño: si cayeran seguido, Martín se quedaría solo.
 const AGUANTE := 0.45
+## Dónde va el herido respecto de Martín: a su izquierda y apenas adelante, para que se lo vea de reojo.
+const AL_HOMBRO := Vector3(-0.5, 0, -0.26)
 ## El nombre aparece si Martín lo mira: a qué distancia y cuán derecho (coseno).
 const NOMBRE_HASTA := 16.0
 const NOMBRE_MIRADA := 0.985
@@ -39,6 +43,8 @@ var _blanco: Britanico
 var _herido := 0.0
 var _recargando := 0.0
 var _tirados := 0
+## Quién lo lleva del hombro, si no puede caminar solo.
+var _apoyado_en: Combatiente
 var _cartel := Label3D.new()
 
 
@@ -75,7 +81,7 @@ func pecho() -> Vector3:
 
 
 func herido() -> bool:
-	return _herido > 0.0
+	return _herido > 0.0 or not vivo()
 
 
 func recargando() -> bool:
@@ -84,7 +90,7 @@ func recargando() -> bool:
 
 ## Corre al otro puesto, si tiene más de uno.
 func cambiar_de_puesto() -> void:
-	if puestos.size() < 2 or herido():
+	if puestos.size() < 2 or herido() or corriendo():
 		return
 	_cual = (_cual + 1) % puestos.size()
 	var hasta := ataque.camino(global_position, puestos[_cual])
@@ -99,8 +105,40 @@ func olvidar() -> void:
 	agacharse(0.0)
 
 
+## Corre hasta ahí, aunque no sea un puesto.
+func correr_a(punto: Vector3) -> void:
+	correr_por(ataque.camino(global_position, punto))
+
+
+# --- Cuando no puede seguir solo
+
+## Queda tirado en el suelo hasta que alguien lo levante.
+func desplomarse() -> void:
+	_apoyado_en = null
+	_pasar_a(Estado.CAIDO)
+
+
+func apoyarse_en(quien: Combatiente) -> void:
+	_apoyado_en = quien
+	collision_layer = 0
+	_soldado.levantarse()
+	_soldado.posar("l1a1_DelHombro")
+
+
+func _acompanar(delta: float) -> void:
+	var base := _apoyado_en.global_basis
+	global_position = _apoyado_en.global_position + base * AL_HOMBRO
+	rotation = Vector3(0.0, _apoyado_en.rotation.y, -0.16)
+	var rapidez := Vector2(_apoyado_en.velocity.x, _apoyado_en.velocity.z).length()
+	_soldado.mover("Caminar" if rapidez > 0.15 else "Quieto", clampf(rapidez / 1.1, 0.5, 1.5))
+	_soldado.apuntar_a(move_toward(0.0, -0.35, delta * 60.0))
+
+
 ## Como nuevo, para volver a empezar la oleada.
 func reponer() -> void:
+	_apoyado_en = null
+	rotation = Vector3.ZERO
+	_soldado.levantarse()
 	vida = VIDA
 	_herido = 0.0
 	_recargando = 0.0
@@ -110,7 +148,7 @@ func reponer() -> void:
 
 ## Baja la cabeza: hay una granada en el aire.
 func agacharse(segundos: float) -> void:
-	if estado != Estado.CORRE:
+	if vivo() and not corriendo():
 		_pasar_a(Estado.CUBIERTO)
 		_espera = maxf(_espera, segundos)
 
@@ -127,12 +165,18 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _apoyado_en:
+		_acompanar(delta)
+		return
 	_espera -= delta
 	_herido = maxf(0.0, _herido - delta)
 	if not herido():
 		vida = minf(VIDA, vida + REPONE * delta)
 	match estado:
-		Estado.CORRE: _correr(delta)
+		Estado.CORRE:
+			_correr(delta)
+			if not corriendo():
+				llego.emit()
 		Estado.CUBIERTO: _esconderse(delta)
 		Estado.ASOMADO: _tirar(delta)
 	_pisar_el_suelo(delta)
@@ -187,8 +231,11 @@ func _elegir_blanco() -> Britanico:
 func _pasar_a(nuevo: Estado) -> void:
 	super(nuevo)
 	_soldado.apuntar_a(0.0)
-	_poner_alto(ALTO[estado])
+	_poner_alto(ALTO.get(estado, 0.5))
+	collision_layer = CAPA if vivo() else 0
 	match estado:
+		Estado.CAIDO:
+			_soldado.caer("Herido")
 		Estado.CORRE:
 			_recargando = 0.0
 			_soldado.mover("Trotar", RAPIDEZ / PASO["Trotar"])

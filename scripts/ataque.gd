@@ -11,6 +11,8 @@ const TIRAN_A_LA_VEZ := 5
 const GRILLA := 1.3
 const TERRENO := Rect2(-30, -66, 60, 58)
 ## Lo más cerca que llegan del pozo.
+## Con Ramón del hombro no se puede cubrir: los demás los tapan a tiros y les cuesta más.
+const LLEVANDO := 1.5
 const CERCA := 10.0
 const AVANZA := Vector2(7, 15)
 const CADA_AVANCE := Vector2(2.0, 4.5)
@@ -22,6 +24,8 @@ const SE_AGACHA := 0.55
 const SE_AGACHA_CON_OTROS := 0.2
 ## Cuántas veces le tiran a Martín, si lo ven, en lugar de a un compañero.
 const A_MARTIN := 0.62
+## Con Ramón del hombro, los otros tiran para que les apunten a ellos.
+const A_MARTIN_LLEVANDO := 0.3
 const COLOR_TRAZADORA := Color(2.6, 0.9, 0.45, 0.85)
 
 @export var martin: Combatiente
@@ -195,7 +199,7 @@ func pedir_turno(b: Britanico) -> bool:
 	var a_la_vista: Array[CharacterBody3D] = []
 	a_la_vista.assign(companeros.filter(func(c: Companero) -> bool: return not c.herido() and _lo_ve(b, c.pecho())))
 	var ve_a_martin := _lo_ve(b, blanco())
-	if ve_a_martin and (a_la_vista.is_empty() or randf() < A_MARTIN):
+	if ve_a_martin and (a_la_vista.is_empty() or randf() < (A_MARTIN if not martin.lleva else A_MARTIN_LLEVANDO)):
 		b.objetivo = martin
 	elif not a_la_vista.is_empty():
 		b.objetivo = a_la_vista.pick_random()
@@ -287,7 +291,7 @@ func dificultad_de(quien: CharacterBody3D) -> float:
 	if quien is Companero:
 		return 1.0 if (quien as Companero).estado != Infante.Estado.CUBIERTO else 1.3
 	var v := Vector2(martin.velocity.x, martin.velocity.z).length()
-	return {Recluta.Postura.PARADO: 1.0, Recluta.Postura.AGACHADO: 1.15, Recluta.Postura.TIERRA: 1.35}[martin.postura] + v * 0.18
+	return {Recluta.Postura.PARADO: 1.0, Recluta.Postura.AGACHADO: 1.15, Recluta.Postura.TIERRA: 1.35}[martin.postura] + v * 0.18 + (LLEVANDO if martin.lleva else 0.0)
 
 
 func se_ve(desde: Vector3, hasta: Vector3) -> bool:
