@@ -7,7 +7,7 @@ enum Paso { ENTRAR, FILA, SILENCIO, TURNO, SILLON, CORTE, FIN }
 const TITULO := "El cuartel, 1981"
 const OBJETIVO_FILA := "Hablá con Beto"
 const OBJETIVO_TURNO := "Es tu turno: entrá a la peluquería"
-const FIN_DE_ETAPA := "Fin de la primera parte"
+const LA_NOCHE := "res://escenas/capitulo_4_noche.tscn"
 
 ## Pasadas de la máquina, y segundos de cada una.
 const PASADAS := 6
@@ -234,6 +234,5 @@ func _terminar() -> void:
 	await _pantalla.cerrar_telon(3.0)
 	_espejo.encendido = false
 	create_tween().tween_property($Patio, "volume_db", -60.0, 1.5)
-	_pantalla.mostrar_titulo(FIN_DE_ETAPA)
-	await _esperar(2.5)
-	_pantalla.mostrar_final("Capítulo 5", "res://escenas/capitulo_5_plaza.tscn")
+	await _esperar(1.5)
+	_seguir_en(LA_NOCHE)

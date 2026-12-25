@@ -3,3 +3,14 @@ beto_1,Beto,¿Acá dan de comer o hay que ganárselo?,,ramon_1,c4_01_beto_dan_de
 ramon_1,Ramón,"Yo con que no haga frío, me arreglo.",,sosa_1,c4_02_ramon_no_haga_frio
 sosa_1,Sosa,¡Silencio! Acá se habla cuando yo digo.,,,c4_03_sosa_silencio
 sosa_2,Sosa,¡Nadie para! ¡Sigan!,,,c4_04_sosa_nadie_para
+carta_1,Martín,"Hijo, acá todos bien.",3.4,carta_2,c4_05_martin_carta_1
+carta_2,Martín,La perra tuvo cría y te guardamos uno.,4.2,carta_3,c4_06_martin_carta_2
+carta_3,Martín,Volvé pronto.,2.8,,c4_07_martin_carta_3
+ramon_2,Ramón,Leela otra vez.,2.6,,c4_08_ramon_leela_otra_vez
+carta_4,Martín,"Hijo, acá todos bien.",3.8,carta_5,c4_09_martin_carta_1_otra_vez
+carta_5,Martín,La perra tuvo cría y te guardamos uno.,4.8,carta_6,c4_10_martin_carta_2_otra_vez
+carta_6,Martín,Volvé pronto.,3.2,,c4_11_martin_carta_3_otra_vez
+beto_2,Beto,¿Tu novia?,,laura_1,c4_12_beto_tu_novia
+laura_1,Martín,Mi vecina,2.6,,c4_13_martin_mi_vecina
+laura_1,Martín,Se la llevaron,3.0,,c4_14_martin_se_la_llevaron
+laura_1,Martín,(guardar la foto),0,,

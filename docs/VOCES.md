@@ -22,6 +22,24 @@ Todavía no hay ninguna grabada. Mientras falta una, el subtítulo dura lo que t
 |---|---|---|---|
 | `c4_04_sosa_nadie_para` | Sosa | ¡Nadie para! ¡Sigan! | Grita desde el costado, al aire libre. Dos órdenes cortas, sin enojo y sin burla |
 
+### Etapa 4: la noche (ya funciona en el juego)
+Todo en voz baja: hay gente durmiendo. La carta se lee dos veces, y conviene grabar las dos lecturas por separado.
+
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c4_05_martin_carta_1` | Martín | Hijo, acá todos bien. | Lee parejo, casi en secreto, como quien lee algo ajeno |
+| `c4_06_martin_carta_2` | Martín | La perra tuvo cría y te guardamos uno. | Igual, con una sonrisa chica al final |
+| `c4_07_martin_carta_3` | Martín | Volvé pronto. | Más despacio |
+| `c4_08_ramon_leela_otra_vez` | Ramón | Leela otra vez. | Bajito, sin mirarlo. No es una orden: le da pudor pedirlo |
+| `c4_09_martin_carta_1_otra_vez` | Martín | Hijo, acá todos bien. | Segunda lectura: más lenta, ya no lee, se lo dice a Ramón |
+| `c4_10_martin_carta_2_otra_vez` | Martín | La perra tuvo cría y te guardamos uno. | Igual, con pausa después de "cría" |
+| `c4_11_martin_carta_3_otra_vez` | Martín | Volvé pronto. | Casi sin voz |
+| `c4_12_beto_tu_novia` | Beto | ¿Tu novia? | Susurro divertido, con ganas de cargarlo |
+| `c4_13_martin_mi_vecina` | Martín | Mi vecina | Corto, cerrando el tema |
+| `c4_14_martin_se_la_llevaron` | Martín | Se la llevaron | Seco, sin explicar. Después viene un silencio |
+
+"(guardar la foto)" no se graba.
+
 ## Capítulo 3
 
 ### Etapa 1: el living (ya funciona en el juego)

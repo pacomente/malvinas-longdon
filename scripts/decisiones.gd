@@ -10,6 +10,8 @@ const VIO_LA_VERDAD := "VioLaVerdad"
 const MOSTRO_LA_FOTO := "MostroLaFoto"
 ## Si o No: si Martín ayudó a Ramón cuando se cayó en la pista de entrenamiento.
 const AYUDO_A_RAMON := "AyudoARamon"
+## Vecina, Llevaron o Callo: qué contestó Martín en la cuadra cuando Beto vio la foto de Laura.
+const HABLO_DE_LAURA := "HabloDeLaura"
 
 var _datos := ConfigFile.new()
 

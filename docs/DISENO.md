@@ -191,7 +191,12 @@ Cuadra con cuchetas. Ramón recibe una carta y le pide a Martín que se la lea e
 - Beto ve la foto de Laura. **Beto:** ¿Tu novia?
 - **Martín (elige):** "Mi vecina" / "Se la llevaron" / (guardar la foto)
 
-La elección se guarda en `HabloDeLaura`.
+La elección se guarda en `HabloDeLaura`: `Vecina`, `Llevaron` o `Callo` (guardar la foto sin contestar).
+
+- **La cuadra:** 7,40 por 16 metros, dieciséis cuchetas de dos camas. La de Martín es la de abajo; Beto duerme en la de arriba de al lado y Ramón, enfrente.
+- **La carta** se lee entera las dos veces, en las manos de Martín. La primera, con la hoja cerca; la segunda, más baja, para ver a Ramón mientras escucha.
+
+Agregado al programarla, no estaba en el diseño: el título "La noche", los objetivos "Acercate a Ramón" y "Volvé a tu cucheta", la linterna colgada con la que se lee, que Ramón se guarde la carta contra el pecho, que a Beto se le vaya la sonrisa si Martín contesta "Se la llevaron", y el final acostado mirando el elástico de arriba.
 
 ### Etapa 5: la baja
 Los tres se despiden en la puerta del cuartel.
@@ -202,6 +207,8 @@ Los tres se despiden en la puerta del cuartel.
 Fundido a negro: "1982".
 
 ## Capítulos cinco y seis: "1982"
+**Cambio del 25 de diciembre de 2026, pedido por el autor ("saquemos eso y vamos directo abril"):** la plaza sale de la historia. No van las etapas 1 a 4 (la plaza, la marcha, la corrida y el festejo) y `AQuienAyudo` no se va a guardar nunca. La etapa 1 se llegó a construir; sus archivos quedan en el repositorio, fuera del menú y del juego exportado. Sigue en pie la etapa 5, la citación, que es la entrada a abril y guarda `Bolso`.
+
 Un solo mapa de la plaza con dos versiones: represión y festejo. Cinco etapas, una por vez; cada una se prueba antes de seguir. Tono: sin bajar línea, cada personaje piensa distinto. Sin figuras históricas en pantalla. 60 FPS, multitud en capas.
 
 ### Etapa 1: la plaza
@@ -239,7 +246,28 @@ La cocina del capítulo uno, misma mesa y misma radio. Mamá tiene un papel en l
 
 Martín prepara el bolso y elige 3 objetos de 6: foto de Laura (siempre va), pulóver, libro, radio chica, cartas, chocolate, cuchillo de bolsillo. La lista se guarda en `Bolso` y cambia escenas en las islas. Fundido a negro: "Abril de 1982".
 
-## Capítulo siete: "La llegada"
+## Capítulo siete, la llegada al pueblo
+Texto del autor del 25 de diciembre de 2026, posterior a las cinco etapas de más abajo. Rehace la llegada y agrega la escena de los planos; después sigue la escena de Sosa en el monte. Falta que el autor diga cómo se combina con las etapas 1 a 3. Cuatro partes, una por vez: **empezar solo por la 1**. Las referencias son de un video de 1982.
+
+Imagen: cielo gris rosado, colores lavados y luz fría. Personajes ficticios: no se copian caras reales.
+
+### Parte 1: el pueblo
+Calle asfaltada y mojada que refleja el cielo, casas de madera blanca con techos de color, cercos, postes y la bahía al costado. Dos filas de soldados caminan por los bordes con mochilas muy cargadas. Martín va en la fila; se oyen botas, viento y pocas palabras.
+
+### Parte 2: el campo
+Pasto amarillento junto al agua, tambores rojos, mochilas en el piso, un arco de fútbol, camión con lona, helicóptero y un edificio blanco con cruz roja. Grupos que charlan, fuman, leen y se ríen.
+
+### Parte 3: los planos
+Seis comandos con boina se inclinan sobre un plano apoyado en cajones de madera. Uno señala con guantes gastados, otro piensa con la mano en la boca. El jugador puede acercarse y espiar unos segundos.
+
+- **Comando:** ¿Te perdiste, pibe?
+- **Martín (elige):** "¿Por dónde vienen?" / "Busco a mi grupo" / (seguir mirando)
+- **Comando:** Por donde menos te guste. Andá, abrigate.
+
+### Parte 4: el humor
+Suena una explosión lejana. Todos miran, silencio, y alguien hace un chiste. Beto se ríe; Ramón no.
+
+## Capítulo siete: "La llegada", primer texto
 Cinco etapas, una por vez. Tono: humor nervioso, frío y espera. Sin combate. El mapa del monte es el mismo de la batalla: hay que dejarlo preparado. 60 FPS. Sin empezar.
 
 ### Etapa 1: despedida y avión

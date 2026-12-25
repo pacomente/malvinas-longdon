@@ -21,7 +21,7 @@ Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar
 - Las demás: hechas para este proyecto (herramientas/generar_texturas.py).
 
 ## Sonidos de los capítulos dos, tres y cuatro
-Grabaciones CC0 1.0 (herramientas/sonidos_base), mezcladas con herramientas/mezclar_tarde.py, mezclar_noche.py, mezclar_living.py, mezclar_calle.py y mezclar_cuartel.py. Se tomaron del paquete "game-sound-effects" de npm, que las junta y declara CC0: https://www.npmjs.com/package/game-sound-effects
+Grabaciones CC0 1.0 (herramientas/sonidos_base), mezcladas con herramientas/mezclar_tarde.py, mezclar_noche.py, mezclar_living.py, mezclar_calle.py, mezclar_cuartel.py y mezclar_cuadra.py. Se tomaron del paquete "game-sound-effects" de npm, que las junta y declara CC0: https://www.npmjs.com/package/game-sound-effects
 - Pasos en la vereda (footstep_concrete): Kenney, "Impact Sounds". https://kenney.nl
 - Puertas y crujidos del piso (doorClose, doorOpen, creak): Kenney, "RPG Audio". Golpes en la puerta (impactWood, impactPlank): Kenney, "Impact Sounds". https://kenney.nl
 - Pájaros, aire libre, hojas, perro, cámara, motor, multitud, aplausos y bocinas (forest, bird, leaves, dog, camera, drill, crowd, applause, car_horn, bicycle_horn, car_start, lever, hammer, wood_chop, drum, clap): autores de OpenGameArt. El paquete no trae el nombre de cada autor; falta anotarlo. https://opengameart.org
@@ -40,6 +40,11 @@ Grabaciones reales CC0 1.0 agregadas en la 0.8.1, recortadas en herramientas/son
 - marcha_lejana: "protestcrowd.aiff", klangfabrik. En el juego suena a varias cuadras y no se entiende. https://freesound.org/s/131613/
 - hinchada_calle: "Soccer Supporters in the Street.wav", Julien_Matthey. https://freesound.org/s/99496/
 - festejo_argentino: "festejos Final Mundial de Futbol 2022 Argentina Campeon", Atilio_Sanchez. https://freesound.org/s/722993/
+- grillos_noche: "Quiet Night Atmosphere – Soft Crickets (Eagle Mountain, Utah)", Goldenboy76. https://freesound.org/s/857163/
+- ronquido_a: "Man Snoring - Freesound.wav", trentbh. https://freesound.org/s/233312/
+- ronquido_b: "Light snores of a man sleeping", khenshom. https://freesound.org/s/500803/
+- papel_carta: "Handling a letter.mp3", MarcelWagner. https://freesound.org/s/632116/
+- elastico: "Bed Creak Slow", bmusic92. https://freesound.org/s/251449/
 
 ## Sonidos del campo de tiro
 Grabaciones reales CC0 1.0 de freesound.org, recortadas en herramientas/sonidos_base y mezcladas con herramientas/mezclar_tiro.py:
@@ -61,6 +66,8 @@ Grabaciones reales CC0 1.0 de freesound.org, recortadas en herramientas/sonidos_
 ## Tipografía (assets/fuentes)
 - Barlow Condensed, © 2017 The Barlow Project Authors. SIL Open Font License 1.1 (ver OFL.txt)
 
+- Letra de la carta de Ramón: Cedarville Cursive, © 2010 Kimberly Geswein. SIL Open Font License 1.1. Está en herramientas/texturas_base; en el juego va solo la imagen de la carta.
+
 ## Texto de la radio
 - Comunicado N.º 1 de la Junta de Comandantes Generales, 24 de marzo de 1976. Documento histórico.
   Transcripción: https://www.educ.ar/recursos/129055
@@ -73,6 +80,7 @@ Grabaciones reales CC0 1.0 de freesound.org, recortadas en herramientas/sonidos_
 
 - Bandera, bombo, papelitos y letra de los cánticos del festejo: originales.
 - Cuartel, peluquería y personajes del capítulo cuatro: hechos con herramientas/generar_cuartel.py y generar_conscriptos.py, sobre los mismos modelos de personas de arriba. Lugar y personas inventados, sin insignias.
+- La cuadra, los que duermen, Ramón, Beto y las manos de Martín en la etapa de la noche: hechos con herramientas/generar_cuadra.py y generar_gente_cuadra.py, sobre los mismos modelos de personas. Las posturas y animaciones son originales. La carta se dibuja con herramientas/generar_carta.py.
 - Pista de entrenamiento y conscriptos de uniforme: hechos con herramientas/generar_pista.py y generar_reclutas.py, sobre los mismos modelos de personas. El trote y la caminata parten de la "Universal Animation Library"; las demás animaciones son originales.
 - Soldado, FAL, pistola 9 mm y campo de tiro: hechos con herramientas/generar_soldado.py, generar_armas.py y generar_campo.py. El uniforme y la mochila siguen las imágenes que mandó el autor (docs/referencias/uniforme_malvinas.jpg y soldado_argentino_1 a 7.jpg), sin insignias. Son un modelo propio: de esas imágenes no se copió ninguna malla. Los modelos de Sketchfab que se miraron como referencia no se usaron. Caminar y trotar parten de la "Universal Animation Library"; las demás posturas y las recargas son originales.
 
