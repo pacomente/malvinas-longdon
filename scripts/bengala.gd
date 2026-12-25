@@ -7,7 +7,7 @@ const ARDE := 16.0
 const SE_APAGA := 4.0
 const BAJA := 2.2
 const DESTELLO := 20.0
-const ENERGIA := 11.0
+const ENERGIA := 7.5
 
 var prendida := false
 
@@ -32,7 +32,7 @@ func _ready() -> void:
 	_luz.omni_attenuation = 0.6
 	_luz.shadow_enabled = true
 	_luz.shadow_blur = 0.6
-	_luz.light_volumetric_fog_energy = 2.4
+	_luz.light_volumetric_fog_energy = 1.25
 	# El cuerpo de Martín no se ve, y su sombra ensuciaba las mangas
 	_luz.shadow_caster_mask &= ~(1 << 10)
 	_luz.hide()

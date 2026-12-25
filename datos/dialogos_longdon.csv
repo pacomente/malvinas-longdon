@@ -1,4 +1,13 @@
 id,personaje,texto,segundos,sigue,voz
+espera_1,Ramón,Martín... ¿Dormís?,3.0,espera_1b,lg_40_ramon_dormis
+espera_1b,Martín,No. Con este frío no puedo.,3.2,espera_1c,lg_41_martin_con_este_frio
+espera_1c,Ramón,Se me pegan los dedos al fusil.,3.4,espera_1d,lg_42_ramon_los_dedos
+espera_1d,Beto,"Acercalas a la lata, que algo de brasa queda.",4.4,,lg_43_beto_acercalas_a_la_lata
+espera_2,Martín,¿Qué hora es?,2.4,espera_2b,lg_44_martin_que_hora_es
+espera_2b,Beto,Las nueve y pico. En casa están cenando.,3.8,,lg_45_beto_estan_cenando
+espera_3,Sosa,Cállense. Escuchen.,2.4,,lg_46_sosa_escuchen
+espera_4,Ramón,No se oye nada.,2.2,,lg_47_ramon_no_se_oye_nada
+espera_5,Sosa,¡Una mina! ¡Están en la ladera!,2.6,,lg_48_sosa_una_mina
 despierta_1,Beto,"¡Martín, arriba! ¡Están acá nomás!",,despierta_1b,lg_01_beto_arriba
 despierta_1b,Sosa,¡Fuego! ¡Que no lleguen a la cresta!,,,lg_02_sosa_fuego
 oleada_1,Ramón,¡Suben otra vez! ¡Allá abajo!,,,lg_03_ramon_suben

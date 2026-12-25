@@ -1,6 +1,6 @@
 extends Prueba
 ## Juega la misión con teclas y mouse simulados. Termina rápido: cada parte arma lo que necesita.
-## godot --headless --fixed-fps 60 --path . res://pruebas/probar_longdon.tscn -- [companeros|fusil|oleadas|herido|granada|rescate]
+## godot --headless --fixed-fps 60 --path . res://pruebas/probar_longdon.tscn -- [comienzo|companeros|fusil|oleadas|herido|granada|rescate]
 
 var _m: Longdon
 var _t: Combatiente
@@ -9,11 +9,12 @@ var _t: Combatiente
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	seed(3)
-	var partes := {"companeros": _companeros, "fusil": _fusil, "oleadas": _oleadas, "herido": _herido, "granada": _granada, "rescate": _rescate}
+	var partes := {"comienzo": _comienzo, "companeros": _companeros, "fusil": _fusil, "oleadas": _oleadas, "herido": _herido, "granada": _granada, "rescate": _rescate}
 	var pedidas := OS.get_cmdline_user_args()
 	for parte: String in partes:
 		if pedidas.is_empty() or parte in pedidas:
-			await _empezar()
+			if parte != "comienzo":
+				await _empezar()
 			await partes[parte].call()
 	terminar()
 
@@ -24,13 +25,40 @@ func _empezar() -> void:
 	_m = _escena as Longdon
 	_t = _jugador as Combatiente
 	await _esperar(2.0)
-	_revisar("0. arranca a oscuras, tirado en el pozo", not _t.libre and _t.postura == Recluta.Postura.TIERRA)
+	_revisar("0. arranca a oscuras, agachado en el pozo", not _t.libre and _t.postura == Recluta.Postura.AGACHADO)
+	await _tecla(KEY_SPACE)
 	for i in 100:
 		if _t.libre:
 			break
 		await _esperar(0.1)
 	_revisar("0. la mina lo despierta y queda de pie en el pozo (%.2f)" % _t.global_position.y, _t.libre and _t.postura == Recluta.Postura.PARADO and _t.global_position.y < -0.4 and _t.global_position.y > -0.8)
 	_revisar("0. ya suben %d" % _m._ataque.todos.size(), _m.paso == Longdon.Paso.OLEADA and _m._ataque.todos.size() == 8)
+
+
+## La espera completa, sin saltearla.
+func _comienzo() -> void:
+	Engine.time_scale = 1.0
+	_abrir("res://escenas/longdon.tscn")
+	_m = _escena as Longdon
+	_t = _jugador as Combatiente
+	var dicho: Array[String] = []
+	_m._dialogo.linea.connect(func(quien: String, texto: String) -> void:
+		if texto: dicho.append(quien + ": " + texto))
+	await _esperar(9.0)
+	var beto := _m._companeros[0]
+	var ramon := _m._companeros[1]
+	_revisar("0. Beto y Ramón están en el pozo con él", [beto, ramon].all(func(c: Companero) -> bool: return c.global_position.distance_to(_t.global_position) < 2.0))
+	_revisar("0. tiemblan", beto._soldado.position != Vector3.ZERO)
+	_revisar("0. no hay nadie atacando", _m._ataque.vivos.is_empty())
+	var segundos := 9.0
+	while not _t.libre and segundos < 70.0:
+		await _esperar(0.25)
+		segundos += 0.25
+	print("   ", dicho, " dura ", segundos)
+	_revisar("0. hablan bajito y después estalla", dicho.size() >= 10 and dicho.has("Ramón: No se oye nada.") and dicho.any(func(l: String) -> bool: return l.contains("mina")))
+	_revisar("0. queda libre y parado (%.2f)" % _t.global_position.y, _t.libre and _t.postura == Recluta.Postura.PARADO and _t.global_position.y > -0.8 and _t.global_position.y < -0.4)
+	await _esperar(5.0)
+	_revisar("0. los dos llegaron a sus puestos", [beto, ramon].all(func(c: Companero) -> bool: return Vector2(c.global_position.x - c.puestos[0].x, c.global_position.z - c.puestos[0].z).length() < 0.6))
 
 
 func _mouse(boton: MouseButton, si: bool) -> void:
@@ -224,7 +252,7 @@ func _herido() -> void:
 	await _esperar(0.5)
 	_revisar("3. cae", not _t.en_pie() and not _t.libre)
 	await _esperar(7.0)
-	_revisar("3. y vuelve a la misma oleada con todo (%.0f, %d)" % [_t.vida, a.vivos.size()], _t.vida > 60.0 and _t.libre and _m.oleada == 0 and a.vivos.size() == 8 and _t.postura == Recluta.Postura.PARADO)
+	_revisar("3. y vuelve a la misma oleada con todo (%.0f, %d)" % [_t.vida, a.todos.size()], _t.vida > 60.0 and _t.libre and _m.oleada == 0 and a.todos.size() == 8 and _t.postura == Recluta.Postura.PARADO)
 	# Sin moverse ni tirar, ¿cuánto aguanta de pie? ¿Y agachado?
 	for agachado: bool in [false, true]:
 		await _esperar(0.5)

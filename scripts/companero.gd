@@ -93,10 +93,39 @@ func cambiar_de_puesto() -> void:
 	if puestos.size() < 2 or herido() or corriendo():
 		return
 	_cual = (_cual + 1) % puestos.size()
+	a_su_puesto()
+
+
+## Corre a donde le toca pelear.
+func a_su_puesto() -> void:
+	set_process(true)
+	set_physics_process(true)
+	_soldado.position = Vector3.ZERO
 	var hasta := ataque.camino(global_position, puestos[_cual])
 	# Los caminos no llegan hasta bien pegado al parapeto
 	hasta.append(puestos[_cual])
 	correr_por(hasta)
+
+
+## Quieto y agachado en ese lugar, mirando hacia ahí, hasta que lo manden a su puesto.
+func acurrucarse(donde: Vector3, mira_a: Vector3) -> void:
+	set_process(false)
+	set_physics_process(false)
+	global_position = donde
+	rotation.y = atan2(donde.x - mira_a.x, donde.z - mira_a.z)
+	reset_physics_interpolation()
+	_soldado.mover("Agachado", 0.6)
+	_soldado.posar("l1a1_Bajo")
+
+
+## Corre el cuerpo apenas, desde su lugar: así tiembla de frío.
+func temblar(cuanto: Vector3) -> void:
+	_soldado.position = cuanto
+
+
+## Dónde tiene la boca, para el vapor.
+func boca() -> Vector3:
+	return _soldado.punto_del_arma("head", Vector3(0, 1.53, 0.13))
 
 
 ## Deja de apuntarle al que tenía. Hay que llamarla antes de sacar a los británicos.

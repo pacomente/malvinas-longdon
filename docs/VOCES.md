@@ -13,6 +13,15 @@ Grabar los gritos lejos del micrófono, a un metro o más, para que no saturen.
 
 | Archivo | Quién | Línea | Emoción |
 |---|---|---|---|
+| `lg_40_ramon_dormis` | Ramón | Martín... ¿Dormís? | Susurro, le tiembla la mandíbula |
+| `lg_41_martin_con_este_frio` | Martín | No. Con este frío no puedo. | Susurro |
+| `lg_42_ramon_los_dedos` | Ramón | Se me pegan los dedos al fusil. | Susurro, temblando |
+| `lg_43_beto_acercalas_a_la_lata` | Beto | Acercalas a la lata, que algo de brasa queda. | Susurro, de hermano mayor |
+| `lg_44_martin_que_hora_es` | Martín | ¿Qué hora es? | Susurro |
+| `lg_45_beto_estan_cenando` | Beto | Las nueve y pico. En casa están cenando. | Susurro, con nostalgia |
+| `lg_46_sosa_escuchen` | Sosa | Cállense. Escuchen. | Susurro seco |
+| `lg_47_ramon_no_se_oye_nada` | Ramón | No se oye nada. | Susurro |
+| `lg_48_sosa_una_mina` | Sosa | ¡Una mina! ¡Están en la ladera! | Gritado |
 | `lg_01_beto_arriba` | Beto | ¡Martín, arriba! ¡Están acá nomás! | Gritado, urgente |
 | `lg_02_sosa_fuego` | Sosa | ¡Fuego! ¡Que no lleguen a la cresta! | Gritado, urgente |
 | `lg_03_ramon_suben` | Ramón | ¡Suben otra vez! ¡Allá abajo! | Gritado hacia todos |

@@ -26,8 +26,8 @@ func _ready() -> void:
 	_destello()
 	_bola_de_fuego()
 	# Terrones, la tierra que salta en chorros y el humo que queda: cada uno más liviano y más lento que el anterior
-	_nube(130, 2.8, 0.30, Vector2(7, 22), -9.8, 30.0, Color(0.03, 0.024, 0.018, 1.0), Vector2(0.25, 1.2), false)
-	_nube(22, 3.4, 4.2, Vector2(6, 19), -7.0, 24.0, Color(0.13, 0.10, 0.075, 0.95), Vector2(0.6, 1.25), true)
+	_nube(150, 2.8, 0.15, Vector2(7, 22), -9.8, 30.0, Color(0.03, 0.024, 0.018, 1.0), Vector2(0.25, 1.2), false)
+	_nube(38, 3.0, 3.6, Vector2(2, 11), -6.0, 17.0, Color(0.13, 0.10, 0.075, 0.6), Vector2(0.6, 1.25), true)
 	_nube(16, SEGUNDOS - 0.5, 8.5, Vector2(0.8, 4.0), 0.3, 65.0, Color(0.20, 0.19, 0.18, 0.5), Vector2(0.7, 1.4), true)
 	_brasas()
 	get_tree().create_timer(SEGUNDOS, false).timeout.connect(queue_free)

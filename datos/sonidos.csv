@@ -19,3 +19,6 @@ campo_con_helicoptero,Archivo_Rotondo/campo_con_helicoptero,Ambiente,0,0,1,no,Ca
 campo_con_motor,Archivo_Rotondo/campo_con_motor,Ambiente,0,0,1,no,Capítulo 7. No usar antes
 columna_en_el_pueblo,Archivo_Rotondo/columna_en_el_pueblo,Ambiente,0,0,1,no,Capítulo 7. No usar antes
 grupo_mirando_planos,Archivo_Rotondo/grupo_mirando_planos,Ambiente,0,0,1,no,Capítulo 7. No usar antes
+respira_temblando,Frio/respira_temblando_loop,Voces,-9,0,1,si,La espera en el pozo. Grabación real
+se_frota_las_manos,Frio/se_frota_las_manos,Voces,-12,0.05,2,no,La espera en el pozo. Grabación real
+gritos_lejos,Frio/gritos_lejos,Voces,-7,0.08,45,no,Los que pelean en las otras posiciones. No se entiende lo que dicen

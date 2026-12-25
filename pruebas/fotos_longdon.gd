@@ -23,16 +23,41 @@ const PUESTOS := {
 func _ready() -> void:
 	get_viewport().scaling_3d_scale = 0.6
 	var args := OS.get_cmdline_user_args()
+	if "comienzo" in args or "costados" in args:
+		await _filmar_comienzo(args[0], "costados" in args)
 	for nombre: String in VISTAS:
 		if args.size() == 1 or nombre in args.slice(1):
 			await _foto(args[0], nombre, VISTAS[nombre])
 	get_tree().quit()
 
 
+## El comienzo, de verdad: a esos segundos saca una foto.
+func _filmar_comienzo(carpeta: String, saltear := false) -> void:
+	seed(5)
+	get_viewport().disable_3d = true
+	add_child((load("res://escenas/longdon.tscn") as PackedScene).instantiate())
+	var antes := 0.0
+	if saltear:
+		await get_tree().create_timer(2.0).timeout
+		($Longdon as Longdon)._espera.cortar()
+	for segundo: float in [14.0, 19.0, 24.0] if saltear else [12.0, 41.4, 49.0]:
+		await get_tree().create_timer(segundo - antes - 0.1).timeout
+		antes = segundo
+		if saltear:
+			($Longdon as Longdon)._martin.rotation.y = {14.0: 0.75, 19.0: -0.7, 24.0: 0.0}[segundo]
+			($Longdon as Longdon)._martin.vida = 100.0
+		get_viewport().disable_3d = false
+		for i in 6:
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("%s/comienzo_%d.png" % [carpeta, int(segundo * 10)])
+		get_viewport().disable_3d = true
+
+
 func _foto(carpeta: String, nombre: String, v: Array) -> void:
 	seed(5)
 	# Mientras espera no dibuja: sin placa de video, cada cuadro cuesta
-	RenderingServer.render_loop_enabled = false
+	get_viewport().disable_3d = true
 	var m: Longdon = (load("res://escenas/longdon.tscn") as PackedScene).instantiate()
 	m.set_meta("quieto", true)
 	add_child(m)
@@ -89,7 +114,7 @@ func _foto(carpeta: String, nombre: String, v: Array) -> void:
 			c._girar(ellos[0].global_position - c.global_position, 1.0, 50.0)
 	for i in 24:
 		await get_tree().process_frame
-	RenderingServer.render_loop_enabled = true
+	get_viewport().disable_3d = false
 	for i in 6:
 		await get_tree().process_frame
 	if nombre == "explosion":

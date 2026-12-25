@@ -18,6 +18,8 @@ const BENGALAS_ATACANDO := Vector2(13, 18)
 ## Se pelea en todo el monte: cada cuánto se cruzan ráfagas en las posiciones de al lado.
 const VECINOS := Vector2(1.6, 4.5)
 const ARTILLERIA := Vector2(5, 13)
+## Lo que queda ardiendo: x, z y tamaño.
+const FUEGOS: Array[Vector3] = [Vector3(-12.5, -39.0, 0.8), Vector3(16.0, -47.0, 1.1), Vector3(-31.0, -33.0, 1.3), Vector3(3.0, -66.0, 1.6), Vector3(37.0, -30.0, 1.2)]
 const RELAMPAGOS := Vector2(1.2, 5.5)
 ## Los compañeros avisan si uno se les va por el costado: a qué distancia y cuántos radianes afuera de donde mira Martín.
 const AVISAN_A := 27.0
@@ -41,6 +43,7 @@ var _gritos := Gritos.new()
 var _companeros: Array[Companero] = []
 var _ramon: Companero
 var _herido: Herido
+var _espera: Espera
 
 @onready var _martin: Combatiente = $Jugador
 @onready var _tablero: TableroCombate = $Tablero
@@ -206,32 +209,63 @@ func _municion(malla: MeshInstance3D) -> void:
 
 # --- La misión
 
+## Un rato en el pozo, con frío y a oscuras. Después empieza todo de golpe.
 func _despertar() -> void:
 	_martin.libre = false
 	_tablero.hide()
 	_pantalla.mostrar_titulo(TITULO)
 	Sonidos.bucle(&"viento_fuerte", 3.0)
-	Sonidos.antes_del_ataque()
-	_martin.ponerse(Recluta.Postura.TIERRA)
-	_martin._ojos.rotation.x = 0.35
-	await _esperar(3.6)
-	# Venían en silencio. Uno pisa una mina ladera abajo y empieza todo
-	Explosion.en(self, Vector3(LA_MINA.x, _ataque.suelo_en(LA_MINA), LA_MINA.z))
-	await _pantalla.abrir_telon(1.1)
-	_mandar_oleada()
-	_gritos.charlar("despierta_1")
-	await _esperar(1.2)
+	_espera = Espera.new()
+	_espera.martin = _martin
+	_espera.companeros = _companeros
+	_espera.position = Vector3(_pozo.x, _ataque.suelo_en(_pozo), _pozo.z)
+	add_child(_espera)
+	var manos: Node3D = $Jugador/Ojos/Camara/Manos
+	manos.hide()
+	await _espera.pasar(3.4)
+	_pantalla.mostrar_mensaje("Espacio: saltear", 3.0)
+	_pantalla.abrir_telon(3.0)
+	await _espera.pasar(2.6)
+	await _espera.vivir(_dialogo)
+	_dialogo.cortar()
+	_estallar()
+	await _esperar(0.9)
+	_dialogo.empezar("espera_5")
+	Sonidos.tocar_en(&"gritos_lejos", Vector3(LA_MINA.x, 0, LA_MINA.z))
+	_espera.soltar()
+	manos.show()
 	_martin.ponerse(Recluta.Postura.PARADO)
-	create_tween().tween_property(_martin._ojos, "rotation:x", -0.12, 1.4).set_trans(Tween.TRANS_SINE)
 	_alumbrar()
-	await _esperar(1.5)
-	_martin.libre = true
-	_tablero.show()
-	Sonidos.parar(&"batalla_lejana", 6.0)
-	_bengalas()
-	_artilleria()
+	_martin.girar_hacia(_en_el_suelo(LA_MINA) + Vector3.UP)
+	var vuelve := create_tween().set_parallel()
+	vuelve.tween_property(_martin, "global_position:x", _pozo.x, 0.8)
+	vuelve.tween_property(_martin, "global_position:z", _pozo.z, 0.8)
+	_mandar_oleada()
+	await _esperar(0.8)
 	_relampagos()
 	_pelea_al_lado()
+	var lejanos := Lejanos.new()
+	lejanos.name = "Lejanos"
+	lejanos.ataque = _ataque
+	lejanos.efectos = _efectos
+	add_child(lejanos)
+	for f in FUEGOS:
+		Fuego.en(self, _en_el_suelo(Vector3(f.x, 0, f.y)), f.z)
+	await _esperar(1.0)
+	# La primera que les tiran a ellos cae al lado del pozo
+	Explosion.en(self, _en_el_suelo(Vector3(-4.5, 0, -14.0)))
+	_gritos.charlar("despierta_1")
+	await _esperar(1.0)
+	_martin.libre = true
+	_tablero.show()
+	_bengalas()
+	_artilleria()
+
+
+## Venían en silencio. Uno pisa una mina ladera abajo y empieza todo.
+func _estallar() -> void:
+	Explosion.en(self, _en_el_suelo(LA_MINA))
+	Sonidos.temblo.emit(0.8)
 
 
 func _mandar_oleada() -> void:
