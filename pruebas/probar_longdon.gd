@@ -78,7 +78,7 @@ func _companeros() -> void:
 	print("   tiros ", tiraron, " bajas ", bajas, " quedan ", _m._ataque.vivos.size())
 	_revisar("5. tiran los tres", tiraron.values().all(func(n: int) -> bool: return n >= 5))
 	_revisar("5. recargan", recargaron)
-	_revisar("5. ayudan, pero solos no ganan la oleada", _m.oleada == 0 and bajas < 8)
+	_revisar("5. ayudan, pero solos no ganan la oleada", _m.oleada == 0 and bajas < 7)
 	# Uno se mete por un costado que Martín no mira
 	_m._gritos._dicho.clear()
 	dicho.clear()
@@ -88,7 +88,7 @@ func _companeros() -> void:
 		b.set_physics_process(false)
 		b.global_position = Vector3(-14, _m._ataque.suelo_en(Vector3(-14, 0, -14)), -14)
 	await _esperar(9.0)
-	print("   ", dicho)
+	print("   ", dicho, " ola ", _m.oleada)
 	_revisar("5. le avisan que vienen por la izquierda", dicho.any(func(l: String) -> bool: return l.to_lower().contains("izquierda")) and not dicho.any(func(l: String) -> bool: return l.to_lower().contains("derecha")))
 	dicho.clear()
 	ellos[1].herir(300.0)
@@ -104,9 +104,10 @@ func _companeros() -> void:
 	await _esperar(3.0)
 	_revisar("5. siguen tirando después de empezar de nuevo", ellos.all(func(c: Companero) -> bool: return c.is_physics_processing()))
 	var antes := ellos[2].global_position
+	var otro := ellos[2].puestos[1 - ellos[2]._cual]
 	ellos[2].cambiar_de_puesto()
 	await _esperar(9.0)
-	_revisar("5. Sosa corre al otro lado (%.1f m)" % antes.distance_to(ellos[2].global_position), antes.distance_to(ellos[2].global_position) > 12.0 and ellos[2].puestos[1].distance_to(Vector3(ellos[2].global_position.x, 0, ellos[2].global_position.z)) < 0.6)
+	_revisar("5. Sosa corre al otro lado (%.1f m)" % antes.distance_to(ellos[2].global_position), antes.distance_to(ellos[2].global_position) > 12.0 and otro.distance_to(Vector3(ellos[2].global_position.x, 0, ellos[2].global_position.z)) < 0.6)
 
 
 func _fusil() -> void:

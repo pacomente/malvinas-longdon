@@ -14,7 +14,7 @@ const TIROS := Vector2i(3, 6)
 const CARGADOR := 20
 const SEGUNDOS_RECARGA := 2.7
 ## Metros que puede errar a 30 m. Ayudan, pero la pelea la gana Martín.
-const ERROR := 2.6
+const ERROR := 3.1
 const ALCANCE := 48.0
 const TRAZADOR := 3
 const COLOR_TRAZADORA := Color(1.0, 2.2, 0.9, 0.7)
@@ -210,7 +210,7 @@ func _disparar(meta: Vector3) -> void:
 	_quedan -= 1
 	_tirados += 1
 	var boca := _soldado.punto_del_arma("l1a1", _boca)
-	var corre := Vector2.from_angle(randf() * TAU) * ERROR * clampf(boca.distance_to(meta) / 30.0, 0.4, 1.5) * sqrt(randf())
+	var corre := Vector2.from_angle(randf() * TAU) * ERROR * clampf(boca.distance_to(meta) / 30.0, 0.75, 1.5) * sqrt(randf())
 	ataque.tiro_nuestro(self, boca, _desviar(boca, meta, corre), _tirados % TRAZADOR == 0)
 
 
