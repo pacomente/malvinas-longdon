@@ -1,7 +1,7 @@
 extends Node
 ## Capturas de la llegada al cuartel.  godot --path . res://pruebas/fotos_4.tscn -- <carpeta> [nombres...]
 
-const VISTAS: Array[String] = ["fila", "patio", "mastil", "beto", "sosa", "entrada", "sillon", "espejo", "corte", "rapado"]
+const VISTAS: Array[String] = ["fila", "patio", "mastil", "beto", "sosa", "entrada", "sillon", "espejo", "corte", "corte_2", "rapado"]
 
 
 func _ready() -> void:
@@ -31,15 +31,18 @@ func _sacar(nombre: String, carpeta: String) -> void:
 			escena._dialogo.empezar("sosa_1")
 		"entrada": guion.global_transform = (escena.get_node("Marcas/Umbral") as Marker3D).global_transform
 		"sillon": guion.global_transform = (escena.get_node("Marcas/JuntoAlSillon") as Marker3D).global_transform
-		"espejo", "corte", "rapado":
+		"espejo", "corte", "corte_2", "rapado":
 			guion.global_transform = (escena.get_node("Marcas/Sentado") as Marker3D).global_transform
 			escena._martin.show()
 			escena._espejo.encendido = true
 			guion.fov = Capitulo4.CAMPO_EN_EL_ESPEJO
 			escena._peluquero.global_transform = (escena.get_node("Marcas/DetrasDelSillon") as Marker3D).global_transform
-			if nombre == "corte":
+			if nombre.begins_with("corte"):
+				escena._peluquero.position.x -= Capitulo4.FRANJAS[2] - Capitulo4.LADO_DE_LA_MANO
 				escena._peluquero.animar("Cortar")
-				escena._pasar_la_maquina(2.5)
+				escena._peluquero._animador.advance(0.5 if nombre == "corte" else 1.2)
+				escena._peluquero._animador.speed_scale = 0.0
+				escena._pasar_la_maquina(2.3 if nombre == "corte" else 2.8)
 			elif nombre == "rapado":
 				escena._pasar_la_maquina(6.0)
 	if nombre not in ["fila", "beto", "sosa"]:

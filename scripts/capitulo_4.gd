@@ -200,7 +200,7 @@ func _physics_process(_delta: float) -> void:
 		ojos.rotation.x = clampf(ojos.rotation.x, -0.35, 0.25)
 
 
-## 5. Seis pasadas, de la frente a la nuca.
+## 5. Seis pasadas, de la nuca a la frente.
 func _cortar() -> void:
 	paso = Paso.CORTE
 	var pelitos: GPUParticles3D = $Pelitos

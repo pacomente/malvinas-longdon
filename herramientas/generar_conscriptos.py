@@ -98,7 +98,7 @@ def maquina(mano, c, apunta):
 
 
 # Dónde queda la cabeza de Martín, en el sistema del peluquero: él está parado detrás del sillón
-CABEZA = Vector((0, -.42, 1.335))
+CABEZA = Vector((0, -.43, 1.285))
 
 
 def peluquero():
@@ -108,20 +108,22 @@ def peluquero():
     acomodar(arm); esqueleto(arm); B = personajes.B; q = bpy.data.actions['Quieto']; arm.animation_data.action = q; arm.animation_data.action_slot = q.slots[0]; bpy.context.scene.frame_set(0); act()
     parado = {x.name: x.matrix_basis.copy() for x in B}; arm.animation_data.action = None
     def pose(k, n=60):
-        """La derecha pasa la máquina de la frente a la nuca; la izquierda sostiene la cabeza."""
+        """La derecha pasa la máquina de la nuca a la frente; la izquierda sostiene la cabeza."""
         for m, x in parado.items(): B[m].matrix_basis = x
         act(); pararse(.13, .04, -.02)
-        for h, p in (('spine_01', 5), ('spine_02', 5), ('spine_03', 4)): girar(h, (1, 0, 0), p)
-        girar('neck_01', (1, 0, 0), 10); girar('head', (1, 0, 0), 14); girar('head', (0, 0, 1), -6)
-        t = k / n; pasa = min(1, t / .72); pasa = pasa * pasa * (3 - 2 * pasa); ang = math.radians(-62 + 128 * pasa); alza = math.sin(math.pi * max(0, (t - .72) / .28)) * .07
-        if t > .72: ang = math.radians(66 - 128 * (t - .72) / .28)
-        punto = CABEZA + Vector((-.035, math.sin(ang) * .135, math.cos(ang) * .135 + alza)); normal = Vector((0, math.sin(ang), math.cos(ang)))
-        muneca = punto + normal * .055 + Vector((-.085, .075, .035))
-        brazo('r', muneca, (-1, .1, -.7), (.75, -.62, -.25), (.2, .1, -1), (34, 42, 26), 2)
-        brazo('l', CABEZA + Vector((.150, .055, -.030)), (1, .3, -.6), (-.25, -.85, .35), (-1, 0, .05), (10, 14, 10), 4)
-        return punto
-    punto = pose(20); mano = B['hand_r'].matrix @ arm.data.bones['hand_r'].matrix_local.inverted(); m = B['middle_01_r'].matrix.translation
-    pieza('Maquina', maquina(mano, m + Vector((.035, -.02, -.025)), (punto - m) + Vector((0, 0, -.01))), tela('maquina', None, None, .3, (.05, .05, .055)), arm, 'hand_r')
+        for h, p in (('spine_01', 3), ('spine_02', 3), ('spine_03', 3)): girar(h, (1, 0, 0), p)
+        girar('neck_01', (1, 0, 0), 5); girar('head', (1, 0, 0), 16); girar('head', (0, 0, 1), -6)
+        t = k / n; pasa = min(1, t / .72); pasa = pasa * pasa * (3 - 2 * pasa); ang = math.radians(55 - 112 * pasa); vuelve = max(0, (t - .72) / .28); vuelve = vuelve * vuelve * (3 - 2 * vuelve); alza = math.sin(math.pi * vuelve) * .06
+        if t > .72: ang = math.radians(-57 + 112 * vuelve)
+        n = Vector((0, math.sin(ang), math.cos(ang))); avanza = Vector((0, -math.cos(ang), math.sin(ang))); punto = CABEZA + Vector((-.035, 0, 0)) + n * (.106 + alza)
+        # El puño agarra la máquina desde arriba, con el pulgar para adelante
+        eje = (avanza * .92 - n * .38).normalized(); centro = punto - eje * .095; arriba = (n - eje * n.dot(eje)).normalized(); lado = Vector((1, 0, 0))
+        dedos = (lado * .45 - arriba * .9).normalized(); palma = (lado * .9 + arriba * .45).normalized()
+        brazo('r', centro - palma * .030 - dedos * .105, (-1, .25, -.25), dedos, palma, (58, 62, 40))
+        brazo('l', CABEZA + Vector((.150, .055, .010)), (1, .3, -.6), (-.25, -.85, .35), (-1, 0, .05), (10, 14, 10), 4)
+        return centro, eje
+    centro, eje = pose(20); mano = B['hand_r'].matrix @ arm.data.bones['hand_r'].matrix_local.inverted()
+    pieza('Maquina', maquina(mano, centro, eje), tela('maquina', None, None, .3, (.05, .05, .055)), arm, 'hand_r')
     grabar('Cortar', 60, 3, pose); achicar(1024); exportar(arm, ('Quieto', 'Cortar'))
 
 

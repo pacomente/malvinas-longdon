@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, depth_prepass_alpha;
-// El pelo de Martín, que la máquina va sacando por franjas de la frente a la nuca.
+// El pelo de Martín, que la máquina va sacando por franjas de la nuca a la frente.
 
 uniform sampler2D pelo : source_color, filter_linear_mipmap;
 uniform vec3 tinte : source_color = vec3(1.0);
@@ -17,7 +17,7 @@ void fragment() {
 	vec4 t = texture(pelo, UV);
 	float borde = azar(UV2 * vec2(90.0, 14.0)) - 0.5;
 	int franja = clamp(int(floor((UV2.x + borde * 0.02) * float(FRANJAS))), 0, FRANJAS - 1);
-	if (UV2.y + borde * 0.05 < (corte - ORDEN[franja]) * 1.05) {
+	if (1.0 - UV2.y + borde * 0.05 < (corte - ORDEN[franja]) * 1.05) {
 		discard;
 	}
 	ALBEDO = t.rgb * tinte;
