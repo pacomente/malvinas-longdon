@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5rabe0p0nilx"
-path="res://.godot/imported/sosa_longdon_Image_6.jpg-c104c2a9c295c800284968e73a98f8fe.ctex"
+path.s3tc="res://.godot/imported/sosa_longdon_Image_6.jpg-c104c2a9c295c800284968e73a98f8fe.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a6168d35df2f5c05bd86aded3502a304"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/modelos/sosa_longdon_Image_6.jpg"
-dest_files=["res://.godot/imported/sosa_longdon_Image_6.jpg-c104c2a9c295c800284968e73a98f8fe.ctex"]
+dest_files=["res://.godot/imported/sosa_longdon_Image_6.jpg-c104c2a9c295c800284968e73a98f8fe.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

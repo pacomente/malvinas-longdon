@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5g28un087ii7"
-path="res://.godot/imported/monte_worn_corrugated_iron_diff.jpg-65bc1db7e89b42d28e9a18f089005617.ctex"
+path.s3tc="res://.godot/imported/monte_worn_corrugated_iron_diff.jpg-65bc1db7e89b42d28e9a18f089005617.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5fa5ccf8d704658291639456a8576446"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/modelos/monte_worn_corrugated_iron_diff.jpg"
-dest_files=["res://.godot/imported/monte_worn_corrugated_iron_diff.jpg-65bc1db7e89b42d28e9a18f089005617.ctex"]
+dest_files=["res://.godot/imported/monte_worn_corrugated_iron_diff.jpg-65bc1db7e89b42d28e9a18f089005617.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

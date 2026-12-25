@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://0rydeufpyj7j"
-path="res://.godot/imported/beto_longdon_Image_9.jpg-e4c21f1a337f0c421d9760b3ac24d862.ctex"
+path.s3tc="res://.godot/imported/beto_longdon_Image_9.jpg-e4c21f1a337f0c421d9760b3ac24d862.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4a6d27f75cb6336953d23bdf4cc51621"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/modelos/beto_longdon_Image_9.jpg"
-dest_files=["res://.godot/imported/beto_longdon_Image_9.jpg-e4c21f1a337f0c421d9760b3ac24d862.ctex"]
+dest_files=["res://.godot/imported/beto_longdon_Image_9.jpg-e4c21f1a337f0c421d9760b3ac24d862.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
