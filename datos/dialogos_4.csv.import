@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bca5pu0uo185e"
+
+[deps]
+
+files=["res://datos/dialogos_4.personaje.translation", "res://datos/dialogos_4.texto.translation", "res://datos/dialogos_4.sigue.translation", "res://datos/dialogos_4.voz.translation"]
+
+source_file="res://datos/dialogos_4.csv"
+dest_files=["res://datos/dialogos_4.personaje.translation", "res://datos/dialogos_4.texto.translation", "res://datos/dialogos_4.sigue.translation", "res://datos/dialogos_4.voz.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -40,7 +40,7 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -240.0
-offset_top = -20.0
+offset_top = -50.0
 offset_right = 240.0
 offset_bottom = 200.0
 theme_override_constants/separation = 18
@@ -56,6 +56,10 @@ text = "Capítulo 2: 1977"
 [node name="Capitulo3" type="Button" parent="Botones"]
 layout_mode = 2
 text = "Capítulo 3: 1978"
+
+[node name="Capitulo4" type="Button" parent="Botones"]
+layout_mode = 2
+text = "Capítulo 4: 1981 (primera parte)"
 
 [node name="Salir" type="Button" parent="Botones"]
 layout_mode = 2

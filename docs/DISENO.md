@@ -160,6 +160,8 @@ Cuartel de día, fila de conscriptos, corte de pelo frente al espejo. Es la prim
 - **Ramón:** Yo con que no haga frío, me arreglo.
 - **Sosa:** ¡Silencio! Acá se habla cuando yo digo.
 
+Agregado al programarla, no estaba en el diseño: el título "El cuartel, 1981", los objetivos "Hablá con Beto" y "Es tu turno: entrá a la peluquería", el peluquero (no habla), dos conscriptos más en la fila, la bandera y el camión en el patio. La fila va de civil porque todavía no les dieron la ropa; Sosa lleva uniforme verde sin insignias.
+
 ### Etapa 2: entrenamiento
 Pista que enseña correr, agacharse, cuerpo a tierra y saltar, con barra de resistencia. Ramón se cae.
 

@@ -6,6 +6,7 @@ func _ready() -> void:
 	($Botones/Capitulo1 as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_1.tscn"))
 	($Botones/Capitulo2 as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_2.tscn"))
 	($Botones/Capitulo3 as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_3.tscn"))
+	($Botones/Capitulo4 as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_4.tscn"))
 	($Botones/Salir as Button).pressed.connect(get_tree().quit)
 	($Botones/Capitulo1 as Button).grab_focus()
 

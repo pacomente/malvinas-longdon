@@ -1,6 +1,6 @@
 # Cómo cambiar los textos
 
-## dialogos.csv (capítulo 1), dialogos_2.csv (capítulo 2) y dialogos_3.csv (capítulo 3)
+## dialogos.csv (capítulo 1), dialogos_2.csv (capítulo 2), dialogos_3.csv (capítulo 3) y dialogos_4.csv (capítulo 4)
 En el juego descargado, estas tablas están en la carpeta `datos`, al lado de `Malvinas.exe`. Cambiala, guardala y abrí el juego de nuevo. Si algo quedó mal, el juego te dice qué y usa los textos originales.
 
 Se abre con Excel, Google Sheets o el Bloc de notas. Al guardar, elegí **CSV UTF-8** para no perder los acentos.

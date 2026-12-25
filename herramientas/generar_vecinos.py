@@ -64,7 +64,7 @@ def exportar(arm, acciones):
 
 def vestir(base, lana, pantalon, pelo_de=None, escala=1., pelo=(1, 1, 1), piel=(.88, .91, .94), ancho=1., sonrisa=0., largas=False, acciones=('Quieto', 'Hablar', 'Foto', 'Caminar')):
     arm, P = importar(base); sin_acciones(arm)
-    ropa = P.pop('Ropa'); arriba, abajo = partes(ropa)[:2]
+    ropa = P.pop('Ropa'); arriba, abajo = sorted(partes(ropa)[:2], key=lambda I: -sum(ropa.data.vertices[i].co.z for i in I) / len(I))
     pulover = solo(ropa, arriba, 'Pulover'); jean = solo(ropa, abajo, 'Pantalon'); bpy.data.objects.remove(ropa)
     tejer(pulover, tela('pulover', lana + '_color', lana + '_normal', 1.), .15, .006)
     if largas: mangas(P, pulover.data.materials[0], .15)
@@ -345,13 +345,14 @@ def importar_de(archivo):
     return next(o for o in nuevos if o.type == 'ARMATURE'), {o.name.split('.')[0]: o for o in nuevos if o.type == 'MESH'}
 
 
-if QUIEN == 'laura': vestir('empleada', 'lana_mostaza', (.030, .050, .105), 'brisa', 1.035, (.42, .27, .19), ancho=1.55, sonrisa=1.)
-elif QUIEN == 'martin': vestir('ema', 'lana_azul', (.075, .055, .04), pelo=(.30, .21, .16), ancho=1.35, sonrisa=.8)
-elif QUIEN == 'padre_pie': de_pie('vecino_mayor', 'padre')
-elif QUIEN == 'madre_pie': de_pie('oficinista_a', 'madre')
-elif QUIEN == 'elvira': vestir('vecina_mayor', 'lana_gris', (.045, .035, .035), 'madre', 1.09, pelo=(1.9, 1.8, 1.7), piel=(.93, .93, .93), largas=True, acciones=('Quieto', 'Hablar', 'Caminar'))
-elif QUIEN == 'hombre': hombre()
-elif QUIEN == 'zapato': zapato()
-elif QUIEN == 'elvira_panuelo': elvira_panuelo()
-elif QUIEN.startswith('vecino_'): festejante(int(QUIEN[7:]))
-else: padre_camara()
+if __name__ == '__main__':
+    if QUIEN == 'laura': vestir('empleada', 'lana_mostaza', (.030, .050, .105), 'brisa', 1.035, (.42, .27, .19), ancho=1.55, sonrisa=1.)
+    elif QUIEN == 'martin': vestir('ema', 'lana_azul', (.075, .055, .04), pelo=(.30, .21, .16), ancho=1.35, sonrisa=.8)
+    elif QUIEN == 'padre_pie': de_pie('vecino_mayor', 'padre')
+    elif QUIEN == 'madre_pie': de_pie('oficinista_a', 'madre')
+    elif QUIEN == 'elvira': vestir('vecina_mayor', 'lana_gris', (.045, .035, .035), 'madre', 1.09, pelo=(1.9, 1.8, 1.7), piel=(.93, .93, .93), largas=True, acciones=('Quieto', 'Hablar', 'Caminar'))
+    elif QUIEN == 'hombre': hombre()
+    elif QUIEN == 'zapato': zapato()
+    elif QUIEN == 'elvira_panuelo': elvira_panuelo()
+    elif QUIEN.startswith('vecino_'): festejante(int(QUIEN[7:]))
+    else: padre_camara()

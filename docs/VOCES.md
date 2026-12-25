@@ -8,6 +8,15 @@ Todavía no hay ninguna grabada. Mientras falta una, el subtítulo dura lo que t
 
 **Regla:** voces de actores o conocidos que estén de acuerdo. Nada de voces clonadas de personas reales.
 
+## Capítulo 4
+
+### Etapa 1: la llegada (ya funciona en el juego)
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c4_01_beto_dan_de_comer` | Beto | ¿Acá dan de comer o hay que ganárselo? | Chistoso, por lo bajo, para romper el hielo |
+| `c4_02_ramon_no_haga_frio` | Ramón | Yo con que no haga frío, me arreglo. | Tranquilo, tímido, con una sonrisa en la voz |
+| `c4_03_sosa_silencio` | Sosa | ¡Silencio! Acá se habla cuando yo digo. | Orden seca. Grita la primera palabra; el resto, firme y sin apuro. Sin burla |
+
 ## Capítulo 3
 
 ### Etapa 1: el living (ya funciona en el juego)
