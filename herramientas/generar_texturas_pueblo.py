@@ -71,7 +71,7 @@ def cielo():
     # Las nubes son una capa plana: hacia el horizonte se aplastan
     N = 2048; capa = ruido(N, N, 60, 110, 6); fina = ruido(N, N, 14, 40, 4); d = 1 / np.maximum(np.sin(np.maximum(alt, .035)), .035); u = (np.cos(az) * d * 95 + 700).astype(int) % N; v = (np.sin(az) * d * 95 + 300).astype(int) % N
     n = .72 * capa[v, u] + .28 * fina[v, u]; n = gaussian_filter(n, (1.2, 1.2), mode='wrap'); n = .5 + (n - n.mean()) / n.std() * .16; t = np.clip(alt / (np.pi / 2), 0, 1); borra = paso(.02, .20, t); n = .5 + (n - .5) * borra
-    claves = np.array([0, .05, .14, .30, .60, 1.]); C = np.array([[.88, .70, .77], [.93, .73, .80], [.87, .71, .82], [.72, .64, .78], [.57, .555, .69], [.49, .50, .62]]); c = np.dstack([np.interp(t, claves, C[:, k]) for k in range(3)])
+    claves = np.array([0, .05, .14, .30, .60, 1.]); C = np.array([[.96, .74, .86], [.99, .78, .90], [.90, .73, .92], [.74, .66, .88], [.56, .55, .74], [.46, .48, .66]]); c = np.dstack([np.interp(t, claves, C[:, k]) for k in range(3)])
     lado = .5 + .5 * np.cos(az - np.pi * 1.5); c *= (1 + .10 * lado * np.exp(-t * 5))[..., None]; c += np.dstack([.05 * lado * np.exp(-t * 7), 0 * t, 0 * t]); c *= (.80 + .40 * n)[..., None]; c += ((n - .5) * .10)[..., None] * np.array([1.2, .7, .8])
     suelo = np.clip(-alt * 6, 0, 1); c = c * (1 - suelo[..., None]) + suelo[..., None] * np.array([.20, .20, .19]); guardar('cielo_malvinas', c + rng.normal(0, .004, c.shape), 95)
 

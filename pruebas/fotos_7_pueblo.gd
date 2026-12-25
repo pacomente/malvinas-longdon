@@ -23,9 +23,7 @@ func _ready() -> void:
 		if args.size() > 1 and nombre not in args.slice(1):
 			continue
 		var v: Array = VISTAS[nombre]
-		var va: float = v[0] + (3.0 if nombre != "ramon" else 1.0)
-		if nombre == "martin":
-			va = v[0]
+		var va: float = v[0] + (0.8 if nombre != "martin" else 0.0)
 		columna._avance = va
 		for s in columna.gente:
 			s.recorrido = va + s.adelante

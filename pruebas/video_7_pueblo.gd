@@ -5,6 +5,7 @@ extends Node
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
+	get_viewport().scaling_3d_scale = 0.67
 	var desde := float(args[0])
 	var pueblo: Capitulo7Pueblo = (load("res://escenas/capitulo_7_pueblo.tscn") as PackedScene).instantiate()
 	add_child(pueblo)
