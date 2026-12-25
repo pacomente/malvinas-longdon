@@ -363,6 +363,10 @@ func _preparar_ajenos() -> void:
 		var t := MeshInstance3D.new()
 		t.mesh = raya
 		var m := StandardMaterial3D.new()
+		# Pegada a la cara taparía media pantalla
+		m.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+		m.distance_fade_min_distance = 1.5
+		m.distance_fade_max_distance = 9.0
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
