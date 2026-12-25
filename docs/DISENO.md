@@ -89,6 +89,13 @@ En Godot, MetaSounds y Sound Classes son canales de audio (buses) y la Data Tabl
 
 Orden del 25/12: primero "El pueblo" (capítulo siete, parte 1) y después la etapa 1 de esta misión, que va a abrir el juego.
 
+**La imagen y el comienzo (0.19.0):** el 25/12 el autor vio la 0.18.0 y pidió que se parezca al video que mandó: "se ve muy mal todo, no parece nada de una guerra", "cómo comienza y cosas así", "las voces y el frío del video, para que se sienta". Se rehizo:
+
+- **La imagen:** noche casi negra, y las bengalas, la artillería y los fuegos iluminan el humo desde atrás. Rocas, pasto, barro y cielo escaneados. Fuego y humo simulados. Beto, Ramón y Sosa con casco con red, capucha recogida, bufanda y la cara sucia. El pozo de los días anteriores usa el mismo monte y la misma ropa.
+- **El comienzo:** antes del combate, unos 40 segundos en el pozo con Beto y Ramón, a oscuras, tiritando alrededor de una lata con brasas y hablando bajito. Sosa los calla, tapan la lata y estalla la mina. Se saltea con Espacio.
+- **La batalla:** soldados que suben por los costados, fuera de donde llega Martín, tiran y caen (scripts/lejanos.gd).
+- Las escenas, los personajes y las líneas son propios. El audio de la película espera el permiso escrito.
+
 ### Cómo sigue la historia después de Longdon
 El 25 de diciembre el autor mandó un video de 20 minutos ("La Guerra De Malvina Representacion") "para que haga la historia". Es un montaje de la película *Iluminados por el fuego* (Tristán Bauer, 2005). De ahí se toma el recorrido: la arenga, el hambre y el maltrato, el combate de noche, el amigo herido, el repliegue y el final en el pueblo. Las escenas, los personajes y los diálogos del juego son propios, como pidió el autor ("no copies ninguna película"). El audio de la película no se usa hasta que confirme que tiene el permiso escrito de sus dueños.
 

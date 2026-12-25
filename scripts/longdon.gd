@@ -13,13 +13,15 @@ const LA_MINA := Vector3(5.5, 0, -30.0)
 ## Hasta dónde lastima una granada.
 const ALCANCE_GRANADA := 7.0
 ## Las bengalas salen cada tantos segundos: más seguido mientras atacan.
-const BENGALAS := Vector2(20, 30)
-const BENGALAS_ATACANDO := Vector2(13, 18)
+const BENGALAS := Vector2(16, 24)
+const BENGALAS_ATACANDO := Vector2(9, 14)
 ## Se pelea en todo el monte: cada cuánto se cruzan ráfagas en las posiciones de al lado.
 const VECINOS := Vector2(1.6, 4.5)
 const ARTILLERIA := Vector2(5, 13)
 ## Lo que queda ardiendo: x, z y tamaño.
 const FUEGOS: Array[Vector3] = [Vector3(-12.5, -39.0, 0.8), Vector3(16.0, -47.0, 1.1), Vector3(-31.0, -33.0, 1.3), Vector3(3.0, -66.0, 1.6), Vector3(37.0, -30.0, 1.2)]
+const NOCHE_PELEANDO := 0.13
+const LUNA_PELEANDO := 0.5
 const RELAMPAGOS := Vector2(1.2, 5.5)
 ## Los compañeros avisan si uno se les va por el costado: a qué distancia y cuántos radianes afuera de donde mira Martín.
 const AVISAN_A := 27.0
@@ -244,6 +246,10 @@ func _despertar() -> void:
 	await _esperar(0.8)
 	_relampagos()
 	_pelea_al_lado()
+	# Los fuegos y el humo encendido aclaran la noche: se tiene que ver algo también entre bengala y bengala
+	var aire := ($Ambiente as WorldEnvironment).environment
+	create_tween().tween_property(aire, "ambient_light_energy", NOCHE_PELEANDO, 4.0)
+	create_tween().tween_property($Luna, "light_energy", LUNA_PELEANDO, 4.0)
 	var lejanos := Lejanos.new()
 	lejanos.name = "Lejanos"
 	lejanos.ataque = _ataque

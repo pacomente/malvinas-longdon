@@ -32,6 +32,8 @@ func _ready() -> void:
 	_luz.omni_attenuation = 0.6
 	_luz.shadow_enabled = true
 	_luz.shadow_blur = 0.6
+	# Dos pasadas en lugar de seis: la bengala alcanza a todo el monte
+	_luz.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
 	_luz.light_volumetric_fog_energy = 1.25
 	# El cuerpo de Martín no se ve, y su sombra ensuciaba las mangas
 	_luz.shadow_caster_mask &= ~(1 << 10)

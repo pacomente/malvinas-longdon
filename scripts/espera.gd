@@ -144,6 +144,7 @@ func _poner_lata() -> void:
 	_brasas.omni_range = 2.6
 	_brasas.omni_attenuation = 1.3
 	_brasas.shadow_enabled = true
+	_brasas.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
 	_brasas.light_size = 0.05
 	_brasas.position = lata.position + Vector3.UP * 0.24
 	add_child(_brasas)

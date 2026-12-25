@@ -97,6 +97,26 @@ Grabaciones CC0 1.0 de freesound.org:
 - Monte Longdon: terreno, rocas, pozo, alambre, latas, tambores y cajas, hechos con herramientas/generar_monte.py. No copia un lugar exacto.
 - Soldado, FAL, pistola 9 mm y campo de tiro: hechos con herramientas/generar_soldado.py, generar_armas.py y generar_campo.py. El uniforme y la mochila siguen las imágenes que mandó el autor (docs/referencias/uniforme_malvinas.jpg y soldado_argentino_1 a 7.jpg), sin insignias. Son un modelo propio: de esas imágenes no se copió ninguna malla. Los modelos de Sketchfab que se miraron como referencia no se usaron. Caminar y trotar parten de la "Universal Animation Library"; las demás posturas y las recargas son originales.
 
+## Escaneos de Poly Haven (0.19.0)
+
+Todos CC0, https://polyhaven.com. Preparados con herramientas/preparar_escaneados.py.
+
+- Rocas (assets/escaneados/rocas.glb): "Rock Moss Set 01" y "Rock Moss Set 02".
+- Matas (assets/escaneados/matas.glb): "Grass Medium 02" y "Wild Rooibos Bush".
+- Cajones (assets/escaneados/cajones.glb, todavía sin usar): "Old Military Crate" y "Ammo Box".
+- Suelo (assets/texturas): "Brown Mud 03", "Brown Mud Rocks 01" y "Burned Ground 01".
+- Cielo de tormenta (assets/texturas/cielo_tormenta.jpg): "Mud Road (Pure Sky)".
+
+El fuego y el humo de las explosiones (assets/texturas/explosion_fuego.png y explosion_humo.png) salen de una simulación propia: herramientas/simular_explosion.py.
+
+## El frío y los gritos lejanos de Longdon (0.19.0, assets/audio/Frio)
+
+Grabaciones reales de freesound.org, CC0, con el volumen parejo y recortadas.
+
+- respira_temblando_loop: "Male_Breath_Scared_Frozen_Loop_Stereo.wav". https://freesound.org/s/554906/
+- se_frota_las_manos: "Person Rub Hands Together 1", FunWithSound. https://freesound.org/s/361673/
+- gritos_lejos: "R15-73-Small Group of Men Shouting", craigsmith. Suena lejos y no se entiende. https://freesound.org/s/480805/
+
 ## Fusil L1A1 (assets/modelos: brazos_l1a1.glb, el L1A1 de soldado.glb y sus texturas)
 
 - "L1A1 SLR - Animated", de user77, licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). https://sketchfab.com/3d-models/l1a1-slr-animated-a7bf6558c54443e7ab9a75e07eb0a1cd
