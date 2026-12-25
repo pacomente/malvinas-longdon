@@ -21,6 +21,7 @@ var _fogonazo: MeshInstance3D
 var _luz: OmniLight3D
 var _humo: GPUParticles3D
 var _apagar := 0.0
+var _cuadro := 0
 
 
 func _ready() -> void:
@@ -46,7 +47,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_apagar -= delta
-	if _apagar <= 0.0 and _fogonazo.visible:
+	# Aunque la computadora vaya lenta, cada fogonazo se dibuja al menos una vez
+	if _apagar <= 0.0 and _fogonazo.visible and Engine.get_process_frames() > _cuadro:
 		_fogonazo.hide()
 		_luz.hide()
 
@@ -62,6 +64,7 @@ func fogonazo(boca: Vector3, hacia: Vector3, tamano: float) -> void:
 	_fogonazo.show()
 	_luz.show()
 	_apagar = 0.035
+	_cuadro = Engine.get_process_frames()
 	_humo.global_position = boca + hacia * 0.05
 	(_humo.process_material as ParticleProcessMaterial).direction = hacia
 	_humo.restart()

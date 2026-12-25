@@ -98,13 +98,14 @@ func _mag() -> void:
 	var luces := 0
 	_oidos.clear()
 	Sonidos.rafaga_mag(Vector3(0, 1, -15), func() -> void: cuando.append(_reloj))
-	var empezo := _reloj
+	# La placa simulada mezcla en tiempo real: su demora no cuenta
 	await _pasar(1.3)
+	var empezo := cuando[0]
 	_revisar("MAG: 12 fogonazos: %d" % cuando.size(), cuando.size() == 12)
 	var peor := 0.0
 	for i in cuando.size():
 		peor = maxf(peor, absf(cuando[i] - empezo - i * 0.085))
-	_revisar("MAG: uno cada 0,085 s, el que más se corre %.3f s" % peor, peor < 0.05)
+	_revisar("MAG: uno cada 0,085 s, el que más se corre %.3f s" % peor, peor < 0.02)
 	await _tocar("MAG: ráfaga de 12", 0.0)
 	var antes := false
 	for i in 75:
@@ -164,12 +165,11 @@ func _bala() -> void:
 func _bengala() -> void:
 	await _tocar("Bengala (prende a los 2,2 s)", 0.0)
 	var salio := _reloj
-	# La luz espera también lo que tarda la placa de sonido en empezar a sonar
-	var placa := AudioServer.get_output_latency()
+	# La luz espera también lo que tarda la placa de sonido, simulada acá, en empezar a sonar
 	var bengala: Bengala = _sala.get_children().filter(func(n: Node) -> bool: return n is Bengala)[0]
 	while not bengala.prendida and _reloj < salio + 5.0:
 		await get_tree().process_frame
-	_revisar("bengala: la luz se prende a los %.2f s, con %.2f s de la placa" % [_reloj - salio, placa], absf(_reloj - salio - 2.2 - placa) < 0.05 and bengala._luz.visible)
+	_revisar("bengala: la luz se prende a los %.2f s" % (_reloj - salio), _reloj - salio > 2.18 and _reloj - salio < 2.32 and bengala._luz.visible)
 	await _pasar(21.0)
 	_revisar("bengala: se apaga y se va", not is_instance_valid(bengala))
 

@@ -32,7 +32,7 @@ func _destello() -> void:
 	add_child(luz)
 	var bola := MeshInstance3D.new()
 	var cuadro := QuadMesh.new()
-	cuadro.size = Vector2(12, 12)
+	cuadro.size = Vector2(10, 10)
 	bola.mesh = cuadro
 	var fuego := StandardMaterial3D.new()
 	fuego.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -41,9 +41,12 @@ func _destello() -> void:
 	fuego.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	fuego.billboard_keep_scale = true
 	fuego.albedo_texture = Mancha.resplandor()
-	fuego.albedo_color = Color(8, 6.5, 4.5)
+	fuego.albedo_color = Color(5.5, 4.2, 2.8)
 	fuego.disable_fog = true
 	fuego.render_priority = 10
+	# Se funde con el suelo en vez de cortarse en línea recta
+	fuego.proximity_fade_enabled = true
+	fuego.proximity_fade_distance = 3.0
 	bola.material_override = fuego
 	bola.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	bola.position.y = 0.9
