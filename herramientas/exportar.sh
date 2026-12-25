@@ -11,5 +11,5 @@ cp datos/dialogos.csv datos/dialogos_2.csv datos/dialogos_3.csv datos/dialogos_4
 sed '/^## radio_comunicado/,$d' datos/LEEME.md > exportado/Malvinas/datos/LEEME.txt
 cd exportado
 rm -f "Malvinas-$version-Windows.zip"
-zip -qr "Malvinas-$version-Windows.zip" Malvinas
+zip -qr -9 "Malvinas-$version-Windows.zip" Malvinas
 unzip -tq "Malvinas-$version-Windows.zip"
