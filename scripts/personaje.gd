@@ -41,23 +41,27 @@ func usar() -> void:
 		hablado.emit(self)
 
 
-func animar(cual: String, repetir := true) -> void:
+func animar(cual: String, repetir := true, escala := 1.0) -> void:
+	if _animador:
+		_animador.speed_scale = escala
 	if _animador and cual != "" and _animador.current_animation != cual:
 		_animador.get_animation(cual).loop_mode = Animation.LOOP_LINEAR if repetir else Animation.LOOP_NONE
 		_animador.play(cual, MEZCLA)
 
 
+func animando(cual: String) -> bool:
+	return _animador != null and _animador.current_animation == cual
+
+
 ## Camina en línea recta hasta ese punto, a paso normal, y se queda quieto. Se puede esperar con await.
 func caminar_hasta(punto: Vector3, rapidez := PASO, al_llegar := "Quieto") -> void:
 	var d := (punto - global_position) * Vector3(1, 0, 1)
-	animar("Caminar")
-	_animador.speed_scale = rapidez / PASO
+	animar("Caminar", true, rapidez / PASO)
 	var giro := create_tween()
 	giro.tween_property(self, "rotation:y", rotation.y + angle_difference(rotation.y, atan2(d.x, d.z)), 0.45).set_trans(Tween.TRANS_SINE)
 	var t := create_tween()
 	t.tween_property(self, "global_position", punto, d.length() / rapidez)
 	await t.finished
-	_animador.speed_scale = 1.0
 	animar(al_llegar)
 
 

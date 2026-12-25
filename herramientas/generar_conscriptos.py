@@ -133,17 +133,8 @@ def peluquero():
     grabar('Cortar', 60, 3, pose); achicar(1024); exportar(arm, ('Quieto', 'Cortar'))
 
 
-ASIENTO = .50
-
-
-def martin():
-    """Martín a los 18, sentado y con la capa blanca. Solo se lo ve en el espejo."""
-    arm, P = importar('ema'); sin_acciones(arm); tenir(P['Pelo'], (.30, .21, .16)); tenir(P['Cuerpo'], (.88, .91, .94))
-    otro, Q = importar('vecino_mayor'); sin_acciones(otro); a = next(x for x in bpy.data.actions if x.name.split('.')[0] == 'Sentado')
-    otro.animation_data.action = a; otro.animation_data.action_slot = a.slots[0]; bpy.context.scene.frame_set(int(a.frame_range[0])); act()
-    base = {b.name: Matrix.LocRotScale(None, b.matrix_basis.to_quaternion(), None) for b in otro.pose.bones}
-    for o in list(Q.values()) + [otro]: bpy.data.objects.remove(o)
-    # Rapado: la piel debajo del pelo, apenas por afuera, con el borde esfumado en el color de vértice
+def rapar(P):
+    """Rapado: la piel debajo del pelo, apenas por afuera, con el borde esfumado en el color de vértice."""
     cuerpo, pelo = P['Cuerpo'], P['Pelo']; ojos = centro_ojos(P); from mathutils.kdtree import KDTree
     kd = KDTree(len(pelo.data.vertices))
     for i, v in enumerate(pelo.data.vertices): kd.insert(v.co, i)
@@ -159,6 +150,19 @@ def martin():
     for v in bm.verts: v.co += v.normal * .0016
     bm.to_mesh(r.data); bm.free(); r.data.materials.clear(); r.data.materials.append(tela('rapado', None, None, .9, (.05, .04, .03))); r.data.shade_smooth()
     r.data.color_attributes.active_color = r.data.color_attributes['Color']; r.data.color_attributes.render_color_index = 0
+
+
+ASIENTO = .50
+
+
+def martin():
+    """Martín a los 18, sentado y con la capa blanca. Solo se lo ve en el espejo."""
+    arm, P = importar('ema'); sin_acciones(arm); tenir(P['Pelo'], (.30, .21, .16)); tenir(P['Cuerpo'], (.88, .91, .94))
+    otro, Q = importar('vecino_mayor'); sin_acciones(otro); a = next(x for x in bpy.data.actions if x.name.split('.')[0] == 'Sentado')
+    otro.animation_data.action = a; otro.animation_data.action_slot = a.slots[0]; bpy.context.scene.frame_set(int(a.frame_range[0])); act()
+    base = {b.name: Matrix.LocRotScale(None, b.matrix_basis.to_quaternion(), None) for b in otro.pose.bones}
+    for o in list(Q.values()) + [otro]: bpy.data.objects.remove(o)
+    cuerpo, pelo = P['Cuerpo'], P['Pelo']; ojos = centro_ojos(P); rapar(P)
     # Segunda UV del pelo: por dónde va la máquina. U = de oreja a oreja; V = de la frente a la nuca
     corte = pelo.data.uv_layers.new(name='Corte'); eje_pelo = Vector((0, ojos.y + .085, ojos.z + .015))
     for l in pelo.data.loops:

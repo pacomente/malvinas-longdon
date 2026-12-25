@@ -8,6 +8,8 @@ const SECCION := "decisiones"
 const VIO_LA_VERDAD := "VioLaVerdad"
 ## Si o No: si Martín le mostró a Elvira la foto de Laura, la noche de la final.
 const MOSTRO_LA_FOTO := "MostroLaFoto"
+## Si o No: si Martín ayudó a Ramón cuando se cayó en la pista de entrenamiento.
+const AYUDO_A_RAMON := "AyudoARamon"
 
 var _datos := ConfigFile.new()
 

@@ -1,19 +1,13 @@
 class_name Tirador
-extends Jugador
-## El jugador armado: camina, corre, se agacha, se tira cuerpo a tierra, apunta, dispara, recarga y cambia de arma.
+extends Recluta
+## El jugador armado: apunta, dispara, recarga y cambia de arma. Cómo se mueve está en Recluta.
 ## Se lo puede ver en primera persona o de afuera; en los dos casos dispara hacia donde mira.
 
-signal cambio
 signal impacto(contra: Node3D)
 signal sin_cartuchos
 
-enum Postura { PARADO, AGACHADO, TIERRA }
 enum Vista { PROPIA, ATRAS, COSTADO, FRENTE }
 
-const OJOS := {Postura.PARADO: 1.5, Postura.AGACHADO: 1.06, Postura.TIERRA: 0.42}
-const ALTO := {Postura.PARADO: 1.62, Postura.AGACHADO: 1.15, Postura.TIERRA: 0.5}
-const RAPIDEZ := {Postura.PARADO: 1.7, Postura.AGACHADO: 1.05, Postura.TIERRA: 0.55}
-const RAPIDEZ_CORRIENDO := 4.0
 ## Metros por segundo a los que cada animación pisa sin patinar.
 const PASO := {"Caminar": 1.1, "CaminarAtras": 1.1, "Trotar": 2.9, "Lateral": 0.7, "LateralDerecha": 0.7, "AgachadoCaminar": 0.93, "AgachadoAtras": 0.93, "Arrastrarse": 0.5, "ArrastrarseAtras": 0.5}
 const CAMPO := 62.0
@@ -27,7 +21,6 @@ const CAPA_MANOS := 1 << 11
 
 var armas: Array[Arma] = [Arma.fal(), Arma.pistola(), Arma.l1a1()]
 var arma: Arma = armas[0]
-var postura := Postura.PARADO
 var vista := Vista.PROPIA
 ## 0 desde la cadera, 1 con el ojo en la mira.
 var punteria := 0.0
@@ -44,26 +37,19 @@ var _bajada := 0.0
 var _levantado := 0.0
 var _patada := 0.0
 var _demora := Vector2.ZERO
-var _corriendo := false
 var _brazos := {}
 var _mirando := {}
-var _tween_ojos: Tween
 var _sol_manos: DirectionalLight3D
 
-@onready var _forma: CollisionShape3D = $Forma
 @onready var _soldado: Soldado = $Soldado
 @onready var _manos: Node3D = $Ojos/Camara/Manos
 @onready var _afuera: Camera3D = $Afuera
 @onready var _tiro: AudioStreamPlayer = $Tiro
 @onready var _ruido: AudioStreamPlayer = $Ruido
-@onready var _roce: AudioStreamPlayer = $Roce
 
 
 func _ready() -> void:
 	super()
-	puede_correr = true
-	altura_ojos = OJOS[postura]
-	_forma.shape = _forma.shape.duplicate()
 	_camara.fov = CAMPO
 	_camara.far = 500.0
 	for a in armas:
@@ -132,12 +118,10 @@ func _unhandled_input(evento: InputEvent) -> void:
 		golpear()
 	elif evento.is_action_pressed("arma_otra"):
 		cambiar_a(armas[(armas.find(arma) + 1) % armas.size()])
-	elif evento.is_action_pressed("agacharse"):
-		ponerse(Postura.PARADO if postura == Postura.AGACHADO else Postura.AGACHADO)
-	elif evento.is_action_pressed("tierra"):
-		ponerse(Postura.PARADO if postura == Postura.TIERRA else Postura.TIERRA)
 	elif evento.is_action_pressed("vista"):
 		ver((vista + 1) % Vista.size() as Vista)
+	elif evento.is_action_pressed("mochila"):
+		_soldado.poner_mochila(not _soldado.con_mochila())
 	elif evento.is_action_pressed("selector") and arma.modos.size() > 1:
 		arma.cambiar_modo()
 		_sonar("selector", -4.0)
@@ -147,25 +131,6 @@ func _unhandled_input(evento: InputEvent) -> void:
 func mirar(giro: Vector2) -> void:
 	super(giro * lerpf(1.0, 0.45, punteria))
 	_demora = (_demora + giro * 0.6).limit_length(0.06)
-	if postura == Postura.TIERRA:
-		_ojos.rotation.x = clampf(_ojos.rotation.x, -0.25, 0.45)
-
-
-func ponerse(nueva: Postura) -> void:
-	if nueva == postura:
-		return
-	var antes := postura
-	postura = nueva
-	var capsula: CapsuleShape3D = _forma.shape
-	capsula.height = ALTO[nueva]
-	_forma.position.y = ALTO[nueva] / 2.0
-	if _tween_ojos:
-		_tween_ojos.kill()
-	_tween_ojos = create_tween()
-	_tween_ojos.tween_property(self, "altura_ojos", OJOS[nueva], 0.65 if Postura.TIERRA in [antes, nueva] else 0.32).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_roce.volume_db = -8.0
-	_roce.play(randf() * 4.0)
-	cambio.emit()
 
 
 func ver(nueva: Vista) -> void:
@@ -258,32 +223,18 @@ func _acomodar_manos(suave: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var entrada := Input.get_vector("izquierda", "derecha", "adelante", "atras") if libre and not ocupado else Vector2.ZERO
-	_corriendo = Input.is_action_pressed("correr") and entrada.y < -0.5 and libre and not ocupado and not recargando() and not golpeando()
-	if _corriendo and postura != Postura.PARADO:
-		ponerse(Postura.PARADO)
-	var rapidez: float = RAPIDEZ_CORRIENDO if _corriendo else RAPIDEZ[postura] * lerpf(1.0, 0.6, punteria) * (0.7 if entrada.y > 0.1 else 1.0)
-	var meta := global_basis * Vector3(entrada.x, 0.0, entrada.y) * rapidez
-	var plana := Vector3(velocity.x, 0.0, velocity.z).move_toward(meta, (9.0 if entrada != Vector2.ZERO else 12.0) * delta)
-	velocity = Vector3(plana.x, velocity.y, plana.z) + get_gravity() * delta
-	move_and_slide()
-	_caminar(delta)
+	super(delta)
 	_avanzar_acciones(delta)
 	_gatillo(delta)
 	_alumbrar_manos(delta)
 
 
-func corriendo() -> bool:
-	return _corriendo
+func _puede_correr() -> bool:
+	return super() and not recargando() and not golpeando()
 
 
-## Cuerpo a tierra no hay pasos: roza el pasto.
-func _pisar(volumen := 0.0) -> void:
-	if postura != Postura.TIERRA:
-		super(volumen - (6.0 if postura == Postura.AGACHADO else 0.0))
-	elif not _roce.playing:
-		_roce.volume_db = -12.0
-		_roce.play(randf() * 4.0)
+func _freno() -> float:
+	return lerpf(1.0, 0.6, punteria)
 
 
 func _avanzar_acciones(delta: float) -> void:

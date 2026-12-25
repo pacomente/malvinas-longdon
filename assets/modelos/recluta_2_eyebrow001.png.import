@@ -2,30 +2,31 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1fq416b6fyoo"
-path="res://.godot/imported/soldado_lana_gris_normal.jpg-879026a44d1774f46be171f290c13d70.ctex"
+uid="uid://dm4cfujpm2d82"
+path.s3tc="res://.godot/imported/recluta_2_eyebrow001.png-06ff0807f2f5c5742a3ffd43440bd6d1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "9a4e95d5c5dcfe198076e8cd77e0404f"
+"md5": "67bd4a6045281c2f8aa7f28610223c5c"
 }
 
 [deps]
 
-source_file="res://assets/modelos/soldado_lana_gris_normal.jpg"
-dest_files=["res://.godot/imported/soldado_lana_gris_normal.jpg-879026a44d1774f46be171f290c13d70.ctex"]
+source_file="res://assets/modelos/recluta_2_eyebrow001.png"
+dest_files=["res://.godot/imported/recluta_2_eyebrow001.png-06ff0807f2f5c5742a3ffd43440bd6d1.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=1024
+detect_3d/compress_to=0

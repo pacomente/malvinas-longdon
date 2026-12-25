@@ -167,7 +167,13 @@ Pista que enseña correr, agacharse, cuerpo a tierra y saltar, con barra de resi
 
 - **Sosa:** ¡Nadie para! ¡Sigan!
 
-El jugador puede ayudarlo o seguir. Se guarda en `AyudoARamon`. Si lo ayuda, todo el grupo repite la pista.
+El jugador puede ayudarlo o seguir. Se guarda en `AyudoARamon` ("Si" o "No"). Si lo ayuda, todo el grupo repite la pista.
+
+- **La pista:** 66 metros. Barras a 22 m (1,30 de alto), alambre de púa sobre barro de 33 a 38 m (64 cm), troncos a 47 y 51 m, bolsas de arena a 55 m.
+- **Resistencia:** corriendo alcanza para 10 segundos (40 metros). Cada salto gasta una décima. Se recupera caminando y, más rápido, quieto. Si llega a cero, no se puede correr hasta juntar un 30 %. La barra se pone roja y se oye el jadeo.
+- **Ramón** corre adelante, espera al jugador con las manos en las rodillas y se lleva puesto el primer tronco.
+
+Agregado al programarla, no estaba en el diseño: el título "El entrenamiento", los objetivos con las teclas, el cartel "Ayudar a Ramón", el cartel "Todo el grupo repite la pista", el silbato, dos conscriptos más, y qué pasa si el jugador sigue: desde la llegada ve a Ramón levantarse solo y terminar la pista. En la segunda vuelta Martín arranca cansado y Ramón no se cae.
 
 ### Etapa 3: el FAL
 Polígono de tiro con blancos de papel. Apuntar, contener la respiración, disparar, recargar. Retroceso fuerte y sonido potente. El arma se traba una vez y hay que destrabarla: vuelve a pasar en Longdon.
@@ -203,5 +209,7 @@ Pedido del 25 de diciembre: ver al soldado con un arma y comprobar movimientos, 
 - **Puntería:** la mira real del arma, sin retícula. Desde la cadera el tiro se abre; agachado o cuerpo a tierra se abre y patea menos.
 - **Cámaras:** primera persona, desde atrás, de costado y de frente.
 - **Blancos:** chapas a 10, 25, 50 y 100 metros, que caen y se levantan, y papel a 15.
+
+- **Soldado:** casco, chaqueta con charreteras, correaje con cartucheras, cantimplora y rollo atrás, pantalón con bolsillos metido en los borceguíes. Con la M se pone una mochila grande. Sigue las siete imágenes del autor (docs/referencias/soldado_argentino_1 a 7).
 
 Elegido al programarlo, para confirmar: la pistola como segunda arma, los cartuchos sin límite y la ráfaga. Los FAL militares salían de fábrica con ráfaga, a diferencia del SLR británico, que era solo de tiro a tiro ([American Rifleman](https://www.americanrifleman.org/articles/2017/3/16/when-argentina-had-to-choose-a-new-service-rifle), [gunsopedia](https://gunsopedia.com/FAL)).

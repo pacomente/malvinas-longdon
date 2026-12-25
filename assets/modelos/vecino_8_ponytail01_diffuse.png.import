@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbvh8157e28xh"
-path="res://.godot/imported/vecino_8_ponytail01_diffuse.png-e39793ba6334c9479280f045e3399d18.ctex"
+path.s3tc="res://.godot/imported/vecino_8_ponytail01_diffuse.png-e39793ba6334c9479280f045e3399d18.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5a5eae2d2f2e2c4a816d9abd1b43c4c9"
@@ -14,18 +15,18 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/modelos/vecino_8_ponytail01_diffuse.png"
-dest_files=["res://.godot/imported/vecino_8_ponytail01_diffuse.png-e39793ba6334c9479280f045e3399d18.ctex"]
+dest_files=["res://.godot/imported/vecino_8_ponytail01_diffuse.png-e39793ba6334c9479280f045e3399d18.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

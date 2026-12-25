@@ -48,6 +48,9 @@ Grabaciones reales CC0 1.0 de freesound.org, recortadas en herramientas/sonidos_
 - tiro_en_tierra: "Single Rock hit Dirt.wav", worthahep88. https://freesound.org/s/319222/
 - tiro_en_chapa: "S31-15 Shooting gallery; hitting metal targets.wav", craigsmith. https://freesound.org/s/675951/
 - arrastre: "pine-forest--ww2-soldier--crawl--grass.wav", elonen. https://freesound.org/s/478381/
+- respira_corriendo: "Heavy Breathing", Under7dude. https://freesound.org/s/163383/
+- silbato: "Coach whistle", Chaos-Kid. https://freesound.org/s/817398/
+- caida_tierra: "BODY FALL - V HVY - DIRT", leonelmail. https://freesound.org/s/504626/
 - pasos_pasto: "Hiking Boot Footsteps on Grass", Fission9. https://freesound.org/s/521587/
 
 ## Tipografía (assets/fuentes)
@@ -65,7 +68,8 @@ Grabaciones reales CC0 1.0 de freesound.org, recortadas en herramientas/sonidos_
 
 - Bandera, bombo, papelitos y letra de los cánticos del festejo: originales.
 - Cuartel, peluquería y personajes del capítulo cuatro: hechos con herramientas/generar_cuartel.py y generar_conscriptos.py, sobre los mismos modelos de personas de arriba. Lugar y personas inventados, sin insignias.
-- Soldado, FAL, pistola 9 mm y campo de tiro: hechos con herramientas/generar_soldado.py, generar_armas.py y generar_campo.py. El uniforme sigue la imagen que mandó el autor (docs/referencias/uniforme_malvinas.jpg), sin insignias. Los modelos de Sketchfab que se miraron como referencia no se usaron. Caminar y trotar parten de la "Universal Animation Library"; las demás posturas y las recargas son originales.
+- Pista de entrenamiento y conscriptos de uniforme: hechos con herramientas/generar_pista.py y generar_reclutas.py, sobre los mismos modelos de personas. El trote y la caminata parten de la "Universal Animation Library"; las demás animaciones son originales.
+- Soldado, FAL, pistola 9 mm y campo de tiro: hechos con herramientas/generar_soldado.py, generar_armas.py y generar_campo.py. El uniforme y la mochila siguen las imágenes que mandó el autor (docs/referencias/uniforme_malvinas.jpg y soldado_argentino_1 a 7.jpg), sin insignias. Son un modelo propio: de esas imágenes no se copió ninguna malla. Los modelos de Sketchfab que se miraron como referencia no se usaron. Caminar y trotar parten de la "Universal Animation Library"; las demás posturas y las recargas son originales.
 
 ## Fusil L1A1 (assets/modelos: brazos_l1a1.glb, el L1A1 de soldado.glb y sus texturas)
 

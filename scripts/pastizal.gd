@@ -1,10 +1,18 @@
 class_name Pastizal
 extends MultiMeshInstance3D
-## Matas de pasto repartidas al azar por el terreno, menos donde se camina y en la línea de tiro.
+## Matas de pasto repartidas al azar por el terreno, menos donde se camina.
 
 @export var cantidad := 16000
 @export var hojas_por_mata := 16
 @export var material: Material
+## Hasta dónde hay pasto, en metros. Empieza en desde_z, donde es más tupido, y va hacia adelante.
+@export var medio_ancho := 24.0
+@export var desde_z := 9.0
+@export var largo := 104.0
+## Donde el pasto ya no crece de tanto pisar.
+@export var pelado := Rect2(-5.5, -3.5, 11.0, 200.0)
+## Junto a lo que se camina, hasta esta distancia del medio, el pasto es más ralo y más bajo.
+@export var medio_gastado := 8.0
 
 
 func _ready() -> void:
@@ -16,15 +24,14 @@ func _ready() -> void:
 	var espacio := get_world_3d().direct_space_state
 	var lugares: Array[Transform3D] = []
 	for i in cantidad:
-		var x := azar.randf_range(-24.0, 24.0)
-		var z := -pow(azar.randf(), 1.7) * 104.0 + 9.0
-		var pelado := absf(x) < 5.5 and z > -3.5
-		if pelado or (absf(x) < 8.0 and azar.randf() < 0.4):
+		var x := azar.randf_range(-medio_ancho, medio_ancho)
+		var z := -pow(azar.randf(), 1.7) * largo + desde_z
+		if pelado.has_point(Vector2(x, z)) or (absf(x) < medio_gastado and azar.randf() < 0.4):
 			continue
 		var toque := espacio.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(x, 12, z), Vector3(x, -3, z), 1))
 		if not toque or toque.normal.y < 0.6 or toque.collider.is_in_group("chapa") or toque.collider.is_in_group("madera") or toque.collider.is_in_group("cemento"):
 			continue
-		var alto := azar.randf_range(0.6, 1.5) * (0.6 if absf(x) < 8.0 else 1.0)
+		var alto := azar.randf_range(0.6, 1.5) * (0.6 if absf(x) < medio_gastado else 1.0)
 		lugares.append(Transform3D(Basis(Vector3.UP, azar.randf() * TAU).scaled(Vector3(1.0, alto, 1.0)), toque.position - Vector3(0, 0.01, 0)))
 	var m := MultiMesh.new()
 	m.transform_format = MultiMesh.TRANSFORM_3D

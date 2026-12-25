@@ -223,15 +223,23 @@ func _probar_vistas() -> void:
 		_revisar("cámara %d: se ve al soldado y no los brazos sueltos" % (i + 1), c.current and not _t._manos.visible and c.is_position_in_frustum(_t.global_position + Vector3(0, 1.2, 0)))
 	await _tecla(KEY_V)
 	await _esperar(0.3)
+	var mochila: MeshInstance3D = _t.find_children("Mochila*", "MeshInstance3D", true, false)[0]
+	var sin_ella := not mochila.visible
+	await _tecla(KEY_M)
+	_revisar("la M le pone la mochila", sin_ella and mochila.visible)
+	await _tecla(KEY_M)
+	_revisar("y se la saca", not mochila.visible)
 	_revisar("vuelve a primera persona", _t.camara().current and _t._manos.visible)
 
 
 func _probar_blancos() -> void:
 	var fal := _t.armas[0]
 	fal.modo = Arma.Modo.TIRO_A_TIRO
+	var antes := _campo.aciertos  # alguna bala de las ráfagas de recién pudo haber pegado
 	await _poner_en(Vector3(0, 0.15, 0.2))
 	for nombre: String in ["Blanco1", "Blanco3", "Blanco6", "Blanco8", "Blanco11"]:
 		var b: Blanco = _campo.get_node("Blancos/" + nombre)
+		var ya := b.impactos
 		_mouse(MOUSE_BUTTON_RIGHT, false)
 		await _esperar(0.6)
 		await _mirar_a(b.global_position + Vector3(0, 0.95, 0))
@@ -239,9 +247,9 @@ func _probar_blancos() -> void:
 		await _esperar(0.6)
 		await _clic()
 		await _esperar(0.6)
-		_revisar("apuntando le pega a %s de %d m" % ["la chapa" if b.de_chapa else "un papel", b.metros], b.impactos == 1 and b.caido == b.de_chapa)
+		_revisar("apuntando le pega a %s de %d m" % ["la chapa" if b.de_chapa else "un papel", b.metros], b.impactos == ya + 1 and b.caido == b.de_chapa)
 	_mouse(MOUSE_BUTTON_RIGHT, false)
-	_revisar("cuenta los aciertos (%d)" % _campo.aciertos, _campo.aciertos == 5)
+	_revisar("cuenta los aciertos (%d)" % (_campo.aciertos - antes), _campo.aciertos - antes == 5)
 	await _esperar(4.5)
 	_revisar("las chapas se vuelven a levantar", not (_campo.get_node("Blancos/Blanco11") as Blanco).caido and absf((_campo.get_node("Blancos/Blanco11") as Node3D).rotation.x) < 0.01)
 	_revisar("los efectos no se acumulan (%d nodos)" % _campo.get_node("Efectos").get_child_count(), _campo.get_node("Efectos").get_child_count() < 140)

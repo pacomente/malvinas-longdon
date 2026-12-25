@@ -1,7 +1,7 @@
 extends Node
 ## Capturas del campo de tiro.  godot --path . res://pruebas/fotos_tiro.tscn -- <carpeta> [nombres...]
 
-const VISTAS: Array[String] = ["propia", "mira", "disparo", "recarga", "pistola", "pistola_mira", "corre", "atras", "costado", "frente", "rodilla", "tierra", "frente_pistola", "recarga_afuera", "corre_afuera", "general", "blancos", "l1a1", "l1a1_mira", "l1a1_disparo", "l1a1_recarga", "l1a1_vacia", "l1a1_sacar", "l1a1_golpe", "l1a1_corre", "l1a1_costado", "l1a1_frente", "l1a1_tierra", "l1a1_recarga_afuera", "l1a1_golpe_afuera"]
+const VISTAS: Array[String] = ["propia", "mira", "disparo", "recarga", "pistola", "pistola_mira", "corre", "atras", "costado", "frente", "rodilla", "tierra", "frente_pistola", "recarga_afuera", "corre_afuera", "general", "blancos", "mochila", "mochila_atras", "l1a1", "l1a1_mira", "l1a1_disparo", "l1a1_recarga", "l1a1_vacia", "l1a1_sacar", "l1a1_golpe", "l1a1_corre", "l1a1_costado", "l1a1_frente", "l1a1_tierra", "l1a1_recarga_afuera", "l1a1_golpe_afuera"]
 
 var _campo: CampoDeTiro
 var _t: Tirador
@@ -54,6 +54,11 @@ func _sacar(nombre: String, carpeta: String) -> void:
 				_t.ver(Tirador.Vista.COSTADO)
 			Input.action_press("correr")
 			Input.action_press("adelante")
+		"mochila", "mochila_atras":
+			_t.cambiar_a(_t.armas[2])
+			_t._soldado.poner_mochila(true)
+			_t.ver(Tirador.Vista.FRENTE if vista == "mochila" else Tirador.Vista.ATRAS)
+			await _pasar(1.5)
 		"atras": _t.ver(Tirador.Vista.ATRAS)
 		"costado", "frente", "rodilla", "tierra":
 			_t.ver(Tirador.Vista.FRENTE if vista == "frente" else Tirador.Vista.COSTADO)

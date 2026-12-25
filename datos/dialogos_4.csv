@@ -2,3 +2,4 @@ id,personaje,texto,segundos,sigue,voz
 beto_1,Beto,¿Acá dan de comer o hay que ganárselo?,,ramon_1,c4_01_beto_dan_de_comer
 ramon_1,Ramón,"Yo con que no haga frío, me arreglo.",,sosa_1,c4_02_ramon_no_haga_frio
 sosa_1,Sosa,¡Silencio! Acá se habla cuando yo digo.,,,c4_03_sosa_silencio
+sosa_2,Sosa,¡Nadie para! ¡Sigan!,,,c4_04_sosa_nadie_para

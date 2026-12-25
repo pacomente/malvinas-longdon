@@ -10,9 +10,9 @@ Hecho en **Godot 4.8** (GDScript, Forward+), para Windows de 64 bits.
 
 **Capítulo tres, "1978", completo.** 25 de junio de 1978, la final del Mundial. Martín, de 15 años, sostiene la antena de la tele para que su papá vea el partido. Después sale a festejar a la calle con todo el barrio. Entre la gente está Elvira, quieta, con la foto de Laura.
 
-**Capítulo cuatro, "1981", primera parte.** Martín, de 18 años, hace la fila en el patio del cuartel con Beto y Ramón, llega Sosa y le toca el corte de pelo. En el espejo de la peluquería se le ve la cara por primera vez.
+**Capítulo cuatro, "1981", etapas 1 y 2.** Martín, de 18 años, hace la fila en el patio del cuartel con Beto y Ramón, llega Sosa y le toca el corte de pelo. En el espejo de la peluquería se le ve la cara por primera vez. Después viene la pista de entrenamiento: correr, agacharse, arrastrarse bajo el alambre y saltar. Ramón se cae, y ayudarlo o seguir queda guardado.
 
-**Prueba: el soldado y sus armas.** Un campo de tiro aparte de la historia, para ver al soldado con el FAL, la pistola y el L1A1 británico: moverse, apuntar, disparar, recargar y cambiar de arma. Las teclas están escritas en pantalla.
+**Prueba: el soldado y sus armas.** Un campo de tiro aparte de la historia, para ver al soldado, con y sin mochila, con el FAL, la pistola y el L1A1 británico: moverse, apuntar, disparar, recargar y cambiar de arma. Las teclas están escritas en pantalla.
 
 | Tecla | Acción |
 |---|---|
@@ -28,6 +28,14 @@ En la pausa se puede apagar el balanceo de cámara. La elección queda guardada.
 
 También anda con joystick: palancas, **A** para usar, **Y** para el inventario y **Start** para la pausa.
 
+En la pista de entrenamiento y en el campo de tiro:
+
+| Tecla | Acción |
+|---|---|
+| Ctrl o C | Agacharse |
+| Z | Cuerpo a tierra |
+| Espacio | Saltar |
+
 En el campo de tiro:
 
 | Tecla | Acción |
@@ -37,9 +45,8 @@ En el campo de tiro:
 | 1, 2, 3 o la rueda | FAL, pistola, L1A1 |
 | G | Golpe con el L1A1 |
 | B | Tiro a tiro o ráfaga (FAL) |
-| Ctrl o C | Agacharse |
-| Z | Cuerpo a tierra |
 | V | Cambiar de cámara |
+| M | Ponerse o sacarse la mochila |
 
 ## Falta
 - Todas las voces: la lista para grabar está en [docs/VOCES.md](docs/VOCES.md).
@@ -52,7 +59,7 @@ En el campo de tiro:
 - Campo de tiro: `scripts/tirador.gd` (movimiento, puntería y disparo), `arma.gd` (datos de cada arma), `soldado.gd` (el cuerpo visto de afuera), `efectos_tiro.gd` y `blanco.gd`.
 - Los diálogos están en `datos/dialogos.csv` y `datos/dialogos_2.csv`. Cómo editarlos: [datos/LEEME.md](datos/LEEME.md).
 - Los textos de la radio y su duración están en `datos/radio_comunicado_1.json`.
-- Pruebas: `godot --headless --fixed-fps 60 --path . res://pruebas/probar.tscn` (y `probar_2`, `probar_2_noche`, `probar_2_manana`, `probar_3`, `probar_3_calle` y `probar_4` para los otros capítulos, y `probar_tiro` para el campo de tiro)
+- Pruebas: `godot --headless --fixed-fps 60 --path . res://pruebas/probar.tscn` (y `probar_2`, `probar_2_noche`, `probar_2_manana`, `probar_3`, `probar_3_calle` `probar_4` y `probar_4_pista` para los otros capítulos, y `probar_tiro` para el campo de tiro)
 - Capturas: `godot --path . res://pruebas/fotos.tscn -- <carpeta>`
 - Video de una caminata: `godot --path . --fixed-fps 30 --write-movie salida.avi res://pruebas/video.tscn`
 - Los modelos, texturas y sonidos se generan con los scripts de `herramientas/`. Si cambia la casa, hay que volver a correr `herramientas/hornear_luz.tscn`.

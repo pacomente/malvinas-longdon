@@ -11,6 +11,8 @@ var _arbol := AnimationTree.new()
 var _punteria := Punteria.new()
 var _piernas := ""
 var _torso := ""
+var _arma := "fal"
+var _con_mochila := false
 var _esqueleto: Skeleton3D
 var _reproductor: AnimationPlayer
 
@@ -116,11 +118,24 @@ func sacudir() -> void:
 
 ## Muestra el arma que lleva en las manos. El FAL, si no lo usa, va cruzado en la espalda.
 func poner_arma(id: String) -> void:
+	_arma = id
 	for malla: MeshInstance3D in _esqueleto.find_children("*", "MeshInstance3D", false, false):
 		if malla.name.begins_with("Arma_"):
 			malla.visible = malla.name.begins_with("Arma_" + id)
 		elif malla.name.begins_with("FalEspalda"):
-			malla.visible = id != "fal"
+			malla.visible = id != "fal" and not _con_mochila
+		elif malla.name.begins_with("Mochila"):
+			malla.visible = _con_mochila
+
+
+## Con la mochila puesta no entra el FAL en la espalda.
+func poner_mochila(si: bool) -> void:
+	_con_mochila = si
+	poner_arma(_arma)
+
+
+func con_mochila() -> bool:
+	return _con_mochila
 
 
 ## En primera persona queda solo su sombra.

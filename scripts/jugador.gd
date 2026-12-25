@@ -110,7 +110,11 @@ func _physics_process(delta: float) -> void:
 	velocity = Vector3(plana.x, velocity.y, plana.z) + get_gravity() * delta
 	move_and_slide()
 	_caminar(delta)
+	_enfocar()
 
+
+## Avisa cuando cambia lo que se puede usar con E.
+func _enfocar() -> void:
 	var objeto := enfocado()
 	var texto := objeto.texto() if objeto else ""
 	if texto != _ultimo_texto:

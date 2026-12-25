@@ -56,7 +56,7 @@ func _probar_llegada() -> void:
 	await _esperar(11.0)
 	_revisar("5. termina rapado", is_equal_approx(cuartel._pelo.get_shader_parameter("corte"), 6.0) and not cuartel._maquina.playing)
 	await _esperar(9.0)
-	_revisar("6. cierra la etapa", cuartel.paso == Capitulo4.Paso.FIN and not cuartel._espejo.encendido and _titulo.text == "Fin de la primera parte")
+	_revisar("6. cierra la etapa y sigue con el entrenamiento", cuartel.paso == Capitulo4.Paso.FIN and not cuartel._espejo.encendido and sigue == ["res://escenas/capitulo_4_pista.tscn"])
 
 
 func _girar_mucho() -> void:

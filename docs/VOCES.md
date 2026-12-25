@@ -17,6 +17,11 @@ Todavía no hay ninguna grabada. Mientras falta una, el subtítulo dura lo que t
 | `c4_02_ramon_no_haga_frio` | Ramón | Yo con que no haga frío, me arreglo. | Tranquilo, tímido, con una sonrisa en la voz |
 | `c4_03_sosa_silencio` | Sosa | ¡Silencio! Acá se habla cuando yo digo. | Orden seca. Grita la primera palabra; el resto, firme y sin apuro. Sin burla |
 
+### Etapa 2: el entrenamiento (ya funciona en el juego)
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c4_04_sosa_nadie_para` | Sosa | ¡Nadie para! ¡Sigan! | Grita desde el costado, al aire libre. Dos órdenes cortas, sin enojo y sin burla |
+
 ## Capítulo 3
 
 ### Etapa 1: el living (ya funciona en el juego)
