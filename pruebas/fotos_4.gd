@@ -1,7 +1,7 @@
 extends Node
 ## Capturas de la llegada al cuartel.  godot --path . res://pruebas/fotos_4.tscn -- <carpeta> [nombres...]
 
-const VISTAS: Array[String] = ["fila", "patio", "mastil", "beto", "sosa", "entrada", "sillon", "espejo", "corte", "corte_2", "rapado"]
+const VISTAS: Array[String] = ["fila", "patio", "mastil", "beto", "ramon", "sosa", "entrada", "sillon", "espejo", "corte", "corte_2", "rapado"]
 
 
 func _ready() -> void:
@@ -26,6 +26,7 @@ func _sacar(nombre: String, carpeta: String) -> void:
 			escena._beto.girar_hacia(jugador.global_position, 0.1)
 			escena._beto.seguir_con_la_mirada(jugador.camara())
 			escena._dialogo.empezar("beto_1")
+		"ramon": escena._dialogo.empezar("ramon_1")
 		"sosa":
 			escena._sosa.show()
 			escena._dialogo.empezar("sosa_1")
@@ -45,7 +46,7 @@ func _sacar(nombre: String, carpeta: String) -> void:
 				escena._pasar_la_maquina(2.3 if nombre == "corte" else 2.8)
 			elif nombre == "rapado":
 				escena._pasar_la_maquina(6.0)
-	if nombre not in ["fila", "beto", "sosa"]:
+	if nombre not in ["fila", "beto", "ramon", "sosa"]:
 		guion.make_current()
 	for i in 26:
 		pantalla.sin_telon()
