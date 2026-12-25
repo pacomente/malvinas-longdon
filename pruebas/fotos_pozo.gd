@@ -10,6 +10,7 @@ func _ready() -> void:
 	var p: Pozo = (load("res://escenas/pozo.tscn") as PackedScene).instantiate()
 	p.set_meta("quieto", true)
 	add_child(p)
+	get_viewport().scaling_3d_scale = 0.6
 	(p.get_node("Pantalla") as Pantalla).sin_telon()
 	for i in 10:
 		await get_tree().physics_frame
@@ -18,10 +19,14 @@ func _ready() -> void:
 			p._preparar_dia(VISTAS[nombre][0])
 		if args.size() > 1 and nombre not in args.slice(1):
 			continue
+		get_viewport().disable_3d = true
 		for i in 20:
 			await get_tree().process_frame
 		p._jugador.girar_hacia(VISTAS[nombre][1])
-		for i in 24:
+		for i in 20:
+			await get_tree().process_frame
+		get_viewport().disable_3d = false
+		for i in 5:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [args[0], nombre])

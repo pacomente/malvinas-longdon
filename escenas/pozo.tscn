@@ -5,23 +5,31 @@
 [ext_resource type="PackedScene" path="res://assets/modelos/monte.glb" id="monte"]
 [ext_resource type="Script" path="res://scripts/caminante.gd" id="caminante"]
 [ext_resource type="Script" path="res://scripts/nieve.gd" id="nieve"]
-[ext_resource type="PackedScene" path="res://assets/modelos/ramon_marcha.glb" id="ramon"]
-[ext_resource type="PackedScene" path="res://assets/modelos/beto_marcha.glb" id="beto"]
-[ext_resource type="Script" path="res://scripts/pastizal.gd" id="pastizal"]
+[ext_resource type="PackedScene" path="res://assets/modelos/ramon_pozo.glb" id="ramon"]
+[ext_resource type="PackedScene" path="res://assets/modelos/beto_pozo.glb" id="beto"]
 [ext_resource type="PackedScene" path="res://assets/modelos/sosa_longdon.glb" id="sosa"]
 [ext_resource type="PackedScene" path="res://assets/modelos/marcha_2.glb" id="marcha_2"]
-[ext_resource type="Shader" path="res://shaders/pasto_pueblo.gdshader" id="pasto_pueblo"]
-[ext_resource type="Shader" path="res://shaders/mata.gdshader" id="mata_gdshader"]
-[ext_resource type="Texture2D" path="res://assets/texturas/cielo_malvinas.jpg" id="cielo_malvinas"]
 [ext_resource type="Texture2D" path="res://assets/texturas/leafy_grass_diff.jpg" id="leafy_grass_diff"]
-[ext_resource type="Texture2D" path="res://assets/texturas/sparse_grass_diff.jpg" id="sparse_grass_diff"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/pasos_pasto.tres" id="pasos"]
 [ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="jugador"]
 [ext_resource type="PackedScene" path="res://escenas/pantalla.tscn" id="pantalla"]
 [ext_resource type="Script" path="res://scripts/dialogo.gd" id="dialogo"]
 
+[ext_resource type="Script" path="res://scripts/pedregal.gd" id="pedregal"]
+[ext_resource type="Script" path="res://scripts/matorral.gd" id="matorral"]
+[ext_resource type="Shader" path="res://shaders/turba.gdshader" id="turba"]
+[ext_resource type="Shader" path="res://shaders/mata_escaneada.gdshader" id="mata_esc"]
+[ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_rocks_01_diff.jpg" id="t_turba"]
+[ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_rocks_01_nor.jpg" id="t_turba_n"]
+[ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_03_diff.jpg" id="t_barro"]
+[ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_03_nor.jpg" id="t_barro_n"]
+[ext_resource type="Texture2D" path="res://assets/texturas/burned_ground_01_diff.jpg" id="t_quemado"]
+[ext_resource type="Texture2D" path="res://assets/texturas/cielo_tormenta.jpg" id="t_cielo"]
+[ext_resource type="Texture2D" path="res://assets/escaneados/matas_grass_medium_02_diff_1k.png" id="t_pasto"]
+[ext_resource type="Texture2D" path="res://assets/escaneados/matas_wild_rooibos_bush_diff_1k.png" id="t_arbusto"]
+
 [sub_resource type="PanoramaSkyMaterial" id="cielo_m"]
-panorama = ExtResource("cielo_malvinas")
+panorama = ExtResource("t_cielo")
 energy_multiplier = 1.15
 
 [sub_resource type="Sky" id="cielo"]
@@ -32,8 +40,9 @@ radiance_size = 4
 background_mode = 2
 sky = SubResource("cielo")
 sky_rotation = Vector3(0, 0, 0)
-ambient_light_source = 3
-ambient_light_energy = 0.6
+ambient_light_source = 2
+ambient_light_color = Color(0.74, 0.8, 0.72, 1)
+ambient_light_energy = 0.5
 reflected_light_source = 2
 tonemap_mode = 4
 tonemap_exposure = 1.75
@@ -45,12 +54,12 @@ glow_intensity = 0.35
 glow_bloom = 0.04
 glow_hdr_threshold = 1.1
 fog_enabled = true
-fog_light_color = Color(0.62, 0.6, 0.66, 1)
-fog_density = 0.004
+fog_light_color = Color(0.6, 0.63, 0.56, 1)
+fog_density = 0.005
 fog_sky_affect = 0.0
 adjustment_enabled = true
-adjustment_saturation = 0.6
-adjustment_contrast = 1.06
+adjustment_saturation = 0.72
+adjustment_contrast = 1.22
 
 [sub_resource type="FastNoiseLite" id="ruido"]
 frequency = 0.012
@@ -64,11 +73,15 @@ generate_mipmaps = true
 noise = SubResource("ruido")
 
 [sub_resource type="ShaderMaterial" id="suelo"]
-shader = ExtResource("pasto_pueblo")
-shader_parameter/tupido = ExtResource("leafy_grass_diff")
-shader_parameter/ralo = ExtResource("sparse_grass_diff")
+shader = ExtResource("turba")
+shader_parameter/turba = ExtResource("t_turba")
+shader_parameter/turba_normal = ExtResource("t_turba_n")
+shader_parameter/barro = ExtResource("t_barro")
+shader_parameter/barro_normal = ExtResource("t_barro_n")
+shader_parameter/musgo = ExtResource("leafy_grass_diff")
+shader_parameter/quemado = ExtResource("t_quemado")
 shader_parameter/manchas = SubResource("manchas")
-shader_parameter/tinte = Vector3(0.8, 0.95, 0.98)
+shader_parameter/pisado = PackedVector3Array(0, 0, 3.4, -2.95, -3.1, 2.0, 4.5, -4.5, 2.0, -7.6, -2.6, 2.0, 7.7, -2.2, 2.0, 0, 3.5, 2.4, 0, 0, 0, 0, 0, 0)
 
 [sub_resource type="NoiseTexture2D" id="veta"]
 width = 512
@@ -100,9 +113,18 @@ uv1_scale = Vector3(0.45, 0.45, 0.45)
 uv1_triplanar = true
 uv1_world_triplanar = true
 
-[sub_resource type="ShaderMaterial" id="mata"]
-shader = ExtResource("mata_gdshader")
-shader_parameter/tinte = Vector3(1.25, 1.1, 0.95)
+[sub_resource type="ShaderMaterial" id="pasto_esc"]
+shader = ExtResource("mata_esc")
+shader_parameter/color = ExtResource("t_pasto")
+shader_parameter/seco = 0.75
+shader_parameter/tinte = Vector3(0.8, 0.8, 0.72)
+
+[sub_resource type="ShaderMaterial" id="arbusto_esc"]
+shader = ExtResource("mata_esc")
+shader_parameter/color = ExtResource("t_arbusto")
+shader_parameter/viento = 0.03
+shader_parameter/seco = 0.35
+shader_parameter/tinte = Vector3(2.4, 2.5, 1.9)
 
 [sub_resource type="ShaderMaterial" id="charco"]
 render_priority = 0
@@ -136,8 +158,8 @@ environment = SubResource("ambiente")
 
 [node name="Claridad" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.5, -0.3, 0.81, 0, 0.94, 0.35, -0.866, -0.175, 0.47, 0, 20, 0)
-light_color = Color(1, 0.84, 0.74, 1)
-light_energy = 0.75
+light_color = Color(1, 0.94, 0.78, 1)
+light_energy = 0.8
 light_angular_distance = 8.0
 light_specular = 0.2
 shadow_enabled = true
@@ -146,18 +168,14 @@ directional_shadow_max_distance = 80.0
 
 [node name="Monte" parent="." instance=ExtResource("monte")]
 
-[node name="Pastizal" type="MultiMeshInstance3D" parent="."]
-script = ExtResource("pastizal")
-cast_shadow = 0
-cantidad = 20000
-material = SubResource("mata")
-medio_ancho = 30.0
-desde_z = 10.0
-largo = 80.0
-pelado = Rect2(-1.3, -1.3, 2.6, 2.6)
-medio_gastado = 0.0
-techo = 14.0
-fondo = -24.0
+[node name="Pedregal" type="Node3D" parent="."]
+script = ExtResource("pedregal")
+lugares = "res://assets/modelos/monte_rocas.json"
+
+[node name="Matorral" type="Node3D" parent="."]
+script = ExtResource("matorral")
+pasto = SubResource("pasto_esc")
+arbusto = SubResource("arbusto_esc")
 
 [node name="Beto" type="Node3D" parent="."]
 script = ExtResource("caminante")

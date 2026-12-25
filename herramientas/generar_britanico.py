@@ -9,7 +9,7 @@ import personajes, uniforme_soldado
 from personajes import esqueleto, girar, apuntar, brazo, act, largo
 from generar_vecinos import sin_acciones, achicar
 from uniforme_soldado import vestir_soldado, bulto, malla, marco, suave
-from generar_soldado import armar, llevar, empunar, girado, grabar, limpiar, animar, juntar_equipo, exportar
+from generar_soldado import armar, llevar, empunar, girado, grabar, limpiar, animar, juntar_equipo, aligerar, exportar
 
 LADO = 512
 
@@ -87,8 +87,6 @@ for o in list(bpy.data.objects):
     if o.name.startswith(('Mochila', 'Pistolera', 'Pestanas')): bpy.data.objects.remove(o)
 armar(arm, ['l1a1']); esqueleto(arm); sin_acciones(arm); achicar(1024); act()
 m = animar(arm, ('l1a1',)); caidas(arm, m); equipo = juntar_equipo()
-# Van muchos a la vez: el equipo y la ropa con menos caras
-for o, k in ((equipo, .35), (next(o for o in bpy.data.objects if o.name.startswith('Camisa')), .6)):
-    bpy.context.view_layer.objects.active = o; d = o.modifiers.new('Menos', 'DECIMATE'); d.ratio = k; bpy.ops.object.modifier_move_to_index(modifier='Menos', index=0); bpy.ops.object.modifier_apply(modifier='Menos')
+aligerar(arm, P['Cuerpo'], {'Equipo': .22, 'Camisa': .6, 'Arma_l1a1_Fija': .3, 'Arma_l1a1_Manija': .1, 'Arma_l1a1_Carg': .3, 'Arma_l1a1_Cerr': .4, 'Cuerpo': .7, 'Pelo': .5, 'Zapatillas': .5})
 print('caras', sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == 'MESH' for p in o.data.polygons))
 exportar(arm)

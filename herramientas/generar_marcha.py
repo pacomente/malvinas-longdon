@@ -1,5 +1,5 @@
 """Los soldados que cruzan el pueblo, capítulo siete: con la mochila muy cargada y el FAL de la manija. Ramón, Beto y cuatro más.
-Uso: python generar_marcha.py <carpeta de personajes> <carpeta de texturas> <carpeta de salida> [ramon_marcha|beto_marcha|marcha_1|marcha_2|marcha_3|marcha_4]
+Uso: python generar_marcha.py <carpeta de personajes> <carpeta de texturas> <carpeta de salida> [ramon_pozo|beto_pozo|ramon_marcha|beto_marcha|marcha_1|marcha_2|marcha_3|marcha_4]
 fal.glb (generar_armas.py) tiene que estar en la carpeta de salida."""
 import math
 import bpy, bmesh
@@ -12,7 +12,8 @@ from uniforme_soldado import vestir_soldado, malla, anillo, arruga, bulto, redon
 
 # Modelo de base, qué lleva en la cabeza, tono de piel, color del rollo, cuánto pesa en la espalda (grados) y triángulos que se guardan
 CLARO, TRIGO = (.92, .94, .96), (.66, .60, .56)
-GENTE = {'ramon_marcha': ('pibe', 'gorro', TRIGO, (.085, .080, .062), 7, 1.), 'beto_marcha': ('lucho', 'casco', CLARO, (.050, .056, .036), 6, 1.),
+GENTE = {'ramon_pozo': ('pibe', 'casco', TRIGO, (.085, .080, .062), 7, 1.), 'beto_pozo': ('lucho', 'casco', CLARO, (.050, .056, .036), 6, 1.),      # los mismos, después de semanas en el monte
+         'ramon_marcha': ('pibe', 'gorro', TRIGO, (.085, .080, .062), 7, 1.), 'beto_marcha': ('lucho', 'casco', CLARO, (.050, .056, .036), 6, 1.),
          'marcha_1': ('ema', 'boina', CLARO, (.075, .066, .044), 6, .4), 'marcha_2': ('cocinero', 'boina', (.80, .80, .80), (.042, .050, .040), 7, .4),
          'marcha_3': ('pibe', 'gorro', CLARO, (.090, .084, .070), 5, .4), 'marcha_4': ('oficinista', 'boina', (.85, .85, .85), (.055, .058, .034), 6, .4)}
 base, cabeza, piel, color, carga, detalle = GENTE[QUIEN]
@@ -31,7 +32,7 @@ def rollo(nombre, centro, largo, radio, mat, semilla):
         bm = anillo([[centro + Vector((x + s * .012, math.cos(g) * radio * .90, math.sin(g) * radio * .81 - .010)) for g in (2 * math.pi * k / 28 for k in range(28))] for s in (-1, 1)]); bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=.004); malla(nombre, bm, bpy.data.materials['lona_equipo'], arm, hueso='spine_03')
 
 
-arm, P, camisa = vestir_soldado(base, cabeza, piel); armar(arm, ['fal'])
+arm, P, camisa = vestir_soldado(base, cabeza, piel, abrigado=QUIEN.endswith('_pozo')); armar(arm, ['fal'])
 # Lo que tapa la manga se saca: al doblar el codo asomaba a través de la tela
 cuerpo = P['Cuerpo']; grupos = {g.index: g.name for g in cuerpo.vertex_groups}; bm = bmesh.new(); bm.from_mesh(cuerpo.data); bm.verts.ensure_lookup_table(); fuera = []
 for v in cuerpo.data.vertices:

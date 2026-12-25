@@ -8,7 +8,7 @@ import personajes
 from personajes import QUIEN, importar, esqueleto, act, girar, brazo, pata
 from generar_vecinos import sin_acciones, achicar
 from uniforme_soldado import vestir_soldado
-from generar_soldado import armar, llevar, girado, grabar, limpiar, animar, juntar_equipo, exportar
+from generar_soldado import armar, llevar, girado, grabar, limpiar, animar, juntar_equipo, aligerar, exportar
 
 # Cuerpo, lo que lleva en la cabeza, piel y pelo: los mismos que tienen en los otros capítulos
 GENTE = {'beto_longdon': ('lucho', 'casco', (.88, .91, .94), (.30, .21, .16)), 'ramon_longdon': ('pibe', 'casco', (.66, .60, .56), (.20, .16, .14)), 'sosa_longdon': ('oficinista', 'casco', (.85, .85, .85), (.16, .13, .11))}
@@ -41,7 +41,6 @@ if 'Trotar' not in bpy.data.actions:      # solo algunos modelos de base lo trae
     for o in list(Q.values()) + [otro]: bpy.data.objects.remove(o)
 armar(arm, ['l1a1']); esqueleto(arm); sin_acciones(arm); achicar(1024); act()
 m = animar(arm, ('l1a1',)); QUIEN == 'ramon_longdon' and malherido(arm, m); equipo = juntar_equipo()
-for o, k in ((equipo, .45), (next(o for o in bpy.data.objects if o.name.startswith('Camisa')), .7)):
-    bpy.context.view_layer.objects.active = o; d = o.modifiers.new('Menos', 'DECIMATE'); d.ratio = k; bpy.ops.object.modifier_move_to_index(modifier='Menos', index=0); bpy.ops.object.modifier_apply(modifier='Menos')
+aligerar(arm, P['Cuerpo'], {'Equipo': .42, 'Camisa': .7, 'Arma_l1a1_Fija': .5, 'Arma_l1a1_Manija': .15, 'Arma_l1a1_Carg': .5})
 print('caras', sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == 'MESH' for p in o.data.polygons))
 exportar(arm)

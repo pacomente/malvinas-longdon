@@ -252,6 +252,18 @@ def juntar_equipo():
     return equipo[0]
 
 
+def aligerar(arm, cuerpo, cuanto):
+    """Para los que van de a muchos: saca la piel que tapa la ropa y junta caras. cuanto: nombre con que empieza la pieza y proporción que queda."""
+    D = arm.data.bones; grupos = {g.index: g.name for g in cuerpo.vertex_groups}; cuello = D['neck_01'].head_local.z - .07; bm = bmesh.new(); bm.from_mesh(cuerpo.data); bm.verts.ensure_lookup_table(); fuera = []
+    for v in cuerpo.data.vertices:
+        mano = D['hand_l' if v.co.x > 0 else 'hand_r'].head_local; h = grupos[max(v.groups, key=lambda g: g.weight).group] if v.groups else ''
+        if v.co.z < cuello and (v.co - mano).length > .075 and not h.startswith(('hand', 'thumb', 'index', 'middle', 'ring', 'pinky')) or abs(v.co.x) > .16 and v.co.z > cuello and h.startswith(('upperarm', 'clavicle')): fuera.append(bm.verts[v.index])
+    bmesh.ops.delete(bm, geom=fuera, context='VERTS'); bm.to_mesh(cuerpo.data); bm.free()
+    for o in [o for o in bpy.data.objects if o.type == 'MESH']:
+        k = next((k for n, k in cuanto.items() if o.name.startswith(n)), None)
+        if k: bpy.context.view_layer.objects.active = o; d = o.modifiers.new('Menos', 'DECIMATE'); d.ratio = k; bpy.ops.object.modifier_move_to_index(modifier='Menos', index=0); bpy.ops.object.modifier_apply(modifier='Menos')
+
+
 def soldado():
     arm, P, camisa = vestir_soldado(); armar(arm, ['fal', 'pistola', 'l1a1']); esqueleto(arm); sin_acciones(arm); achicar(1024); B = personajes.B; act()
     # Copias que se ven cuando el arma no está en la mano: el FAL en la espalda y la pistola en su funda

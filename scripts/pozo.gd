@@ -76,7 +76,7 @@ func _preparar_dia(cual: int) -> void:
 			_agua.position.y = _fondo() + AGUA
 			($Lata as Node3D).position = Vector3(0.05, _beto.suelo_en(Vector3(0.05, 0, 2.6)) + 0.06, 2.6)
 			_aire.background_energy_multiplier = 0.85
-			_aire.ambient_light_energy = 0.95
+			_aire.ambient_light_energy = 0.62
 			_aire.fog_density = 0.01
 			_luz.light_energy = 0.25
 			($Lluvia as Nieve).seguir(_jugador.camara())
@@ -87,9 +87,9 @@ func _preparar_dia(cual: int) -> void:
 			_sosa.poner_en(Vector3(0.1, 0, 4.2), 0.0)
 			_sosa.quieto()
 			_aire.background_energy_multiplier = 0.55
-			_aire.ambient_light_energy = 0.6
+			_aire.ambient_light_energy = 0.34
 			_aire.fog_density = 0.006
-			_aire.fog_light_color = Color(0.36, 0.3, 0.34)
+			_aire.fog_light_color = Color(0.33, 0.32, 0.29)
 			_luz.light_energy = 1.1
 			_luz.light_color = Color(1.0, 0.62, 0.42)
 			_luz.rotation_degrees = Vector3(-9, 118, 0)

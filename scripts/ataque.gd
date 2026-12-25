@@ -291,7 +291,7 @@ func dificultad_de(quien: CharacterBody3D) -> float:
 	if quien is Companero:
 		return 1.0 if (quien as Companero).estado != Infante.Estado.CUBIERTO else 1.3
 	var v := Vector2(martin.velocity.x, martin.velocity.z).length()
-	return {Recluta.Postura.PARADO: 1.0, Recluta.Postura.AGACHADO: 1.15, Recluta.Postura.TIERRA: 1.35}[martin.postura] + v * 0.18 + (LLEVANDO if martin.lleva else 0.0)
+	return {Recluta.Postura.PARADO: 1.0, Recluta.Postura.AGACHADO: 1.7, Recluta.Postura.TIERRA: 2.0}[martin.postura] + v * 0.18 + (LLEVANDO if martin.lleva else 0.0)
 
 
 func se_ve(desde: Vector3, hasta: Vector3) -> bool:

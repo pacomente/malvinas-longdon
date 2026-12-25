@@ -6,7 +6,7 @@ const MODELOS := "res://assets/escaneados/matas.glb"
 const PARCHE := 9.0
 
 @export var cantidad := 9500
-@export var arbustos := 500
+@export var arbustos := 0
 @export var zona := Rect2(-34, -70, 68, 88)
 @export var pasto: Material
 @export var arbusto: Material
@@ -25,7 +25,7 @@ func _ready() -> void:
 	ruido.seed = semilla
 	ruido.frequency = 0.09
 	var modelos := (load(MODELOS) as PackedScene).instantiate()
-	for grupo: Array in [["Pasto_", cantidad, pasto, Vector2(1.1, 2.4)], ["Arbusto_", arbustos, arbusto, Vector2(0.7, 1.5)]]:
+	for grupo: Array in [["Pasto_", cantidad, pasto, Vector2(1.1, 2.4)], ["Arbusto_d", arbustos, arbusto, Vector2(0.7, 1.5)]]:
 		var mallas := modelos.find_children(grupo[0] + "*", "MeshInstance3D").map(func(m: MeshInstance3D) -> Mesh: return m.mesh)
 		var parches := {}
 		for i in grupo[1]:

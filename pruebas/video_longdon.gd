@@ -9,6 +9,7 @@ var _meta := Vector2(-0.1, 0.0)
 
 func _ready() -> void:
 	get_viewport().scaling_3d_scale = 0.55
+	get_viewport().mesh_lod_threshold = 3.0
 	var args := OS.get_cmdline_user_args()
 	seed(int(args[0]) * 7 + 4)
 	_m = (load("res://escenas/longdon.tscn") as PackedScene).instantiate()
@@ -16,6 +17,18 @@ func _ready() -> void:
 	add_child(_m)
 	_t = _m._martin
 	get_tree().create_timer(float(args[1])).timeout.connect(get_tree().quit)
+	if int(args[0]) > 0:
+		get_viewport().disable_3d = true
+		await _pasa(1.5)
+		_m._espera.cortar()
+		get_viewport().disable_3d = false
+	else:
+		# En la espera mira al que habla
+		_m._dialogo.linea.connect(func(quien: String, _texto: String) -> void:
+			if not _t.libre and quien in ["Beto", "Ramón"] and _m._espera:
+				for c in _m._companeros:
+					if c.nombre == quien:
+						_t.girar_hacia(c.boca() + Vector3.DOWN * 0.12))
 	while _m.paso == Longdon.Paso.DESPERTAR or not _t.libre:
 		await get_tree().process_frame
 	if int(args[0]) == Longdon.OLEADAS.size():
