@@ -57,6 +57,17 @@ Pedido del 25 de diciembre, con prioridad sobre la historia: "antes de seguir la
 
 El pedido menciona C++ y pasos en el editor. Sigue valiendo la elección de Godot: se programa en GDScript y el autor no compila ni usa el editor.
 
+### Después: ampliar la misión
+Segundo texto del 25 de diciembre. Da por hecha la misión, así que va después de lo anterior: "La misión Longdon ya existe. No la rehagas: mejorala con lo que sigue. Objetivo: combate nocturno intenso, con sonido de cine bélico. Personajes, diálogos y escenas originales: no copies ninguna película."
+
+- **Etapa 1, sistema de sonido:** atenuación y clases separadas (armas, explosiones, voces, ambiente, música). Cada sonido sale de una tabla, para cambiar el archivo sin tocar código. Provisorios con origen y licencia anotados. Disparos: versión cerca y lejos, con eco del monte. Balas que pasan silbando cerca de la cabeza. Explosiones: golpe grave, tierra que cae y zumbido de oído. Viento constante, radio con estática, respiración que se acelera. "Hacé SOLO la etapa 1 y frená. Después te paso los sonidos reales, antes de la etapa 2."
+- **Etapa 2, combate en cuatro momentos:** la espera (silencio, viento, un ruido en la oscuridad; una bengala muestra al enemigo muy cerca). La defensa (tres oleadas; FAL, granadas y MAG). El caos (el pozo queda destruido; avanzar de piedra en piedra, juntar munición y ayudar a heridos). El repliegue (bajar el monte cubriendo a los compañeros, con artillería cayendo atrás).
+- **Etapa 3, voces de combate:** gritos según lo que pasa, sin repetir la misma línea en 30 segundos. Solo subtítulos hasta que el autor grabe las voces. Recargar: "¡Cubrime, estoy cargando!" Enemigo: "¡Ahí vienen, a la derecha!" Granada: "¡Granada! ¡Al piso!" Herido: "¡Me dieron! ¡No me dejen!" Sin munición: "¡No me queda nada!" Repliegue: "¡Abajo, vamos, no paren!"
+- **Etapa 4, sensación:** temblor de cámara, tierra en la pantalla, visión borrosa al ser alcanzado y sonido apagado tras una explosión. Todo se puede reducir en opciones.
+- **Etapa 5, ritmo:** picos de acción y pausas de 15 segundos para respirar. 60 FPS.
+
+En Godot, MetaSounds y Sound Classes son canales de audio (buses) y la Data Table es datos/sonidos.csv.
+
 "El pueblo" (capítulo siete, parte 1) queda en pausa: los programas que hacen los soldados y las casas ya están en herramientas/ (generar_marcha.py, generar_pueblo.py, generar_texturas_pueblo.py), sin escena todavía.
 
 ## Mejoras del capítulo uno

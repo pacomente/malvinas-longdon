@@ -39,6 +39,7 @@ func _probar(respuesta: int) -> void:
 	await _tecla(KEY_E)
 	await _esperar(6.0)
 	_revisar("2. se sienta frente a él con la carta en las manos", _jugador.camara().current and noche._en_la_mano.visible and not _visible_en_ramon("Carta") and absf(_jugador.camara().global_position.y - 1.17) < 0.03)
+	_revisar("2. el cartel de la carta se borra", not _cartel.visible)
 	for i in 60:
 		_jugador.mirar(Vector2(0.05, 0))
 		await get_tree().process_frame
@@ -58,6 +59,7 @@ func _probar(respuesta: int) -> void:
 	var cara: Vector2 = _jugador.camara().unproject_position(noche._cara_de_beto.global_position)
 	_revisar("3. está mirando a Beto (%s)" % cara, cara.distance_to(get_viewport().get_visible_rect().size / 2.0) < 60.0)
 	_revisar("3. la foto está en la mano", noche._en_la_mano.visible)
+	_revisar("3. el cartel de la cama se borra", not _cartel.visible)
 	await _tecla(TECLAS[respuesta])
 	await _esperar(0.3)
 	_revisar("3. guarda HabloDeLaura = %s" % Decisiones.leer(Decisiones.HABLO_DE_LAURA), Decisiones.leer(Decisiones.HABLO_DE_LAURA) == Capitulo4Noche.RESPUESTAS[respuesta])

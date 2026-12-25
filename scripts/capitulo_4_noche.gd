@@ -101,6 +101,8 @@ func _physics_process(_delta: float) -> void:
 ## Va con la cámara hasta sentarse o acostarse en esa marca. Después puede mirar alrededor.
 func _sentarse_en(marcas: Array[Marker3D], segundos: Array[float]) -> void:
 	_jugador.libre = false
+	# Que se borre el cartel de lo que acaba de usar: sin física no se actualiza solo
+	_jugador._enfocar()
 	# Sentado queda adentro del choque de la cama: sin esto, lo empujaría al pasillo
 	_jugador.set_physics_process(false)
 	_camara_guion.global_transform = _jugador.camara().global_transform
