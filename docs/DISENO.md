@@ -55,6 +55,12 @@ Pedido del 25 de diciembre, con prioridad sobre la historia: "antes de seguir la
 
 **Etapa 1 hecha (0.15.0):** "Longdon, 1982", lo primero del menú (escenas/longdon.tscn). Martín se despierta en el pozo por una explosión, de noche y sin enemigos. El fusil es el modelo animado que eligió el autor; se llama FAL y también tira en ráfaga. Lo que eligió Claude y falta probar: 5 cargadores y 4 granadas; una traba cada unos 55 tiros, que se saca con R; asomarse con Q y E; granada con G y culatazo con V; el eco del monte; y el orden de los objetivos (latas del alambre, tambores con una granada, cubrirse, cajas de munición). A Martín todavía no lo hieren ni las explosiones.
 
+**Etapa 2, los enemigos (0.16.0):** el 25/12 el autor pidió el combate de verdad ("estamos en una guerra, tenemos que estar cagando disparos con los ingleses"), así que las latas, los tambores y los objetivos de práctica salieron de la misión. También pidió que la zona tenga un motivo: el Longdon es una loma de roca larga y angosta que domina el acceso a Puerto Argentino; lo defendía una compañía del Regimiento 7 de La Plata y los británicos atacaron la noche del 11 al 12 de junio, desde el oeste y en silencio, con campos minados al sur (https://en.wikipedia.org/wiki/Battle_of_Mount_Longdon). En el juego, la mina que pisa uno de ellos ladera abajo despierta a Martín. Suben tres oleadas (4, 6 y 8 soldados) hacia el pozo y hay 13 segundos de respiro entre una y otra.
+- Se mueven de roca en roca (scripts/ataque.gd): de cada pareja corre uno mientras el otro tira, algunas rodean por los costados y nunca tiran más de cuatro a la vez. Los dos primeros tiros de cada uno siempre erran. Si una bala les pasa cerca, se agachan.
+- Dos tiros de FAL al cuerpo o uno a la cabeza los voltean; también la granada (hasta 7 m, si no hay una roca en el medio) y el culatazo. Caen sin sangre y quedan en la ladera.
+- A Martín cada tiro le saca entre 15 y 24 de 100. Los bordes de la pantalla se oscurecen y un arco marca de dónde vino. A los 5 segundos sin golpes se repone. Si cae, vuelve al principio de esa oleada.
+- Todos esos números los eligió Claude y falta que el autor los pruebe.
+
 **Imagen:** noche azulada, humo y bengalas cada 20 o 30 segundos. Subir el brillo de las siluetas para que se entienda la acción. Sin gore. 60 FPS.
 
 El pedido menciona C++ y pasos en el editor. Sigue valiendo la elección de Godot: se programa en GDScript y el autor no compila ni usa el editor.

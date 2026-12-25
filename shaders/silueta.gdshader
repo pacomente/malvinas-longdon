@@ -1,21 +1,13 @@
 shader_type spatial;
-render_mode shadows_disabled;
-// La gente del fondo: saltan todos en la placa de video, sin esqueletos ni código por persona.
-// INSTANCE_CUSTOM: x = cuándo empieza, y = cuánto salta, z = rapidez.
+render_mode unshaded, blend_add, depth_draw_never, fog_disabled, shadows_disabled;
+// Un borde de luz fría alrededor del cuerpo: de noche separa la silueta del fondo.
 
-uniform float intensidad = 1.0;
-varying vec3 tinte;
-
-void vertex() {
-	float t = TIME * 2.17 * INSTANCE_CUSTOM.z + INSTANCE_CUSTOM.x;
-	float salto = max(0.0, sin(t * TAU * 0.5)) * INSTANCE_CUSTOM.y * intensidad;
-	VERTEX.y += salto * 0.22;
-	VERTEX.x += sin(t * 1.57) * 0.05 * smoothstep(0.4, 2.0, VERTEX.y);
-	tinte = COLOR.rgb;
-}
+uniform vec3 color : source_color = vec3(0.55, 0.68, 0.9);
+uniform float fuerza = 0.2;
 
 void fragment() {
-	ALBEDO = tinte;
-	ROUGHNESS = 1.0;
-	SPECULAR = 0.0;
+	float borde = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 1.7);
+	// De lejos un poco más, que es donde cuesta verlos
+	float lejos = smoothstep(6.0, 30.0, length(VERTEX));
+	ALBEDO = color * (borde * mix(0.35, 1.0, lejos) + 0.05 * lejos) * fuerza;
 }

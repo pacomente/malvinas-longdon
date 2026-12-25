@@ -26,7 +26,9 @@ func _ready() -> void:
 	collision_layer = 0
 	collision_mask = 1
 	continuous_cd = true
-	angular_damp = 1.5
+	# El pasto la frena: no se va rodando ladera abajo
+	angular_damp = 7.0
+	linear_damp = 0.25
 	var agarre := PhysicsMaterial.new()
 	agarre.bounce = 0.28
 	agarre.friction = 0.9

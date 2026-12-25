@@ -135,7 +135,9 @@ for x, y, z, g in ((2.6, 27.2, 0, .3), (3.3, 27.5, 0, -.2), (2.9, 27.3, .42, .1)
 # Los cerros de enfrente
 bm = bmesh.new(); f = []
 for i in range(181):
-    a = 2 * math.pi * i / 180; r = 420; h = -22 + 34 * (.5 + noise.noise(Vector((math.cos(a) * 2.2, math.sin(a) * 2.2, 0)))) + 7 * abs(noise.noise(Vector((math.cos(a) * 9, math.sin(a) * 9, 4)))) + 2.2 * noise.noise(Vector((math.cos(a) * 40, math.sin(a) * 40, 2)))
+    # Lomas con picos de roca, como las que rodean al Longdon por el oeste
+    a = 2 * math.pi * i / 180; r = 420; cerca = lambda f, z: noise.noise(Vector((math.cos(a) * f, math.sin(a) * f, z)))
+    h = -6 + 62 * suave(.5 + 1.1 * cerca(1.7, 0)) + 16 * (1 - min(1, 3 * abs(cerca(4.5, 4)))) ** 2 + 5 * cerca(16, 2) + 2 * cerca(40, 2)
     f.append((bm.verts.new((math.cos(a) * r, 40 + math.sin(a) * r, -60)), bm.verts.new((math.cos(a) * r, 40 + math.sin(a) * r, h))))
 for a, b in zip(f, f[1:]): bm.faces.new((a[0], a[1], b[1], b[0]))
 objeto('Lejos', bm, 'lejos', True, 6.)

@@ -31,6 +31,8 @@
 [ext_resource type="Shader" path="res://shaders/pasto_pueblo.gdshader" id="pasto_pueblo"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/espoleta.wav" id="espoleta_wav"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/tiros_en_roca.tres" id="tiros_en_roca_tres"]
+[ext_resource type="Script" path="res://scripts/ataque.gd" id="ataque_gd"]
+[ext_resource type="NavigationMesh" path="res://assets/modelos/monte_caminos.res" id="monte_caminos_res"]
 
 [sub_resource type="FastNoiseLite" id="ruido_nubes"]
 frequency = 0.006
@@ -224,6 +226,13 @@ golpe_chapa = ExtResource("tiros_en_chapa_tres")
 golpe_madera = ExtResource("tiro_en_madera_wav")
 golpe_roca = ExtResource("tiros_en_roca_tres")
 vaina_cae = ExtResource("vainas_tres")
+
+[node name="Ataque" type="Node3D" parent="." node_paths=PackedStringArray("martin", "efectos")]
+physics_interpolation_mode = 1
+script = ExtResource("ataque_gd")
+martin = NodePath("../Jugador")
+efectos = NodePath("../Efectos")
+caminos = ExtResource("monte_caminos_res")
 
 [node name="Pantalla" parent="." instance=ExtResource("pantalla_tscn")]
 

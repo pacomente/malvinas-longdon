@@ -1,14 +1,20 @@
 class_name Longdon
 extends Capitulo
-## La misión que abre el juego: Martín solo en el pozo, de noche, con el fusil. Etapa 1, disparar; todavía sin enemigos.
+## La misión que abre el juego: Martín solo en el pozo, de noche, y los británicos que suben por la ladera.
+## El monte domina el acceso a Puerto Argentino, que queda atrás: por eso hay que aguantar. Atacaron en silencio, hasta que uno pisó una mina.
 
-enum Paso { DESPERTAR, LATAS, GRANADA, CUBRIRSE, MUNICION, LIBRE }
+enum Paso { DESPERTAR, OLEADA, RESPIRO, FIN }
 
-const TITULO := "Monte Longdon, junio de 1982"
-const LATAS := 5
-const CERCA_DEL_TAMBOR := 7.0
-## Las bengalas salen cada tantos segundos.
+const TITULO := "Monte Longdon, noche del 11 de junio de 1982"
+## Por qué lado va cada pareja: -1 izquierda, 0 de frente, 1 derecha. Una lista por oleada.
+const OLEADAS: Array = [[0, 0], [0, -1, 0], [-1, 0, 1, 0]]
+const DESCANSO := 13.0
+const LA_MINA := Vector3(5.5, 0, -30.0)
+## Hasta dónde lastima una granada.
+const ALCANCE_GRANADA := 7.0
+## Las bengalas salen cada tantos segundos: más seguido mientras atacan.
 const BENGALAS := Vector2(20, 30)
+const BENGALAS_ATACANDO := Vector2(13, 18)
 const ARTILLERIA := Vector2(11, 24)
 
 @export var suelo: Material
@@ -16,15 +22,13 @@ const ARTILLERIA := Vector2(11, 24)
 @export var pisadas: AudioStream
 
 var paso := Paso.DESPERTAR
-var latas := 0
-## Lo que ya hizo para cubrirse.
-var cubierto := {"agacharte": false, "tirarte al piso": false, "asomarte": false}
+var oleada := 0
 
-var _tambores: Array[RigidBody3D] = []
-var _tocadas: Array[RigidBody3D] = []
+var _pozo := Vector3.ZERO
 
 @onready var _martin: Combatiente = $Jugador
 @onready var _tablero: TableroCombate = $Tablero
+@onready var _ataque: Ataque = $Ataque
 
 
 func _ready() -> void:
@@ -32,12 +36,16 @@ func _ready() -> void:
 	# Los límites frenan a Martín pero no a las balas
 	($Choques as StaticBody3D).collision_layer = 8
 	_martin.collision_mask |= 8
+	_pozo = _martin.global_position
 	_preparar_monte()
 	_humear()
 	_martin.impacto.connect(_al_pegar)
 	_martin.lanzo.connect(func(g: Granada) -> void: g.exploto.connect(_al_explotar))
-	_martin.cambio.connect(_al_cambiar_postura)
-	_martin.se_asomo.connect(_cubrirse.bind("asomarte"))
+	_martin.paso_un_tiro.connect(_ataque.paso_un_tiro)
+	_martin.cayo.connect(_al_caer_martin)
+	_ataque.bajas.connect(_contar)
+	_ataque.oleada_vencida.connect(_al_vencer)
+	await _ataque.reconocer()
 	($Pantalla/Punto as Control).modulate.a = 0.0
 	if not has_meta("quieto"):
 		_despertar()
@@ -55,31 +63,19 @@ func _preparar_monte() -> void:
 			malla.material_override = roca
 		elif nombre.begins_with("Lata"):
 			_soltar(malla, 0.12, "chapa").freeze = true
-			_brillar(malla)
 		elif nombre.begins_with("Tambor"):
-			_tambores.append(_soltar(malla, 14.0, "chapa"))
+			_soltar(malla, 14.0, "chapa")
 		elif nombre == "CajonPozo":
 			_municion(malla)
+		elif nombre == "Cajon":
+			_municion(malla)
 		elif nombre.begins_with("Cajon"):
-			# Las que están al lado de las primeras son las que hay que ir a buscar
-			if nombre == "Cajon":
-				_municion(malla)
-			else:
-				_soltar(malla, 9.0, "madera")
+			_soltar(malla, 9.0, "madera")
 	for cuerpo: StaticBody3D in $Monte.find_children("*", "StaticBody3D", true, false):
 		var de := String(cuerpo.get_parent().name) + String(cuerpo.name)
 		for grupo: String in ["roca", "madera"]:
 			if de.to_lower().contains(grupo):
 				cuerpo.add_to_group(grupo)
-
-
-## Las latas brillan apenas, para encontrarlas desde el pozo aunque la luz les dé de atrás.
-func _brillar(malla: MeshInstance3D) -> void:
-	var hojalata: StandardMaterial3D = malla.mesh.surface_get_material(0).duplicate()
-	hojalata.emission_enabled = true
-	hojalata.emission = Color(0.62, 0.66, 0.7)
-	hojalata.emission_energy_multiplier = 0.45
-	malla.material_override = hojalata
 
 
 func _pisar_sobre(malla: MeshInstance3D) -> void:
@@ -124,8 +120,6 @@ func _municion(malla: MeshInstance3D) -> void:
 	caja.global_transform = malla.global_transform
 	caja.add_child(_forma_de(malla))
 	malla.reparent(caja)
-	if malla.name == "Cajon":
-		caja.usada.connect(_al_encontrar_municion)
 
 
 # --- La misión
@@ -139,88 +133,95 @@ func _despertar() -> void:
 	_martin.ponerse(Recluta.Postura.TIERRA)
 	_martin._ojos.rotation.x = 0.35
 	await _esperar(3.6)
-	# Una explosión al borde del pozo lo despierta
-	Explosion.en(self, _martin.global_position + Vector3(4.5, 1.6, -7.5))
+	# Venían en silencio. Uno pisa una mina ladera abajo y empieza todo
+	Explosion.en(self, Vector3(LA_MINA.x, _ataque.suelo_en(LA_MINA), LA_MINA.z))
 	await _pantalla.abrir_telon(1.1)
-	await _esperar(1.6)
+	_mandar_oleada()
+	await _esperar(1.2)
 	_martin.ponerse(Recluta.Postura.PARADO)
 	create_tween().tween_property(_martin._ojos, "rotation:x", -0.12, 1.4).set_trans(Tween.TRANS_SINE)
+	_alumbrar()
 	await _esperar(1.5)
 	_martin.libre = true
 	_tablero.show()
-	_ir_a(Paso.LATAS)
+	Sonidos.parar(&"batalla_lejana", 6.0)
 	_bengalas()
 	_artilleria()
 
 
-func _ir_a(nuevo: Paso) -> void:
-	paso = nuevo
-	match paso:
-		Paso.LATAS: _pantalla.mostrar_objetivo("Derribá las latas del alambre (0 de %d)" % LATAS)
-		Paso.GRANADA: _pantalla.mostrar_objetivo("Volá los tambores con una granada (G)")
-		Paso.CUBRIRSE: _decir_cubierto()
-		Paso.MUNICION: _pantalla.mostrar_objetivo("Salí del pozo y llegá a las cajas de munición, abajo del alambre")
-		Paso.LIBRE:
-			_pantalla.mostrar_objetivo("")
-			_pantalla.mostrar_mensaje("Los enemigos llegan en la próxima etapa. Seguí tirando todo lo que quieras.", 9.0)
+func _mandar_oleada() -> void:
+	paso = Paso.OLEADA
+	var flancos: Array[int] = []
+	flancos.assign(OLEADAS[oleada])
+	_ataque.mandar(flancos)
+	if oleada > 0:
+		_alumbrar()
+		_pantalla.mostrar_mensaje("Suben de nuevo", 3.0)
+
+
+func _contar(quedan: int) -> void:
+	if paso == Paso.OLEADA and quedan > 0:
+		_pantalla.mostrar_objetivo("Aguantá en el pozo: que no lleguen a la cresta. Oleada %d de %d, quedan %d" % [oleada + 1, OLEADAS.size(), quedan])
+
+
+func _al_vencer() -> void:
+	if not _martin.en_pie():
+		return
+	oleada += 1
+	if oleada >= OLEADAS.size():
+		_terminar()
+		return
+	paso = Paso.RESPIRO
+	_pantalla.mostrar_objetivo("Recargá y juntá munición del cajón del pozo: van a volver")
+	Sonidos.antes_del_ataque()
+	await _esperar(DESCANSO)
+	if paso == Paso.RESPIRO:
+		Sonidos.parar(&"batalla_lejana", 4.0)
+		_mandar_oleada()
+
+
+func _terminar() -> void:
+	paso = Paso.FIN
+	_pantalla.mostrar_objetivo("")
+	Sonidos.antes_del_ataque()
+	await _esperar(3.0)
+	_pantalla.mostrar_titulo("Aguantaste. Todavía falta para que amanezca.")
+	await _pantalla.cerrar_telon(2.5)
+	_martin.libre = false
+	await _esperar(2.5)
+	_pantalla.mostrar_final()
+
+
+## Cae, se hace de noche y vuelve al principio de esa oleada.
+func _al_caer_martin() -> void:
+	paso = Paso.RESPIRO
+	_martin.ponerse(Recluta.Postura.TIERRA)
+	_pantalla.mostrar_titulo("Te dieron. Agachate atrás del parapeto cuando te tiren.")
+	await _pantalla.cerrar_telon(1.6)
+	await _esperar(2.2)
+	_ataque.limpiar()
+	_martin.global_position = _pozo
+	_martin.velocity = Vector3.ZERO
+	_martin.rotation.y = 0.0
+	_martin._ojos.rotation.x = -0.12
+	_martin.reset_physics_interpolation()
+	_martin.reponer()
+	_martin.ponerse(Recluta.Postura.PARADO)
+	await _pantalla.abrir_telon(1.2)
+	_martin.libre = true
+	_mandar_oleada()
 
 
 func _al_pegar(contra: Node3D) -> void:
-	if contra is RigidBody3D:
+	if contra is RigidBody3D or contra is Britanico:
 		_tablero.acertar("")
-		_contar_lata(contra)
-
-
-func _contar_lata(cual: RigidBody3D) -> void:
-	if not cual.name.begins_with("Lata") or cual in _tocadas:
-		return
-	_tocadas.append(cual)
-	latas += 1
-	if paso != Paso.LATAS:
-		return
-	if latas >= LATAS:
-		_ir_a(Paso.GRANADA)
-	else:
-		_pantalla.mostrar_objetivo("Derribá las latas del alambre (%d de %d)" % [latas, LATAS])
 
 
 func _al_explotar(donde: Vector3) -> void:
-	for cuerpo: RigidBody3D in $Sueltos.get_children():
-		if cuerpo.global_position.distance_to(donde) < Granada.ALCANCE:
-			_contar_lata(cuerpo)
-	if paso == Paso.GRANADA and _tambores.any(func(t: RigidBody3D) -> bool: return t.global_position.distance_to(donde) < CERCA_DEL_TAMBOR):
-		_ir_a(Paso.CUBRIRSE)
-
-
-func _al_cambiar_postura() -> void:
-	if _martin.postura == Recluta.Postura.AGACHADO:
-		_cubrirse("agacharte")
-	elif _martin.postura == Recluta.Postura.TIERRA:
-		_cubrirse("tirarte al piso")
-
-
-func _cubrirse(como: String) -> void:
-	if paso != Paso.CUBRIRSE or cubierto[como]:
-		return
-	cubierto[como] = true
-	if cubierto.values().all(func(si: bool) -> bool: return si):
-		_ir_a(Paso.MUNICION)
-	else:
-		_decir_cubierto()
-
-
-func _decir_cubierto() -> void:
-	var teclas := {"agacharte": "agacharte (Ctrl)", "tirarte al piso": "tirarte al piso (Z)", "asomarte": "asomarte (Q y E)"}
-	var falta: Array[String] = []
-	for como: String in cubierto:
-		if not cubierto[como]:
-			falta.append(teclas[como])
-	_pantalla.mostrar_objetivo("Cubrite. Te falta: " + ", ".join(falta))
-
-
-func _al_encontrar_municion() -> void:
-	if paso == Paso.MUNICION:
-		_ir_a(Paso.LIBRE)
+	_ataque.explotar(donde, ALCANCE_GRANADA)
+	var lejos := _martin.pecho().distance_to(donde)
+	if lejos < ALCANCE_GRANADA * 0.7 and _ataque.se_ve(donde + Vector3.UP * 0.3, _martin.pecho()):
+		_martin.herir(lerpf(110.0, 15.0, lejos / (ALCANCE_GRANADA * 0.7)), donde)
 
 
 # --- La batalla alrededor
@@ -273,10 +274,15 @@ func _humear() -> void:
 
 
 func _bengalas() -> void:
-	await _esperar(2.0)
 	while is_inside_tree():
-		Bengala.lanzar(self, Vector3(randf_range(-30, 30), -6.0, randf_range(-105, -70)))
-		await _esperar(randf_range(BENGALAS.x, BENGALAS.y))
+		var cada := BENGALAS_ATACANDO if paso == Paso.OLEADA else BENGALAS
+		await _esperar(randf_range(cada.x, cada.y))
+		_alumbrar()
+
+
+## Una bengala sobre la ladera, detrás de los que suben: los deja a contraluz.
+func _alumbrar() -> void:
+	Bengala.lanzar(self, Vector3(randf_range(-22, 22), -6.0, randf_range(-85, -60)))
 
 
 ## Impactos sueltos, siempre lejos de donde puede estar Martín.

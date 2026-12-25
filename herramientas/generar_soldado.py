@@ -212,6 +212,46 @@ def movimientos(arm):
     return SimpleNamespace(H=H, alto_pie=alto_pie, cadera=cadera, pies=pies, firme=firme, andar=andar, marcha=marcha, rodilla=rodilla, tierra=tierra, arrastre=arrastre)
 
 
+def animar(arm, armas):
+    """Todos los movimientos del soldado, con esas armas. Devuelve los de cuerpo entero."""
+    B = personajes.B; hombros = arm.data.bones['upperarm_r'].head_local
+    m = movimientos(arm); H, firme, andar, marcha, rodilla, tierra, arrastre = m.H, m.firme, m.andar, m.marcha, m.rodilla, m.tierra, m.arrastre
+    grabar('Quieto', 3.2, firme, 6)
+    for n in ('Caminar', 'Trotar'): f, d = andar(n); grabar(n, d, f)
+    grabar('Lateral', .62, marcha(H - .05, .13, .05, .62, 3, Vector((-1, 0, 0)))); grabar('Agachado', 3.2, rodilla, 6); grabar('AgachadoCaminar', 1.0, marcha(.60, .28, .09, 1.0, 30, Vector((0, 1, 0)))); grabar('Tierra', 3.2, tierra, 6); grabar('Arrastrarse', 1.4, arrastre)
+
+    # Del pecho para arriba, para cada arma. Con el FAL el pecho gira y el hombro izquierdo va adelante; la cabeza lo compensa y se acuesta sobre la culata
+    pecho = lambda: B['spine_03'].matrix.translation.copy(); GIRO = {'fal': 40, 'pistola': 6, 'l1a1': 40}; Z = (0, 0, 1)
+    def torcer(w, k=1., apunta=True):
+        g = GIRO[w] * k; girar('spine_03', Z, -g); girar('clavicle_l', Z, -14 * k if w in LARGAS else -8 * k); girar('clavicle_r', Z, 0 if w in LARGAS else 8 * k); girar('neck_01', Z, g * .5); girar('head', Z, g * .5)
+        if apunta: girar('neck_01', (1, 0, 0), 14 if w in LARGAS else 3)
+        if apunta and w in LARGAS: girar('neck_01', (0, 1, 0), -8); girar('head', (0, 1, 0), -9); girar('head', (1, 0, 0), 2)
+    for w in armas:
+        c = 'fal' if w in LARGAS else w; ESP = {'fal': Vector((-.095, -.335, hombros.z + .035)), 'pistola': Vector((-.030, -.44, hombros.z + .085))}[c]; bolsa = {'fal': Vector((.13, .22, -.36)), 'pistola': Vector((.12, .34, -.36))}[c]
+        def lugar(): p = pecho(); return Vector((ESP.x + p.x, ESP.y + p.y, ESP.z + p.z - arm.data.bones['spine_03'].head_local.z))
+        def apunta(t): firme(0); torcer(w); empunar(w, Matrix.Translation(lugar()))
+        def baja(t): firme(t); torcer(w, .8, False); empunar(w, Matrix.Translation(lugar() + (Vector((.03, .04, -.17)) if w in LARGAS else Vector((.0, .10, -.24)))) @ girado(24 if w in LARGAS else 38, 0, 14 if w in LARGAS else 0))
+        def corre(t): firme(0); torcer(w, .4, False); empunar(w, Matrix.Translation(pecho() + (Vector((-.10, -.235, .02)) if w in LARGAS else Vector((-.07, -.30, .06)))) @ (girado(-38, 0, 52) if w in LARGAS else girado(-35, 0, 10)))
+        def recarga(t): firme(0); torcer(w, .8, False); recargar(w, Matrix.Translation(lugar() + Vector((.0, .03, -.09))), t, POLO_L, bolsa)
+        suelo = {'fal': Vector((-.085, -.12, .245)), 'pistola': Vector((-.02, -.235, .245))}[c]; ancho = Vector((-1, -.15, -.75)), Vector((1, -.15, -.75))
+        def echado(t): tierra(0); torcer(w, .6, False); empunar(w, Matrix.Translation(suelo), *ancho)
+        def echado_recarga(t): tierra(0); torcer(w, .6, False); recargar(w, Matrix.Translation(suelo + Vector((0, 0, .03))), t, ancho[1], Vector((.20, .10, -.12)))
+        def repta(t): tierra(0); torcer(w, .6, False); u = math.sin(2 * math.pi * t / 1.4); empunar(w, Matrix.Translation(suelo + Vector((.02, -.05 * u, .015 + .015 * abs(u)))) @ girado(0, 14 * u, 10 * u), *ancho)
+        def golpea(t):
+            k = camino([(0, 0.), (.18, 1.), (.38, 1.), (.68, 0.)], t); firme(0); torcer(w, 1 - .5 * k, False); empunar(w, Matrix.Translation(lugar() + Vector((.09, -.13, -.05)) * k) @ girado(-20 * k, 0, 62 * k))
+        if w == 'l1a1': grabar('l1a1_Golpe', .7, golpea)
+        for n, d, f in (('Apuntar', .2, apunta), ('Bajo', 3.2, baja), ('Correr', .2, corre), ('Recargar', RECARGA[w], recarga), ('Tierra', .2, echado), ('TierraRecargar', RECARGA[w], echado_recarga), ('Arrastrar', 1.4, repta)): grabar(f'{w}_{n}', d, f, 6 if d == 3.2 else 2)
+    return m
+
+
+def juntar_equipo():
+    """Una sola pieza: menos para dibujar."""
+    equipo = [o for o in bpy.data.objects if o.name.startswith(('Cordon', 'Cartuchera', 'Bolsillo', 'Tirante', 'Barbijo', 'Hebilla', 'Cinturon', 'Pistolera', 'Pasador', 'Granada', 'Charretera', 'Rollo', 'Suela', 'Cana', 'Bombacha'))]; bpy.ops.object.select_all(action='DESELECT')
+    for o in equipo: o.select_set(True)
+    bpy.context.view_layer.objects.active = equipo[0]; bpy.ops.object.join(); equipo[0].name = 'Equipo'
+    return equipo[0]
+
+
 def soldado():
     arm, P, camisa = vestir_soldado(); armar(arm, ['fal', 'pistola', 'l1a1']); esqueleto(arm); sin_acciones(arm); achicar(1024); B = personajes.B; act()
     # Copias que se ven cuando el arma no está en la mano: el FAL en la espalda y la pistola en su funda
@@ -232,35 +272,7 @@ def soldado():
     for n, w, hueso, M in (('FalEspalda', 'fal', 'spine_03', ESPALDA),):
         for o in [o for o in bpy.data.objects if o.name.startswith(f'Arma_{w}')]:
             c = o.copy(); c.data = o.data.copy(); bpy.context.scene.collection.objects.link(c); c.name = f'{n}_{o.name.split("_")[-1]}'; c.data.transform(M); c.vertex_groups.clear(); c.vertex_groups.new(name=hueso).add(range(len(c.data.vertices)), 1., 'REPLACE')
-    m = movimientos(arm); H, firme, andar, marcha, rodilla, tierra, arrastre = m.H, m.firme, m.andar, m.marcha, m.rodilla, m.tierra, m.arrastre
-    grabar('Quieto', 3.2, firme, 6)
-    for n in ('Caminar', 'Trotar'): f, d = andar(n); grabar(n, d, f)
-    grabar('Lateral', .62, marcha(H - .05, .13, .05, .62, 3, Vector((-1, 0, 0)))); grabar('Agachado', 3.2, rodilla, 6); grabar('AgachadoCaminar', 1.0, marcha(.60, .28, .09, 1.0, 30, Vector((0, 1, 0)))); grabar('Tierra', 3.2, tierra, 6); grabar('Arrastrarse', 1.4, arrastre)
-
-    # Del pecho para arriba, para cada arma. Con el FAL el pecho gira y el hombro izquierdo va adelante; la cabeza lo compensa y se acuesta sobre la culata
-    pecho = lambda: B['spine_03'].matrix.translation.copy(); GIRO = {'fal': 40, 'pistola': 6, 'l1a1': 40}; Z = (0, 0, 1)
-    def torcer(w, k=1., apunta=True):
-        g = GIRO[w] * k; girar('spine_03', Z, -g); girar('clavicle_l', Z, -14 * k if w in LARGAS else -8 * k); girar('clavicle_r', Z, 0 if w in LARGAS else 8 * k); girar('neck_01', Z, g * .5); girar('head', Z, g * .5)
-        if apunta: girar('neck_01', (1, 0, 0), 14 if w in LARGAS else 3)
-        if apunta and w in LARGAS: girar('neck_01', (0, 1, 0), -8); girar('head', (0, 1, 0), -9); girar('head', (1, 0, 0), 2)
-    for w in ('fal', 'pistola', 'l1a1'):
-        c = 'fal' if w in LARGAS else w; ESP = {'fal': Vector((-.095, -.335, hombros.z + .035)), 'pistola': Vector((-.030, -.44, hombros.z + .085))}[c]; bolsa = {'fal': Vector((.13, .22, -.36)), 'pistola': Vector((.12, .34, -.36))}[c]
-        def lugar(): p = pecho(); return Vector((ESP.x + p.x, ESP.y + p.y, ESP.z + p.z - arm.data.bones['spine_03'].head_local.z))
-        def apunta(t): firme(0); torcer(w); empunar(w, Matrix.Translation(lugar()))
-        def baja(t): firme(t); torcer(w, .8, False); empunar(w, Matrix.Translation(lugar() + (Vector((.03, .04, -.17)) if w in LARGAS else Vector((.0, .10, -.24)))) @ girado(24 if w in LARGAS else 38, 0, 14 if w in LARGAS else 0))
-        def corre(t): firme(0); torcer(w, .4, False); empunar(w, Matrix.Translation(pecho() + (Vector((-.10, -.235, .02)) if w in LARGAS else Vector((-.07, -.30, .06)))) @ (girado(-38, 0, 52) if w in LARGAS else girado(-35, 0, 10)))
-        def recarga(t): firme(0); torcer(w, .8, False); recargar(w, Matrix.Translation(lugar() + Vector((.0, .03, -.09))), t, POLO_L, bolsa)
-        suelo = {'fal': Vector((-.085, -.12, .245)), 'pistola': Vector((-.02, -.235, .245))}[c]; ancho = Vector((-1, -.15, -.75)), Vector((1, -.15, -.75))
-        def echado(t): tierra(0); torcer(w, .6, False); empunar(w, Matrix.Translation(suelo), *ancho)
-        def echado_recarga(t): tierra(0); torcer(w, .6, False); recargar(w, Matrix.Translation(suelo + Vector((0, 0, .03))), t, ancho[1], Vector((.20, .10, -.12)))
-        def repta(t): tierra(0); torcer(w, .6, False); u = math.sin(2 * math.pi * t / 1.4); empunar(w, Matrix.Translation(suelo + Vector((.02, -.05 * u, .015 + .015 * abs(u)))) @ girado(0, 14 * u, 10 * u), *ancho)
-        def golpea(t):
-            k = camino([(0, 0.), (.18, 1.), (.38, 1.), (.68, 0.)], t); firme(0); torcer(w, 1 - .5 * k, False); empunar(w, Matrix.Translation(lugar() + Vector((.09, -.13, -.05)) * k) @ girado(-20 * k, 0, 62 * k))
-        if w == 'l1a1': grabar('l1a1_Golpe', .7, golpea)
-        for n, d, f in (('Apuntar', .2, apunta), ('Bajo', 3.2, baja), ('Correr', .2, corre), ('Recargar', RECARGA[w], recarga), ('Tierra', .2, echado), ('TierraRecargar', RECARGA[w], echado_recarga), ('Arrastrar', 1.4, repta)): grabar(f'{w}_{n}', d, f, 6 if d == 3.2 else 2)
-    equipo = [o for o in bpy.data.objects if o.name.startswith(('Cordon', 'Cartuchera', 'Bolsillo', 'Tirante', 'Barbijo', 'Hebilla', 'Cinturon', 'Pistolera', 'Pasador', 'Granada', 'Charretera', 'Rollo', 'Suela', 'Cana', 'Bombacha'))]; bpy.ops.object.select_all(action='DESELECT')
-    for o in equipo: o.select_set(True)
-    bpy.context.view_layer.objects.active = equipo[0]; bpy.ops.object.join(); equipo[0].name = 'Equipo'      # una sola pieza: menos para dibujar
+    animar(arm, ('fal', 'pistola', 'l1a1')); juntar_equipo()
     exportar(arm)
 
 

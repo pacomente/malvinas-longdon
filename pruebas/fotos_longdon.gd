@@ -3,8 +3,14 @@ extends Node
 
 ## Dónde está parado (x, z), giro e inclinación en grados, postura, si apunta y con bengala prendida.
 const VISTAS := {
-	"noche": [0.0, 0.1, 4.0, -8.0, 0, false, false], "pozo": [0.0, 0.1, 4.0, -8.0, 0, false, true], "mira": [0.0, 0.1, 6.0, -8.6, 0, true, true], "latas": [-2.0, -17.0, 0.0, -10.0, 1, true, true],
-	"cajas": [2.0, -22.0, -12.0, -12.0, 0, false, true], "ladera": [-4.0, -38.0, 160.0, 8.0, 0, false, true], "asomado": [0.0, 0.1, 10.0, -6.0, 1, false, true], "tiro": [0.0, 0.1, 4.0, -8.0, 0, false, false], "granada": [0.0, 0.1, -14.0, -8.0, 0, false, false],
+	"pozo": [0.0, 0.1, 4.0, -8.0, 0, false, true], "mira": [0.0, 0.1, 0.0, -7.0, 0, true, true], "tiroteo": [0.0, 0.1, 0.0, -7.0, 0, false, false],
+	"cerca": [0.0, -10.0, 0.0, -8.0, 0, false, true], "caidos": [0.0, -10.0, 0.0, -16.0, 0, false, true], "herido": [0.0, 0.1, 0.0, -7.0, 0, false, true],
+}
+## Dónde poner a los británicos en cada vista (x, z) y qué hacen.
+const PUESTOS := {
+	"cerca": [[-1.6, -13.4, "tira"], [0.2, -14.0, "agachado"], [1.7, -13.6, "corre"]], "caidos": [[-1.6, -13.4, "CaerAtras"], [1.3, -13.8, "CaerAdelante"], [0.0, -17.0, "tira"]],
+	"pozo": [[-3.0, -17.0, "corre"], [2.6, -15.0, "tira"], [6.0, -22.0, "tira"], [-7.0, -21.0, "corre"]], "mira": [[0.4, -16.5, "tira"], [-1.6, -22.0, "corre"]],
+	"tiroteo": [[-3.0, -14.0, "tira"], [2.6, -13.0, "tira"], [6.0, -19.0, "tira"], [-7.0, -19.0, "corre"]], "herido": [[-3.0, -14.0, "tira"], [2.6, -13.0, "tira"]],
 }
 
 
@@ -17,13 +23,15 @@ func _ready() -> void:
 
 
 func _foto(carpeta: String, nombre: String, v: Array) -> void:
+	seed(5)
 	var m: Longdon = (load("res://escenas/longdon.tscn") as PackedScene).instantiate()
 	m.set_meta("quieto", true)
 	add_child(m)
 	var martin := m._martin
 	(m.get_node("Pantalla") as Pantalla).sin_telon()
 	m._tablero.show()
-	await get_tree().physics_frame
+	for i in 6:
+		await get_tree().physics_frame
 	var suelo := m.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(v[0], 30, v[1]), Vector3(v[0], -40, v[1]), 1, [martin.get_rid()]))
 	martin.libre = true
 	martin.ponerse(v[4])
@@ -31,24 +39,42 @@ func _foto(carpeta: String, nombre: String, v: Array) -> void:
 	martin.reset_physics_interpolation()
 	martin.rotation.y = deg_to_rad(v[2])
 	martin._ojos.rotation.x = deg_to_rad(v[3])
+	var ellos: Array[Britanico] = []
+	for p: Array in PUESTOS[nombre]:
+		var b := m._ataque._aparecer(Vector3(p[0], 0, p[1]), 0)
+		b.companero = b
+		b.set_physics_process(false)
+		b.global_position = Vector3(p[0], m._ataque.suelo_en(Vector3(p[0], 0, p[1])), p[1])
+		b.look_at(Vector3(martin.global_position.x, b.global_position.y, martin.global_position.z))
+		b.reset_physics_interpolation()
+		b.vida = 1.0
+		match p[2]:
+			"tira":
+				b._pasar_a(Britanico.Estado.ASOMADO)
+				ellos.append(b)
+			"corre": b._pasar_a(Britanico.Estado.CORRE)
+			"CaerAtras", "CaerAdelante":
+				b._soldado.caer(p[2])
+				var normal := m._ataque.pendiente_en(b.global_position)
+				b.global_basis = Basis.looking_at((-b.global_basis.z).slide(normal), normal)
 	if v[5]:
 		Input.action_press("apuntar")
-	if nombre == "asomado":
-		Input.action_press("asomar_derecha")
 	if v[6]:
 		var b := Bengala.lanzar(m, Vector3(-12, -6, -62))
 		b._prender()
 		b._tiempo = 3.0
-	for i in 40:
+	for i in 30:
 		await get_tree().process_frame
-	if nombre == "tiro":
-		martin._disparar()
-	elif nombre == "granada":
-		Explosion.en(m, Vector3(6.0, -3.2, -27.0), true)
-		await get_tree().process_frame
+	if nombre in ["tiroteo", "herido"]:
+		for b in ellos:
+			b._disparar()
+		for i in 2:
+			martin._disparar()
+		if nombre == "herido":
+			martin.herir(55.0, martin.global_position + Vector3(8, 0, -3))
+			await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [carpeta, nombre])
 	print("dibujos ", nombre)
 	Input.action_release("apuntar")
-	Input.action_release("asomar_derecha")
 	m.free()

@@ -7,6 +7,11 @@ const VAINAS := 30
 const SALPICADURAS := 8
 ## Metros por segundo: el golpe de un tiro lejano se escucha después.
 const SONIDO := 340.0
+## Fogonazos y trazadoras de los demás que se pueden ver a la vez.
+const AJENOS := 6
+const TRAZADORAS := 10
+const RAPIDEZ_TRAZADORA := 260.0
+const LARGO_TRAZADORA := 5.0
 
 @export var golpe_tierra: AudioStream
 @export var golpe_chapa: AudioStream
@@ -17,13 +22,15 @@ const SONIDO := 340.0
 var _agujeros: Array[MeshInstance3D] = []
 var _vainas: Array[RigidBody3D] = []
 var _salpicaduras: Array[GPUParticles3D] = []
-var _turno := {"agujero": 0, "vaina": 0, "salpicadura": 0}
+var _turno := {"agujero": 0, "vaina": 0, "salpicadura": 0, "ajeno": 0, "trazadora": 0}
 var _fogonazo: MeshInstance3D
 var _chispas: GPUParticles3D
 var _luz: OmniLight3D
 var _humo: GPUParticles3D
 var _apagar := 0.0
 var _cuadro := 0
+var _ajenos: Array[Node3D] = []
+var _trazadoras: Array[MeshInstance3D] = []
 
 
 func _ready() -> void:
@@ -53,6 +60,7 @@ func _ready() -> void:
 	c.scale_min = 0.12
 	c.scale_max = 0.28
 	_preparar_fogonazo()
+	_preparar_ajenos()
 
 
 func _process(delta: float) -> void:
@@ -61,6 +69,20 @@ func _process(delta: float) -> void:
 	if _apagar <= 0.0 and _fogonazo.visible and Engine.get_process_frames() > _cuadro:
 		_fogonazo.hide()
 		_luz.hide()
+	for f in _ajenos:
+		if f.visible and Engine.get_process_frames() > int(f.get_meta("cuadro")) and Time.get_ticks_msec() > int(f.get_meta("hasta")):
+			f.hide()
+	for t in _trazadoras:
+		if t.visible:
+			_volar(t, delta)
+
+
+## De qué está hecho lo que tocó la bala: elige la salpicadura y el ruido.
+static func material_de(contra: Node3D) -> String:
+	for grupo: String in ["madera", "chapa", "roca"]:
+		if contra.is_in_group(grupo):
+			return grupo
+	return "tierra"
 
 
 ## Fogonazo y humo en la boca del caño.
@@ -78,6 +100,44 @@ func fogonazo(boca: Vector3, hacia: Vector3, tamano: float) -> void:
 	_humo.global_position = boca + hacia * 0.05
 	(_humo.process_material as ParticleProcessMaterial).direction = hacia
 	_humo.restart()
+
+
+## El fogonazo de otro. De lejos se agranda un poco: de noche es lo que muestra dónde está.
+func fogonazo_ajeno(boca: Vector3, hacia: Vector3) -> void:
+	var f := _ajenos[_siguiente("ajeno", AJENOS)]
+	var lejos := boca.distance_to(get_viewport().get_camera_3d().global_position)
+	f.global_position = boca + hacia * 0.06
+	f.get_child(0).scale = Vector3.ONE * (1.5 + lejos * 0.045) * randf_range(0.8, 1.2)
+	f.reset_physics_interpolation()
+	f.set_meta("cuadro", Engine.get_process_frames())
+	f.set_meta("hasta", Time.get_ticks_msec() + 45)
+	f.show()
+
+
+## Una bala que deja una raya de luz hasta donde pega.
+func trazadora(desde: Vector3, hasta: Vector3, color: Color) -> void:
+	var largo := desde.distance_to(hasta)
+	if largo < 3.0:
+		return
+	var t := _trazadoras[_siguiente("trazadora", TRAZADORAS)]
+	t.set_meta("viaje", [desde, hasta, 0.0])
+	(t.material_override as StandardMaterial3D).albedo_color = color
+	_volar(t, 0.0)
+	t.show()
+
+
+func _volar(t: MeshInstance3D, delta: float) -> void:
+	var viaje: Array = t.get_meta("viaje")
+	var desde: Vector3 = viaje[0]
+	var hacia: Vector3 = viaje[1] - desde
+	var va: float = viaje[2]
+	var largo := minf(LARGO_TRAZADORA, hacia.length() - va)
+	if largo <= 0.05:
+		t.hide()
+		return
+	var rumbo := hacia.normalized()
+	t.global_transform = Transform3D(Basis.looking_at(rumbo, Vector3.UP if absf(rumbo.y) < 0.95 else Vector3.RIGHT).scaled_local(Vector3(1, 1, largo)), desde + rumbo * (va + largo * 0.5))
+	viaje[2] = va + RAPIDEZ_TRAZADORA * delta
 
 
 ## La bala saca chispas de la piedra: de noche es lo que muestra dónde pegó.
@@ -123,6 +183,20 @@ func impacto(punto: Vector3, normal: Vector3, contra: Node3D, tipo: String) -> v
 	var lejos := punto.distance_to(get_viewport().get_camera_3d().global_position)
 	await get_tree().create_timer(lejos / SONIDO, false).timeout
 	_sonar({"tierra": golpe_tierra, "chapa": golpe_chapa, "madera": golpe_madera, "roca": golpe_roca}[tipo], punto, 14.0 if tipo == "chapa" else 6.0, 0.0)
+
+
+## Donde le pega a alguien: apenas polvo de la ropa.
+func polvo(punto: Vector3, normal: Vector3) -> void:
+	var s := _salpicaduras[_siguiente("salpicadura", SALPICADURAS)]
+	s.global_position = punto + normal * 0.05
+	var m := s.process_material as ParticleProcessMaterial
+	m.direction = normal
+	m.color = Color(0.42, 0.41, 0.38, 0.7)
+	m.initial_velocity_max = 1.6
+	m.scale_min = 0.8
+	m.scale_max = 2.2
+	s.lifetime = 0.6
+	s.restart()
 
 
 func _sonar(sonido: AudioStream, donde: Vector3, alcance: float, volumen: float) -> void:
@@ -267,6 +341,38 @@ func _preparar_fogonazo() -> void:
 	h.spread = 14.0
 	h.scale_min = 1.2
 	h.scale_max = 3.2
+
+
+func _preparar_ajenos() -> void:
+	for i in AJENOS:
+		var f := Node3D.new()
+		var estrella := _fogonazo.duplicate() as MeshInstance3D
+		estrella.show()
+		f.add_child(estrella)
+		var luz := OmniLight3D.new()
+		luz.light_color = _luz.light_color
+		luz.light_energy = 3.5
+		luz.omni_range = 9.0
+		f.add_child(luz)
+		f.hide()
+		add_child(f)
+		_ajenos.append(f)
+	var raya := BoxMesh.new()
+	raya.size = Vector3(0.035, 0.035, 1.0)
+	for i in TRAZADORAS:
+		var t := MeshInstance3D.new()
+		t.mesh = raya
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		m.disable_fog = true
+		t.material_override = m
+		t.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		t.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		t.hide()
+		add_child(t)
+		_trazadoras.append(t)
 
 
 ## Dos fogonazos distintos, uno al lado del otro: puntas irregulares que se apagan hacia afuera.

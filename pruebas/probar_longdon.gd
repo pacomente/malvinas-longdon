@@ -1,6 +1,6 @@
 extends Prueba
-## Juega la misión del pozo con teclas y mouse simulados: tirar, recargar, destrabar, granadas y cubrirse.
-## godot --headless --fixed-fps 60 --path . res://pruebas/probar_longdon.tscn
+## Juega la misión con teclas y mouse simulados. Termina rápido: cada parte arma lo que necesita.
+## godot --headless --fixed-fps 60 --path . res://pruebas/probar_longdon.tscn -- [fusil|oleadas|herido|granada]
 
 var _m: Longdon
 var _t: Combatiente
@@ -9,16 +9,28 @@ var _t: Combatiente
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	seed(3)
+	var partes := {"fusil": _fusil, "oleadas": _oleadas, "herido": _herido, "granada": _granada}
+	var pedidas := OS.get_cmdline_user_args()
+	for parte: String in partes:
+		if pedidas.is_empty() or parte in pedidas:
+			await _empezar()
+			await partes[parte].call()
+	terminar()
+
+
+func _empezar() -> void:
+	Engine.time_scale = 1.0
 	_abrir("res://escenas/longdon.tscn")
 	_m = _escena as Longdon
 	_t = _jugador as Combatiente
-	await _despertar()
-	await _fusil()
-	await _latas()
-	await _granada()
-	await _cubrirse()
-	await _municion()
-	terminar()
+	await _esperar(2.0)
+	_revisar("0. arranca a oscuras, tirado en el pozo", not _t.libre and _t.postura == Recluta.Postura.TIERRA)
+	for i in 100:
+		if _t.libre:
+			break
+		await _esperar(0.1)
+	_revisar("0. la mina lo despierta y queda de pie en el pozo (%.2f)" % _t.global_position.y, _t.libre and _t.postura == Recluta.Postura.PARADO and _t.global_position.y < -0.4)
+	_revisar("0. ya suben %d" % _m._ataque.vivos.size(), _m.paso == Longdon.Paso.OLEADA and _m._ataque.vivos.size() == 4)
 
 
 func _mouse(boton: MouseButton, si: bool) -> void:
@@ -43,149 +55,170 @@ func _apuntar_a(punto: Vector3) -> void:
 	await get_tree().physics_frame
 
 
-func _despertar() -> void:
-	await _esperar(2.0)
-	_revisar("1. arranca a oscuras, tirado en el pozo", not _t.libre and _t.postura == Recluta.Postura.TIERRA)
-	_revisar("1. viento y batalla a lo lejos", Sonidos.sonando(&"viento_fuerte") and Sonidos.sonando(&"batalla_lejana"))
-	await _esperar(8.0)
-	_revisar("1. la explosión lo despierta y queda de pie", _t.libre and _t.postura == Recluta.Postura.PARADO)
-	_revisar("1. objetivo de las latas", _m.paso == Longdon.Paso.LATAS and _se_ve_objetivo("Derribá las latas del alambre (0 de 5)"))
-	_revisar("1. está adentro del pozo (%.2f)" % _t.global_position.y, _t.global_position.y < -0.4)
+func _a_la_vista() -> Array[Britanico]:
+	return _m._ataque.vivos.filter(func(b: Britanico) -> bool: return _m._ataque.se_ve(_t._ojos.global_position, b.global_position + Vector3.UP * 0.8))
 
 
 func _fusil() -> void:
-	var antes := _t.rotation.x + _t._ojos.rotation.x
+	_m._ataque.limpiar()
+	var antes := _t._ojos.rotation.x
 	_t._solto = true
 	await _clic()
-	_revisar("2. un clic, un tiro (%d)" % _t.arma.cartuchos, _t.arma.cartuchos == 19)
-	_revisar("2. la vista sube con el retroceso", _t._ojos.rotation.x > antes)
+	_revisar("1. un clic, un tiro (%d)" % _t.arma.cartuchos, _t.arma.cartuchos == 19)
+	_revisar("1. la vista sube con el retroceso", _t._ojos.rotation.x > antes)
 	await _tecla(KEY_B)
 	await _clic(0.5)
-	_revisar("2. en ráfaga tira seguido (%d)" % _t.arma.cartuchos, _t.arma.cartuchos <= 14 and _t.arma.cartuchos >= 11)
+	_revisar("1. en ráfaga tira seguido (%d)" % _t.arma.cartuchos, _t.arma.cartuchos <= 14 and _t.arma.cartuchos >= 11)
 	await _tecla(KEY_B)
 	var quedaban := _t.arma.cartuchos
 	await _tecla(KEY_R)
 	await _esperar(3.0)
-	_revisar("2. recargar gasta de la reserva (%d | %d)" % [_t.arma.cartuchos, _t.reserva], _t.arma.cartuchos == 20 and _t.reserva == 100 - (20 - quedaban))
+	_revisar("1. recargar gasta de la reserva (%d | %d)" % [_t.arma.cartuchos, _t.reserva], _t.arma.cartuchos == 20 and _t.reserva == 100 - (20 - quedaban))
 	_t.trabar()
 	await _esperar(0.2)
 	await _clic()
-	_revisar("2. trabado no tira", _t.arma.cartuchos == 20 and _m._tablero._cartuchos.text == "Trabado")
+	_revisar("1. trabado no tira", _t.arma.cartuchos == 20 and _m._tablero._cartuchos.text == "Trabado")
 	await _tecla(KEY_R)
 	await _esperar(1.6)
-	_revisar("2. con R se destraba y pierde un cartucho (%d)" % _t.arma.cartuchos, not _t.trabado and _t.arma.cartuchos == 19)
-	await _tecla(KEY_V)
-	_revisar("2. culatazo con V", _t.golpeando())
-	await _esperar(1.0)
-	var trabas := 0
-	for i in 4000:
+	_revisar("1. con R se destraba (%d)" % _t.arma.cartuchos, not _t.trabado and _t.arma.cartuchos == 19)
+	await _tecla(KEY_CTRL)
+	await _esperar(0.6)
+	_revisar("1. agachado", _t.postura == Recluta.Postura.AGACHADO)
+	await _tecla(KEY_CTRL)
+	await _esperar(0.6)
+	_apretar(KEY_Q, true)
+	await _esperar(0.6)
+	_revisar("1. con Q se asoma (%.2f)" % _t.asomado(), _t.asomado() < -0.5)
+	_apretar(KEY_Q, false)
+	_t.reserva = 0
+	_t.granadas = 0
+	var caja: CajaMunicion = _m.get_node("CajonPozoMunicion")
+	await _esperar(0.6)
+	await _mirar_a(caja.global_position)
+	print("   ", _cartel.text, " ", _t.enfocado(), " ojo ", _t._ojos.global_position, " caja ", caja.global_position)
+	await _tecla(KEY_E)
+	_revisar("1. el cajón del pozo repone (%d y %d)" % [_t.reserva, _t.granadas], _t.reserva == 100 and _t.granadas == 4)
+
+
+## Martín, invencible, juega las tres oleadas apuntando bien. Mira además cómo se mueven ellos.
+func _oleadas() -> void:
+	var a := _m._ataque
+	_revisar("2. hay rocas donde esconderse (%d)" % a._rocas.size(), a._rocas.size() > 40)
+	var visto := {"tiros": 0, "cubiertos": 0, "corren_juntos": 0, "tiran": 0, "izquierda": false, "derecha": false, "cerca": 99.0, "maximo": 0}
+	Sonidos.sono.connect(func(archivo: String, _d: float, _tono: float) -> void: visto["silba"] = visto.get("silba", 0) + (1 if archivo.begins_with("bala_silba") else 0))
+	_t.herido.connect(func(_d: Vector3) -> void: visto["aciertos"] = visto.get("aciertos", 0) + 1)
+	var dejar := 25.0
+	var reloj := 0.0
+	var ultima := -1
+	var tiros_mios := 0
+	var fallidos := 0
+	while _m.paso != Longdon.Paso.FIN and reloj < 330.0:
+		_t.vida = Combatiente.VIDA
+		if _m.oleada != ultima:
+			ultima = _m.oleada
+			dejar = 25.0
+			print("   oleada %d a los %.0f s" % [ultima + 1, reloj])
+		for b in a.vivos:
+			visto["tiran"] = maxi(visto["tiran"], a._tirando.size())
+			visto["cubiertos"] += 1 if b.estado == Britanico.Estado.CUBIERTO else 0
+			visto["corren_juntos"] += 1 if b.corriendo() and b.companero.vivo() and b.companero.corriendo() else 0
+			visto["cerca"] = minf(visto["cerca"], b.global_position.distance_to(_t.global_position))
+			visto["izquierda"] = visto["izquierda"] or b.global_position.x < -7.0 and b.global_position.z > -30
+			visto["derecha"] = visto["derecha"] or b.global_position.x > 7.0 and b.global_position.z > -30
+			visto["tiros"] = maxi(visto["tiros"], b._tirados)
+		await _esperar(0.1)
+		reloj += 0.1
+		if _m.paso == Longdon.Paso.OLEADA:
+			dejar -= 0.1
+		if dejar > 0.0 or a.vivos.is_empty():
+			continue
+		var blancos := _a_la_vista()
+		if blancos.is_empty():
+			if dejar < -25.0:
+				# Quedó uno bien escondido: una granada encima
+				a.explotar(a.vivos[0].global_position, 5.0)
+				fallidos += 1
+				dejar = -15.0
+			continue
+		var b := blancos[0]
+		await _apuntar_a(b.global_position + Vector3.UP * 0.85)
+		_t.punteria = 1.0
+		_t._limpios = 0
 		_t.arma.cartuchos = 20
-		_t._limpios += 1
-		if _t._limpios > Combatiente.TIROS_SIN_TRABA and randf() < Combatiente.TRABA:
-			trabas += 1
-			_t._limpios = 0
-	_revisar("2. se traba cada %d tiros más o menos" % (4000 / maxi(trabas, 1)), trabas > 40 and trabas < 110)
-	_t._limpios = 0
+		_t._levantado = 0.0
+		await _clic()
+		tiros_mios += 1
+	print("   ", visto, " tiros míos ", tiros_mios, " escondidos ", fallidos, " en ", reloj)
+	_revisar("2. pasó las tres oleadas (%d)" % _m.oleada, _m.paso == Longdon.Paso.FIN)
+	_revisar("2. cayeron los 18 (%d)" % a.todos.size(), a.todos.size() == 18 and a.todos.all(func(b: Britanico) -> bool: return not b.vivo()))
+	_revisar("2. a los británicos se les tira y se les pega", tiros_mios > 15)
+	_revisar("2. ellos también tiran, y silban", visto["tiros"] >= 3 and visto.get("silba", 0) > 5)
+	_revisar("2. y le aciertan alguna vez (%d)" % visto.get("aciertos", 0), visto.get("aciertos", 0) > 0)
+	_revisar("2. nunca tiran más de 4 a la vez", visto["tiran"] <= Ataque.TIRAN_A_LA_VEZ)
+	_revisar("2. avanzan de a uno por pareja", visto["corren_juntos"] == 0)
+	_revisar("2. rodean por los dos lados", visto["izquierda"] and visto["derecha"])
+	_revisar("2. se acercan sin meterse en el pozo (%.1f m)" % visto["cerca"], visto["cerca"] > 6.0 and visto["cerca"] < 22.0)
+	_revisar("2. quedaron apoyados en el suelo", a.todos.all(func(b: Britanico) -> bool: return absf(b.global_position.y - a.suelo_en(b.global_position)) < 0.1))
+	await _esperar(9.0)
+	_revisar("2. final con botones", (_m.get_node("Pantalla/Pausa") as Control).visible)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
-func _latas() -> void:
-	var espacio := _m.get_world_3d().direct_space_state
-	var a_la_vista: Array[RigidBody3D] = []
-	for lata: RigidBody3D in _m.get_node("Sueltos").get_children():
-		if lata.name.begins_with("Lata"):
-			var centro := _centro(lata)
-			var toque := espacio.intersect_ray(PhysicsRayQueryParameters3D.create(_t._ojos.global_position, centro + (centro - _t._ojos.global_position) * 0.02, 1, [_t.get_rid()]))
-			if toque and toque.collider == lata:
-				a_la_vista.append(lata)
-	_revisar("3. desde el pozo se ven latas de sobra (%d de 8)" % a_la_vista.size(), a_la_vista.size() >= 6)
-	_mouse(MOUSE_BUTTON_RIGHT, true)
+func _herido() -> void:
+	var a := _m._ataque
+	_t.herir(30.0, _t.global_position + Vector3(10, 0, 0))
+	await _esperar(0.3)
+	_revisar("3. un tiro lo lastima y se ve en los bordes (%.0f)" % _t.vida, _t.vida <= 70.0 and _m._tablero._borde.modulate.a > 0.2)
+	a.limpiar()
+	await _esperar(8.0)
+	_revisar("3. si nadie le pega se repone (%.0f)" % _t.vida, _t.vida > 95.0)
+	_t.herir(200.0, _t.global_position + Vector3(0, 0, -10))
 	await _esperar(0.5)
-	var tiros := 0
-	for lata in a_la_vista:
-		if _m.paso != Longdon.Paso.LATAS:
-			break
-		for i in 4:
-			await _apuntar_a(_centro(lata))
-			_t._levantado = 0.0
-			_t._limpios = 0
-			_t.arma.cartuchos = 20
-			await _clic()
-			tiros += 1
-			if lata in _m._tocadas:
-				break
-	_mouse(MOUSE_BUTTON_RIGHT, false)
-	_revisar("3. apuntando, las latas caen (%d en %d tiros)" % [_m.latas, tiros], _m.latas == 5 and tiros <= 8)
-	await _esperar(1.5)
-	_revisar("3. la lata se soltó del alambre", _m._tocadas.all(func(l: RigidBody3D) -> bool: return not l.freeze))
-	_revisar("3. pide la granada", _se_ve_objetivo("Volá los tambores con una granada (G)"))
-
-
-func _centro(cuerpo: RigidBody3D) -> Vector3:
-	for hijo in cuerpo.get_children():
-		if hijo is MeshInstance3D:
-			return hijo.global_transform * (hijo as MeshInstance3D).mesh.get_aabb().get_center()
-	return cuerpo.global_position
+	_revisar("3. cae", not _t.en_pie() and not _t.libre)
+	await _esperar(7.0)
+	_revisar("3. y vuelve a la misma oleada con todo (%.0f, %d)" % [_t.vida, a.vivos.size()], _t.vida > 60.0 and _t.libre and _m.oleada == 0 and a.vivos.size() == 4 and _t.postura == Recluta.Postura.PARADO)
+	# Sin moverse ni tirar, ¿cuánto aguanta de pie? ¿Y agachado?
+	for agachado: bool in [false, true]:
+		await _esperar(0.5)
+		a.limpiar()
+		_t.reponer()
+		_m._mandar_oleada()
+		if agachado:
+			await _tecla(KEY_CTRL)
+		var aguanta := 0.0
+		var menos := 100.0
+		while _t.en_pie() and aguanta < 60.0:
+			await _esperar(0.1)
+			aguanta += 0.1
+			menos = minf(menos, _t.vida)
+		if agachado:
+			_revisar("3. agachado atrás del parapeto aguanta más (%.0f s, vida mínima %.0f)" % [aguanta, menos], aguanta > 40.0)
+		else:
+			_revisar("3. parado sin hacer nada lo voltean (%.0f s)" % aguanta, aguanta > 15.0 and aguanta < 60.0)
+			await _esperar(7.0)
 
 
 func _granada() -> void:
-	var tambor := _m._tambores[0]
-	var estaba := tambor.global_position
-	var mejor := 999.0
+	var a := _m._ataque
+	var pareja: Array[Britanico] = [a.vivos[0], a.vivos[1]]
+	for i in 2:
+		pareja[i].global_position = Vector3(i * 1.5, a.suelo_en(Vector3(i * 1.5, 0, -20)), -20)
+		pareja[i].set_physics_process(false)
+	await _apuntar_a(pareja[0].global_position)
 	for i in 4:
-		await _apuntar_a(_centro(tambor))
-		_t._ojos.rotation.x = 0.35 + i * 0.05
+		_t._ojos.rotation.x = -0.15 + i * 0.08
+		_t.lanzo.connect(func(g: Granada) -> void: g.exploto.connect(func(d: Vector3) -> void: print("   cayó a %.1f m, en " % d.distance_to(pareja[0].global_position), d)), CONNECT_ONE_SHOT)
 		await _tecla(KEY_G)
-		await _esperar(0.6)
-		var g: Granada = _m.find_children("*", "RigidBody3D", false, false).filter(func(n: Node) -> bool: return n is Granada)[0]
-		var fue := [Vector3.ZERO]
-		g.exploto.connect(func(d: Vector3) -> void: fue[0] = d)
-		await _esperar(4.0)
-		mejor = minf(mejor, (fue[0] as Vector3).distance_to(estaba))
-		if _m.paso != Longdon.Paso.GRANADA:
+		await _esperar(4.8)
+		if not pareja[0].vivo() and not pareja[1].vivo():
 			break
-	_revisar("4. la granada llega a los tambores desde el pozo (a %.1f m)" % mejor, _m.paso == Longdon.Paso.CUBRIRSE)
-	_revisar("4. y se descuenta (%d)" % _t.granadas, _t.granadas < 4)
-	await _esperar(1.0)
-	_revisar("4. el tambor se movió %.1f m" % tambor.global_position.distance_to(estaba), tambor.global_position.distance_to(estaba) > 0.3)
-
-
-func _cubrirse() -> void:
-	await _tecla(KEY_CTRL)
-	await _esperar(0.6)
-	_revisar("5. agachado", _t.postura == Recluta.Postura.AGACHADO and _m.cubierto["agacharte"])
-	await _tecla(KEY_Z)
-	await _esperar(0.9)
-	_revisar("5. cuerpo a tierra", _t.postura == Recluta.Postura.TIERRA and _m.cubierto["tirarte al piso"])
-	await _tecla(KEY_Z)
-	await _esperar(0.9)
-	_apretar(KEY_Q, true)
-	await _esperar(0.6)
-	var al_costado := _t.global_basis.x.dot(_t._ojos.global_position - _t.global_position)
-	_revisar("5. con Q saca la cabeza a la izquierda (%.2f m)" % al_costado, al_costado < -0.3 and _t._ojos.rotation.z > 0.1)
-	_apretar(KEY_Q, false)
-	await _esperar(0.6)
-	_revisar("5. y vuelve", absf(_t.asomado()) < 0.05)
-	_revisar("5. manda a buscar munición", _m.paso == Longdon.Paso.MUNICION)
-
-
-func _municion() -> void:
-	# Sale por la rampa de atrás y baja hasta las cajas
-	await _caminar_hasta(Vector3(0, 0, 3.6))
-	_revisar("6. sale del pozo por la rampa (%.2f)" % _t.global_position.y, _t.global_position.y > -0.25)
-	for punto: Vector3 in [Vector3(2.6, 0, 1.6), Vector3(2.4, 0, -6.0), Vector3(3.2, 0, -14.0), Vector3(3.6, 0, -21.0), Vector3(3.6, 0, -23.4), Vector3(2.7, 0, -25.7)]:
-		await _caminar_hasta(punto)
-	print("   llegó a %s" % _t.global_position)
-	_t.granadas = 0
-	var caja: CajaMunicion = _m.get_node("CajonMunicion")
-	await _mirar_a(caja.global_position)
-	_revisar("6. cartel de la caja: %s" % _cartel.text, _cartel.visible and _cartel.text.contains("Agarrar munición"))
-	await _tecla(KEY_E)
-	await _esperar(0.5)
-	_revisar("6. repone todo (%d y %d)" % [_t.reserva, _t.granadas], _t.reserva == 100 and _t.granadas == 4)
-	_revisar("6. queda libre para seguir tirando", _m.paso == Longdon.Paso.LIBRE and _t.libre)
-	var bengala := func() -> bool: return _m.get_children().any(func(n: Node) -> bool: return n is Bengala)
-	for i in 35:
-		if bengala.call():
-			break
-		await _esperar(1.0)
-	_revisar("6. siguen saliendo bengalas", bengala.call())
+	_revisar("4. una granada alcanza a los dos (quedan %d granadas)" % _t.granadas, not pareja[0].vivo() and not pareja[1].vivo())
+	var cerca := a.vivos[0]
+	cerca.set_physics_process(false)
+	cerca.global_position = _t.global_position + Vector3(0, 0, -1.3)
+	cerca.reset_physics_interpolation()
+	await get_tree().physics_frame
+	await _apuntar_a(cerca.global_position + Vector3.UP * 0.9)
+	await _tecla(KEY_V)
+	await _esperar(0.7)
+	_revisar("4. un culatazo de cerca lo tira", not cerca.vivo())

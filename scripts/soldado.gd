@@ -5,7 +5,12 @@ extends Node3D
 const PIERNAS: Array[String] = ["Quieto", "Caminar", "CaminarAtras", "Trotar", "Lateral", "LateralDerecha", "Agachado", "AgachadoCaminar", "AgachadoAtras", "Tierra", "Arrastrarse", "ArrastrarseAtras"]
 const AL_REVES := {"CaminarAtras": "Caminar", "LateralDerecha": "Lateral", "AgachadoAtras": "AgachadoCaminar", "ArrastrarseAtras": "Arrastrarse"}
 const TORSOS: Array[String] = ["Apuntar", "Bajo", "Correr", "Recargar", "Tierra", "TierraRecargar", "Arrastrar", "Golpe"]
-const DE_UNA_VEZ: Array[String] = ["Recargar", "TierraRecargar", "Golpe"]
+const DE_UNA_VEZ: Array[String] = ["Recargar", "TierraRecargar", "Golpe", "CaerAtras", "CaerAdelante"]
+## De cuerpo entero. No los tienen todos los modelos.
+const CAIDAS: Array[String] = ["CaerAtras", "CaerAdelante"]
+
+## La que lleva en las manos al empezar.
+@export var arma_inicial := "fal"
 
 var _arbol := AnimationTree.new()
 var _punteria := Punteria.new()
@@ -25,9 +30,9 @@ func _ready() -> void:
 			_reproductor.get_animation(nombre).loop_mode = Animation.LOOP_LINEAR
 	_armar_arbol()
 	_esqueleto.add_child(_punteria)
-	poner_arma("fal")
+	poner_arma(arma_inicial)
 	mover("Quieto", 1.0)
-	posar("fal_Bajo")
+	posar(arma_inicial + "_Bajo")
 
 
 func _armar_arbol() -> void:
@@ -76,11 +81,24 @@ func _armar_arbol() -> void:
 	raiz.add_node("mezcla", mezcla)
 	raiz.connect_node("mezcla", 0, "ritmo")
 	raiz.connect_node("mezcla", 1, "torso")
-	raiz.connect_node("output", 0, "mezcla")
+	var cuerpo := AnimationNodeTransition.new()
+	cuerpo.xfade_time = 0.1
+	raiz.add_node("cuerpo", cuerpo)
+	cuerpo.add_input("Vivo")
+	raiz.connect_node("cuerpo", 0, "mezcla")
+	for nombre in CAIDAS:
+		if _reproductor.has_animation(nombre):
+			cuerpo.add_input(nombre)
+			var animacion := AnimationNodeAnimation.new()
+			animacion.animation = nombre
+			raiz.add_node("c_" + nombre, animacion)
+			raiz.connect_node("cuerpo", cuerpo.input_count - 1, "c_" + nombre)
+	raiz.connect_node("output", 0, "cuerpo")
 	_arbol.tree_root = raiz
 	_reproductor.get_parent().add_child(_arbol)
 	_arbol.anim_player = _arbol.get_path_to(_reproductor)
 	_arbol.set("parameters/mezcla/blend_amount", 1.0)
+	_arbol.set("parameters/cuerpo/transition_request", "Vivo")
 	_arbol.active = true
 
 
@@ -97,6 +115,12 @@ func posar(nombre: String) -> void:
 	if nombre != _torso:
 		_torso = nombre
 		_arbol.set("parameters/torso/transition_request", nombre)
+
+
+## Se desploma y queda tirado. De la caída no vuelve.
+func caer(nombre: String) -> void:
+	_punteria.altura = 0.0
+	_arbol.set("parameters/cuerpo/transition_request", nombre)
 
 
 func piernas() -> String:

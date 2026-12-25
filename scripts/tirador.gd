@@ -23,6 +23,8 @@ const CAPA_MANOS := 1 << 11
 
 var armas: Array[Arma] = [Arma.fal(), Arma.pistola(), Arma.l1a1()]
 var arma: Arma = armas[0]
+## Capas a las que les puede pegar un tiro.
+var alcanza := 1
 var vista := Vista.PROPIA
 ## 0 desde la cadera, 1 con el ojo en la mira.
 var punteria := 0.0
@@ -323,16 +325,11 @@ func _disparar() -> void:
 	var mira := _ojos.global_basis
 	var hacia := (-mira.z + mira.x * azar.x + mira.y * azar.y).normalized()
 	var desde := _ojos.global_position
-	var rayo := PhysicsRayQueryParameters3D.create(desde, desde + hacia * ALCANCE, 1, [get_rid()])
+	var rayo := PhysicsRayQueryParameters3D.create(desde, desde + hacia * ALCANCE, alcanza, [get_rid()])
 	var toque := get_world_3d().direct_space_state.intersect_ray(rayo)
 	if toque:
-		var contra: Node3D = toque.collider
-		var blanco := contra as Blanco
-		efectos.impacto(toque.position, toque.normal, contra, "madera" if contra.is_in_group("madera") or (blanco and not blanco.de_chapa) else "chapa" if blanco or contra.is_in_group("chapa") else "roca" if contra.is_in_group("roca") else "tierra")
-		if blanco:
-			blanco.recibir(toque.position)
-		_empujar(contra, toque.position, hacia)
-		impacto.emit(contra)
+		_dar_en(toque.collider, toque.position, toque.normal, hacia)
+	_paso_el_tiro(desde, toque.position if toque else desde + hacia * ALCANCE)
 	var afirmado := lerpf(1.0, 0.7, punteria) * {Postura.PARADO: 1.0, Postura.AGACHADO: 0.8, Postura.TIERRA: 0.55}[postura] as float
 	var sube := randf_range(0.8, 1.2) * arma.retroceso.y * afirmado
 	_ojos.rotation.x = minf(_ojos.rotation.x + sube, 1.35)
@@ -346,6 +343,21 @@ func _disparar() -> void:
 	efectos.fogonazo(boca, hacia, arma.fogonazo * (0.55 if vista == Vista.PROPIA and punteria > 0.5 else 1.0))
 	efectos.vaina(punto_del_arma(arma.expulsion), velocity + mira.x * randf_range(1.8, 2.8) + mira.y * randf_range(1.0, 1.8) - mira.z * randf_range(-0.5, 0.3), arma.largo_vaina)
 	cambio.emit()
+
+
+## Lo que pasa donde pegó.
+func _dar_en(contra: Node3D, punto: Vector3, normal: Vector3, hacia: Vector3) -> void:
+	var blanco := contra as Blanco
+	efectos.impacto(punto, normal, contra, "chapa" if blanco and blanco.de_chapa else "madera" if blanco else EfectosTiro.material_de(contra))
+	if blanco:
+		blanco.recibir(punto)
+	_empujar(contra, punto, hacia)
+	impacto.emit(contra)
+
+
+## Para quien quiera saber por dónde pasó la bala.
+func _paso_el_tiro(_desde: Vector3, _hasta: Vector3) -> void:
+	pass
 
 
 func _estampido() -> void:

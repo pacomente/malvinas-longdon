@@ -5,6 +5,11 @@ extends Tirador
 signal avisar(texto: String)
 signal lanzo(granada: Granada)
 signal se_asomo
+## Le dieron. desde: de dónde vino el tiro.
+signal herido(desde: Vector3)
+signal cayo
+## Por dónde pasó un tiro suyo.
+signal paso_un_tiro(desde: Vector3, hasta: Vector3)
 
 const CARGADORES := 5
 const GRANADAS := 4
@@ -13,13 +18,21 @@ const TIROS_SIN_TRABA := 18
 const TRABA := 0.025
 const SEGUNDOS_LANZAR := 0.9
 const SUELTA := 0.42
-const FUERZA := 15.0
+const FUERZA := 17.0
 ## Cuánto saca la cabeza al costado, en metros y radianes.
 const ASOMA := 0.48
 const INCLINA := 0.2
 ## Metros que le quedan libres a la cámara antes de tocar una pared.
 const HOLGURA := 0.16
 
+const VIDA := 100.0
+## Segundos sin que le peguen hasta que empieza a reponerse, y cuánto repone por segundo.
+const RESPIRO := 5.0
+const REPONE := 16.0
+## Cuánto lo sacude un tiro, en radianes.
+const SACUDON := 0.05
+
+var vida := VIDA
 var reserva := 0
 var granadas := GRANADAS
 var trabado := false
@@ -30,16 +43,19 @@ var _lanzando := 0.0
 var _tiro_la_granada := true
 var _lado := 0.0
 var _temblor := Temblor.new()
+var _sin_golpes := 0.0
 
 
 func _init() -> void:
 	armas = [Arma.fal_de_combate()]
 	arma = armas[0]
 	reserva = arma.capacidad * CARGADORES
+	alcanza = 1 | Britanico.CAPA
 
 
 func _ready() -> void:
 	super()
+	collision_mask |= Britanico.CAPA
 	add_child(_temblor)
 
 
@@ -54,6 +70,45 @@ func _atender(evento: InputEvent) -> void:
 		arma.cambiar_modo()
 		_sonar("selector", -4.0)
 		cambio.emit()
+
+
+# --- La salud
+
+func en_pie() -> bool:
+	return vida > 0.0
+
+
+## A dónde le apuntan.
+func pecho() -> Vector3:
+	return global_position + Vector3.UP * (altura_ojos - (0.18 if postura != Postura.TIERRA else 0.08))
+
+
+func herir(cuanto: float, desde: Vector3) -> void:
+	if not en_pie():
+		return
+	vida = maxf(0.0, vida - cuanto)
+	_sin_golpes = 0.0
+	_ojos.rotation.x += randf_range(-0.3, 1.0) * SACUDON
+	rotate_y(randf_range(-1.0, 1.0) * SACUDON)
+	herido.emit(desde)
+	if not en_pie():
+		libre = false
+		cayo.emit()
+
+
+## Vuelve a empezar desde el último respiro.
+func reponer() -> void:
+	vida = VIDA
+	trabado = false
+	_destrabando = false
+	arma.cartuchos = arma.capacidad
+	reabastecer()
+
+
+func _reponerse(delta: float) -> void:
+	_sin_golpes += delta
+	if en_pie() and _sin_golpes > RESPIRO:
+		vida = minf(VIDA, vida + REPONE * delta)
 
 
 # --- Munición y trabas
@@ -129,6 +184,19 @@ func trabar() -> void:
 	cambio.emit()
 
 
+func _dar_en(contra: Node3D, punto: Vector3, normal: Vector3, hacia: Vector3) -> void:
+	if contra is Britanico:
+		(contra as Britanico).recibir(punto)
+		efectos.polvo(punto, normal)
+		impacto.emit(contra)
+	else:
+		super(contra, punto, normal, hacia)
+
+
+func _paso_el_tiro(desde: Vector3, hasta: Vector3) -> void:
+	paso_un_tiro.emit(desde, hasta)
+
+
 func _estampido() -> void:
 	Sonidos.disparo_propio(punto_del_arma(arma.boca), -_ojos.global_basis.z)
 
@@ -142,8 +210,11 @@ func golpear() -> void:
 		await get_tree().create_timer(arma.segundos_golpe * 0.4, false).timeout
 		var desde := _ojos.global_position
 		var hacia := -_ojos.global_basis.z
-		var toque := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(desde, desde + hacia * 1.7, 1, [get_rid()]))
-		if toque:
+		var toque := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(desde, desde + hacia * 1.9, alcanza, [get_rid()]))
+		if toque and toque.collider is Britanico:
+			(toque.collider as Britanico).lastimar(Britanico.CULATAZO, global_position)
+			impacto.emit(toque.collider)
+		elif toque:
 			_empujar(toque.collider, toque.position, hacia * 6.0)
 
 
@@ -162,6 +233,7 @@ func lanzar() -> void:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
+	_reponerse(delta)
 	if _lanzando > 0.0:
 		_lanzando = maxf(0.0, _lanzando - delta)
 		_bajada = sin(PI * _lanzando / SEGUNDOS_LANZAR)
@@ -178,7 +250,7 @@ func _soltar_granada() -> void:
 	var tope := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(_ojos.global_position, desde, 1, [get_rid()]))
 	if tope:
 		desde = _ojos.global_position
-	lanzo.emit(Granada.lanzar(get_parent(), desde, -mira.z * FUERZA + Vector3.UP * 3.2 + velocity * 0.6))
+	lanzo.emit(Granada.lanzar(get_parent(), desde, -mira.z * FUERZA + Vector3.UP * 4.6 + velocity * 0.6))
 	cambio.emit()
 
 
