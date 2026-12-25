@@ -6,8 +6,8 @@ const ALTURA := 72.0
 const ARDE := 16.0
 const SE_APAGA := 4.0
 const BAJA := 2.2
-const DESTELLO := 26.0
-const ENERGIA := 34.0
+const DESTELLO := 20.0
+const ENERGIA := 11.0
 
 var prendida := false
 
@@ -27,11 +27,14 @@ static func lanzar(mundo: Node3D, desde: Vector3) -> Bengala:
 
 func _ready() -> void:
 	_luz = OmniLight3D.new()
-	_luz.light_color = Color(1.0, 0.95, 0.88)
+	_luz.light_color = Color(0.80, 0.93, 1.0)
 	_luz.omni_range = 260.0
 	_luz.omni_attenuation = 0.6
 	_luz.shadow_enabled = true
 	_luz.shadow_blur = 0.6
+	_luz.light_volumetric_fog_energy = 2.4
+	# El cuerpo de Martín no se ve, y su sombra ensuciaba las mangas
+	_luz.shadow_caster_mask &= ~(1 << 10)
 	_luz.hide()
 	add_child(_luz)
 	_chispa = MeshInstance3D.new()
@@ -57,7 +60,7 @@ func _prender() -> void:
 	prendida = true
 	_tiempo = 0.0
 	_luz.show()
-	(_chispa.material_override as StandardMaterial3D).albedo_color = Color(5, 4.6, 3.8)
+	(_chispa.material_override as StandardMaterial3D).albedo_color = Color(4.2, 4.6, 5)
 	_chispa.scale = Vector3.ONE * DESTELLO
 
 

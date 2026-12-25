@@ -17,7 +17,8 @@ const BENGALAS := Vector2(20, 30)
 const BENGALAS_ATACANDO := Vector2(13, 18)
 ## Se pelea en todo el monte: cada cuánto se cruzan ráfagas en las posiciones de al lado.
 const VECINOS := Vector2(1.6, 4.5)
-const ARTILLERIA := Vector2(11, 24)
+const ARTILLERIA := Vector2(5, 13)
+const RELAMPAGOS := Vector2(1.2, 5.5)
 ## Los compañeros avisan si uno se les va por el costado: a qué distancia y cuántos radianes afuera de donde mira Martín.
 const AVISAN_A := 27.0
 const AFUERA_DE_LA_VISTA := 0.45
@@ -30,7 +31,6 @@ const CADA_LLAMADO := 11.0
 const A_SALVO := 3.2
 
 @export var suelo: Material
-@export var roca: Material
 @export var pisadas: AudioStream
 
 var paso := Paso.DESPERTAR
@@ -133,13 +133,16 @@ func _vigilar() -> void:
 # --- El monte
 
 func _preparar_monte() -> void:
+	var hoyos := PackedVector3Array()
+	for c: Array in Pedregal.leer(($Pedregal as Pedregal).lugares).crateres:
+		hoyos.append(Vector3(c[0], c[1], c[2]))
+	hoyos.resize(16)
+	(suelo as ShaderMaterial).set_shader_parameter("crateres", hoyos)
 	for malla: MeshInstance3D in $Monte.find_children("*", "MeshInstance3D", true, false):
 		var nombre := String(malla.name)
 		if nombre.begins_with("Suelo"):
 			malla.material_override = suelo
 			_pisar_sobre(malla)
-		elif nombre.contains("Rocas") or nombre.contains("Piedras"):
-			malla.material_override = roca
 		elif nombre.begins_with("Lata"):
 			_soltar(malla, 0.12, "chapa").freeze = true
 		elif nombre.begins_with("Tambor"):
@@ -227,6 +230,7 @@ func _despertar() -> void:
 	Sonidos.parar(&"batalla_lejana", 6.0)
 	_bengalas()
 	_artilleria()
+	_relampagos()
 	_pelea_al_lado()
 
 
@@ -389,51 +393,68 @@ func _al_explotar(donde: Vector3) -> void:
 
 # --- La batalla alrededor
 
-## Humo que cruza la ladera y se prende con las bengalas.
+## Humo que cruza la ladera: las bengalas y las explosiones lo prenden desde atrás, y ahí se recortan los que suben.
 func _humear() -> void:
 	var m := ParticleProcessMaterial.new()
 	m.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	m.emission_box_extents = Vector3(34, 1.2, 34)
+	m.emission_box_extents = Vector3(36, 0.8, 26)
 	m.direction = Vector3(1, 0.05, 0.2)
 	m.spread = 12.0
-	m.initial_velocity_min = 0.5
-	m.initial_velocity_max = 1.3
+	m.initial_velocity_min = 0.6
+	m.initial_velocity_max = 1.6
 	m.gravity = Vector3.ZERO
-	m.angle_max = 360.0
+	m.angle_min = -25.0
+	m.angle_max = 25.0
 	m.scale_min = 0.6
 	m.scale_max = 1.5
-	m.color = Color(0.5, 0.55, 0.62, 0.13)
+	m.color = Color(0.62, 0.68, 0.72, 0.34)
+	m.anim_offset_min = 0.35
+	m.anim_offset_max = 0.75
+	m.anim_speed_min = 0.2
+	m.anim_speed_max = 0.25
 	var curva := Curve.new()
-	for punto: Vector2 in [Vector2(0, 0), Vector2(0.25, 1), Vector2(0.75, 1), Vector2(1, 0)]:
+	for punto: Vector2 in [Vector2(0, 0), Vector2(0.25, 1), Vector2(0.7, 1), Vector2(1, 0)]:
 		curva.add_point(punto)
 	var alfa := CurveTexture.new()
 	alfa.curve = curva
 	m.alpha_curve = alfa
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.vertex_color_use_as_albedo = true
-	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	mat.albedo_texture = Mancha.humo()
-	mat.proximity_fade_enabled = true
-	mat.proximity_fade_distance = 2.5
+	var mat := Mancha.animado(Mancha.HUMO)
+	mat.proximity_fade_distance = 3.0
 	mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
-	mat.distance_fade_min_distance = 2.0
-	mat.distance_fade_max_distance = 9.0
+	mat.distance_fade_min_distance = 4.0
+	mat.distance_fade_max_distance = 16.0
+	mat.backlight_enabled = true
+	mat.backlight = Color(0.6, 0.65, 0.7)
 	var cuadro := QuadMesh.new()
-	cuadro.size = Vector2(13, 8)
+	cuadro.size = Vector2(15, 11)
 	cuadro.material = mat
 	var humo := GPUParticles3D.new()
 	humo.name = "Humo"
-	humo.amount = 34
+	humo.amount = 20
 	humo.lifetime = 24.0
 	humo.preprocess = 24.0
 	humo.visibility_aabb = AABB(Vector3(-60, -15, -60), Vector3(120, 40, 120))
 	humo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	humo.process_material = m
 	humo.draw_pass_1 = cuadro
-	humo.position = Vector3(0, -3.5, -40)
+	humo.position = Vector3(0, -3.0, -46)
 	add_child(humo)
+
+
+## La artillería del otro lado del monte: el cielo se prende de golpe y todo queda a contraluz.
+func _relampagos() -> void:
+	var luz: DirectionalLight3D = $Relampago
+	while is_inside_tree():
+		await _esperar(randf_range(RELAMPAGOS.x, RELAMPAGOS.y))
+		luz.rotation.y = randf_range(-0.6, 0.6) + PI
+		luz.light_color = Color(0.72, 0.88, 1.0) if randf() < 0.65 else Color(1.0, 0.62, 0.32)
+		var t := create_tween()
+		for i in randi_range(1, 3):
+			t.tween_property(luz, "light_energy", randf_range(0.3, 0.65), 0.03)
+			t.tween_property(luz, "light_energy", 0.12, randf_range(0.06, 0.16))
+		t.tween_property(luz, "light_energy", 0.0, 0.5)
+		if randf() < 0.4:
+			Sonidos.explosion(Vector3(randf_range(-120, 120), 0, -340))
 
 
 func _bengalas() -> void:
@@ -468,7 +489,7 @@ func _pelea_al_lado() -> void:
 func _artilleria() -> void:
 	while is_inside_tree():
 		await _esperar(randf_range(ARTILLERIA.x, ARTILLERIA.y))
-		var donde := Vector3([-1, 1].pick_random() * randf_range(50, 95), 0, randf_range(-120, -40))
+		var donde := Vector3([-1, 1].pick_random() * randf_range(24, 80), 0, randf_range(-110, -34))
 		var toque := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(donde + Vector3.UP * 60, donde + Vector3.DOWN * 60, 1))
 		Explosion.en(self, toque.position if toque else donde + Vector3.DOWN * 6)
 

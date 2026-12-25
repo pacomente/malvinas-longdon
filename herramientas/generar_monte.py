@@ -1,7 +1,8 @@
 """Modela la ladera de Longdon para la misión: terreno, afloramientos de roca, el pozo con su parapeto, el alambre con latas y lo que quedó tirado.
 Uso: python generar_monte.py <carpeta de texturas> <monte.glb>
+Las rocas son escaneadas (preparar_escaneados.py): acá se decide dónde va cada una y salen en monte_rocas.json; el modelo solo trae sus choques.
 Y = hacia abajo de la ladera, por donde vienen; Z = arriba. El pozo está en el origen. Lo que termina en -col choca."""
-import sys, math, random
+import sys, math, random, json
 from pathlib import Path
 import bpy, bmesh
 from mathutils import Vector, Matrix, noise
@@ -17,6 +18,9 @@ for args in (dict(nombre='suelo', color=(.1, .1, .07), rug=1.), dict(nombre='roc
 suave = lambda t: (lambda x: x * x * (3 - 2 * x))(max(0., min(1., t)))
 ruido = lambda x, y, f, s: noise.noise(Vector((x * f, y * f, s)))
 POZO, HONDO = 1.25, .66
+ROCAS = json.loads((SALIDA.parent.parent / 'escaneados' / 'rocas.json').read_text()); PUESTAS = []
+# Lo que dejó la artillería: x, y, radio
+CRATERES = [(-6.5, 14.5, 1.7), (5.2, 17.5, 2.1), (-3.2, 21.0, 1.5), (13.5, 25.5, 2.4), (-15.5, 28.5, 2.2), (4.5, 36.0, 2.3), (-7.5, 40.5, 2.6), (17, 47, 2.4), (-21, 13.0, 1.8), (-2, 51, 2.5), (9.5, 7.0, 1.2)]
 
 
 def base(x, y):
@@ -34,6 +38,11 @@ def altura(x, y):
     pozo = -HONDO * (1 - suave((r - POZO + .25) / .45))
     rampa = -HONDO * (1 - suave((-y - .6) / 2.2)) * (1 - suave((abs(x) - .35) / .35)) * (1 if y < 0 else 0)
     borde = .17 * math.exp(-((r - POZO - .55) / .35) ** 2) * (1 if y > -.9 else suave((abs(x) - .5) / .5))
+    for cx, cy, cr in CRATERES:
+        d = math.hypot(x - cx, y - cy) / cr + .12 * ruido(x, y, .9, 21)
+        if d < 1.7: h += -.36 * cr * .55 * (1 - suave(d / .95)) + .15 * math.exp(-((d - 1.08) / .22) ** 2)
+    # Pisadas y terrones: nada queda liso
+    h += .035 * ruido(x, y, 1.7, 31) * suave((r - 1.6) / 1.5)
     return h + min(pozo, rampa) + borde
 
 
@@ -51,30 +60,27 @@ for j in range(len(Y) - 1):
 objeto('Suelo-col', bm, 'suelo', True, 1., None, 180)
 
 
-def roca(medida, semilla, achatada=1.):
-    """Un bloque de cuarcita: caras planas, aristas gastadas y una inclinación."""
-    r = random.Random(semilla); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2)
-    for k in range(9):
-        n = Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-.5, 1))).normalized()
-        g = bm.verts[:] + bm.edges[:] + bm.faces[:]
-        corte = bmesh.ops.bisect_plane(bm, geom=g, plane_co=n * r.uniform(.72, 1.02), plane_no=n, clear_outer=True)
-        bordes = [e for e in corte['geom_cut'] if isinstance(e, bmesh.types.BMEdge)]
-        if bordes: bmesh.ops.holes_fill(bm, edges=bordes, sides=0)
-    bmesh.ops.scale(bm, vec=medida, verts=bm.verts)
-    bmesh.ops.triangulate(bm, faces=bm.faces)
-    for _ in range(3):
-        largas = [e for e in bm.edges if e.calc_length() > max(.28, max(medida) * .30)]
-        if largas: bmesh.ops.subdivide_edges(bm, edges=largas, cuts=1); bmesh.ops.triangulate(bm, faces=bm.faces)
-    bm.normal_update()
-    for v in bm.verts: v.co += v.normal * (noise.noise(v.co * 1.7 + Vector((semilla, 0, 0))) * .13 + noise.noise(v.co * 5 + Vector((0, semilla, 0))) * .035) * min(1.5, max(medida))
+def roca(medida, semilla, M):
+    """Elige la roca escaneada, parada o acostada, que menos hay que estirar para que mida eso. Anota dónde va y deja su choque."""
+    r = random.Random(semilla); mejor = None
+    for nombre, d in ROCAS.items():
+        for vuelta in (Matrix(), Matrix.Rotation(math.pi / 2, 4, 'Z'), Matrix.Rotation(math.pi / 2, 4, 'X'), Matrix.Rotation(math.pi / 2, 4, 'Y'), Matrix.Rotation(math.pi / 2, 4, 'Z') @ Matrix.Rotation(math.pi / 2, 4, 'X'), Matrix.Rotation(math.pi / 2, 4, 'Z') @ Matrix.Rotation(math.pi / 2, 4, 'Y')):
+            m = [abs(x) for x in vuelta @ Vector(d['media'])]; k = [a / b for a, b in zip(medida, m)]; feo = max(k) / min(k) + r.random() * 1.1
+            if not mejor or feo < mejor[0]: mejor = (feo, nombre, vuelta, k)
+    _, nombre, vuelta, k = mejor; medio = sorted(k)[1]; k = [max(min(x, medio * 1.5), medio / 1.5) * 1.06 for x in k]
+    T = M @ Matrix.Diagonal((*k, 1)) @ vuelta; PUESTAS.append((nombre, T)); bm = bmesh.new(); V = [bm.verts.new(T @ Vector(p)) for p in ROCAS[nombre]['puntos']]
+    for c in ROCAS[nombre]['caras']:
+        try: bm.faces.new([V[i] for i in c])
+        except ValueError: pass
     return bm
 
 
 def poner_roca(x, y, medida, semilla, giro=None, hundida=.35, inclina=.2, nombre='Roca'):
-    r = random.Random(semilla * 7 + 1); bm = roca(medida, semilla)
+    r = random.Random(semilla * 7 + 1)
     M = Matrix.Translation((x, y, base(x, y) + medida[2] * (1 - hundida * 2))) @ Matrix.Rotation(giro if giro is not None else r.uniform(0, 6.3), 4, 'Z') @ Matrix.Rotation(r.uniform(-inclina, inclina), 4, 'X') @ Matrix.Rotation(r.uniform(-inclina, inclina), 4, 'Y')
-    bmesh.ops.transform(bm, matrix=M, verts=bm.verts)
-    return objeto(nombre, bm, 'roca', True, 1., None, 32)
+    bm = roca(medida, semilla, M)
+    if nombre == 'Piedra': bm.free(); return      # las chicas no frenan a nadie
+    return objeto(nombre, bm, 'roca')
 
 
 n = 0
@@ -92,7 +98,7 @@ for k in range(90):
     x, y = random.uniform(-40, 40), random.uniform(5, 125); s = random.uniform(.35, 1.3)
     if abs(x) < 1.5 + 8 * y / 24 and y < 29: continue      # la vista del pozo al alambre queda libre
     n += 1; poner_roca(x, y, (s * random.uniform(.8, 1.4), s * random.uniform(.6, 1), s * random.uniform(.5, .9)), n, inclina=.3)
-for k in range(170):
+for k in range(420):
     a, d = random.uniform(0, 6.283), 1.9 + random.random() ** .6 * 28; x, y = math.cos(a) * d, math.sin(a) * d
     if abs(x) < .9 and y < 0: continue
     n += 1; s = random.uniform(.06, .2); poner_roca(x, y, (s * 1.3, s, s * .8), n, hundida=.25, nombre='Piedra')
@@ -101,8 +107,7 @@ for fila in range(2):
     for k in range(15 - fila * 2):
         a = math.radians(-18 + (216) * (k + .5 * fila) / 14); rr = POZO + .52 + random.uniform(-.05, .06) + fila * .03
         if fila and 62 < math.degrees(a) < 118: continue
-        x, y = math.cos(a) * rr, math.sin(a) * rr; n += 1; s = random.uniform(.15, .21) * (.62 if 52 < math.degrees(a) < 128 else 1); bm = roca((s * 1.35, s, s * .8), n)
-        bmesh.ops.transform(bm, matrix=Matrix.Translation((x, y, altura(x, y) + .07 + fila * .24)) @ Matrix.Rotation(a + math.pi / 2 + random.uniform(-.2, .2), 4, 'Z'), verts=bm.verts); objeto('Roca', bm, 'roca', True, 1., None, 32)
+        x, y = math.cos(a) * rr, math.sin(a) * rr; n += 1; s = random.uniform(.15, .21) * (.62 if 52 < math.degrees(a) < 128 else 1); M = Matrix.Translation((x, y, altura(x, y) + .07 + fila * .24)) @ Matrix.Rotation(a + math.pi / 2 + random.uniform(-.2, .2), 4, 'Z'); objeto('Roca', roca((s * 1.35, s, s * .8), n, M), 'roca')
 for x, y, z, g in ((1.72, -.9, .1, .3), (1.86, -1.35, .1, .2), (1.78, -1.12, .26, .3), (-1.75, -.95, .1, -.35), (-1.9, -1.42, .1, -.2)):
     o = caja('Bolsa', (x, y, altura(x, y) + z), (.52, .30, .17), 'arpillera', .075, .35, seg=4); o.rotation_euler.z = g + 1.2
 # Los puestos de Beto, Ramón y Sosa (que tiene dos): piedras apiladas en arco. Si cambian, cambiarlos también en longdon.tscn
@@ -110,8 +115,7 @@ azar = random.Random(7)
 for px, py in ((-2.95, 3.3), (4.5, 4.7), (-7.6, 2.8), (7.7, 2.4)):
     for fila in range(2):
         for k in range(8 - fila):
-            a = math.radians(14 + 152 * (k + .5 * fila) / 7); s = azar.uniform(.19, .25); x, y = px + math.cos(a) * 1.12, py + math.sin(a) * 1.02; bm = roca((s * 1.35, s, s * .85), 5000 + k + 10 * fila + int(px * 100))
-            bmesh.ops.transform(bm, matrix=Matrix.Translation((x, y, altura(x, y) + .10 + fila * .31)) @ Matrix.Rotation(a + math.pi / 2 + azar.uniform(-.2, .2), 4, 'Z'), verts=bm.verts); objeto('Roca', bm, 'roca', True, 1., None, 32)
+            a = math.radians(14 + 152 * (k + .5 * fila) / 7); s = azar.uniform(.19, .25); x, y = px + math.cos(a) * 1.12, py + math.sin(a) * 1.02; M = Matrix.Translation((x, y, altura(x, y) + .10 + fila * .31)) @ Matrix.Rotation(a + math.pi / 2 + azar.uniform(-.2, .2), 4, 'Z'); objeto('Roca', roca((s * 1.35, s, s * .85), 5000 + k + 10 * fila + int(px * 100), M), 'roca')
 # Adentro del pozo: cajón de munición y una manta
 p = altura(0, 0)
 o = caja('CajonPozo', (.82, -.28, p + .13), (.52, .30, .24), 'verde_caja', .008, .4); o.rotation_euler.z = 1.25
@@ -152,6 +156,12 @@ objeto('Lejos', bm, 'lejos', True, 6.)
 
 nombre = lambda o: o.name.split('.')[0]
 SUELTOS = ('Lata', 'Tambor', 'Cajon')
-juntar(('Suelo-col', 'Lejos') + tuple(o.name for o in bpy.data.objects if nombre(o) in SUELTOS), lambda o: 'Rocas-col' if nombre(o) == 'Roca' else 'Piedras' if nombre(o) == 'Piedra' else 'Madera-col' if nombre(o) == 'Poste' else 'Bolsas-col' if nombre(o) == 'Bolsa' else 'CajonPozo-col' if nombre(o) == 'CajonPozo' else 'Resto')
+juntar(('Suelo-col', 'Lejos') + tuple(o.name for o in bpy.data.objects if nombre(o) in SUELTOS), lambda o: 'Rocas-colonly' if nombre(o) == 'Roca' else 'Madera-col' if nombre(o) == 'Poste' else 'Bolsas-col' if nombre(o) == 'Bolsa' else 'CajonPozo-col' if nombre(o) == 'CajonPozo' else 'Resto')
 print('caras', sum(len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH'), 'fondo del pozo', altura(0, 0))
 exportar(str(SALIDA))
+# De Blender (Z arriba) a Godot (Y arriba): cada roca con sus doce números, base por columnas y lugar
+G = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1))); salida = {}
+for nombre_r, T in PUESTAS:
+    M = G @ T @ G.inverted(); salida.setdefault(nombre_r, []).append([round(M[i][j], 4) for j in range(4) for i in range(3)])
+SALIDA.with_name('monte_rocas.json').write_text(json.dumps({'rocas': salida, 'crateres': [[x, -y, r] for x, y, r in CRATERES]}))
+print('rocas', {k: len(v) for k, v in salida.items()})

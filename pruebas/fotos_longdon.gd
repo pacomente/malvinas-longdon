@@ -6,6 +6,7 @@ const VISTAS := {
 	"pozo": [0.0, 0.1, 4.0, -8.0, 0, false, true], "mira": [0.0, 0.1, 0.0, -7.0, 0, true, true], "tiroteo": [0.0, 0.1, 0.0, -7.0, 0, false, false],
 	"cerca": [0.0, -10.0, 0.0, -8.0, 0, false, true], "caidos": [0.0, -10.0, 0.0, -16.0, 0, false, true], "herido": [0.0, 0.1, 0.0, -7.0, 0, false, true],
 	"beto": [0.0, 0.1, 43.0, -9.0, 0, false, true], "ramon": [0.0, 0.1, -45.0, -9.0, 0, false, true], "sosa": [-4.6, -0.4, 52.0, -8.0, 0, false, true], "juntos": [0.4, 3.6, 0.0, -10.0, 0, false, true], "caras": [-2.6, -4.9, 192.0, -4.0, 0, false, true],
+	"explosion": [0.0, 0.1, 4.0, -3.0, 0, false, false], "relampago": [0.0, 0.1, -4.0, -5.0, 0, false, false], "noche": [0.0, 0.1, 10.0, -5.0, 0, false, false],
 	"tirado": [6.6, -16.6, -52.0, -30.0, 0, false, true], "hombro": [6.5, -14.5, 158.0, -2.0, 0, false, true], "alado": [6.5, -14.5, 205.0, -12.0, 0, false, true],
 }
 ## Dónde poner a los británicos en cada vista (x, z) y qué hacen.
@@ -14,11 +15,13 @@ const PUESTOS := {
 	"pozo": [[-3.0, -17.0, "corre"], [2.6, -15.0, "tira"], [6.0, -22.0, "tira"], [-7.0, -21.0, "corre"]], "mira": [[0.4, -16.5, "tira"], [-1.6, -22.0, "corre"]],
 	"tiroteo": [[-3.0, -14.0, "tira"], [2.6, -13.0, "tira"], [6.0, -19.0, "tira"], [-7.0, -19.0, "corre"]], "herido": [[-3.0, -14.0, "tira"], [2.6, -13.0, "tira"]],
 	"beto": [[-9.0, -16.0, "tira"], [-12.0, -19.0, "corre"]], "ramon": [[12.0, -17.0, "tira"]], "sosa": [], "juntos": [[-3.0, -17.0, "tira"], [2.6, -15.0, "tira"]], "caras": [],
+	"explosion": [[-3.0, -16.0, "corre"], [2.6, -15.0, "corre"], [6.0, -20.0, "tira"]], "relampago": [[-3.0, -18.0, "corre"], [2.6, -15.0, "tira"], [-6.0, -21.0, "tira"]], "noche": [[-3.0, -18.0, "corre"]],
 	"tirado": [], "hombro": [], "alado": [],
 }
 
 
 func _ready() -> void:
+	get_viewport().scaling_3d_scale = 0.6
 	var args := OS.get_cmdline_user_args()
 	for nombre: String in VISTAS:
 		if args.size() == 1 or nombre in args.slice(1):
@@ -28,6 +31,8 @@ func _ready() -> void:
 
 func _foto(carpeta: String, nombre: String, v: Array) -> void:
 	seed(5)
+	# Mientras espera no dibuja: sin placa de video, cada cuadro cuesta
+	RenderingServer.render_loop_enabled = false
 	var m: Longdon = (load("res://escenas/longdon.tscn") as PackedScene).instantiate()
 	m.set_meta("quieto", true)
 	add_child(m)
@@ -82,8 +87,19 @@ func _foto(carpeta: String, nombre: String, v: Array) -> void:
 		c._pasar_a(Infante.Estado.CUBIERTO if c.nombre == "Sosa" and nombre != "sosa" else Infante.Estado.ASOMADO)
 		if ellos and nombre != "caras":
 			c._girar(ellos[0].global_position - c.global_position, 1.0, 50.0)
-	for i in 30:
+	for i in 24:
 		await get_tree().process_frame
+	RenderingServer.render_loop_enabled = true
+	for i in 6:
+		await get_tree().process_frame
+	if nombre == "explosion":
+		Explosion.en(m, m._en_el_suelo(Vector3(-5.0, 0, -23.0)))
+		for i in 7:
+			await get_tree().process_frame
+	if nombre == "relampago":
+		(m.get_node("Relampago") as DirectionalLight3D).light_energy = 0.9
+		for i in 6:
+			await get_tree().process_frame
 	if nombre in ["tiroteo", "herido"]:
 		for b in ellos:
 			b._disparar()
