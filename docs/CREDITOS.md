@@ -22,8 +22,18 @@ Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar
 ## Sonidos de los capítulos dos, tres y cuatro
 Grabaciones CC0 1.0 (herramientas/sonidos_base), mezcladas con herramientas/mezclar_tarde.py, mezclar_noche.py, mezclar_living.py, mezclar_calle.py y mezclar_cuartel.py. Se tomaron del paquete "game-sound-effects" de npm, que las junta y declara CC0: https://www.npmjs.com/package/game-sound-effects
 - Pasos en la vereda (footstep_concrete): Kenney, "Impact Sounds". https://kenney.nl
-- Puertas y crujidos del piso y tela de la bandera (doorClose, doorOpen, creak, cloth): Kenney, "RPG Audio". Golpes en la puerta (impactWood, impactPlank): Kenney, "Impact Sounds". https://kenney.nl
-- Pájaros, aire libre, hojas, perro, cámara, motor, multitud, aplausos y bocinas (forest, bird, leaves, dog, camera, drill, crowd, applause, car_horn, bicycle_horn, car_start, lever, hammer, wood_chop, drum, clap, breath): autores de OpenGameArt. El paquete no trae el nombre de cada autor; falta anotarlo. https://opengameart.org
+- Puertas y crujidos del piso (doorClose, doorOpen, creak): Kenney, "RPG Audio". Golpes en la puerta (impactWood, impactPlank): Kenney, "Impact Sounds". https://kenney.nl
+- Pájaros, aire libre, hojas, perro, cámara, motor, multitud, aplausos y bocinas (forest, bird, leaves, dog, camera, drill, crowd, applause, car_horn, bicycle_horn, car_start, lever, hammer, wood_chop, drum, clap): autores de OpenGameArt. El paquete no trae el nombre de cada autor; falta anotarlo. https://opengameart.org
+
+Grabaciones reales CC0 1.0 agregadas en la 0.8.1, recortadas en herramientas/sonidos_base:
+- auto_frena, auto_puerta: "1970s Ford; in; skid; out of car; footsteps" y "Car in and skids to stop; car doors", USC Cinema / Sunset Editorial. https://archive.org/details/SSE_Library_VEHICLES
+- maquina_pelo: "Shave Head", qubodup. https://freesound.org/s/50856/
+- marcha: "squad march.wav", martian. https://freesound.org/s/333907/
+- hombres_discuten: "crowd ext medium loud walla Cuban men shouting arguing about basketball", kyles. En el juego suena detrás de una pared y no se entiende. https://freesound.org/s/362088/
+- respira: "Man breathing regularly then faster", exe2be. https://freesound.org/s/512741/
+- bandera_viento: "A flag flapping in the wind in the Mojave Desert", felix.blume. https://freesound.org/s/187364/
+- hinchada_calle: "Soccer Supporters in the Street.wav", Julien_Matthey. https://freesound.org/s/99496/
+- festejo_argentino: "festejos Final Mundial de Futbol 2022 Argentina Campeon", Atilio_Sanchez. https://freesound.org/s/722993/
 
 ## Tipografía (assets/fuentes)
 - Barlow Condensed, © 2017 The Barlow Project Authors. SIL Open Font License 1.1 (ver OFL.txt)

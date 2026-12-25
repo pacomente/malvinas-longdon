@@ -11,6 +11,9 @@ gente = leer('crowd-1'); pista = np.zeros(int(24 * R))
 for k in range(12): poner(pista, fundido(nivel(altura(gente, rng.uniform(.95, 1.35)), -26), 2.5), k * 2.)
 aplauso = leer('applause-1')
 for k in range(3): poner(pista, fundido(nivel(altura(aplauso, 1 + .06 * k), -33), 3.), k * 8.)
+# Gente festejando en la calle de verdad, por encima
+hinchada, argentinos = leer('hinchada_calle'), leer('festejo_argentino')
+poner(pista, fundido(nivel(hinchada[:24 * R], -19), 1.), 0); poner(pista, fundido(nivel(argentinos, -22), 1.), 8)
 guardar('festejo', pista, .7)
 
 # Bombos: pum, pum, pum-pum-pum, y las palmas con ellos
@@ -30,12 +33,11 @@ for t, x, k, corte, db in ((1., bocina, 1., 1900, -24), (1.55, bocina, 1., 1900,
 guardar('bocinas', pista, .6)
 
 # La respiración de Martín, cada vez más lenta: es lo único que queda
-aire = leer('breath-3'); pista = np.zeros(int(14.4 * R))
-for k in range(4): poner(pista, fundido(nivel(filtro(altura(aire, 1.06 - .03 * k), 'low', 4200), -24), .12), k * 3.6)
+aire = filtro(leer('respira'), 'high', 90); agitado, calmo = aire[int(11.4 * R):int(16.1 * R)], aire[int(.2 * R):int(11.4 * R)]
+pista = np.zeros(int(16 * R)); poner(pista, fundido(nivel(agitado, -22), .2), 0); poner(pista, fundido(nivel(calmo, -28), .3), 4.6)
 guardar('respiracion', pista, .5)
 
 # La bandera y los papelitos
-tela, trapo, hojas = leer('cloth1'), leer('cloth4'), leer('leaves-2'); pista = np.zeros(int(3.6 * R))
-for k in range(4): poner(pista, nivel(filtro(altura(tela if k % 2 else trapo, .7 + .05 * k), 'low', 2600), -24), k * .9)
-guardar('bandera', pista, .5)
+hojas = leer('leaves-2')
+guardar('bandera', fundido(leer('bandera_viento')[int(2 * R):int(5.6 * R)], .4), .5)
 corto = hojas[:int(1.1 * R)]; guardar('papelitos', fundido(corto, .25), .45)
