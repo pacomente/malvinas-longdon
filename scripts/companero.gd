@@ -132,11 +132,6 @@ func temblar(cuanto: Vector3) -> void:
 	_soldado.position = cuanto
 
 
-## Dónde tiene la boca, para el vapor.
-func boca() -> Vector3:
-	return _soldado.punto_del_arma("head", Vector3(0, 1.53, 0.13))
-
-
 ## Deja de apuntarle al que tenía. Hay que llamarla antes de sacar a los británicos.
 func olvidar() -> void:
 	_blanco = null

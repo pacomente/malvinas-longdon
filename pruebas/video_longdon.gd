@@ -1,6 +1,6 @@
 extends Node
 ## Juega la misión sola, para filmarla: mueve la vista de a poco, como una mano en el mouse, y le tira al que se asoma.
-## godot --path . --write-movie x.avi --fixed-fps 30 res://pruebas/video_longdon.tscn -- <oleada> <segundos>   (oleada 3: el rescate de Ramón; oleada 4: la MAG)
+## godot --path . --write-movie x.avi --fixed-fps 30 res://pruebas/video_longdon.tscn -- <oleada> <segundos> [desde qué segundo dibuja]   (oleada 3: el rescate de Ramón; oleada 4: la MAG)
 
 var _m: Longdon
 var _t: Combatiente
@@ -8,7 +8,7 @@ var _meta := Vector2(-0.1, 0.0)
 
 
 func _ready() -> void:
-	get_viewport().scaling_3d_scale = 0.55
+	get_viewport().scaling_3d_scale = 0.7
 	get_viewport().mesh_lod_threshold = 3.0
 	var args := OS.get_cmdline_user_args()
 	seed(int(args[0]) * 7 + 4)
@@ -17,11 +17,17 @@ func _ready() -> void:
 	add_child(_m)
 	_t = _m._martin
 	get_tree().create_timer(float(args[1])).timeout.connect(get_tree().quit)
+	if args.size() > 2:
+		get_viewport().disable_3d = true
+		get_tree().create_timer(float(args[2])).timeout.connect(func() -> void:
+			get_viewport().disable_3d = false
+			print("desde el cuadro ", Engine.get_frames_drawn()))
 	if int(args[0]) > 0:
 		get_viewport().disable_3d = true
 		await _pasa(1.5)
 		_m._espera.cortar()
-		get_viewport().disable_3d = false
+		if args.size() < 3:
+			get_viewport().disable_3d = false
 	else:
 		# En la espera mira al que habla
 		_m._dialogo.linea.connect(func(quien: String, _texto: String) -> void:

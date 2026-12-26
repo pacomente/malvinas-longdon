@@ -44,6 +44,7 @@ func preparar_combate() -> void:
 		if c.nombre != "":
 			_dialogo.lugares[c.nombre] = c
 	_ataque.companeros = _companeros
+	_respirar()
 	_martin.herido.connect(func(_desde: Vector3) -> void:
 		if _martin.vida < 50.0:
 			_gritos.gritar("golpeado", "", true))
@@ -82,6 +83,17 @@ func _vigilar() -> void:
 			if absf(costado) > AFUERA_DE_LA_VISTA and absf(costado) < 2.4 and _gritos.gritar("derecha" if costado > 0 else "izquierda"):
 				b.set_meta("avisado", true)
 				break
+
+
+## El vapor de Martín sale por debajo de la vista. Apuntando no, para que no tape la mira.
+func _respirar() -> void:
+	while true:
+		await get_tree().create_timer(randf_range(4.0, 6.0), false).timeout
+		if not is_inside_tree():
+			return
+		if _martin.libre and _martin.en_pie() and _martin.punteria < 0.1:
+			var camara := _martin.camara()
+			Aliento.soplar(self, camara.global_position + camara.global_basis * Vector3(0, -0.13, -0.16), -camara.global_basis.z, 0.045)
 
 
 func _en_el_suelo(punto: Vector3) -> Vector3:

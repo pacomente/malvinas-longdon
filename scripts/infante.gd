@@ -12,6 +12,7 @@ const ALTO := {Estado.CORRE: 1.7, Estado.CUBIERTO: 1.05, Estado.ASOMADO: 1.7}
 const OJOS_PARADO := 1.5
 const OJOS_AGACHADO := 0.95
 const VIDA := 100.0
+const VAPOR_HASTA := 14.0
 
 var estado := Estado.CUBIERTO
 var vida := VIDA
@@ -46,6 +47,23 @@ func _vestir(modelo: PackedScene) -> void:
 	cara = Cara.en(_soldado)
 	_poner_alto(ALTO[Estado.CUBIERTO])
 	_soldado.mover("Agachado", 1.0)
+	_respirar()
+
+
+## La boca, esté parado, agachado o tirado.
+func boca() -> Vector3:
+	return _soldado.punto_del_arma("head", Vector3(0, 1.53, 0.13))
+
+
+## En el frío, todos largan vapor, cada uno a su ritmo. De lejos no se dibuja: no se ve y cuesta.
+func _respirar() -> void:
+	while true:
+		await get_tree().create_timer(randf_range(3.2, 5.8), false).timeout
+		if not is_inside_tree():
+			return
+		var camara := get_viewport().get_camera_3d()
+		if vivo() and camara and boca().distance_to(camara.global_position) < VAPOR_HASTA:
+			Aliento.soplar(get_parent(), boca(), -global_basis.z, randf_range(0.045, 0.075))
 
 
 func vivo() -> bool:

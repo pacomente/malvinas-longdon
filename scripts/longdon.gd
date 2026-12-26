@@ -75,6 +75,8 @@ func _ready() -> void:
 	_pozo = _martin.global_position
 	_preparar_monte()
 	_humear()
+	# Garúa fría y bruma baja. No más clara que esto: los ingleses se tienen que seguir viendo
+	($Clima as Clima).iluminar(Color(0.50, 0.59, 0.66), 0.24)
 	_ataque.bajas.connect(_contar)
 	_ataque.oleada_vencida.connect(_al_vencer)
 	preparar_combate()

@@ -36,6 +36,7 @@
 
 [ext_resource type="Script" path="res://scripts/pedregal.gd" id="pedregal"]
 [ext_resource type="Script" path="res://scripts/matorral.gd" id="matorral"]
+[ext_resource type="Script" path="res://scripts/clima.gd" id="clima_gd"]
 [ext_resource type="Shader" path="res://shaders/turba.gdshader" id="turba"]
 [ext_resource type="Shader" path="res://shaders/mata_escaneada.gdshader" id="mata_esc"]
 [ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_rocks_01_diff.jpg" id="t_turba"]
@@ -134,6 +135,10 @@ pisadas = ExtResource("pasos_pasto_tres")
 
 [node name="Ambiente" type="WorldEnvironment" parent="."]
 environment = SubResource("ambiente")
+
+[node name="Clima" type="Node3D" parent="."]
+position = Vector3(0, -1.5, 0)
+script = ExtResource("clima_gd")
 
 [node name="Luna" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.76604, 0.32139, -0.55667, 0, 0.86603, 0.5, 0.64279, 0.38302, -0.66341, 0, 20, 0)
