@@ -435,3 +435,22 @@ Pedido del 26 de diciembre: "necesito que sigamos con los otros, necesitamos mas
 - **El corte de pelo:** la cabeza cambia por franjas junto con los mechones (`shaders/cara_corte.gdshader`).
 - **Quiénes son:** Laura es una chica de la edad de Martín; Elvira usa anteojos; Beto y Ramón tienen la misma cara que en Malvinas.
 - **Para rehacer uno:** su generador de siempre, `movimientos_reales.py ... civil`, `civil_real.py`, `compartir_texturas.py` e importar.
+
+## El contraataque y la imagen de Longdon (0.23.0)
+Pedido del 26 de diciembre: "se ve muy mal", "correr parece cualquiera", "también usa otras escenas", "busca y recrea escenas".
+
+### Capítulo 9: el contraataque (`scripts/contraataque.gd`)
+- **En qué se basa:** en la madrugada del 12 de junio de 1982 hubo un contraataque argentino en Longdon que los hizo retroceder, hasta que lo frenó el fuego de mortero (argentina.gob.ar). Las personas, los diálogos y los detalles son inventados.
+- **Cómo se juega:** Martín sube con Beto, Sosa y cuatro conscriptos. Tres tramos de piedra en piedra, desde el segundo con una ametralladora enfrente (`scripts/nido_mag.gd`); hay que callarla, subir al nido, usarla contra los que vienen por la izquierda y volver cuando empiezan los morteros.
+- **La ametralladora de ellos:** tira a ráfagas y se calla para cambiar la cinta: ahí se corre. La atienden dos; si le pasan balas cerca, agacha la cabeza.
+- **Si le dan:** vuelve a la última línea tomada, con el pelotón entero.
+- **Luz:** va de la noche al amanecer a medida que se avanza.
+- Va entre el pozo y el repliegue. Las líneas `ca_01` a `ca_18` y los números los eligió Claude, para confirmar.
+- `scripts/combate.gd` tiene lo que comparten Longdon y esta misión.
+- Si cambia el lugar del nido o del camión, hay que cambiarlo también en `herramientas/hornear_caminos.gd` y volver a correrlo.
+
+### Imagen y movimiento
+- **Borroso:** las texturas del suelo no tenían versiones chicas para lejos, y `scripts/rendimiento.gd` bajaba la resolución hasta la mitad. Ahora primero saca efectos y no baja del 72 %.
+- **Correr:** los soldados usan una corrida de actor a 4,6 m/s; en primera persona cambian el paso, la cámara y cómo se lleva el fusil.
+- **Piedras mojadas** (`shaders/roca_mojada.gdshader`) y **acero gastado** en la MAG (`shaders/acero_gastado.gdshader`).
+- La lista de teclas se va a los 11 segundos y vuelve con la H.

@@ -106,6 +106,8 @@ Todos CC0, https://polyhaven.com. Preparados con herramientas/preparar_escaneado
 - Cajones (assets/escaneados/cajones.glb, todavía sin usar): "Old Military Crate" y "Ammo Box".
 - Suelo (assets/texturas): "Brown Mud 03", "Brown Mud Rocks 01" y "Burned Ground 01".
 - Cielo de tormenta (assets/texturas/cielo_tormenta.jpg): "Mud Road (Pure Sky)".
+- Grano de las piedras (0.23.0, assets/texturas/rock_boulder_dry_*.jpg): "Rock Boulder Dry", Dimitrios Savva y Rico Cilliers. https://polyhaven.com/a/rock_boulder_dry
+- Cielo del amanecer (0.23.0, assets/texturas/cielo_amanecer.jpg): "Belfast Sunset (Pure Sky)", Dimitrios Savva, Greg Zaal y Jarod Guest, achicado y con menos color. https://polyhaven.com/a/belfast_sunset_puresky
 
 El fuego y el humo de las explosiones (assets/texturas/explosion_fuego.png y explosion_humo.png) salen de una simulación propia: herramientas/simular_explosion.py. Las bocanadas del humo que queda (bocanadas.png) son ruido generado por herramientas/generar_bocanadas.py.
 
@@ -120,6 +122,7 @@ Grabaciones reales de freesound.org, CC0, con el volumen parejo y recortadas.
 ## Voces de la película (0.20.0, assets/voces_pelicula)
 
 - Película "Iluminados por el fuego" (2005), dirigida por Tristán Bauer. El audio sale del video La_Guerra_De_Malvina_Representacion.mp4 que mandó el autor del juego, cortado con herramientas/cortar_pelicula.py. Los subtítulos están en datos/voces_pelicula.csv.
+- En el contraataque (0.23.0) se agregaron "Ahí es donde se combate de verdad", "Rápido, muévanse", "Viva la patria" y "Vamos, soldados".
 - **Permiso:** el autor del juego declaró el 25/12/2026 que tiene el permiso escrito. **Falta guardar la copia acá: hasta que esté, el juego no se publica ni se reparte con estas voces.**
 - Las voces van en su propia carpeta para poder sacarlas sin tocar lo demás. No se clonó ni se modificó ninguna.
 - Los personajes del juego tienen nombre, cara y uniforme propios: no reproducen a los actores.
@@ -129,6 +132,7 @@ Grabaciones reales de freesound.org, CC0, con el volumen parejo y recortadas.
 - "Microsoft Rocketbox Avatar Library", © 2020 Microsoft, licencia MIT. https://github.com/microsoft/Microsoft-Rocketbox. Referencia: M. Gonzalez-Franco y otros, "The Rocketbox Library and the Utility of Freely Available Rigged Avatars", Frontiers in Virtual Reality, 2020.
 - De ahí salen los cuerpos, las caras y los movimientos de actores del teniente, el sargento, Beto, Ramón, Sosa, los conscriptos y los británicos de la primera parte, Longdon, el pozo, el repliegue y el pueblo (assets/modelos: teniente, sargento, beto_pozo, ramon_pozo, monte_1 a 5, beto_longdon, ramon_longdon, sosa_longdon y britanico).
 - Cambios (herramientas/ropa_real.py, movimientos_reales.py y gente_real.py): el uniforme pasa a verde oliva o a un camuflado propio, sin insignias ni nombres; las caras tienen tierra y frío; el cuerpo y los movimientos se adaptan al esqueleto del juego. El equipo, los fusiles y las posturas de combate son los de antes.
+- La corrida de combate (0.23.0, assets/modelos/carrera.glb) sale de la misma biblioteca, con herramientas/carrera_real.py.
 - Son personajes de una biblioteca: no representan a ningún soldado ni a ningún actor de la película.
 
 Texto de la licencia:

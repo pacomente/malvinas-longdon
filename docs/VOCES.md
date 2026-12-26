@@ -391,3 +391,26 @@ Martín tiene 13 años en el capítulo 1 y 14 en el 2: conviene que sea la misma
 | `pp_04_ramon_sabes_usar` | Ramón | ¿Vos sabés usar bien el fusil? | Preocupado |
 | `pp_05_martin_cinco_tiros` | Martín | Tiré cinco tiros en la instrucción. | Sin orgullo |
 | `pp_06_beto_cinco_mas` | Beto | Cinco más que yo, entonces. | Chiste sin ganas |
+
+## El contraataque (0.23.0)
+
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `ca_01_beto_volvamos_a_subir` | Beto | Quieren que volvamos a subir, Martín. | Bajito |
+| `ca_02_martin_y_ramon` | Martín | ¿Y Ramón? | Preocupado |
+| `ca_03_beto_esta_vivo` | Beto | Con el enfermero. Está vivo. | Bajito |
+| `ca_04_sosa_peguense_a_mi` | Sosa | Péguense a mí. De piedra en piedra, y nadie se queda parado. | Firme |
+| `ca_05_sosa_al_camion` | Sosa | ¡Ahora! ¡Al camión! ¡Corran! | A los gritos |
+| `ca_06_sosa_en_las_piedras` | Sosa | ¡Están en las piedras! ¡Tiren! | A los gritos |
+| `ca_07_beto_ametralladora` | Beto | ¡Una ametralladora, allá arriba! ¡Al suelo! | A los gritos |
+| `ca_08_sosa_cambia_la_cinta` | Sosa | ¡Cuando cambia la cinta se corre! ¡Antes no! | A los gritos |
+| `ca_09_sosa_a_las_otras` | Sosa | ¡Vamos! ¡A las otras piedras! | A los gritos |
+| `ca_10_beto_encima` | Beto | ¡Los tenemos encima, Martín! | A los gritos |
+| `ca_11_sosa_con_granadas` | Sosa | ¡La ametralladora! ¡Con granadas! ¡Por el costado! | A los gritos |
+| `ca_12_beto_se_callo` | Beto | ¡Se calló! ¡Arriba! ¡Arriba! | A los gritos |
+| `ca_13_beto_es_nuestra` | Beto | ¡Es nuestra! ¡La loma es nuestra! | A los gritos |
+| `ca_14_sosa_den_vuelta` | Sosa | Den vuelta esa ametralladora. Van a volver. | A los gritos |
+| `ca_15_beto_son_muchos` | Beto | ¡Por la izquierda! ¡Son muchos! | A los gritos |
+| `ca_16_sosa_nos_cierran` | Sosa | ¡Nos cierran por atrás! ¡Abajo! ¡Abajo todos! | A los gritos |
+| `ca_17_beto_la_teniamos` | Beto | La teníamos. La teníamos. | Sin aire, vencido |
+| `ca_18_sosa_respira` | Sosa | Respirá, pibe. Respirá. | Bajito, cuidándolo |
