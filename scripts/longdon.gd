@@ -61,6 +61,7 @@ func _ready() -> void:
 	_pozo = _martin.global_position
 	_preparar_monte()
 	_humear()
+	call_deferred("_ciclo_aliento_martin")
 	_martin.impacto.connect(_al_pegar)
 	_martin.lanzo.connect(func(g: Granada) -> void: g.exploto.connect(_al_explotar))
 	_martin.paso_un_tiro.connect(_ataque.paso_un_tiro)
@@ -80,6 +81,18 @@ func _ready() -> void:
 	($Pantalla/Punto as Control).modulate.a = 0.0
 	if not has_meta("quieto"):
 		_despertar()
+
+
+## El vapor de la respiración de Martín se ve apenas en el aire helado.
+func _ciclo_aliento_martin() -> void:
+	while is_inside_tree():
+		await get_tree().create_timer(randf_range(4.0, 6.0)).timeout
+		if not is_inside_tree() or not is_instance_valid(_martin):
+			return
+		if _martin.vida <= 0.0:
+			continue
+		var boca := _martin.global_position + Vector3.UP * 1.55 - _martin.global_basis.z * 0.18
+		Aliento.soplar(self, boca, -_martin.global_basis.z, 0.055)
 
 
 # --- Los compañeros
