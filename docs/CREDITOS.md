@@ -117,6 +117,13 @@ Grabaciones reales de freesound.org, CC0, con el volumen parejo y recortadas.
 - se_frota_las_manos: "Person Rub Hands Together 1", FunWithSound. https://freesound.org/s/361673/
 - gritos_lejos: "R15-73-Small Group of Men Shouting", craigsmith. Suena lejos y no se entiende. https://freesound.org/s/480805/
 
+## Voces de la película (0.20.0, assets/voces_pelicula)
+
+- Película "Iluminados por el fuego" (2005), dirigida por Tristán Bauer. El audio sale del video La_Guerra_De_Malvina_Representacion.mp4 que mandó el autor del juego, cortado con herramientas/cortar_pelicula.py. Los subtítulos están en datos/voces_pelicula.csv.
+- **Permiso:** el autor del juego declaró el 25/12/2026 que tiene el permiso escrito. **Falta guardar la copia acá: hasta que esté, el juego no se publica ni se reparte con estas voces.**
+- Las voces van en su propia carpeta para poder sacarlas sin tocar lo demás. No se clonó ni se modificó ninguna.
+- Los personajes del juego tienen nombre, cara y uniforme propios: no reproducen a los actores.
+
 ## Fusil L1A1 (assets/modelos: brazos_l1a1.glb, el L1A1 de soldado.glb y sus texturas)
 
 - "L1A1 SLR - Animated", de user77, licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). https://sketchfab.com/3d-models/l1a1-slr-animated-a7bf6558c54443e7ab9a75e07eb0a1cd

@@ -42,6 +42,7 @@ func _ready() -> void:
 			for d: Vector2 in [Vector2(15, 5), Vector2(22, -11)]:
 				Explosion.en(r, Repliegue.en_la_huella(v[0] + d.x, d.y) + Vector3(0, r._jugador.global_position.y, 0))
 		for i in (14 if v[4] == "bomba" else 30):
+			get_viewport().disable_3d = v[4] != "bomba" and i < 27
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [args[0], nombre])

@@ -36,7 +36,8 @@ var terminado := false
 
 var _gente: Array[Caminante] = []
 var _gesto: Gesto
-var _charlas := {24.0: "calle_1", 46.0: "calle_2", 65.0: "calle_3"}
+var _charlas := {17.0: "apuran_1", 28.0: "calle_1", 40.0: "mandan_1", 49.0: "calle_2", 65.0: "calle_3", 79.0: "enfermeria_1"}
+var _pista := Pista.new()
 
 @onready var fusil: Mesh = ($Entrega/Fusil as MeshInstance3D).mesh
 @onready var casco: Mesh = ($Entrega/Casco as MeshInstance3D).mesh
@@ -54,6 +55,8 @@ func _ready() -> void:
 		suelta.hide()
 	for c: Caminante in [_ramon, _beto, _sosa]:
 		_dialogo.lugares[c.nombre] = c
+	add_child(_pista)
+	_pista.linea.connect(func(quien: String, texto: String) -> void: _pantalla.mostrar_subtitulo(texto, quien))
 	for i in 2:
 		await get_tree().physics_frame
 	_llegar()
@@ -137,6 +140,11 @@ func _llegar() -> void:
 		if g[4]:
 			c.sentarse()
 	_dialogo.lugares["Soldado"] = _gente[8]
+	# El oficial que apura a los que llegan, en la vereda de sanidad
+	var apura := _traer("teniente", 74.0, -3.6, 20.0)
+	apura.sin_fusil = true
+	apura.hacer("Grita")
+	_dialogo.lugares["Oficial"] = apura
 	Sonidos.bucle(&"viento_suave", 4.0)
 	if has_meta("quieto"):
 		return
@@ -214,10 +222,11 @@ func _el_catorce() -> void:
 	_sosa.quieto()
 	_dialogo.lugares["Beto"] = _beto
 	_dialogo.lugares["Sosa"] = _sosa
-	var oficial := _traer("2", FORMACION.x + 5.6, -0.6, 180.0)
+	var oficial := _traer("teniente", FORMACION.x + 4.6, -0.3, 180.0)
 	oficial.sin_fusil = true
 	oficial.quieto()
 	_dialogo.lugares["Oficial"] = oficial
+	_pista.hablantes["Oficial"] = oficial
 	var fila: Array[Caminante] = []
 	for i in EN_LA_FILA.size():
 		fila.append(_traer(EN_LA_FILA[i], PILA.x - 2.0 - i * 1.7, 2.6))
@@ -230,6 +239,7 @@ func _el_catorce() -> void:
 	await _pantalla.abrir_telon(4.0)
 	_jugador.girar_hacia(_beto.global_position + Vector3.UP * 1.5)
 	await _decir("silencio_1")
+	_dialogo.empezar("agrupan_1")
 	_beto.ir_por(PackedVector3Array([Columna.en_la_calle(FILA + 4.0, 2.4), Columna.en_la_calle(PILA.x - 12.0, 2.6)]), 1.25)
 	_jugador.libre = true
 	_pantalla.mostrar_objetivo("Seguí a la fila")
@@ -306,10 +316,14 @@ func _formar() -> void:
 		await get_tree().physics_frame
 	_jugador.libre = false
 	_pantalla.mostrar_objetivo("")
-	var oficial: Node3D = _dialogo.lugares["Oficial"]
+	var oficial: Caminante = _dialogo.lugares["Oficial"]
 	_jugador.girar_hacia(oficial.global_position + Vector3.UP * 1.5)
 	await _esperar(1.5)
-	await _decir("oficial_1")
+	oficial.hacer("Arenga", 1.0)
+	_pista.tocar("discurso")
+	await _pista.termino
+	oficial.quieto()
+	await _decir("oficial_3")
 	await _esperar(1.5)
 	_jugador.girar_hacia(_sosa.global_position + Vector3.UP * 1.5)
 	_sosa.mirar_a(_jugador.global_position)

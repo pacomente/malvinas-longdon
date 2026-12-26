@@ -4,7 +4,7 @@ extends CallePueblo
 
 const TITULO := "Puerto Argentino, abril de 1982"
 const OBJETIVO := "Seguí a la fila"
-const FIN_DE_PARTE := "Fin de la parte uno"
+const FIN_DE_PARTE := "Los mandaron a los montes"
 const SIGUE := "res://escenas/pozo.tscn"
 ## Donde se abre la vista a la bahía, en metros recorridos.
 const BAHIA := 112.0

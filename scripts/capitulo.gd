@@ -6,6 +6,9 @@ extends Node3D
 signal sigue(escena: String)
 
 const INICIO := "res://escenas/inicio.tscn"
+## El color de película de los capítulos que no tienen el suyo: apagado y con más contraste, como en Longdon.
+const SATURACION := 0.8
+const CONTRASTE := 1.13
 
 @onready var _jugador: Jugador = $Jugador
 @onready var _pantalla: Pantalla = $Pantalla
@@ -16,6 +19,7 @@ const INICIO := "res://escenas/inicio.tscn"
 ## Los capítulos la llaman al principio de su _ready.
 func preparar(choques: Array[Array]) -> void:
 	_armar_choques(choques)
+	_dar_color()
 	_jugador.enfoque_cambiado.connect(_pantalla.mostrar_cartel)
 	_dialogo.linea.connect(_al_hablar)
 	_dialogo.opciones.connect(_pantalla.mostrar_opciones)
@@ -23,6 +27,14 @@ func preparar(choques: Array[Array]) -> void:
 	for personaje in personajes():
 		_dialogo.lugares[personaje.nombre] = personaje
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _dar_color() -> void:
+	for mundo: WorldEnvironment in find_children("*", "WorldEnvironment"):
+		if not mundo.environment.adjustment_enabled:
+			mundo.environment.adjustment_enabled = true
+			mundo.environment.adjustment_saturation = SATURACION
+			mundo.environment.adjustment_contrast = CONTRASTE
 
 
 func personajes() -> Array[Personaje]:

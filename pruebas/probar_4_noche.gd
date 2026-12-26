@@ -67,7 +67,7 @@ func _probar(respuesta: int) -> void:
 	_revisar("4. solo dice lo que eligió", (dichos.size() == 1 and DICHO[respuesta] == "") or dichos[-1] == DICHO[respuesta])
 	_revisar("4. termina acostado, sin la foto y con Beto acostado", absf(_jugador.camara().global_position.y - 0.72) < 0.03 and not noche._en_la_mano.visible and noche._beto.animando("Acostado"))
 	await _esperar(9.0)
-	_revisar("4. cierra la etapa sin ofrecer la plaza", (noche.get_node("Pantalla/Pausa") as Control).is_visible_in_tree() and not (noche.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).visible)
+	_revisar("4. sigue en Malvinas", (noche.get_node("Pantalla/Pausa") as Control).is_visible_in_tree() and (noche.get_node("Pantalla") as Pantalla)._siguiente == "res://escenas/capitulo_7_pueblo.tscn")
 
 
 func _visible_en_ramon(que: String) -> bool:

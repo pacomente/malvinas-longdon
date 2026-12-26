@@ -13,6 +13,8 @@ const CUADROS_BOCA := 20.0
 ## Si el sonido y los subtítulos se separan más que esto, manda el sonido.
 const DESFASE := 0.12
 
+static var _todas := {}
+
 ## Quién habla ahora, o vacío.
 var habla := ""
 var hablantes: Dictionary[String, Caminante] = {}
@@ -36,7 +38,7 @@ func tocar(cual: String) -> void:
 	_filas = _leer(cual)
 	_inicio = _filas.pop_front().desde
 	_voz.stream = load("%s/%s.ogg" % [CARPETA, cual])
-	_bocas = _todas_las_bocas().get(cual, [])
+	_bocas = boca_de(cual)
 	_hasta = _voz.stream.get_length()
 	_reloj = 0.0
 	_voz.play()
@@ -107,8 +109,11 @@ func _abre_la_boca() -> float:
 	return _bocas[i] if i >= 0 and i < _bocas.size() else 0.0
 
 
-static func _todas_las_bocas() -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string(CARPETA + "/bocas.json"))
+## Cuánto se abre la boca en esa grabación, o vacío si no se midió.
+static func boca_de(grabacion: String) -> Array:
+	if _todas.is_empty():
+		_todas = JSON.parse_string(FileAccess.get_file_as_string(CARPETA + "/bocas.json"))
+	return _todas.get(grabacion, [])
 
 
 static func _leer(cual: String) -> Array[Dictionary]:

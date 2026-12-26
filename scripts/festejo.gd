@@ -24,7 +24,7 @@ var _animadores: Array[AnimationPlayer] = []
 
 
 func _ready() -> void:
-	_figuras.shader = preload("res://shaders/silueta.gdshader")
+	_figuras.shader = preload("res://shaders/silueta_festejo.gdshader")
 	_armar_siluetas()
 	for vecino: Node3D in $Vecinos.get_children():
 		_arrancar(vecino)

@@ -4,19 +4,19 @@
 [ext_resource type="PackedScene" path="res://assets/modelos/pueblo.glb" id="pueblo"]
 [ext_resource type="PackedScene" path="res://assets/modelos/camion.glb" id="camion"]
 [ext_resource type="Script" path="res://scripts/columna.gd" id="columna"]
-[ext_resource type="PackedScene" path="res://assets/modelos/ramon_marcha.glb" id="ramon_marcha"]
-[ext_resource type="PackedScene" path="res://assets/modelos/beto_marcha.glb" id="beto_marcha"]
-[ext_resource type="PackedScene" path="res://assets/modelos/marcha_1.glb" id="marcha_1"]
-[ext_resource type="PackedScene" path="res://assets/modelos/marcha_2.glb" id="marcha_2"]
-[ext_resource type="PackedScene" path="res://assets/modelos/marcha_3.glb" id="marcha_3"]
-[ext_resource type="PackedScene" path="res://assets/modelos/marcha_4.glb" id="marcha_4"]
+[ext_resource type="PackedScene" path="res://assets/modelos/ramon_pozo.glb" id="ramon_marcha"]
+[ext_resource type="PackedScene" path="res://assets/modelos/beto_pozo.glb" id="beto_marcha"]
+[ext_resource type="PackedScene" path="res://assets/modelos/monte_1.glb" id="marcha_1"]
+[ext_resource type="PackedScene" path="res://assets/modelos/monte_2.glb" id="marcha_2"]
+[ext_resource type="PackedScene" path="res://assets/modelos/monte_3.glb" id="marcha_3"]
+[ext_resource type="PackedScene" path="res://assets/modelos/monte_4.glb" id="marcha_4"]
 [ext_resource type="Shader" path="res://shaders/calle_mojada.gdshader" id="calle_mojada"]
 [ext_resource type="Shader" path="res://shaders/bahia.gdshader" id="bahia"]
 [ext_resource type="Shader" path="res://shaders/pasto_pueblo.gdshader" id="pasto_pueblo"]
 [ext_resource type="Texture2D" path="res://assets/texturas/calle_color.jpg" id="calle_color"]
 [ext_resource type="Texture2D" path="res://assets/texturas/calle_normal.jpg" id="calle_normal"]
 [ext_resource type="Texture2D" path="res://assets/texturas/calle_agua.jpg" id="calle_agua"]
-[ext_resource type="Texture2D" path="res://assets/texturas/cielo_malvinas.jpg" id="cielo_malvinas"]
+[ext_resource type="Texture2D" path="res://assets/texturas/cielo_tormenta.jpg" id="cielo_malvinas"]
 [ext_resource type="Texture2D" path="res://assets/texturas/leafy_grass_diff.jpg" id="leafy_grass_diff"]
 [ext_resource type="Texture2D" path="res://assets/texturas/sparse_grass_diff.jpg" id="sparse_grass_diff"]
 [ext_resource type="AudioStream" path="res://assets/audio/Archivo_Rotondo/columna_en_el_pueblo.wav" id="audio"]
@@ -37,11 +37,12 @@ radiance_size = 4
 background_mode = 2
 sky = SubResource("cielo")
 sky_rotation = Vector3(0, 0, 0)
-ambient_light_source = 3
-ambient_light_energy = 0.52
+ambient_light_source = 2
+ambient_light_color = Color(0.74, 0.8, 0.72, 1)
+ambient_light_energy = 0.62
 reflected_light_source = 2
 tonemap_mode = 4
-tonemap_exposure = 1.25
+tonemap_exposure = 1.22
 ssr_enabled = true
 ssr_max_steps = 72
 ssr_fade_out = 1.2
@@ -53,12 +54,12 @@ glow_intensity = 0.35
 glow_bloom = 0.04
 glow_hdr_threshold = 1.1
 fog_enabled = true
-fog_light_color = Color(0.9, 0.74, 0.94, 1)
-fog_density = 0.0016
+fog_light_color = Color(0.6, 0.63, 0.58, 1)
+fog_density = 0.0025
 fog_sky_affect = 0.0
 adjustment_enabled = true
-adjustment_saturation = 0.98
-adjustment_contrast = 1.25
+adjustment_saturation = 0.8
+adjustment_contrast = 1.34
 
 [sub_resource type="FastNoiseLite" id="ruido"]
 frequency = 0.012
@@ -124,7 +125,7 @@ environment = SubResource("ambiente")
 
 [node name="Claridad" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.8, -0.5, 0.33, 0, 0.55, 0.835, -0.6, -0.668, 0.44, 0, 20, 0)
-light_color = Color(0.86, 0.82, 1, 1)
+light_color = Color(1, 0.94, 0.78, 1)
 light_energy = 0.65
 light_angular_distance = 12.0
 light_specular = 0.2

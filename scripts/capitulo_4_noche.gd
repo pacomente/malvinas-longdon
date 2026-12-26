@@ -7,7 +7,7 @@ enum Paso { ENTRAR, BUSCAR_A_RAMON, CARTA, VOLVER, FOTO, ACOSTADO, FIN }
 const TITULO := "La noche"
 const OBJETIVO_RAMON := "Acercate a Ramón"
 const OBJETIVO_CAMA := "Volvé a tu cucheta"
-const FIN_DE_ETAPA := "Fin de la segunda parte"
+const FIN_DE_ETAPA := "Un año después"
 ## Lo que se guarda en HabloDeLaura, en el orden de las respuestas.
 const RESPUESTAS: Array[String] = ["Vecina", "Llevaron", "Callo"]
 ## A esta distancia Ramón levanta la vista y ofrece la carta.
@@ -248,4 +248,4 @@ func _terminar() -> void:
 	await _esperar(1.0)
 	_pantalla.mostrar_titulo(FIN_DE_ETAPA)
 	await _esperar(2.5)
-	_pantalla.mostrar_final()
+	_pantalla.mostrar_final("Seguir: Malvinas, abril de 1982", "res://escenas/capitulo_7_pueblo.tscn")

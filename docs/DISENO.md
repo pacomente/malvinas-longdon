@@ -278,6 +278,16 @@ Los tres se despiden en la puerta del cuartel.
 
 Fundido a negro: "1982".
 
+## La primera parte (0.20.0): la arenga, la noche y el frente
+
+Pedido del 26/12/2026: la primera parte del video con todo su guion y su audio, la historia continua y la imagen de Longdon en todo el juego. Reemplaza, para esta parte, la regla de no copiar ninguna película.
+
+1. **La arenga.** De día, en formación. El teniente habla, se grita "¡Viva la patria!" (E), suena la alerta y hay que tirarse (Z). Pasa un avión y caen tres bombas.
+2. **La noche del sargento.** De rodillas frente a la pistola. Después, gatear hasta el pozo.
+3. **Al frente.** El sargento manda a juntar las cosas y a llevar un cajón a las primeras líneas. El camino oscurece y termina en Longdon.
+
+Orden de la historia, sin volver al menú: primera parte, Longdon, 1976, 1977, 1978, 1981, la noche, el pueblo, el pozo, el repliegue, 14 de junio.
+
 ## Capítulos cinco y seis: "1982"
 **Cambio del 25 de diciembre de 2026, pedido por el autor ("saquemos eso y vamos directo abril"):** la plaza sale de la historia. No van las etapas 1 a 4 (la plaza, la marcha, la corrida y el festejo) y `AQuienAyudo` no se va a guardar nunca. La etapa 1 se llegó a construir; sus archivos quedan en el repositorio, fuera del menú y del juego exportado. Sigue en pie la etapa 5, la citación, que es la entrada a abril y guarda `Bolso`.
 

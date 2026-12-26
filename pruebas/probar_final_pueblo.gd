@@ -39,7 +39,7 @@ func _ready() -> void:
 	await _caminar_hasta(Columna.en_la_calle(PILA_COSTADO.x, PILA_COSTADO.y))
 	await _caminar_hasta(Columna.en_la_calle(FinalPueblo.FORMACION.x, FinalPueblo.FORMACION.y))
 	_revisar("3. el oficial les habla", await _hasta(func() -> bool: return _nombre.text == "Oficial" and _caja.visible, 8.0))
-	_revisar("3. cuentan cuántos quedaron", await _hasta(func() -> bool: return _texto.text.contains("Siete"), 60.0))
+	_revisar("3. cuentan cuántos quedaron", await _hasta(func() -> bool: return _texto.text.contains("Siete"), 120.0))
 	_revisar("3. Ramón preguntó por él", await _hasta(func() -> bool: return _texto.text.contains("la devuelve allá" if que == "mochila" else "medio chocolate"), 40.0))
 	_revisar("3. cierra con las cifras", await _hasta(func() -> bool: return _titulo.text.begins_with("En la guerra"), 60.0))
 	_revisar("3. termina la historia", await _hasta(func() -> bool: return (_f.get_node("Pantalla/Pausa") as Control).visible, 40.0))

@@ -16,12 +16,15 @@ deja_mochila,Beto,Ahí iba el chocolate.,,,fin_014_beto_ahi_iba_el_chocolate
 deja_nada,Sosa,Después no me digas que no te avisé.,,,fin_015_sosa_despues_no_me_digas
 levanta_1,Martín,A la de tres.,2,levanta_2,fin_016_martin_a_la_de_tres
 levanta_2,Ramón,¿A la de tres o después de tres?,,levanta_3,fin_017_ramon_a_la_de_tres
-levanta_3,Martín,Tres.,1.5,,fin_018_martin_tres
+levanta_3,Martín,Tres.,1.5,levanta_4,fin_018_martin_tres
+levanta_4,Ramón,"Dale, vamos, por favor. Ayudame, no puedo solo.",,,no_puedo_solo
 camino_1,Beto,¿Alguien sabe cuánto falta?,,camino_1b,fin_019_beto_alguien_sabe_cuanto_falta
 camino_1b,Sosa,Menos que ayer.,,,fin_020_sosa_menos_que_ayer
-camino_2,Ramón,No siento el pie.,,camino_2b,fin_021_ramon_no_siento_el_pie
+camino_2,Ramón,No puedo mover la pierna.,,camino_2b,la_pierna
 camino_2b,Martín,Mejor. Así no te quejás.,,,fin_022_martin_mejor_asi_no_te
-camino_3,Ramón,Pesás más vos que yo.,,camino_3b,fin_023_ramon_pesas_mas_vos_que
+camino_3,Ramón,Me duele mucho.,,camino_3a,me_duele
+camino_3a,Martín,Vamos. Tenemos que ir a Puerto Argentino.,,camino_3c,vamos_a_puerto_argentino
+camino_3c,Ramón,Pesás más vos que yo.,,camino_3b,fin_023_ramon_pesas_mas_vos_que
 camino_3b,Martín,Seguí hablando. No te duermas.,,,fin_024_martin_segui_hablando_no_te
 camino_4,Beto,"Cuando llegue me como un puchero entero, con olla y todo.",,camino_4b,fin_025_beto_cuando_llegue_me_como
 camino_4b,Ramón,Dejame el caracú.,,,fin_026_ramon_dejame_el_caracu
@@ -53,6 +56,10 @@ pueblo_1,Beto,Miren.,2,pueblo_2,fin_051_beto_miren
 pueblo_2,Ramón,¿Eso es el pueblo?,,pueblo_3,fin_052_ramon_eso_es_el_pueblo
 pueblo_3,Martín,Es el pueblo.,2.2,pueblo_4,fin_053_martin_es_el_pueblo
 pueblo_4,Ramón,Tenía otro color.,,,fin_054_ramon_tenia_otro_color
+apuran_1,Oficial,"¡Vamos, apúrese, soldado! ¡Ayude a este hombre! ¡Vamos, soldado!",,,asista_a_este_hombre
+mandan_1,Oficial,"¡No dispersarse! ¡Estén alerta, soldados!",,,no_dispersarse
+enfermeria_1,Oficial,No va más. Hay que llevarlo a la enfermería.,,,a_la_enfermeria
+agrupan_1,Oficial,"Nos concentramos en la casa del gobernador, soldados.",,,concentrarse
 calle_1,Beto,Es la misma calle.,,calle_1b,fin_055_beto_es_la_misma_calle
 calle_1b,Martín,En abril entramos por acá.,,calle_1c,fin_056_martin_en_abril_entramos_por
 calle_1c,Beto,Con la mochila llena y sin saber para qué lado quedaba el mar.,,,fin_057_beto_con_la_mochila_llena
@@ -79,8 +86,6 @@ entrega_1,Sosa,El fusil ahí. El casco al lado.,,,fin_077_sosa_el_fusil_ahi_el
 entrega_sin,Sosa,¿Y el tuyo?,1.8,entrega_sin_2,fin_078_sosa_y_el_tuyo
 entrega_sin_2,Martín,Quedó en Longdon.,,entrega_sin_3,fin_079_martin_quedo_en_longdon
 entrega_sin_3,Sosa,"Dejá el casco, entonces.",,,fin_080_sosa_deja_el_casco_entonces
-oficial_1,Oficial,Muchachos. Esto se terminó.,,oficial_2,fin_081_oficial_muchachos_esto_se_termino
-oficial_2,Oficial,En unos días los van a llevar a sus casas.,,oficial_3,fin_082_oficial_en_unos_dias_los
 oficial_3,Beto,¿Y qué decimos cuando nos pregunten?,,oficial_4,fin_083_beto_y_que_decimos_cuando
 oficial_4,Oficial,Que cumplieron.,,oficial_5,fin_084_oficial_que_cumplieron
 oficial_5,Oficial,Abríguense. Pueden romper filas.,,,fin_085_oficial_abriguense_pueden_romper_filas

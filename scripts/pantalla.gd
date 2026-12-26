@@ -5,6 +5,9 @@ extends CanvasLayer
 const COLOR_OPCION := Color(0.78, 0.76, 0.7)
 const COLOR_ELEGIDA := Color(1.0, 0.82, 0.5)
 
+## Segundos que espera al final de un capítulo antes de seguir solo con el próximo.
+const SIGUE_SOLO := 5
+
 signal aviso_aceptado
 
 var _termino := false
@@ -145,6 +148,17 @@ func mostrar_final(siguiente := "", escena := "") -> void:
 	_pausa.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	($Pausa/Botones/Siguiente as Button if escena != "" else $Pausa/Botones/DeNuevo as Button).grab_focus()
+	if escena != "":
+		_seguir_solo(siguiente)
+
+
+## La historia continúa aunque no se toque nada. En las pruebas, que abren el capítulo por dentro, espera.
+func _seguir_solo(siguiente: String) -> void:
+	for faltan in range(SIGUE_SOLO, 0, -1):
+		($Pausa/Botones/Siguiente as Button).text = "%s (%d)" % [siguiente, faltan]
+		await get_tree().create_timer(1.0).timeout
+	if get_tree().current_scene == get_parent():
+		_ir_a_siguiente()
 
 
 func _al_cambiar_balanceo(si: bool) -> void:

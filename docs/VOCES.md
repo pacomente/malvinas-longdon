@@ -1,6 +1,6 @@
 # Voces para grabar
 
-Todavía no hay ninguna grabada. Mientras falta una, el subtítulo dura lo que tarda en leerse.
+La primera parte, el discurso final y algunas líneas de Longdon y del repliegue usan las voces de la película (assets/voces_pelicula, ver CREDITOS.md). Las de esta lista todavía no están grabadas. Mientras falta una, el subtítulo dura lo que tarda en leerse.
 
 **Cómo entregarlas:** un archivo por línea, con el nombre exacto de la tabla y terminado en `.wav`, `.ogg` o `.mp3`. Para escucharlas en el juego, creá una carpeta `voces` al lado de `Malvinas.exe` y ponelas ahí.
 
@@ -380,3 +380,14 @@ El relato es original: no imites a un relator conocido ni uses grabaciones del p
 | `c1_05_papa_escuchame_bien` | Papá | Escuchame bien: de lo que se habla en esta casa, afuera ni una palabra. | Serio, lento, sin retar |
 
 Martín tiene 13 años en el capítulo 1 y 14 en el 2: conviene que sea la misma persona.
+
+## La primera parte: camino al frente
+
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `pp_01_ramon_truenos` | Ramón | ¿Eso son truenos? | Bajito, cansado |
+| `pp_02_beto_truenos` | Beto | Si son truenos, están tirando con todo. | Seco |
+| `pp_03_martin_caminen` | Martín | Caminen. No miren. | Bajito |
+| `pp_04_ramon_sabes_usar` | Ramón | ¿Vos sabés usar bien el fusil? | Preocupado |
+| `pp_05_martin_cinco_tiros` | Martín | Tiré cinco tiros en la instrucción. | Sin orgullo |
+| `pp_06_beto_cinco_mas` | Beto | Cinco más que yo, entonces. | Chiste sin ganas |
