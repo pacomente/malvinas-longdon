@@ -113,6 +113,7 @@ Sistemas centrales identificados:
 | 2026-12-26 | `malvinas-2.0/auditoria-plan` | Se valida la presencia y tipo de `Skeleton3D` y `AnimationPlayer` en `scripts/soldado.gd`, además del nodo raíz de animación. | Revisión estática; pendiente de Godot 4.8 |
 | 2026-12-26 | `malvinas-2.0/auditoria-plan` | Se protege el setter de sordera en `scripts/sonidos.gd`: rango limitado, bus/efecto comprobados y filtro validado antes de modificarlo. | Revisión estática; pendiente de prueba de audio |
 | 2026-12-26 | `malvinas-2.0/auditoria-plan` | Se valida que exista el hueso `head` antes de crear el modificador de mirada en `scripts/cuello.gd`; si falta, se omite ese efecto con advertencia. | Revisión estática; pendiente de validar rigs en Godot 4.8 |
+| 2026-12-26 | `malvinas-2.0/auditoria-plan` | En `scripts/jugador.gd`, los pasos y el ritmo de marcha dejan de avanzar durante el tiempo en el aire; al aterrizar retoman desde el último apoyo. | Revisión estática; pendiente de probar saltos, caídas y escaleras en Godot 4.8 |
 
 ## 8. Próximo paso necesario
 
