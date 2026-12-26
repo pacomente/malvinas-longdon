@@ -89,7 +89,9 @@ func _en_el_suelo(punto: Vector3) -> Vector3:
 
 
 func _al_pegar(contra: Node3D) -> void:
-	if contra is RigidBody3D or contra is Britanico:
+	if contra is Britanico:
+		_tablero.acertar("", Tablero.ACERTO if (contra as Britanico).vivo() else Tablero.LO_BAJO)
+	elif contra is RigidBody3D:
 		_tablero.acertar("")
 
 

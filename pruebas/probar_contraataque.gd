@@ -177,6 +177,7 @@ func _entera() -> void:
 
 ## Si le dan, vuelve a la última línea que habían tomado, con el pelotón entero.
 func _caida() -> void:
+	_avisos_de_la_mira()
 	for caso: Array in [[0, 117.5], [1, 99.0], [2, 81.0]]:
 		while _m.tramo < caso[0]:
 			_t.vida = Combatiente.VIDA
@@ -194,3 +195,20 @@ func _caida() -> void:
 		_revisar("%d. vuelve a empezar desde los %.0f m (está en %.1f)" % [caso[0], caso[1], _m.falta()], _t.en_pie() and _t.libre and absf(_m.falta() - caso[1]) < 1.5)
 		_revisar("%d. con los ingleses de vuelta (%d) y el pelotón entero" % [caso[0], _m._ataque.vivos.size()], _m._ataque.vivos.size() >= 4 and _m._companeros.all(func(c: Companero) -> bool: return c.vivo()))
 		_revisar("%d. la ametralladora tira solo cuando toca" % caso[0], _m.nido.activo == (caso[0] > 0))
+
+
+## La cruz cambia de color cuando el inglés cae, y varios balazos seguidos no suman temblor.
+func _avisos_de_la_mira() -> void:
+	var tablero: TableroCombate = _m._tablero
+	var ingles: Britanico = _m._ataque.vivos[0]
+	ingles.recibir(ingles.global_position)
+	_t.impacto.emit(ingles)
+	_revisar("0. le pega: cruz clara", ingles.vivo() and tablero._marca == 1.0 and tablero._color_marca == Tablero.ACERTO)
+	ingles.lastimar(1000.0, _t.global_position)
+	_t.impacto.emit(ingles)
+	_revisar("0. lo baja: cruz roja", tablero._color_marca == Tablero.LO_BAJO)
+	_t.invulnerable = false
+	for i in 4:
+		_t.herir(15.0, ingles.global_position)
+	_revisar("0. cuatro balazos seguidos tiemblan como uno (%.2f)" % _t._temblor._fuerza, _t._temblor._fuerza > 0.0 and _t._temblor._fuerza < 0.3)
+	_t.vida = Combatiente.VIDA

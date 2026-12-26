@@ -108,6 +108,9 @@ func herir(cuanto: float, desde: Vector3) -> void:
 		return
 	vida = maxf(0.0, vida - cuanto)
 	_sin_golpes = 0.0
+	# Un impacto fuerte se siente en cámara además de reflejarse en la interfaz.
+	# La intensidad depende del daño y se amortigua mediante Temblor.
+	Sonidos.temblo.emit(clampf(cuanto / 75.0, 0.22, 0.72))
 	_ojos.rotation.x += randf_range(-0.3, 1.0) * SACUDON
 	rotate_y(randf_range(-1.0, 1.0) * SACUDON)
 	herido.emit(desde)

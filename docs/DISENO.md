@@ -457,6 +457,7 @@ Pedido del 26 de diciembre: "se ve muy mal", "correr parece cualquiera", "tambi�
 - **Explosiones y humo** (`scripts/explosion.gd`, `scripts/fuego.gd`): tierra en chorros, terrones con bulto, chispas en rayitas y humo de muchas bocanadas. De día las anteriores se veían como una bola negra con cuadraditos. Para mirarlas cuadro por cuadro: `pruebas/fotos_explosion`.
 
 ### Lo que sumó la rama `malvinas-2.0/auditoria-plan`
-- Entró entera, hasta `de3e658`: protecciones en personajes, soldados, sonidos, menú y preferencias, marcas de bala que se reponen, y resolución que vuelve de a poco cuando sobra.
+- Entró hasta `178ec82`: protecciones en personajes, soldados, sonidos, menú y preferencias, marcas de bala que se reponen, resolución que vuelve de a poco cuando sobra, y la cámara que tiembla cuando le pegan a Martín.
 - Cambios al unirla: el menú espera dos cuadros (con uno, "Cargando..." nunca se dibujaba); después de bajar la resolución espera 45 segundos para probar otra vez la que no alcanzó; el aviso de animación faltante sale una sola vez.
+- Los carteles "Impacto" y "Neutralizado" quedaron como color de la cruz de la mira: clara si le pega, roja si lo baja. El cartel no llegaba a verse, porque la cruz que ya existía lo borraba en el acto.
 - `pruebas/probar_inicio` abre cada capítulo desde su botón.
