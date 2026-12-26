@@ -37,9 +37,10 @@ Sistemas centrales identificados:
 - **Riesgo:** no sabemos todavía si las sensaciones descritas como “animación mala” provienen del movimiento, del rig, de clips, de retargeting, de cámara o de una combinación. Hace falta inspección visual de los modelos y sus animaciones.
 
 ### B. Personajes y animación
-- `Personaje` busca un `AnimationPlayer` dentro del modelo y reproduce clips por nombre con una mezcla fija.
-- `caminar_hasta` interpola la posición con Tween y escala la velocidad del clip. No se observa en este script navegación ni sincronización basada en velocidad real del personaje.
-- **Riesgo:** el movimiento guionado puede deslizar los pies, girar el cuerpo de forma poco natural o no coincidir con el ciclo de caminar. También falta verificar nombres, duración, loops, rig y calidad de cada clip.
+- `Personaje` reproduce clips por nombre mediante `AnimationPlayer`; el desplazamiento guionado escala el clip y mueve el nodo con Tween.
+- Se identificaron riesgos de referencias asumidas (`AnimationPlayer`/`Skeleton3D` en índice cero), nombres de clip inválidos y órdenes de movimiento superpuestas.
+- **Cambio aplicado en esta rama:** se valida la existencia del reproductor y del esqueleto, se advierten clips ausentes, se rechazan escalas no positivas y se cancela el Tween anterior antes de iniciar otro movimiento. La espera del movimiento también comprueba si el Tween sigue vigente.
+- **Pendiente:** esto endurece el código, pero no demuestra que los rigs, ciclos, root motion o sincronía de pies estén visualmente bien. Hace falta validar cada modelo y clip en Godot.
 
 ### C. Audio
 - Existe una arquitectura central con canales, variaciones, atenuación espacial, bucles y una tabla CSV.
@@ -107,7 +108,8 @@ Sistemas centrales identificados:
 
 | Fecha | Rama | Cambio | Validación |
 |---|---|---|---|
-| 2026-12-26 | `malvinas-2.0/auditoria-plan` | Se agrega esta auditoría y hoja de ruta. Sin cambios a escenas, scripts de runtime ni assets. | Pendiente de revisión del equipo |
+| 2026-12-26 | `malvinas-2.0/auditoria-plan` | Se agrega auditoría y hoja de ruta. | Documento creado; no requiere runtime |
+| 2026-12-26 | `malvinas-2.0/auditoria-plan` | Se endurece `scripts/personaje.gd`: validación de nodos/clips, cancelación de movimientos anteriores y protección de esperas asíncronas. | Revisión estática; pendiente de Godot 4.8 |
 
 ## 8. Próximo paso necesario
 
