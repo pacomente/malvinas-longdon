@@ -1,12 +1,12 @@
 """Monta el tráiler: corta las tomas sobre los compases de la música, les da color de cine, pone títulos y mezcla los sonidos del juego.
-Uso: python montar_trailer.py <carpeta de tomas> <música.wav> <carpeta de golpes> <salida.mp4> [solo un cuadro cada N]"""
-import glob, os, subprocess, sys
+Uso: python montar_trailer.py <carpeta de tomas> <música.wav> <carpeta de golpes> <salida.mp4> [solo un cuadro cada N, o 'sonido' para rehacer solo la mezcla]"""
+import glob, json, os, subprocess, sys
 import numpy as np
 import soundfile as sf
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-TOMAS, MUSICA, GOLPES, SALIDA = sys.argv[1:5]; CADA = int(sys.argv[5]) if len(sys.argv) > 5 else 1
+TOMAS, MUSICA, GOLPES, SALIDA = sys.argv[1:5]; SONIDO = sys.argv[5:] == ['sonido']; CADA = int(sys.argv[5]) if len(sys.argv) > 5 and not SONIDO else 1
 FPS = 24; COMPAS = 60 / 88 * 4; ANCHO, ALTO, FRANJA = 1920, 1080, 804; FS = 44100
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = RAIZ + '/assets/'
 cuadro = lambda c: round(c * COMPAS * FPS)
@@ -64,25 +64,28 @@ def imagen(toma, n, tiembla):
     return np.stack([lut[c][a[..., c]] for c in range(3)], 2)
 
 
-ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{ANCHO}x{ALTO}', '-r', str(FPS / CADA), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709', '/tmp/tr_video.mp4'], stdin=subprocess.PIPE)
-brillo = {}
-for i in range(0, TOTAL, CADA):
-    toma = next(((a, b, n, d) for a, b, n, d in PLANO if cuadro(a) <= i < cuadro(b)), None); im = np.zeros((FRANJA, ANCHO, 3), 'uint8'); golpe = max((g * max(0, 1 - (i - cuadro(c)) / 13) for c, g in GOLPE.items() if i >= cuadro(c)), default=0)
-    if toma:
-        a, b, n, d = toma; im = imagen(n, i - cuadro(a) + d, golpe); brillo[i] = float(im[::8, ::8].mean()); claro = min(1, (i - cuadro(a) + 1) / APARECE.get(n, 1), (cuadro(b) - i) / SE_VA.get(n, 1))
-        v = (im.astype('uint16') * VINETA >> 8).astype('int16') + GRANO[int(rng.integers(6))]
-        if golpe > .85: v = v + int((golpe - .85) * 900)
-        im = np.clip(v * claro if claro < 1 else v, 0, 255).astype('uint8')
-    for a, b, letra, sombra, titulo in textos:
-        if a <= i < b:
-            k = min(1, (i - a + 1) / 9, (b - i) / 11); L, S = letra, sombra
-            if titulo:  # el nombre se acerca muy despacio
-                z = 1 + (i - a) / (b - a) * .045; caja = (ANCHO / 2 - ANCHO / 2 / z, FRANJA / 2 - FRANJA / 2 / z, ANCHO / 2 + ANCHO / 2 / z, FRANJA / 2 + FRANJA / 2 / z); L = letra.resize(letra.size, Image.BICUBIC, box=caja); S = sombra.resize(sombra.size, Image.BICUBIC, box=caja)
-            m = np.asarray(L, 'uint16')[..., None]; q = np.asarray(S, 'uint16')[..., None]; f = int(k * 256)
-            x = im.astype('uint32'); x = x * (65280 - np.minimum(q * 2, 200) * f) // 65280; x = (x * (65280 - m * f) + np.array((236, 233, 224), 'uint32') * m * f) // 65280; im = x.astype('uint8')
-    entero = np.zeros((ALTO, ANCHO, 3), 'uint8'); entero[(ALTO - FRANJA) // 2:(ALTO + FRANJA) // 2] = im; ff.stdin.write(entero.tobytes())
-ff.stdin.close(); ff.wait()
-if CADA > 1: os.replace('/tmp/tr_video.mp4', SALIDA); sys.exit()
+if SONIDO: brillo = {int(k): v for k, v in json.load(open('/tmp/tr_brillo.json')).items()}
+else:
+    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{ANCHO}x{ALTO}', '-r', str(FPS / CADA), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709', '/tmp/tr_video.mp4'], stdin=subprocess.PIPE)
+    brillo = {}
+    for i in range(0, TOTAL, CADA):
+        toma = next(((a, b, n, d) for a, b, n, d in PLANO if cuadro(a) <= i < cuadro(b)), None); im = np.zeros((FRANJA, ANCHO, 3), 'uint8'); golpe = max((g * max(0, 1 - (i - cuadro(c)) / 13) for c, g in GOLPE.items() if i >= cuadro(c)), default=0)
+        if toma:
+            a, b, n, d = toma; im = imagen(n, i - cuadro(a) + d, golpe); brillo[i] = float(im[::8, ::8].mean()); claro = min(1, (i - cuadro(a) + 1) / APARECE.get(n, 1), (cuadro(b) - i) / SE_VA.get(n, 1))
+            v = (im.astype('uint16') * VINETA >> 8).astype('int16') + GRANO[int(rng.integers(6))]
+            if golpe > .85: v = v + int((golpe - .85) * 900)
+            im = np.clip(v * claro if claro < 1 else v, 0, 255).astype('uint8')
+        for a, b, letra, sombra, titulo in textos:
+            if a <= i < b:
+                k = min(1, (i - a + 1) / 9, (b - i) / 11); L, S = letra, sombra
+                if titulo:  # el nombre se acerca muy despacio
+                    z = 1 + (i - a) / (b - a) * .045; caja = (ANCHO / 2 - ANCHO / 2 / z, FRANJA / 2 - FRANJA / 2 / z, ANCHO / 2 + ANCHO / 2 / z, FRANJA / 2 + FRANJA / 2 / z); L = letra.resize(letra.size, Image.BICUBIC, box=caja); S = sombra.resize(sombra.size, Image.BICUBIC, box=caja)
+                m = np.asarray(L, 'uint16')[..., None]; q = np.asarray(S, 'uint16')[..., None]; f = int(k * 256)
+                x = im.astype('uint32'); x = x * (65280 - np.minimum(q * 2, 200) * f) // 65280; x = (x * (65280 - m * f) + np.array((236, 233, 224), 'uint32') * m * f) // 65280; im = x.astype('uint8')
+        entero = np.zeros((ALTO, ANCHO, 3), 'uint8'); entero[(ALTO - FRANJA) // 2:(ALTO + FRANJA) // 2] = im; ff.stdin.write(entero.tobytes())
+    ff.stdin.close(); ff.wait()
+    if CADA > 1: os.replace('/tmp/tr_video.mp4', SALIDA); sys.exit()
+    json.dump(brillo, open('/tmp/tr_brillo.json', 'w'))
 
 # --- Sonido
 N = int(TOTAL / FPS * FS); efectos = np.zeros((N, 2))
@@ -97,24 +100,28 @@ def suena(ruta, compas, db, dura=None, entra=.01, sale=.05, lado=0., desde=0.):
     if i < 0: x = x[-i:]; i = 0
     x = x[:N - i]; e = np.ones(len(x)); n = max(1, int(entra * FS)); e[:n] = np.linspace(0, 1, n)[:len(e)]; n = min(len(x), max(1, int(sale * FS))); e[-n:] *= np.linspace(1, 0, n)
     efectos[i:i + len(x)] += x * e[:, None] * 10 ** (db / 20) * np.array((min(1, 1 - lado), min(1, 1 + lado)))
+SUBE_MUSICA = lambda c: np.interp(c, (0, 9, 10.5, 12), (1.9, 1.9, 1., 1.))  # la guitarra sola va más arriba que la batalla
 S = A + 'sonidos/'; U = A + 'audio/'; C = COMPAS
-suena(U + 'Ambiente/radio_estatica_loop.wav', 0, -30, 1.5 * C, .8, .3); suena(S + 'reloj.wav', 0, -22, 1.5 * C, .5, .2); suena(S + 'camion.wav', 1.6, -13, .95 * C, .3, .4); suena(S + 'noche_cuadra.wav', 2.5, -20, C, .1, .2)
-suena(U + 'Ambiente/viento_suave_loop.wav', 3.5, -20, 3.2 * C, .3, 1.2)
-for k in range(14): suena(S + f'paso_vereda_{k % 5 + 1}.wav', 3.5 + k / 7, -17 + rng.uniform(-3, 2), lado=rng.uniform(-.5, .5))
+suena(U + 'Ambiente/radio_estatica_loop.wav', 0, -20, 1.5 * C, .8, .3); suena(S + 'reloj.wav', 0, -10, 1.5 * C, .5, .2); suena(S + 'camion.wav', 1.6, -17, .95 * C, .3, .4); suena(S + 'noche_cuadra.wav', 2.5, -10, C, .1, .2)
+suena(U + 'Ambiente/viento_suave_loop.wav', 3.5, -12, 3.2 * C, .3, 1.2)
+for k in range(14): suena(S + f'paso_vereda_{k % 5 + 1}.wav', 3.5 + k / 7, -8 + rng.uniform(-3, 2), lado=rng.uniform(-.5, .5))
 suena(U + 'Ambiente/viento_fuerte_loop.wav', 7.9, -15, 2.4 * C, .8, .8); suena(U + 'Frio/respira_temblando_loop.wav', 8, -13, 1.45 * C, .3, .5); suena(U + 'Combate/explosion_lejos.wav', 8.55, -17, sale=1); suena(U + 'Combate/explosion_lejos.wav', 9.5, -11, 1.1 * C, .02, .8, .3)
 ruido = GOLPES + '/'; pico = int(np.abs(leer(ruido + 'sube.wav')).max(1).argmax()) / FS; suena(ruido + 'sube.wav', 11 - pico / C, -8, pico)
 suena(U + 'Ambiente/batalla_lejana_loop.wav', 11, -15, 8 * C, .05, .1); suena(ruido + 'golpe.wav', 11, -5, sale=1); suena(ruido + 'golpe_2.wav', 14, -11); suena(ruido + 'golpe_2.wav', 16, -11); suena(ruido + 'golpe_2.wav', 18.5, -10)
 for k, r, db, l in ((11, 'explosion_cerca_01', -5, 0), (11.13, 'explosion_cerca_02', -8, -.3), (11.97, 'explosion_cerca_01', -10, .2), (13.13, 'explosion_cerca_02', -11, .3), (14.18, 'explosion_cerca_01', -8, .4), (15.15, 'explosion_cerca_02', -10, -.3), (16.3, 'explosion_cerca_01', -11, -.2), (17.83, 'explosion_cerca_02', -8, .3)): suena(U + f'Combate/{r}.wav', k, db, 2.6, .003, 1.4, l)
 suena(U + 'Combate/tierra_cayendo.wav', 11.3, -14); suena(U + 'Frio/gritos_lejos.wav', 11.4, -18, 6 * C, .5, .5); suena(S + 'jadeo.wav', 14, -13, C, .05, .1); suena(S + 'jadeo.wav', 17.5, -13, C, .05, .1)
 for k in (11.8, 12.3, 13.3, 14.4, 14.8, 15.3, 17.7, 18.2): suena(U + f'Combate/bala_silba_0{int(k * 10) % 3 + 1}.wav', k, -14, lado=rng.choice((-.7, .7)))
-# Los tiros propios caen en el cuadro en que se enciende el fogonazo
+tiros = 0  # Los tiros propios caen en el cuadro en que se enciende el fogonazo
 for a, b, n, d in PLANO:
     if n not in ('sosa', 'beto', 'pelea_1', 'pelea_2', 'mag'): continue
     ultimo = -9
     for i in range(cuadro(a), cuadro(b)):
-        if brillo[i] > brillo.get(i - 1, 99) * 1.10 + 1 and i - ultimo >= 2: suena(U + ('Combate/mag_tiro.wav' if n == 'mag' else f'Combate/fal_cerca_0{i % 3 + 1}.wav'), i / FPS / C, -12 if n == 'mag' else -9); ultimo = i
+        if brillo[i] > brillo.get(i - 1, 99) * 1.10 + 1 and i - ultimo >= 2: suena(U + ('Combate/mag_tiro.wav' if n == 'mag' else f'Combate/fal_cerca_0{i % 3 + 1}.wav'), i / FPS / C, -12 if n == 'mag' else -9); ultimo = i; tiros = tiros + 1
 suena(U + 'Combate/zumbido_oido.wav', 19, -27, 1.4 * C, .02, 1.5); suena(U + 'Ambiente/viento_suave_loop.wav', 19, -21, 4.4 * C, .6, 2.); suena(ruido + 'golpe.wav', 20, -7, sale=1.5)
 musica = leer(MUSICA)[:N]; musica = np.pad(musica, ((0, N - len(musica)), (0, 0)))
-sf.write('/tmp/tr_mezcla.wav', np.clip((musica * .8 + efectos * .9) * .6, -1, 1), FS, subtype='PCM_24')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/tr_video.mp4', '-i', '/tmp/tr_mezcla.wav', '-c:v', 'copy', '-af', 'acompressor=threshold=-14dB:ratio=2.2:attack=12:release=180:makeup=1.5,loudnorm=I=-15:TP=-1.5:LRA=14,aresample=48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', SALIDA], check=True)
-print('listo', TOTAL / FPS, 's')
+nivel = lambda x, a, b: 20 * np.log10(np.sqrt(np.mean(x[int(a * C * FS):int(b * C * FS)] ** 2)) + 1e-6)
+for a, b, que in ((0, 1.5, 'cocina'), (1.75, 2.5, 'camión'), (2.5, 3.5, 'foto'), (3.5, 6.5, 'llegada'), (8, 9.5, 'pozo'), (11, 19, 'batalla'), (19, 23, 'final')): print(f'{que}: música {nivel(musica, a, b):.0f} dB, sonidos {nivel(efectos, a, b):.0f} dB')
+mezcla = musica * SUBE_MUSICA(np.arange(N) / FS / C)[:, None] + efectos
+sf.write('/tmp/tr_mezcla.wav', mezcla * .4, FS, subtype='FLOAT')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/tr_video.mp4', '-i', '/tmp/tr_mezcla.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-maxrate', '7M', '-bufsize', '14M', '-pix_fmt', 'yuv420p', '-af', 'volume=6.5dB,alimiter=limit=.75:attack=3:release=120:level=false,aresample=48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', SALIDA], check=True)
+print(tiros, 'tiros; listo', TOTAL / FPS, 's')
