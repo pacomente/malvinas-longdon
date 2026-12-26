@@ -233,7 +233,9 @@ func tiro_de(quien: Britanico, desde: Vector3, hacia: Vector3, trazador: bool) -
 	if toque and toque.collider == martin:
 		martin.herir(randf_range(Britanico.DANO.x, Britanico.DANO.y), quien.global_position)
 		return
-	Sonidos.pasa_bala(desde, hasta)
+	# Si un disparo pasa muy cerca, la cámara transmite la presión sin mostrar avisos arcade.
+	if Sonidos.pasa_bala(desde, hasta):
+		Sonidos.temblo.emit(0.16)
 	if toque and toque.collider is Companero:
 		(toque.collider as Companero).herir(randf_range(Britanico.DANO.x, Britanico.DANO.y) * Companero.AGUANTE)
 		efectos.polvo(toque.position, toque.normal)
