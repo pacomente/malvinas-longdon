@@ -19,10 +19,6 @@ func _ready() -> void:
 	tirador.sin_cartuchos.disconnect(avisar)
 	tirador.sin_cartuchos.connect(func() -> void: avisar("Cargador vacío: apretá R" if martin.reserva > 0 else "No te quedan cargadores: buscá una caja"))
 	martin.avisar.connect(avisar)
-	martin.impacto.connect(func(contra: Node3D) -> void:
-		if contra is Britanico:
-			var enemigo := contra as Britanico
-			acertar("Neutralizado" if not enemigo.vivo() else "Impacto"))
 	martin.herido.connect(func(desde: Vector3) -> void:
 		_pulso = 1.0
 		_golpes.append({"desde": desde, "queda": SEGUNDOS_AVISO}))
