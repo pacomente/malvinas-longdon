@@ -1,0 +1,285 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="jugador_tscn"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/recarga_l1a1.wav" id="recarga_l1a1_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/recarga_l1a1_vacia.wav" id="recarga_l1a1_vacia_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/sacar_l1a1.wav" id="sacar_l1a1_wav"]
+[ext_resource type="PackedScene" path="res://assets/modelos/brazos_l1a1.glb" id="brazos_l1a1_glb"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/cambio.wav" id="cambio_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/selector.wav" id="selector_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/seco.wav" id="seco_wav"]
+[ext_resource type="PackedScene" path="res://assets/modelos/soldado.glb" id="soldado_glb"]
+[ext_resource type="Script" path="res://scripts/soldado.gd" id="soldado_gd"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/arrastre.wav" id="arrastre_wav"]
+[ext_resource type="Script" path="res://scripts/efectos_tiro.gd" id="efectos_tiro_gd"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/tiro_en_tierra.wav" id="tiro_en_tierra_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/tiros_en_chapa.tres" id="tiros_en_chapa_tres"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/tiro_en_madera.wav" id="tiro_en_madera_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/vainas.tres" id="vainas_tres"]
+[ext_resource type="PackedScene" path="res://escenas/pantalla.tscn" id="pantalla_tscn"]
+[ext_resource type="FontFile" path="res://assets/fuentes/barlow_500.woff2" id="barlow_500_woff2"]
+[ext_resource type="Script" path="res://scripts/dialogo.gd" id="dialogo_gd"]
+[ext_resource type="Script" path="res://scripts/combatiente.gd" id="combatiente_gd"]
+[ext_resource type="Script" path="res://scripts/tablero_combate.gd" id="tablero_combate_gd"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/espoleta.wav" id="espoleta_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/tiros_en_roca.tres" id="tiros_en_roca_tres"]
+[ext_resource type="Script" path="res://scripts/ataque.gd" id="ataque_gd"]
+[ext_resource type="Script" path="res://scripts/companero.gd" id="companero_gd"]
+[ext_resource type="PackedScene" path="res://assets/modelos/beto_longdon.glb" id="beto_glb"]
+[ext_resource type="PackedScene" path="res://assets/modelos/sosa_longdon.glb" id="sosa_glb"]
+[ext_resource type="Script" path="res://scripts/contraataque.gd" id="contraataque"]
+[ext_resource type="PackedScene" path="res://escenas/paisaje_huella.tscn" id="paisaje"]
+[ext_resource type="PackedScene" path="res://assets/modelos/teniente.glb" id="teniente"]
+[ext_resource type="Script" path="res://scripts/caminante.gd" id="caminante"]
+[ext_resource type="NavigationMesh" path="res://assets/modelos/huella_caminos.res" id="caminos"]
+[ext_resource type="PackedScene" path="res://assets/modelos/camion.glb" id="camion"]
+
+[sub_resource type="Theme" id="tema"]
+default_font = ExtResource("barlow_500_woff2")
+default_font_size = 30
+
+[node name="Contraataque" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("contraataque")
+
+[node name="Paisaje" parent="." instance=ExtResource("paisaje")]
+
+[node name="Camion" parent="." instance=ExtResource("camion")]
+
+[node name="Teniente" type="Node3D" parent="."]
+script = ExtResource("caminante")
+nombre = "Teniente"
+modelo = ExtResource("teniente")
+
+[node name="Jugador" parent="." node_paths=PackedStringArray("efectos", "sol") instance=ExtResource("jugador_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, 0.1)
+script = ExtResource("combatiente_gd")
+efectos = NodePath("../Efectos")
+sol = NodePath("../Paisaje/Claridad")
+sonidos = Dictionary[String, AudioStream]({"recarga_l1a1": ExtResource("recarga_l1a1_wav"), "recarga_l1a1_vacia": ExtResource("recarga_l1a1_vacia_wav"), "sacar_l1a1": ExtResource("sacar_l1a1_wav"), "cambio": ExtResource("cambio_wav"), "selector": ExtResource("selector_wav"), "seco": ExtResource("seco_wav"), "espoleta": ExtResource("espoleta_wav")})
+
+[node name="Soldado" parent="Jugador" instance=ExtResource("soldado_glb")]
+transform = Transform3D(-1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -0.00000, 0.00000, -1.00000, 0, 0, 0)
+script = ExtResource("soldado_gd")
+
+[node name="Manos" type="Node3D" parent="Jugador/Ojos/Camara"]
+
+
+[node name="l1a1" parent="Jugador/Ojos/Camara/Manos" instance=ExtResource("brazos_l1a1_glb")]
+transform = Transform3D(-1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -0.00000, 0.00000, -1.00000, 0, 0, 0)
+
+[node name="Afuera" type="Camera3D" parent="Jugador"]
+physics_interpolation_mode = 2
+top_level = true
+fov = 55.0
+near = 0.05
+far = 2500.0
+
+[node name="Relleno" type="OmniLight3D" parent="Jugador/Afuera"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.5, 0.6, 0)
+visible = false
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 2.4
+light_specular = 0.1
+omni_range = 5.0
+omni_attenuation = 0.7
+
+[node name="Tiro" type="AudioStreamPlayer" parent="Jugador"]
+volume_db = -1.0
+max_polyphony = 6
+
+[node name="Ruido" type="AudioStreamPlayer" parent="Jugador"]
+
+
+[node name="Roce" type="AudioStreamPlayer" parent="Jugador"]
+stream = ExtResource("arrastre_wav")
+
+[node name="Efectos" type="Node3D" parent="."]
+physics_interpolation_mode = 2
+script = ExtResource("efectos_tiro_gd")
+golpe_tierra = ExtResource("tiro_en_tierra_wav")
+golpe_chapa = ExtResource("tiros_en_chapa_tres")
+golpe_madera = ExtResource("tiro_en_madera_wav")
+golpe_roca = ExtResource("tiros_en_roca_tres")
+vaina_cae = ExtResource("vainas_tres")
+
+[node name="Ataque" type="Node3D" parent="." node_paths=PackedStringArray("martin", "efectos")]
+physics_interpolation_mode = 1
+script = ExtResource("ataque_gd")
+martin = NodePath("../Jugador")
+efectos = NodePath("../Efectos")
+caminos = ExtResource("caminos")
+terreno = Rect2(-24, -122, 48, 122)
+frente = Vector3(0, 0, 1)
+erran = 1.6
+
+[node name="Companeros" type="Node3D" parent="."]
+physics_interpolation_mode = 1
+
+[node name="Beto" type="CharacterBody3D" parent="Companeros"]
+script = ExtResource("companero_gd")
+nombre = "Beto"
+modelo = ExtResource("beto_glb")
+puestos = Array[Vector3]([Vector3(0, 0, 0)])
+
+[node name="Sosa" type="CharacterBody3D" parent="Companeros"]
+script = ExtResource("companero_gd")
+nombre = "Sosa"
+modelo = ExtResource("sosa_glb")
+puestos = Array[Vector3]([Vector3(0, 0, 0)])
+
+[node name="Pantalla" parent="." instance=ExtResource("pantalla_tscn")]
+
+
+[node name="Tablero" type="CanvasLayer" parent="." node_paths=PackedStringArray("tirador")]
+layer = 0
+script = ExtResource("tablero_combate_gd")
+tirador = NodePath("../Jugador")
+
+[node name="Reticula" type="Control" parent="Tablero"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Arma" type="Label" parent="Tablero"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -520
+offset_top = -196
+offset_right = -64
+offset_bottom = -150
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(0.96, 0.94, 0.89, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 34
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Cartuchos" type="Label" parent="Tablero"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -520
+offset_top = -150
+offset_right = -64
+offset_bottom = -84
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(0.96, 0.94, 0.89, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 56
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Modo" type="Label" parent="Tablero"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -520
+offset_top = -88
+offset_right = -64
+offset_bottom = -48
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(1, 0.82, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Vista" type="Label" parent="Tablero"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -520
+offset_top = 48
+offset_right = -64
+offset_bottom = 88
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(0.78, 0.76, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Aviso" type="Label" parent="Tablero"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -500
+offset_top = 120
+offset_right = 500
+offset_bottom = 170
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(1, 0.82, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 36
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Golpe" type="Label" parent="Tablero"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -500
+offset_top = 60
+offset_right = 500
+offset_bottom = 110
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(1, 0.82, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 38
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ayuda" type="Label" parent="Tablero"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 64
+offset_top = -330
+offset_right = 560
+offset_bottom = -48
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(0.86, 0.83, 0.76, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 25
+text = "Clic izquierdo  disparar\nClic derecho  apuntar\nR  recargar o destrabar\nB  ráfaga      G  granada\nV  culatazo      Q y E  asomarse\nCtrl  agacharse      Z  a tierra\nMayús  correr      Esc  pausa"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Dialogo" type="Node" parent="."]
+script = ExtResource("dialogo_gd")
+saltable = false
+archivo = "res://datos/dialogos_contraataque.csv"
+
+[node name="Reloj" type="Timer" parent="Dialogo"]
+one_shot = true
+
+[node name="CamaraGuion" type="Camera3D" parent="."]
+fov = 58.0
+near = 0.03
+far = 2500.0
+
+[editable path="Jugador"]

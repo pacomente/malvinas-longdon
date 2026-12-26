@@ -9,9 +9,9 @@ signal bajas(quedan: int)
 const TIRAN_A_LA_VEZ := 5
 ## Metros entre un punto y otro al buscar rocas donde esconderse.
 const GRILLA := 1.3
-## Lo más cerca que llegan del pozo.
 ## Con Ramón del hombro no se puede cubrir: los demás los tapan a tiros y les cuesta más.
 const LLEVANDO := 1.5
+## Lo más cerca que llegan del pozo.
 const CERCA := 10.0
 const AVANZA := Vector2(7, 15)
 const CADA_AVANCE := Vector2(2.0, 4.5)
@@ -36,6 +36,8 @@ const COLOR_TRAZADORA := Color(2.6, 0.9, 0.45, 0.85)
 ## Dónde se pelea (x, z), y para qué lado están los británicos.
 @export var terreno := Rect2(-30, -66, 60, 58)
 @export var frente := Vector3(0, 0, -1)
+## Cuánto más le erran a Martín. En el pozo es 1; corriendo por el campo hace falta más.
+@export var erran := 1.0
 
 var vivos: Array[Britanico] = []
 var todos: Array[Britanico] = []
@@ -130,6 +132,13 @@ func mandar_desde(lugar: Vector3, parejas: int, ancho := 10.0) -> void:
 	bajas.emit(vivos.size())
 
 
+## Los que estaban quietos atrás de su piedra también empiezan a avanzar, de a uno.
+func que_salgan() -> void:
+	for b in vivos:
+		if not b.fijo and not _avance.has(b):
+			_avance[b] = randf_range(0.5, 6.0)
+
+
 func _pareja(medio: Vector3, flanco: int) -> void:
 	var primero := _aparecer(medio + Vector3(-1.6, 0, 0), flanco)
 	var segundo := _aparecer(medio + Vector3(1.6, 0, -1.5), flanco)
@@ -212,7 +221,8 @@ func _elegir_roca(b: Britanico) -> Vector3:
 		if falta < CERCA or falta > ahora - 2.0 or viaje < 3.0 or viaje > AVANZA.y + 4.0 or _ocupada(roca, b):
 			continue
 		var costado := clampf(falta * 0.5, 0.0, 15.0) * b.flanco
-		var puntos := -absf(viaje - AVANZA.y * 0.7) * 0.5 - absf(roca.x - pozo.x - costado) * (0.35 if b.flanco else 0.12) + randf() * 3.0
+		var al_lado := (roca - pozo).dot(frente.cross(Vector3.UP))
+		var puntos := -absf(viaje - AVANZA.y * 0.7) * 0.5 - absf(al_lado - costado) * (0.35 if b.flanco else 0.12) + randf() * 3.0
 		if puntos <= puntaje:
 			continue
 		if se_ve(roca + Vector3.UP * 0.75, blanco()):
@@ -266,14 +276,15 @@ func soltar_turno(b: Britanico) -> void:
 # --- Tiros de ida y de vuelta
 
 ## Un tiro británico: silba, pega en la roca o lastima a Martín o a un compañero.
-func tiro_de(quien: Britanico, desde: Vector3, hacia: Vector3, trazador: bool) -> void:
+func tiro_de(quien: Britanico, desde: Vector3, hacia: Vector3, trazador: bool, suena := true) -> void:
 	var rumbo := (hacia - desde).normalized()
 	var hasta := desde + rumbo * Tirador.ALCANCE
 	var toque := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(desde, hasta, MUNDO | Companero.CAPA))
 	if toque:
 		hasta = toque.position
 	efectos.fogonazo_ajeno(desde, rumbo)
-	Sonidos.disparo_fal(desde)
+	if suena:
+		Sonidos.disparo_fal(desde)
 	if trazador:
 		efectos.trazadora(desde, hasta, COLOR_TRAZADORA)
 	if toque and toque.collider == martin:
@@ -337,7 +348,7 @@ func dificultad_de(quien: CharacterBody3D) -> float:
 	if quien is Companero:
 		return 1.0 if (quien as Companero).estado != Infante.Estado.CUBIERTO else 1.3
 	var v := Vector2(martin.velocity.x, martin.velocity.z).length()
-	return {Recluta.Postura.PARADO: 1.0, Recluta.Postura.AGACHADO: 1.7, Recluta.Postura.TIERRA: 2.0}[martin.postura] + v * 0.18 + (LLEVANDO if martin.lleva else 0.0)
+	return erran * {Recluta.Postura.PARADO: 1.0, Recluta.Postura.AGACHADO: 1.7, Recluta.Postura.TIERRA: 2.0}[martin.postura] + v * 0.18 + (LLEVANDO if martin.lleva else 0.0)
 
 
 func se_ve(desde: Vector3, hasta: Vector3) -> bool:

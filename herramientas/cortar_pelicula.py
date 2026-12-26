@@ -11,7 +11,8 @@ SALIDA = Path(__file__).resolve().parent.parent / 'assets/voces_pelicula'
 # nombre: desde, hasta, volumen
 PISTAS = {'arenga': (0, 143.4, 1.), 'noche': (143.4, 213.0, 1.), 'al_frente': (218.0, 305.6, 1.), 'discurso': (1136.4, 1187.4, 1.3)}
 RECORTES = {'no_me_dejen': (675.8, 679.5, 1.3), 'no_puedo_solo': (1002.0, 1009.3, 1.), 'la_pierna': (1011.8, 1014.0, 1.), 'vamos_a_puerto_argentino': (1017.6, 1019.7, 1.), 'me_duele': (1019.6, 1021.0, 1.),
-            'asista_a_este_hombre': (1060.4, 1065.1, 1.), 'concentrarse': (1098.8, 1101.9, 1.), 'no_dispersarse': (1102.4, 1107.4, 1.), 'a_la_enfermeria': (1115.9, 1117.95, 1.)}
+            'asista_a_este_hombre': (1060.4, 1065.1, 1.), 'concentrarse': (1098.8, 1101.9, 1.), 'no_dispersarse': (1102.4, 1107.4, 1.), 'a_la_enfermeria': (1115.9, 1117.95, 1.),
+            'se_combate': (289.3, 292.3, 1.3), 'muevanse': (272.9, 277.6, 1.3), 'mover_el_culo': (301.2, 304.8, 1.3), 'viva_la_patria': (103.9, 109.2, 1.2), 'vamos_soldados': (1031.9, 1034.4, 1.3), 'vamos_vamos': (1021.9, 1026.0, 1.2)}
 CUADROS = 20
 
 

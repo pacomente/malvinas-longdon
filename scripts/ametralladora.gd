@@ -78,7 +78,7 @@ func preparar(quien: Combatiente, con: Companero, piso: float) -> void:
 
 
 ## Solo el arma, sin la lata ni el cartucho de muestra. El caño apunta a +Z, como los demás modelos.
-func pieza() -> Node3D:
+static func pieza() -> Node3D:
 	var nueva := MODELO.instantiate() as Node3D
 	for sobra: String in ["MallaLata", "MallaCartucho"]:
 		nueva.find_child(sobra).free()

@@ -1,0 +1,36 @@
+id,personaje,texto,segundos,sigue,voz
+antes_1,Teniente,Ahí es donde se combate de verdad.,,antes_1b,se_combate
+antes_1b,Beto,"Quieren que volvamos a subir, Martín.",3.0,antes_1c,ca_01_beto_volvamos_a_subir
+antes_1c,Martín,¿Y Ramón?,1.8,antes_1d,ca_02_martin_y_ramon
+antes_1d,Beto,Con el enfermero. Está vivo.,2.8,antes_1e,ca_03_beto_esta_vivo
+antes_1e,Sosa,"Péguense a mí. De piedra en piedra, y nadie se queda parado.",4.0,,ca_04_sosa_peguense_a_mi
+viva_1,Teniente,¡Viva la patria!,,viva_1b,viva_la_patria
+viva_1b,Sosa,¡Ahora! ¡Al camión! ¡Corran!,,,ca_05_sosa_al_camion
+camion_1,Sosa,¡Están en las piedras! ¡Tiren!,,,ca_06_sosa_en_las_piedras
+camion_2,Teniente,"¡Rápido, rápido! ¡Muévanse, muévanse!",,,muevanse
+mag_1,Beto,"¡Una ametralladora, allá arriba! ¡Al suelo!",,mag_1b,ca_07_beto_ametralladora
+mag_1b,Sosa,¡Cuando cambia la cinta se corre! ¡Antes no!,,,ca_08_sosa_cambia_la_cinta
+piedras_1,Sosa,¡Vamos! ¡A las otras piedras!,,,ca_09_sosa_a_las_otras
+cerca_1,Beto,"¡Los tenemos encima, Martín!",,,ca_10_beto_encima
+granadas_1,Sosa,¡La ametralladora! ¡Con granadas! ¡Por el costado!,,,ca_11_sosa_con_granadas
+callo_1,Beto,¡Se calló! ¡Arriba! ¡Arriba!,,,ca_12_beto_se_callo
+tomado_1,Beto,¡Es nuestra! ¡La loma es nuestra!,,tomado_1b,ca_13_beto_es_nuestra
+tomado_1b,Sosa,Den vuelta esa ametralladora. Van a volver.,,,ca_14_sosa_den_vuelta
+vienen_1,Beto,¡Por la izquierda! ¡Son muchos!,,,ca_15_beto_son_muchos
+vuelvan_1,Sosa,¡Nos cierran por atrás! ¡Abajo! ¡Abajo todos!,,vuelvan_1b,ca_16_sosa_nos_cierran
+vuelvan_1b,Oficial,"¡Vamos, soldados! ¡Vamos!",,,vamos_soldados
+final_1,Beto,La teníamos. La teníamos.,3.0,final_1b,ca_17_beto_la_teniamos
+final_1b,Sosa,"Respirá, pibe. Respirá.",3.0,,ca_18_sosa_respira
+cinta_1,Beto,¡Cinta nueva! ¡Dale!,,,lg_53_beto_cinta_nueva
+cinta_2,Beto,¡Lista! ¡Tirá!,,,lg_54_beto_lista
+izquierda_1,Beto,"¡Izquierda, Martín! ¡Atrás de la piedra!",,,lg_05_beto_izquierda
+izquierda_2,Sosa,¡Cuidado a la izquierda!,,,lg_07_sosa_izquierda
+derecha_1,Sosa,"¡Ojo, a la derecha!",,,lg_10_sosa_derecha
+recargo_1,Beto,"¡Cubrime, estoy cargando!",,,lg_11_beto_cargando
+recargo_2,Sosa,¡Cambio cargador!,,,lg_13_sosa_cargador
+recargo_3,Martín,"¡Cubrime, Beto, estoy cargando!",,,lg_14_martin_cargando
+herido_1,Beto,"¡Me dieron! ¡Estoy bien, estoy bien!",,,lg_16_beto_me_dieron
+herido_2,Sosa,¡Me rozó! ¡Sigan tirando!,,,lg_17_sosa_me_rozo
+golpeado_1,Beto,"¡Abajo, Martín! ¡Bajá la cabeza!",,,lg_19_beto_abajo
+granada_1,Martín,¡Granada! ¡Al piso!,,,lg_20_martin_granada
+sin_balas_1,Martín,¡No me queda nada!,,,lg_21_martin_nada

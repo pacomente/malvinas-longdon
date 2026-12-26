@@ -4,6 +4,8 @@ extends Infante
 ## Decide solo cuándo tirar y cuándo cubrirse. A dónde va, a quién le tira y cuándo le toca avanzar lo decide Ataque.
 
 signal cayo(quien: Britanico)
+## Una bala le pasó cerca.
+signal susto
 
 const MODELO: PackedScene = preload("res://assets/modelos/britanico.glb")
 const SILUETA: Shader = preload("res://shaders/silueta.gdshader")
@@ -28,6 +30,8 @@ const TRAZADOR := 2
 var companero: Britanico
 ## Hacia qué lado rodea: -1, 0 o 1.
 var flanco := 0
+## Atiende la ametralladora: no se mueve de ahí ni tira con el fusil.
+var fijo := false
 ## A quién le tira: Martín o uno de sus compañeros.
 var objetivo: CharacterBody3D
 
@@ -58,6 +62,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not vivo():
+		return
+	if fijo:
+		_girar(_blanco() - global_position, delta, 5.0)
 		return
 	_espera -= delta
 	match estado:
@@ -151,14 +158,32 @@ func lastimar(cuanto: float, desde: Vector3) -> void:
 	_soldado.sacudir()
 	if vida <= 0.0:
 		_caer(desde)
-	elif estado == Estado.ASOMADO:
+	elif estado == Estado.ASOMADO and not fijo:
 		_pasar_a(Estado.CUBIERTO)
 
 
 ## Una bala le pasó cerca: se agacha.
 func asustar() -> void:
+	if fijo:
+		susto.emit()
+		return
 	if estado == Estado.ASOMADO:
 		_pasar_a(Estado.CUBIERTO)
+
+
+## Agachado atrás de la ametralladora, con la cara en la mira.
+func al_arma() -> void:
+	estado = Estado.ASOMADO
+	_soldado.mover("Agachado", 1.0)
+	_soldado.posar("l1a1_Apuntar")
+	_soldado.poner_arma("nada")
+	_poner_alto(1.1)
+
+
+func cubrirse() -> void:
+	estado = Estado.CUBIERTO
+	_soldado.posar("l1a1_Bajo")
+	_poner_alto(0.8)
 
 
 ## Ya cayó del todo: queda quieto y no gasta más.
