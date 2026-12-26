@@ -79,10 +79,13 @@ func caminar_hasta(punto: Vector3, rapidez := PASO, al_llegar := "Quieto") -> vo
 	animar("Caminar", true, rapidez / PASO)
 	_giro_movimiento = create_tween()
 	_giro_movimiento.tween_property(self, "rotation:y", rotation.y + angle_difference(rotation.y, atan2(d.x, d.z)), 0.45).set_trans(Tween.TRANS_SINE)
-	_movimiento = create_tween()
-	_movimiento.tween_property(self, "global_position", punto, d.length() / rapidez)
-	await _movimiento.finished
-	if is_instance_valid(self):
+	var movimiento := create_tween()
+	_movimiento = movimiento
+	movimiento.tween_property(self, "global_position", punto, d.length() / rapidez)
+	while is_instance_valid(self) and movimiento.is_valid() and movimiento.is_running():
+		await get_tree().process_frame
+	if is_instance_valid(self) and _movimiento == movimiento:
+		_movimiento = null
 		animar(al_llegar)
 
 
