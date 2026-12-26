@@ -1,30 +1,55 @@
 extends Node
-## Objetivo: 60 cuadros por segundo. Si la placa de video no llega, primero saca los efectos que menos se notan y después baja un poco la resolución del 3D.
-## Por debajo de cierto punto la imagen queda borrosa, y eso se ve peor que unos cuadros menos: de ahí no pasa.
+## Objetivo: 60 cuadros por segundo. Si la placa de video no llega, primero saca los efectos que menos se notan y después baja un poco la resolución del 3D. Los textos no cambian.
+## Por debajo de cierto punto la imagen queda borrosa, y eso se ve peor que unos cuadros menos: de ahí no pasa. Cuando sobra, la resolución vuelve de a poco.
 
-const MINIMO_FPS := 57.0
+const FPS_BAJO := 54.0
+const FPS_ALTO := 59.0
 const ESCALA_MINIMA := 0.72
+const PASO_BAJADA := 0.07
+const PASO_RECUPERACION := 0.025
+## Los primeros segundos de carga no cuentan.
+const ESPERA_INICIAL := 5.0
+const VENTANA_MEDICION := 3.0
+## Al bajar, no vuelve a probar esa resolución hasta que pase este rato: si no, la imagen iría y vendría sin parar.
+const PACIENCIA := 45.0
 const EFECTOS: Array[String] = ["ssil_enabled", "ssao_enabled"]
-const ESPERA := 2.0
 
-var _tiempo := -4.0  # los primeros segundos de carga no cuentan
+var _tiempo := -ESPERA_INICIAL
 var _cuadros := 0
+var _techo := 1.0
+var _desde_que_bajo := PACIENCIA
 
 
 func _process(delta: float) -> void:
 	_tiempo += delta
+	_desde_que_bajo += delta
 	if _tiempo <= 0.0:
 		return
 	_cuadros += 1
-	if _tiempo < ESPERA:
+	if _tiempo < VENTANA_MEDICION:
 		return
-	if _cuadros / _tiempo < MINIMO_FPS and not _sacar_un_efecto():
-		var ventana := get_viewport()
-		if ventana.scaling_3d_scale > ESCALA_MINIMA:
-			ventana.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
-			ventana.scaling_3d_scale = maxf(ventana.scaling_3d_scale - 0.07, ESCALA_MINIMA)
+	ajustar(_cuadros / _tiempo)
 	_tiempo = 0.0
 	_cuadros = 0
+
+
+func ajustar(fps: float) -> void:
+	var ventana := get_viewport()
+	var escala := ventana.scaling_3d_scale
+	if fps < FPS_BAJO:
+		if _sacar_un_efecto() or escala < ESCALA_MINIMA + 0.01:
+			return
+		_techo = escala - PASO_RECUPERACION
+		_desde_que_bajo = 0.0
+		escala = maxf(ESCALA_MINIMA, escala - PASO_BAJADA)
+	else:
+		if _desde_que_bajo > PACIENCIA:
+			_techo = 1.0
+		if fps < FPS_ALTO or escala >= _techo:
+			return
+		escala = minf(_techo, escala + PASO_RECUPERACION)
+	ventana.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if escala < 1.0 else Viewport.SCALING_3D_MODE_BILINEAR
+	ventana.scaling_3d_scale = escala
 
 
 func _sacar_un_efecto() -> bool:

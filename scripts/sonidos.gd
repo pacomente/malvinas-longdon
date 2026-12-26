@@ -29,11 +29,20 @@ var _recuperar: Tween
 ## 0 oye bien, 1 aturdido.
 var _sordera := 0.0:
 	set(valor):
-		_sordera = valor
+		_sordera = clampf(valor, 0.0, 1.0)
 		var canal := AudioServer.get_bus_index(&"Mundo")
-		AudioServer.set_bus_volume_db(canal, SORDO_DB * valor)
-		AudioServer.set_bus_effect_enabled(canal, 0, valor > 0.0)
-		(AudioServer.get_bus_effect(canal, 0) as AudioEffectLowPassFilter).cutoff_hz = CORTE_ABIERTO * pow(SORDO_CORTE / CORTE_ABIERTO, valor)
+		if canal < 0:
+			push_warning("Sonidos: no existe el bus de audio 'Mundo'.")
+			return
+		AudioServer.set_bus_volume_db(canal, SORDO_DB * _sordera)
+		if AudioServer.get_bus_effect_count(canal) == 0:
+			return
+		var filtro := AudioServer.get_bus_effect(canal, 0) as AudioEffectLowPassFilter
+		if filtro == null:
+			push_warning("Sonidos: el primer efecto del bus 'Mundo' no es un filtro pasa-bajos.")
+			return
+		AudioServer.set_bus_effect_enabled(canal, 0, _sordera > 0.0)
+		filtro.cutoff_hz = CORTE_ABIERTO * pow(SORDO_CORTE / CORTE_ABIERTO, _sordera)
 
 
 # --- Lo básico

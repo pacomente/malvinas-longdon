@@ -138,6 +138,10 @@ func _seguir_cuerpo() -> void:
 
 ## Avanza la marcha y hace sonar un paso cada vez que un pie apoya.
 func _caminar(delta: float) -> void:
+	if not is_on_floor():
+		# Al bajar un escalón o caer, no se cuentan pasos en el aire.
+		_ritmo = move_toward(_ritmo, 0.0, 4.0 * delta)
+		return
 	var real := get_real_velocity()
 	var rapidez := Vector2(real.x, real.z).length()
 	var antes := floori(_marcha)

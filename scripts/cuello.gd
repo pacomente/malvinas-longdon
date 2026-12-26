@@ -4,6 +4,11 @@ class_name Cuello
 
 ## Le agrega al esqueleto el movimiento de cabeza, sin nada que mirar todavía.
 static func en(huesos: Skeleton3D) -> LookAtModifier3D:
+	if not is_instance_valid(huesos):
+		return null
+	if huesos.find_bone("head") < 0:
+		push_warning("Cuello: el esqueleto '%s' no tiene un hueso 'head'; se omite el seguimiento de mirada." % huesos.name)
+		return null
 	var c := LookAtModifier3D.new()
 	c.bone_name = "head"
 	c.forward_axis = _eje_de_la_cara(huesos)
