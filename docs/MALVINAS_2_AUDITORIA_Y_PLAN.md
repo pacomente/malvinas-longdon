@@ -151,3 +151,16 @@ No se debe presentar esto como una medición de rendimiento ni como garantía de
 
 Auditoría estática de configuración completada. No se ejecutó Godot 4.8 ni se midieron FPS, tiempos de cuadro o calidad en hardware real. No se cambió la iluminación ni la niebla de la escena para evitar degradar la dirección artística sin evidencia.
 
+
+## Menú inicial: carga de capítulos
+
+Se reforzó `scripts/inicio.gd` para que:
+
+- Ignore dobles pulsaciones mientras ya se está intentando cambiar de escena.
+- Compruebe que la ruta seleccionada exista como recurso `PackedScene`.
+- Compruebe el código devuelto por `change_scene_to_file()`.
+- Reactive los botones y muestre un mensaje si la carga falla, en lugar de dejar el menú bloqueado.
+- Centralice el bloqueo/desbloqueo de botones en una única función.
+
+Se verificó estáticamente que las trece rutas configuradas por el menú existen en el árbol del repositorio. Esto no valida que todas sus dependencias se importen o instancien correctamente en Godot.
+
