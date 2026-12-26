@@ -8,17 +8,19 @@ static var _resplandor: ImageTexture
 const FUEGO: Texture2D = preload("res://assets/texturas/explosion_fuego.png")
 const HUMO: Texture2D = preload("res://assets/texturas/explosion_humo.png")
 const HOJA := 6
+## Cuatro bocanadas sueltas, de borde deshilachado (herramientas/generar_bocanadas.py).
+const BOCANADAS: Texture2D = preload("res://assets/texturas/bocanadas.png")
 
 
 ## Humo o fuego simulado para partículas: el material sabe pasar los cuadros de la hoja.
-static func animado(hoja: Texture2D, sombreado := true) -> StandardMaterial3D:
+static func animado(hoja: Texture2D, sombreado := true, cuadros := HOJA) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX if sombreado else BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.vertex_color_use_as_albedo = true
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	mat.particles_anim_h_frames = HOJA
-	mat.particles_anim_v_frames = HOJA
+	mat.particles_anim_h_frames = cuadros
+	mat.particles_anim_v_frames = cuadros
 	mat.albedo_texture = hoja
 	mat.proximity_fade_enabled = true
 	mat.proximity_fade_distance = 1.2

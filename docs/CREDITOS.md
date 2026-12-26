@@ -107,7 +107,7 @@ Todos CC0, https://polyhaven.com. Preparados con herramientas/preparar_escaneado
 - Suelo (assets/texturas): "Brown Mud 03", "Brown Mud Rocks 01" y "Burned Ground 01".
 - Cielo de tormenta (assets/texturas/cielo_tormenta.jpg): "Mud Road (Pure Sky)".
 
-El fuego y el humo de las explosiones (assets/texturas/explosion_fuego.png y explosion_humo.png) salen de una simulación propia: herramientas/simular_explosion.py.
+El fuego y el humo de las explosiones (assets/texturas/explosion_fuego.png y explosion_humo.png) salen de una simulación propia: herramientas/simular_explosion.py. Las bocanadas del humo que queda (bocanadas.png) son ruido generado por herramientas/generar_bocanadas.py.
 
 ## El frío y los gritos lejanos de Longdon (0.19.0, assets/audio/Frio)
 

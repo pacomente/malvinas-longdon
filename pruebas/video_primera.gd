@@ -4,8 +4,8 @@ extends Node
 
 ## Parte, desde y hasta en segundos del video.
 const TOMAS := {
-	"saludo": ["arenga", 0.0, 9.0], "viva": ["arenga", 99.3, 110.0], "alerta": ["arenga", 122.4, 142.8], "pistola": ["noche", 161.6, 187.0],
-	"gatear": ["noche", 203.6, 212.5], "frente": ["al_frente", 281.6, 292.3], "camino": ["camino", 0.0, 9.0],
+	"saludo": ["arenga", 0.0, 9.0], "viva": ["arenga", 99.3, 110.0], "alerta": ["arenga", 124.6, 142.8], "pistola": ["noche", 161.6, 179.8],
+	"gatear": ["noche", 203.6, 212.5], "frente": ["al_frente", 281.6, 292.3], "camino": ["camino", 0.0, 7.0],
 }
 
 var _p: PrimeraParte

@@ -38,8 +38,8 @@ func _ready() -> void:
 	_bola_de_fuego()
 	# Terrones, la tierra que salta en chorros y el humo que queda: cada uno más liviano y más lento que el anterior
 	_nube(150, 2.8, 0.15, Vector2(7, 22), -9.8, 30.0, Color(0.03, 0.024, 0.018, 1.0), Vector2(0.25, 1.2), false)
-	_nube(38, 3.0, 3.6, Vector2(2, 11), -6.0, 17.0, Color(0.13, 0.10, 0.075, 0.6), Vector2(0.6, 1.25), true)
-	_nube(16, SEGUNDOS - 0.5, 8.5, Vector2(0.8, 4.0), 0.3, 65.0, Color(0.20, 0.19, 0.18, 0.5), Vector2(0.7, 1.4), true)
+	_nube(44, 3.4, 4.0, Vector2(2, 13), -5.0, 16.0, Color(0.13, 0.105, 0.085, 0.6), Vector2(0.5, 1.2), true)
+	_nube(40, SEGUNDOS - 0.5, 6.0, Vector2(0.8, 9.0), 0.4, 30.0, Color(0.24, 0.225, 0.215, 0.5), Vector2(0.55, 1.4), true)
 	_brasas()
 	get_tree().create_timer(SEGUNDOS, false).timeout.connect(queue_free)
 
@@ -161,12 +161,12 @@ func _nube(cuantas: int, duran: float, medida: float, rapidez: Vector2, cae: flo
 	var cuadro := QuadMesh.new()
 	cuadro.size = Vector2.ONE * medida * _medida
 	if frena:
-		# Cada bocanada arranca en otro cuadro de la nube simulada y se sigue deshaciendo
-		m.anim_offset_min = 0.2
-		m.anim_offset_max = 0.45
-		m.anim_speed_min = 0.35
-		m.anim_speed_max = 0.55
-		cuadro.material = Mancha.animado(Mancha.HUMO)
+		# Cada una con otra forma y girando despacio, para que no se vean repetidas
+		m.anim_offset_max = 1.0
+		m.color_initial_ramp = _tonos()
+		m.angular_velocity_min = -14.0
+		m.angular_velocity_max = 14.0
+		cuadro.material = Mancha.animado(Mancha.BOCANADAS, true, 2)
 	else:
 		var mat := StandardMaterial3D.new()
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
@@ -176,6 +176,17 @@ func _nube(cuantas: int, duran: float, medida: float, rapidez: Vector2, cae: flo
 		mat.albedo_texture = Mancha.redonda([Color.WHITE, Color.WHITE, Color(1, 1, 1, 0)], [0.0, 0.5, 0.8])
 		cuadro.material = mat
 	_soltar(cuantas, duran, m, cuadro)
+
+
+## Bocanadas más claras y más oscuras mezcladas: sin eso el humo se ve como una mancha lisa.
+func _tonos() -> GradientTexture1D:
+	var g := Gradient.new()
+	g.colors = PackedColorArray([Color(0.45, 0.45, 0.45, 1.0), Color(1.1, 1.08, 1.05, 0.85), Color(2.3, 2.3, 2.3, 0.6)])
+	g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	var t := GradientTexture1D.new()
+	t.gradient = g
+	t.use_hdr = true
+	return t
 
 
 func _soltar(cuantas: int, duran: float, m: ParticleProcessMaterial, cuadro: QuadMesh) -> void:
