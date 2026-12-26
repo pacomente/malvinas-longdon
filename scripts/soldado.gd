@@ -23,8 +23,22 @@ var _reproductor: AnimationPlayer
 
 
 func _ready() -> void:
-	_esqueleto = find_children("*", "Skeleton3D", true, false)[0]
-	_reproductor = find_children("*", "AnimationPlayer", true, false)[0]
+	var esqueletos := find_children("*", "Skeleton3D", true, false)
+	var reproductores := find_children("*", "AnimationPlayer", true, false)
+	if esqueletos.is_empty():
+		push_error("Soldado: falta un nodo Skeleton3D en el modelo.")
+		return
+	if reproductores.is_empty():
+		push_error("Soldado: falta un nodo AnimationPlayer en el modelo.")
+		return
+	_esqueleto = esqueletos[0] as Skeleton3D
+	_reproductor = reproductores[0] as AnimationPlayer
+	if _esqueleto == null or _reproductor == null:
+		push_error("Soldado: los nodos de esqueleto o animación no tienen el tipo esperado.")
+		return
+	if _reproductor.get_node_or_null(_reproductor.root_node) == null:
+		push_error("Soldado: el root_node del AnimationPlayer no existe.")
+		return
 	for nombre in _reproductor.get_animation_list():
 		if DE_UNA_VEZ.all(func(corte: String) -> bool: return not nombre.ends_with(corte)):
 			_reproductor.get_animation(nombre).loop_mode = Animation.LOOP_LINEAR
