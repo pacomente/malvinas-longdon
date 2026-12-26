@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dir46mhis8wlw"
-path="res://.godot/imported/siluetas.glb-4e52f682dede9188b108e6d49d4e8794.scn"
+uid="uid://drdvq24g1dpva"
+path="res://.godot/imported/gente_lejos.glb-a46cad8e6bff1ba04526f81005399c2f.scn"
 
 [deps]
 
-source_file="res://assets/modelos/siluetas.glb"
-dest_files=["res://.godot/imported/siluetas.glb-4e52f682dede9188b108e6d49d4e8794.scn"]
+source_file="res://assets/modelos/gente_lejos.glb"
+dest_files=["res://.godot/imported/gente_lejos.glb-a46cad8e6bff1ba04526f81005399c2f.scn"]
 
 [params]
 

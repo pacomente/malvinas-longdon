@@ -103,9 +103,9 @@ arm.data.pose_position = 'POSE'
 
 preparar_movimientos('movimientos_civil.npz', matriz_cuerpo); G, CUAL = 'f_' if MUJER else 'm_', sum(map(ord, QUIEN)) % 3; hay = lambda n: n in bpy.data.actions
 for b in arm.pose.bones: b.rotation_mode = 'QUATERNION'
-ALTAS = {}
+CON_FOTO = any(o.name.startswith('Foto') for o in bpy.data.objects)      # Elvira sostiene el retrato contra el pecho: conserva sus posturas
 def cambiar(viejo, clip, **k):
-    if hay(viejo): actuar(viejo, clip, **k)
+    if hay(viejo) and not CON_FOTO: actuar(viejo, clip, **k)
 if not hay('Acostado') and not hay('Bandera'):
     cambiar('Quieto', G + ('idle_neutral_01', 'idle_breathe_01', 'idle_neutral_03')[CUAL])
 cambiar('Hablar', G + ('gestic_talk_neutral_01', 'gestic_talk_neutral_02', 'gestic_talk_nervous_01')[CUAL]) if hay('Caminar') or hay('Mirar') else None

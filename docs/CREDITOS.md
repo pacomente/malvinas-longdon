@@ -2,9 +2,9 @@
 
 Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar sin pedir permiso.
 
-## Personajes (assets/modelos: padre, madre, padre_camara, padre_living, madre_living, padre_pie, madre_pie, laura, martin, elvira, elvira_panuelo, hombre, zapato, vecino_1 a vecino_12 y siluetas)
+## Personajes (assets/modelos: padre, madre, padre_camara, padre_living, madre_living, padre_pie, madre_pie, laura, martin, elvira, elvira_panuelo, hombre, zapato, vecino_1 a vecino_12 y gente_lejos)
 - Cuerpos, caras, ropa y movimientos (desde la 0.22.0): "Microsoft Rocketbox Avatar Library", © 2020 Microsoft, licencia MIT (el texto está más abajo). https://github.com/microsoft/Microsoft-Rocketbox. Se usan 26 personas de la biblioteca, con los colores de la ropa retocados. No son personas reales del relato. Se arman con herramientas/civil_real.py.
-- Siluetas del fondo, zapato, camisas y camas de los que duermen, y proporciones del esqueleto: MakeHuman / MPFB, "MakeHuman system assets". CC0 1.0 - https://static.makehumancommunity.org
+- Zapato, camisas y camas de los que duermen, y proporciones del esqueleto: MakeHuman / MPFB, "MakeHuman system assets". CC0 1.0 - https://static.makehumancommunity.org
 - Posturas de sentado, y el salto y los gestos del festejo: parten de la "Universal Animation Library", Quaternius. CC0 1.0 - https://quaternius.com/packs/universalanimationlibrary.html
 - Cámara de fotos, pañuelo, gorra, mantita, carta, máquina de cortar el pelo y capa: hechos para este proyecto (herramientas/generar_padres.py y generar_vecinos.py).
 
