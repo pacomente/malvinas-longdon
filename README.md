@@ -12,7 +12,7 @@ Hecho en **Godot 4.8** (GDScript, Forward+), para Windows de 64 bits.
 
 **Capítulo cuatro, "1981", etapas 1, 2 y 4.** Martín, de 18 años, hace la fila en el patio del cuartel con Beto y Ramón, llega Sosa y le toca el corte de pelo. En el espejo de la peluquería se le ve la cara por primera vez. De noche, en la cuadra, le lee una carta a Ramón y Beto ve la foto de Laura: lo que Martín contesta queda guardado. Aparte de la historia, desde el inicio, está la pista de entrenamiento: correr, agacharse, arrastrarse bajo el alambre y saltar. Ramón se cae, y ayudarlo o seguir queda guardado.
 
-**La guerra, 1982.** El juego empieza acá: la arenga de noche, el sargento, y el camino al frente cargando un cajón. Después, Longdon: el frío en el pozo, el ataque británico con Beto, Ramón y Sosa al lado, la ametralladora MAG, la corrida a buscar munición y el rescate de Ramón. Tras los capítulos de 1976 a 1981, la historia vuelve a las islas: el pueblo, el pozo, el contraataque de la madrugada, el repliegue y el 14 de junio.
+**La guerra, 1982.** El juego empieza acá: la arenga de noche, el sargento, y el camino al frente cargando un cajón. Después, Longdon: el frío en el pozo, el ataque británico con Beto, Ramón y Sosa al lado, la ametralladora MAG, la corrida a buscar munición y el rescate de Ramón. Tras los capítulos de 1976 a 1981, la historia vuelve a las islas: el pueblo, el pozo, el repliegue y el 14 de junio.
 
 **Prueba: el soldado y sus armas.** Un campo de tiro aparte de la historia, para ver al soldado, con y sin mochila, con el FAL, la pistola y el L1A1 británico: moverse, apuntar, disparar, recargar y cambiar de arma. Las teclas están escritas en pantalla.
 

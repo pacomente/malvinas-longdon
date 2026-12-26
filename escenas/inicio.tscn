@@ -100,20 +100,15 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Capítulo 8: el pozo"
 
-[node name="Contraataque" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Capítulo 9: el contraataque"
-
 [node name="Repliegue" type="Button" parent="Botones"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Capítulo 10: el repliegue"
+text = "Capítulo 9: el repliegue"
 
 [node name="Final" type="Button" parent="Botones"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Capítulo 11: 14 de junio"
+text = "Capítulo 10: 14 de junio"
 
 [node name="Entrenamiento" type="Button" parent="Botones"]
 layout_mode = 2

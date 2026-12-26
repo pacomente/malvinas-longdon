@@ -439,7 +439,8 @@ Pedido del 26 de diciembre: "necesito que sigamos con los otros, necesitamos mas
 ## El contraataque y la imagen de Longdon (0.23.0)
 Pedido del 26 de diciembre: "se ve muy mal", "correr parece cualquiera", "también usa otras escenas", "busca y recrea escenas".
 
-### Capítulo 9: el contraataque (`scripts/contraataque.gd`)
+### El contraataque (`scripts/contraataque.gd`): fuera de la historia
+**El 26 de diciembre la persona rechazó la misión entera.** No está en la historia ni en el menú; quedan los archivos. Se piensa de nuevo cuando apruebe el tramo de Longdon. Lo que sigue describe cómo era.
 - **En qué se basa:** en la madrugada del 12 de junio de 1982 hubo un contraataque argentino en Longdon que los hizo retroceder, hasta que lo frenó el fuego de mortero (argentina.gob.ar). Las personas, los diálogos y los detalles son inventados.
 - **Cómo se juega:** Martín sube con Beto, Sosa y cuatro conscriptos. Tres tramos de piedra en piedra, desde el segundo con una ametralladora enfrente (`scripts/nido_mag.gd`); hay que callarla, subir al nido, usarla contra los que vienen por la izquierda y volver cuando empiezan los morteros.
 - **La ametralladora de ellos:** tira a ráfagas y se calla para cambiar la cinta: ahí se corre. La atienden dos; si le pasan balas cerca, agacha la cabeza.
