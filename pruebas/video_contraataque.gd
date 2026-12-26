@@ -38,9 +38,14 @@ func _ready() -> void:
 	_m._dialogo.cortar()
 	if args[0] == "cruce":
 		_m._poner_martin(74.0)
-		_m._que_avancen(48.0, 0.3)
+		# El pelotón sale con él, repartido a los dos lados
+		for i in _m._companeros.size():
+			_m._companeros[i].puestos = [_m._en_el_suelo(Contraataque.en(70.0 - i * 1.3, (1.0 if i % 2 else -1.0) * (2.2 + i * 0.8)))]
+			_m._companeros[i]._cual = 0
+			_m._companeros[i].ubicar()
 		_meta = Vector2(0.0, _t.rotation.y)
-		await _pasa(1.6)
+		await _pasa(1.0)
+		_m._que_avancen(46.0, 0.6)
 		_filmar(float(args[1]))
 		await _ir(_m._en_el_suelo(Contraataque.en(43.0, 0.6)), 1.0)
 		await _pelear()
