@@ -19,6 +19,11 @@ const TRABA := 0.025
 const SEGUNDOS_LANZAR := 0.9
 const SUELTA := 0.42
 const FUERZA := 17.0
+## Hasta dónde giran la MAG y la vista, en radianes. Y cada cuántos tiros sale uno trazador.
+const GIRA_MAG := 0.95
+const BAJA_MAG := -0.38
+const SUBE_MAG := 0.22
+const TRAZADOR_MAG := 3
 ## Cuánto saca la cabeza al costado, en metros y radianes.
 const ASOMA := 0.48
 const INCLINA := 0.2
@@ -40,6 +45,8 @@ var invulnerable := false
 var trabado := false
 ## A quién lleva del hombro. Mientras tanto va despacio y tira con una sola mano, sin apuntar ni recargar.
 var lleva: Companero
+## La ametralladora en la que está, o null. Mientras tanto no camina: solo gira y tira.
+var montada: Ametralladora
 
 var _limpios := 0
 var _destrabando := false
@@ -49,6 +56,8 @@ var _lado := 0.0
 var _temblor := Temblor.new()
 var _sin_golpes := 0.0
 var _una_mano: UnaMano
+var _fusil: Arma
+var _tiros_mag := 0
 
 
 func _init() -> void:
@@ -65,6 +74,11 @@ func _ready() -> void:
 
 
 func _atender(evento: InputEvent) -> void:
+	if montada:
+		# La misma tecla con la que la agarró no la suelta
+		if evento.is_action_pressed("interactuar") and not get_viewport().is_input_handled():
+			montada.bajarse()
+		return
 	if evento.is_action_pressed("recargar"):
 		recargar()
 	elif evento.is_action_pressed("culatazo"):
@@ -126,6 +140,8 @@ func reabastecer() -> void:
 
 
 func recargar() -> void:
+	if montada:
+		return
 	if _lanzando > 0.0 or _con_las_manos_ocupadas("recargar"):
 		return
 	if trabado and not recargando() and not golpeando():
@@ -155,11 +171,11 @@ func _cargar() -> void:
 
 
 func puede_disparar() -> bool:
-	return super() and _lanzando <= 0.0
+	return super() and _lanzando <= 0.0 and not (montada and montada.cargando())
 
 
 func _puede_correr() -> bool:
-	return super() and _lanzando <= 0.0 and not lleva
+	return super() and _lanzando <= 0.0 and not lleva and not montada
 
 
 func _gatillo(delta: float) -> void:
@@ -177,7 +193,7 @@ func _gatillo(delta: float) -> void:
 func _disparar() -> void:
 	super()
 	_limpios += 1
-	if not lleva and _limpios > TIROS_SIN_TRABA and arma.cartuchos > 0 and randf() < TRABA:
+	if not lleva and not montada and _limpios > TIROS_SIN_TRABA and arma.cartuchos > 0 and randf() < TRABA:
 		trabar()
 
 
@@ -199,16 +215,23 @@ func _dar_en(contra: Node3D, punto: Vector3, normal: Vector3, hacia: Vector3) ->
 
 
 func _paso_el_tiro(desde: Vector3, hasta: Vector3) -> void:
+	if montada:
+		_tiros_mag += 1
+		if _tiros_mag % TRAZADOR_MAG == 0:
+			efectos.trazadora(punto_del_arma(arma.boca), hasta, Companero.COLOR_TRAZADORA)
 	paso_un_tiro.emit(desde, hasta)
 
 
 func _estampido() -> void:
+	if montada:
+		Sonidos.tiro_mag(punto_del_arma(arma.boca), -_ojos.global_basis.z, _tiros_mag % 4 == 0)
+		return
 	Sonidos.disparo_propio(punto_del_arma(arma.boca), -_ojos.global_basis.z)
 
 
 ## El culatazo empuja lo que tenga adelante.
 func golpear() -> void:
-	if golpeando() or lleva:
+	if golpeando() or lleva or montada:
 		return
 	super()
 	if golpeando():
@@ -285,18 +308,20 @@ func soltar() -> void:
 
 
 func _con_las_manos_ocupadas(para: String) -> bool:
+	if montada:
+		return true
 	if lleva:
 		avisar.emit("Con %s del hombro no podés %s" % [lleva.nombre, para])
 	return lleva != null
 
 
 func ponerse(nueva: Postura) -> void:
-	if not lleva:
+	if not lleva and not montada:
 		super(nueva)
 
 
 func _freno() -> float:
-	return super() * (0.6 if lleva else 1.0)
+	return 0.0 if montada else super() * (0.6 if lleva else 1.0)
 
 
 func _puede_apuntar() -> bool:
@@ -307,11 +332,80 @@ func _abre_de_mas() -> float:
 	return 1.7 if lleva else 1.0
 
 
+# --- La ametralladora
+
+## Deja el fusil y agarra la MAG. donde: el lugar del cuerpo; ojos: a qué altura queda la vista.
+func montar(cual: Ametralladora, donde: Vector3, ojos: float) -> void:
+	_recargando = 0.0
+	_destrabando = false
+	ponerse(Postura.AGACHADO)
+	montada = cual
+	puede_saltar = false
+	_fusil = arma
+	if not cual.arma.id in _brazos:
+		_vestir_mag(cual)
+	arma = cual.arma
+	_mostrar_arma()
+	velocity = Vector3.ZERO
+	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	t.tween_property(self, "global_position:x", donde.x, 0.35)
+	t.tween_property(self, "global_position:z", donde.z, 0.35)
+	if _tween_ojos:
+		_tween_ojos.kill()
+	_tween_ojos = create_tween()
+	_tween_ojos.tween_property(self, "altura_ojos", ojos, 0.35)
+	cambio.emit()
+
+
+func desmontar() -> void:
+	if not montada:
+		return
+	montada = null
+	puede_saltar = true
+	arma = _fusil
+	_mostrar_arma()
+	if en_pie():
+		ponerse(Postura.PARADO)
+	altura_ojos = OJOS[postura] if not _tween_ojos or not _tween_ojos.is_running() else altura_ojos
+	cambio.emit()
+
+
+## Los mismos brazos del fusil, con la MAG en las manos.
+func _vestir_mag(cual: Ametralladora) -> void:
+	var brazos := (_brazos[_fusil.id].modelo as Node3D).duplicate() as Node3D
+	brazos.name = cual.arma.id
+	_manos.add_child(brazos)
+	var esqueleto: Skeleton3D = brazos.find_children("*", "Skeleton3D", true, false)[0]
+	for malla: MeshInstance3D in esqueleto.find_children("Arma_*", "MeshInstance3D", true, false):
+		malla.queue_free()
+	var agarre := BoneAttachment3D.new()
+	esqueleto.add_child(agarre)
+	agarre.bone_name = _fusil.huesos
+	var pieza := cual.pieza()
+	pieza.transform = esqueleto.get_bone_global_rest(esqueleto.find_bone(_fusil.huesos)).affine_inverse()
+	agarre.add_child(pieza)
+	armas.append(cual.arma)
+	_preparar_brazos(cual.arma)
+
+
+func mirar(giro: Vector2) -> void:
+	super(giro)
+	if montada:
+		var frente := montada.global_rotation.y
+		rotation.y = frente + clampf(angle_difference(frente, rotation.y), -GIRA_MAG, GIRA_MAG)
+		_ojos.rotation.x = clampf(_ojos.rotation.x, BAJA_MAG, SUBE_MAG)
+
+
+## La MAG no se levanta: apoyada en las piedras, apenas baja cuando no pega el ojo a la mira.
+func _desde_la_cadera() -> Transform3D:
+	return Transform3D(Basis.IDENTITY, Vector3(0.03, -0.075, -0.06)) * (_mirando[arma.id] as Transform3D) if montada else super()
+
+
 # --- Asomarse y lo que siente la cámara
 
 func _process(delta: float) -> void:
 	var meta := 0.0
-	if libre and not ocupado and not _corriendo and enfocado() == null:
+	if libre and not ocupado and not _corriendo and not montada and enfocado() == null:
 		meta = Input.get_axis("asomar_izquierda", "asomar_derecha")
 	if meta != 0.0 and absf(_lado) < 0.05:
 		se_asomo.emit()

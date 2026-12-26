@@ -14,12 +14,12 @@ var _medida := 1.0
 
 
 ## Explota en ese punto, con su sonido.
-static func en(mundo: Node3D, donde: Vector3, de_mano := false) -> Explosion:
+static func en(mundo: Node3D, donde: Vector3, de_mano := false, aturde := Sonidos.EXPLOSION_CERCA) -> Explosion:
 	var nueva := Explosion.new()
 	nueva._medida = DE_MANO if de_mano else 1.0
 	nueva.position = mundo.global_transform.affine_inverse() * donde
 	mundo.add_child(nueva)
-	Sonidos.explosion(donde, ATURDE_DE_MANO if de_mano else Sonidos.EXPLOSION_CERCA)
+	Sonidos.explosion(donde, ATURDE_DE_MANO if de_mano else aturde)
 	return nueva
 
 

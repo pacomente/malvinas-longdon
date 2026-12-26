@@ -3,6 +3,8 @@ fal_cerca,Combate/fal_cerca_01|Combate/fal_cerca_02|Combate/fal_cerca_03,Armas,0
 fal_lejos,Combate/fal_lejos,Armas,-2,0.04,150,no,A más de 150 m
 eco_monte,Combate/fal_lejos,Armas,-9,0.08,150,no,El monte devuelve los tiros propios
 mag_rafaga,Combate/mag_rafaga,Armas,-2,0,12,no,"12 tiros, uno cada 0,085 s"
+mag_tiro,Combate/mag_tiro,Armas,-5,0.03,14,no,"El último tiro de mag_rafaga, suelto: para que Martín corte la ráfaga cuando quiera"
+mag_cerrojo,Combate/mag_cerrojo,Armas,0,0.03,3,no,Beto cierra la tapa y tira de la palanca
 bala_silba,Combate/bala_silba_01|Combate/bala_silba_02|Combate/bala_silba_03,Armas,0,0.06,4,no,Un tiro ajeno que pasa a menos de 2 m
 explosion_cerca,Combate/explosion_cerca_01|Combate/explosion_cerca_02,Explosiones,0,0.04,40,no,"Con temblor, zumbido y el resto bajo por 3 s"
 explosion_lejos,Combate/explosion_lejos,Explosiones,0,0.05,400,no,Llega a 340 m por segundo

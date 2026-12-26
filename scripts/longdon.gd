@@ -7,7 +7,11 @@ enum Paso { DESPERTAR, OLEADA, RESPIRO, RESCATE, FIN }
 
 const TITULO := "Monte Longdon, noche del 11 de junio de 1982"
 ## Por qué lado va cada pareja: -1 izquierda, 0 de frente, 1 derecha. Una lista por oleada.
-const OLEADAS: Array = [[0, 0, 1, -1], [0, -1, 0, 1, 0], [-1, 0, 1, 0, -1, 1]]
+const OLEADAS: Array = [[0, 0, 1, -1], [0, -1, 1, 0, 1, 0], [-1, 0, 1, 0, -1, 1, 0]]
+## Los que suben detrás cuando de la oleada quedan pocos.
+const SUBEN_SIN_MAG: Array[int] = [0, -1, 1]
+const REFUERZOS: Array = [[], [[0, 1, -1], [0, 0, 1, -1, 0], [0, 1, -1, 0]], [[0, -1, 1, 0], [1, 0, -1]]]
+const QUEDAN_POCOS := 5
 const DESCANSO := 13.0
 const LA_MINA := Vector3(5.5, 0, -30.0)
 ## Hasta dónde lastima una granada.
@@ -19,7 +23,7 @@ const BENGALAS_ATACANDO := Vector2(9, 14)
 const VECINOS := Vector2(1.6, 4.5)
 const ARTILLERIA := Vector2(5, 13)
 ## Lo que queda ardiendo: x, z y tamaño.
-const FUEGOS: Array[Vector3] = [Vector3(-12.5, -39.0, 0.8), Vector3(16.0, -47.0, 1.1), Vector3(-31.0, -33.0, 1.3), Vector3(3.0, -66.0, 1.6), Vector3(37.0, -30.0, 1.2)]
+const FUEGOS: Array[Vector3] = [Vector3(-12.5, -39.0, 0.8), Vector3(16.0, -47.0, 1.1), Vector3(-31.0, -33.0, 1.3), Vector3(3.0, -66.0, 1.6), Vector3(37.0, -30.0, 1.2), Vector3(-9.9, -8.1, 0.42)]
 const NOCHE_PELEANDO := 0.13
 const LUNA_PELEANDO := 0.5
 const RELAMPAGOS := Vector2(1.2, 5.5)
@@ -30,6 +34,24 @@ const GRANADA_CERCA := 14.0
 ## Hasta dónde baja Ramón a buscar munición, atrás de una roca, y los que suben mientras Martín lo trae.
 const DONDE_CAE := Vector3(8.3, 0, -18.0)
 const SUBEN_EN_EL_RESCATE: Array[int] = [0, 1]
+## La MAG está en el puesto de Ramón, que tira para los dos lados. x, z.
+const LA_MAG := Vector2(4.42, -4.98)
+const PUESTO_BETO_MAG := Vector3(3.72, 0, -4.32)
+const PUESTO_RAMON := Vector3(-2.95, 0, -3.15)
+## Alto de las piedras hasta la empuñadura, con el bípode apoyado.
+const ALTO_BIPODE := 0.19
+## Las cintas que quedaron adelante, atrás de una piedra grande.
+const LAS_CINTAS := Vector3(-8.0, 0, -8.7)
+## Cintas de repuesto al empezar cada oleada, además de la puesta. En la segunda se acaban y hay que ir a buscar.
+const CINTAS: Array[int] = [1, 1, 4]
+## Si Martín no agarra la MAG, atacan igual.
+const ESPERAN := 32.0
+## Morteros que caen cerca mientras atacan: cada cuánto y a qué distancia. No lastiman: ensordecen y tapan la vista.
+const MORTEROS := Vector2(7, 13)
+const MORTERO_CAE := Vector2(9, 19)
+const MORTERO_ATURDE := 11.0
+## La ametralladora de ellos, que barre la cresta desde abajo.
+const BARRIDOS := Vector2(4, 8)
 const CADA_LLAMADO := 11.0
 ## A cuántos metros del pozo ya está a salvo.
 const A_SALVO := 3.2
@@ -46,6 +68,10 @@ var _companeros: Array[Companero] = []
 var _ramon: Companero
 var _herido: Herido
 var _espera: Espera
+var _mag := Ametralladora.new()
+var _cintas := CajaCintas.new()
+var _refuerzos: Array = []
+var _corrio := false
 
 @onready var _martin: Combatiente = $Jugador
 @onready var _tablero: TableroCombate = $Tablero
@@ -77,6 +103,7 @@ func _ready() -> void:
 	await _ataque.reconocer()
 	for c in _companeros:
 		c.ubicar()
+	_poner_mag()
 	($Pantalla/Punto as Control).modulate.a = 0.0
 	if not has_meta("quieto"):
 		_despertar()
@@ -133,6 +160,84 @@ func _vigilar() -> void:
 			if absf(costado) > AFUERA_DE_LA_VISTA and absf(costado) < 2.4 and _gritos.gritar("derecha" if costado > 0 else "izquierda"):
 				b.set_meta("avisado", true)
 				break
+
+
+# --- La MAG
+
+func _poner_mag() -> void:
+	add_child(_mag)
+	var pies := Vector3(LA_MAG.x, 0, LA_MAG.y - 0.62)
+	_mag.global_position = Vector3(LA_MAG.x, _arriba_de(pies) + ALTO_BIPODE, LA_MAG.y)
+	_mag.preparar(_martin, $Companeros/Beto, _ataque.suelo_en(pies + Vector3.BACK * 0.6))
+	_mag.agarrada.connect(_al_agarrar_la_mag)
+	_mag.sin_cinta.connect(_falta_cinta)
+	_mag.cinta_nueva.connect(func() -> void: _gritos.gritar("cinta", "", true))
+	_cintas.martin = _martin
+	add_child(_cintas)
+	_cintas.global_position = _en_el_suelo(LAS_CINTAS)
+	_cintas.sacada.connect(_volver_con_la_cinta)
+
+
+## Lo más alto que hay ahí: una piedra o el suelo.
+func _arriba_de(punto: Vector3) -> float:
+	var alto := -INF
+	for x: float in [-0.15, 0.0, 0.15]:
+		for z: float in [-0.12, 0.0, 0.12]:
+			var desde := Vector3(punto.x + x, 0, punto.z + z)
+			var toque := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(desde + Vector3.UP * 2.0, desde + Vector3.DOWN * 9.0, 1, [_martin.get_rid()]))
+			if toque:
+				alto = maxf(alto, toque.position.y)
+	return alto
+
+
+## Sosa lo manda a la ametralladora. Beto deja su puesto y va con él; Ramón se corre al de Beto.
+func _a_la_mag() -> void:
+	_gritos.charlar("mag_1")
+	_pantalla.mostrar_objetivo("Corré a la ametralladora MAG, a la derecha. Del pozo se sale por atrás")
+	var beto: Companero = $Companeros/Beto
+	beto.puestos = [PUESTO_BETO_MAG]
+	_ramon.puestos = [PUESTO_RAMON]
+	# El puesto es chico: que no le cierre el paso
+	_martin.add_collision_exception_with(beto)
+	beto.a_su_puesto()
+	_ramon.a_su_puesto()
+	var falta := ESPERAN
+	while falta > 0.0 and not _martin.montada and paso == Paso.RESPIRO:
+		await _esperar(0.25)
+		falta -= 0.25
+
+
+func _al_agarrar_la_mag() -> void:
+	if _corrio and paso == Paso.OLEADA:
+		_gritos.charlar("vuelve_1")
+	elif not _mag.vacia():
+		_gritos.charlar("monta_1")
+	_contar(_ataque.vivos.size())
+
+
+## Se quedaron sin cinta en lo peor: hay que cruzar la cresta a buscar más.
+func _falta_cinta() -> void:
+	if not paso in [Paso.OLEADA, Paso.RESCATE]:
+		return
+	_gritos.charlar("sin_cinta_1")
+	_mag.bajarse()
+	_martin.reabastecer()
+	_contar(_ataque.vivos.size())
+	if _corrio:
+		return
+	_corrio = true
+	# Aprovechan que la MAG se calló: suben más y le tiran con todo
+	_ataque.mandar(SUBEN_SIN_MAG)
+	for i in 3:
+		await _esperar(1.3)
+		if paso == Paso.OLEADA and _martin.en_pie():
+			_mortero(randf_range(7.0, 11.0))
+
+
+func _volver_con_la_cinta() -> void:
+	_gritos.charlar("agarra_1")
+	_contar(_ataque.vivos.size())
+	_alumbrar()
 
 
 # --- El monte
@@ -266,6 +371,8 @@ func _despertar() -> void:
 	_tablero.show()
 	_bengalas()
 	_artilleria()
+	_morteros()
+	_barrer()
 
 
 ## Venían en silencio. Uno pisa una mina ladera abajo y empieza todo.
@@ -278,6 +385,7 @@ func _mandar_oleada() -> void:
 	paso = Paso.OLEADA
 	var flancos: Array[int] = []
 	flancos.assign(OLEADAS[oleada])
+	_refuerzos = (REFUERZOS[oleada] as Array).duplicate()
 	_ataque.mandar(flancos)
 	if oleada > 0:
 		_alumbrar()
@@ -286,8 +394,25 @@ func _mandar_oleada() -> void:
 
 
 func _contar(quedan: int) -> void:
-	if paso == Paso.OLEADA and quedan > 0:
-		_pantalla.mostrar_objetivo("Aguantá en el pozo: que no lleguen a la cresta. Oleada %d de %d, quedan %d" % [oleada + 1, OLEADAS.size(), quedan])
+	if paso != Paso.OLEADA:
+		return
+	if quedan <= QUEDAN_POCOS and _refuerzos:
+		var flancos: Array[int] = []
+		flancos.assign(_refuerzos.pop_front())
+		_ataque.mandar(flancos)
+		_alumbrar()
+		return
+	if quedan == 0:
+		return
+	var faltan: int = _refuerzos.reduce(func(suma: int, parejas: Array) -> int: return suma + parejas.size() * 2, quedan)
+	var que := "Aguantá en el pozo: que no lleguen a la cresta"
+	if _martin.has_meta("cintas"):
+		que = "Llevale las cintas a Beto, a la MAG"
+	elif oleada > 0 and _mag.vacia():
+		que = "Buscá las cintas de la MAG: están adelante, a la izquierda, al lado del fuego"
+	elif oleada > 0:
+		que = "Frenalos con la MAG" if _martin.montada else "Volvé a la MAG o aguantá con el fusil"
+	_pantalla.mostrar_objetivo("%s. Oleada %d de %d, quedan %d" % [que, oleada + 1, OLEADAS.size(), faltan])
 
 
 func _al_vencer() -> void:
@@ -307,7 +432,12 @@ func _al_vencer() -> void:
 	_gritos.charlar("respiro_%d" % oleada)
 	for c in _companeros:
 		c.cambiar_de_puesto()
-	await _esperar(DESCANSO)
+	if oleada == 1:
+		await _esperar(5.0)
+		await _a_la_mag()
+	else:
+		await _esperar(DESCANSO)
+		_mag.cintas = maxi(_mag.cintas, CINTAS[mini(oleada, CINTAS.size() - 1)])
 	if paso == Paso.RESPIRO:
 		Sonidos.parar(&"batalla_lejana", 4.0)
 		_mandar_oleada()
@@ -340,7 +470,7 @@ func _rescatar() -> void:
 	_ramon.desplomarse()
 	Sonidos.parar(&"batalla_lejana", 4.0)
 	_gritos.charlar("cae_1")
-	_pantalla.mostrar_objetivo("Bajá a buscar a Ramón. Del pozo se sale por atrás")
+	_pantalla.mostrar_objetivo("Bajá a buscar a Ramón. " + ("Con E soltás la MAG" if _martin.montada else "Del pozo se sale por atrás"))
 	_ataque.mandar(SUBEN_EN_EL_RESCATE)
 	_alumbrar()
 	if _herido:
@@ -399,6 +529,10 @@ func _al_caer_martin() -> void:
 	await _pantalla.cerrar_telon(1.6)
 	await _esperar(2.2)
 	_martin.soltar()
+	if _martin.has_meta("cintas"):
+		_martin.remove_meta("cintas")
+	_corrio = false
+	_mag.reponer(CINTAS[mini(oleada, CINTAS.size() - 1)])
 	_ataque.limpiar()
 	for c in _companeros:
 		c.reponer()
@@ -532,6 +666,40 @@ func _artilleria() -> void:
 		var donde := Vector3([-1, 1].pick_random() * randf_range(24, 80), 0, randf_range(-110, -34))
 		var toque := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(donde + Vector3.UP * 60, donde + Vector3.DOWN * 60, 1))
 		Explosion.en(self, toque.position if toque else donde + Vector3.DOWN * 6)
+
+
+## Mientras atacan, los morteros buscan la cresta: caen adelante y a los costados de Martín.
+func _morteros() -> void:
+	while is_inside_tree():
+		await _esperar(randf_range(MORTEROS.x, MORTEROS.y))
+		if paso in [Paso.OLEADA, Paso.RESCATE] and _martin.en_pie() and not _dialogo.activo():
+			_mortero(randf_range(MORTERO_CAE.x, MORTERO_CAE.y))
+
+
+func _mortero(lejos: float) -> void:
+	var hacia := Vector3.FORWARD.rotated(Vector3.UP, randf_range(-1.5, 1.5)) * lejos
+	Explosion.en(self, _en_el_suelo(_martin.global_position + hacia), false, MORTERO_ATURDE)
+
+
+## Una ametralladora de ellos barre la cresta: las trazadoras pasan por arriba y pican en las piedras.
+func _barrer() -> void:
+	while is_inside_tree():
+		await _esperar(randf_range(BARRIDOS.x, BARRIDOS.y))
+		if not paso in [Paso.OLEADA, Paso.RESCATE]:
+			continue
+		var desde := Vector3(randf_range(-20, 20), -4.0, randf_range(-74, -62))
+		var barre := {"x": randf_range(-6.0, 1.0)}
+		var paso_x := randf_range(0.25, 0.7)
+		Sonidos.rafaga_mag(desde, func() -> void:
+			barre.x += paso_x
+			var meta := _martin.global_position + Vector3(barre.x, randf_range(2.3, 3.6), 0)
+			var hasta := desde + (meta - desde) * 1.35
+			var toque := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(desde, hasta, 1, [_martin.get_rid()]))
+			if toque:
+				hasta = toque.position
+				_efectos.impacto(toque.position, toque.normal, toque.collider, EfectosTiro.material_de(toque.collider))
+			_efectos.trazadora(desde, hasta, Ataque.COLOR_TRAZADORA)
+			Sonidos.pasa_bala(desde, hasta))
 
 
 func _exit_tree() -> void:

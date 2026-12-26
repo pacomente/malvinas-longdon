@@ -119,6 +119,13 @@ func disparo_propio(desde: Vector3, hacia: Vector3) -> void:
 		_en(eco.x, _eco.bind(desde + hacia.rotated(Vector3.UP, eco.y) * eco.x * VELOCIDAD / 2.0))
 
 
+## Un tiro de la MAG de Martín. Se corta cuando suelta el gatillo, por eso va de a uno.
+func tiro_mag(desde: Vector3, hacia: Vector3, con_eco: bool) -> void:
+	tocar_en(&"mag_tiro", desde)
+	if con_eco:
+		_en(ECOS[0].x, _eco.bind(desde + hacia.rotated(Vector3.UP, ECOS[0].y) * ECOS[0].x * VELOCIDAD / 2.0))
+
+
 func _eco(donde: Vector3) -> void:
 	tocar_en(&"eco_monte", donde)
 

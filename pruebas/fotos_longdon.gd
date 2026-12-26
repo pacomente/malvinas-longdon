@@ -7,6 +7,7 @@ const VISTAS := {
 	"cerca": [0.0, -10.0, 0.0, -8.0, 0, false, true], "caidos": [0.0, -10.0, 0.0, -16.0, 0, false, true], "herido": [0.0, 0.1, 0.0, -7.0, 0, false, true],
 	"beto": [0.0, 0.1, 43.0, -9.0, 0, false, true], "ramon": [0.0, 0.1, -45.0, -9.0, 0, false, true], "sosa": [-4.6, -0.4, 52.0, -8.0, 0, false, true], "juntos": [0.4, 3.6, 0.0, -10.0, 0, false, true], "caras": [-2.6, -4.9, 192.0, -4.0, 0, false, true],
 	"explosion": [0.0, 0.1, 4.0, -3.0, 0, false, false], "relampago": [0.0, 0.1, -4.0, -5.0, 0, false, false], "noche": [0.0, 0.1, 10.0, -5.0, 0, false, false],
+	"mag": [4.42, -4.56, 4.0, -7.0, 1, false, true], "mag_mira": [4.42, -4.56, 0.0, -7.0, 1, true, true], "mag_tira": [4.42, -4.56, 6.0, -7.0, 1, false, false], "mag_beto": [4.42, -4.56, 50.0, -20.0, 1, false, true], "mag_sola": [5.6, -3.6, 40.0, -16.0, 0, false, true], "cintas": [-7.4, -7.0, 20.0, -22.0, 0, false, true],
 	"tirado": [6.6, -16.6, -52.0, -30.0, 0, false, true], "hombro": [6.5, -14.5, 158.0, -2.0, 0, false, true], "alado": [6.5, -14.5, 205.0, -12.0, 0, false, true],
 }
 ## Dónde poner a los británicos en cada vista (x, z) y qué hacen.
@@ -16,6 +17,7 @@ const PUESTOS := {
 	"tiroteo": [[-3.0, -14.0, "tira"], [2.6, -13.0, "tira"], [6.0, -19.0, "tira"], [-7.0, -19.0, "corre"]], "herido": [[-3.0, -14.0, "tira"], [2.6, -13.0, "tira"]],
 	"beto": [[-9.0, -16.0, "tira"], [-12.0, -19.0, "corre"]], "ramon": [[12.0, -17.0, "tira"]], "sosa": [], "juntos": [[-3.0, -17.0, "tira"], [2.6, -15.0, "tira"]], "caras": [],
 	"explosion": [[-3.0, -16.0, "corre"], [2.6, -15.0, "corre"], [6.0, -20.0, "tira"]], "relampago": [[-3.0, -18.0, "corre"], [2.6, -15.0, "tira"], [-6.0, -21.0, "tira"]], "noche": [[-3.0, -18.0, "corre"]],
+	"mag": [[-3.0, -17.0, "corre"], [3.6, -16.0, "tira"], [6.0, -22.0, "tira"]], "mag_mira": [[4.4, -19.0, "tira"], [2.6, -24.0, "corre"]], "mag_tira": [[2.0, -17.0, "corre"], [5.6, -18.0, "tira"], [0.0, -22.0, "corre"]], "mag_beto": [], "mag_sola": [], "cintas": [],
 	"tirado": [], "hombro": [], "alado": [],
 }
 
@@ -97,6 +99,18 @@ func _foto(carpeta: String, nombre: String, v: Array) -> void:
 		m._ramon.desplomarse()
 		if nombre != "tirado":
 			martin.llevar(m._ramon)
+	if nombre.begins_with("mag"):
+		var beto := m._companeros[0]
+		beto.puestos = [Longdon.PUESTO_BETO_MAG]
+		beto.global_position = m._en_el_suelo(Longdon.PUESTO_BETO_MAG)
+		beto.reset_physics_interpolation()
+		m._ramon.global_position = m._en_el_suelo(Longdon.PUESTO_RAMON)
+		m._ramon.reset_physics_interpolation()
+		if nombre != "mag_sola":
+			m._mag.usar()
+			martin.rotation.y = deg_to_rad(v[2])
+	if nombre == "cintas":
+		Fuego.en(m, m._en_el_suelo(Vector3(-9.9, 0, -8.1)), 0.42)
 	if v[5]:
 		Input.action_press("apuntar")
 	if v[6]:
@@ -104,7 +118,7 @@ func _foto(carpeta: String, nombre: String, v: Array) -> void:
 		b._prender()
 		b._tiempo = 3.0
 	for c in m._companeros:
-		if not c.vivo() or c == martin.lleva:
+		if not c.vivo() or c == martin.lleva or c.alimentando():
 			continue
 		c._espera = 0.0
 		c._blanco = ellos[0] if ellos else null
@@ -124,6 +138,10 @@ func _foto(carpeta: String, nombre: String, v: Array) -> void:
 	if nombre == "relampago":
 		(m.get_node("Relampago") as DirectionalLight3D).light_energy = 0.9
 		for i in 6:
+			await get_tree().process_frame
+	if nombre == "mag_tira":
+		for i in 7:
+			martin._disparar()
 			await get_tree().process_frame
 	if nombre in ["tiroteo", "herido"]:
 		for b in ellos:

@@ -46,6 +46,9 @@ var _tirados := 0
 ## Quién lo lleva del hombro, si no puede caminar solo.
 var _apoyado_en: Combatiente
 var _cartel := Label3D.new()
+## La MAG que alimenta, o null.
+var _mag: Ametralladora
+var _manos := ManosA.new()
 
 
 func _init() -> void:
@@ -68,6 +71,7 @@ func _ready() -> void:
 	_cartel.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_cartel.no_depth_test = true
 	add_child(_cartel)
+	_soldado._esqueleto.add_child(_manos)
 	set_physics_process(false)
 
 
@@ -142,6 +146,30 @@ func correr_a(punto: Vector3) -> void:
 	correr_por(ataque.camino(global_position, punto))
 
 
+## Deja el fusil y le da la cinta a Martín, hasta que lo llamen con null.
+func alimentar(cual: Ametralladora) -> void:
+	_mag = cual
+	if cual and corriendo():
+		return
+	_soldado.poner_arma("nada" if cual else "l1a1")
+	if not cual:
+		_pasar_a(Estado.CUBIERTO)
+
+
+func alimentando() -> bool:
+	return _mag != null and estado == Estado.CUBIERTO
+
+
+func _dar_cinta(delta: float) -> void:
+	_soldado.poner_arma("nada")
+	_soldado.mover("Agachado", 0.7)
+	_soldado.posar("l1a1_Bajo")
+	_girar(_mag.global_position + _mag.global_basis * Vector3(0, 0, -0.35) - global_position, delta, 6.0)
+	var van := _mag.manos_de_beto()
+	_manos.derecha = van[0]
+	_manos.izquierda = van[1]
+
+
 # --- Cuando no puede seguir solo
 
 ## Queda tirado en el suelo hasta que alguien lo levante.
@@ -200,6 +228,7 @@ func _physics_process(delta: float) -> void:
 	if _apoyado_en:
 		_acompanar(delta)
 		return
+	_manos.fuerza = move_toward(_manos.fuerza, 1.0 if alimentando() else 0.0, delta * 3.0)
 	_espera -= delta
 	_herido = maxf(0.0, _herido - delta)
 	if not herido():
@@ -215,6 +244,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _esconderse(delta: float) -> void:
+	if _mag:
+		_dar_cinta(delta)
+		return
 	_girar(Vector3(0, 0, -1), delta, 4.0)
 	if recargando():
 		_recargando -= delta
@@ -262,6 +294,8 @@ func _elegir_blanco() -> Britanico:
 
 func _pasar_a(nuevo: Estado) -> void:
 	super(nuevo)
+	if not _mag:
+		_soldado.poner_arma("l1a1")
 	_soldado.apuntar_a(0.0)
 	_poner_alto(ALTO.get(estado, 0.5))
 	collision_layer = CAPA if vivo() else 0

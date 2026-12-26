@@ -1,6 +1,6 @@
 extends Prueba
 ## Juega la misión con teclas y mouse simulados. Termina rápido: cada parte arma lo que necesita.
-## godot --headless --fixed-fps 60 --path . res://pruebas/probar_longdon.tscn -- [comienzo|companeros|fusil|oleadas|herido|granada|rescate]
+## godot --headless --fixed-fps 60 --path . res://pruebas/probar_longdon.tscn -- [comienzo|companeros|fusil|oleadas|herido|granada|rescate|mag]
 
 var _m: Longdon
 var _t: Combatiente
@@ -9,7 +9,7 @@ var _t: Combatiente
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	seed(3)
-	var partes := {"comienzo": _comienzo, "companeros": _companeros, "fusil": _fusil, "oleadas": _oleadas, "herido": _herido, "granada": _granada, "rescate": _rescate}
+	var partes := {"comienzo": _comienzo, "companeros": _companeros, "fusil": _fusil, "oleadas": _oleadas, "herido": _herido, "granada": _granada, "rescate": _rescate, "mag": _mag}
 	var pedidas := OS.get_cmdline_user_args()
 	for parte: String in partes:
 		if pedidas.is_empty() or parte in pedidas:
@@ -229,7 +229,7 @@ func _oleadas() -> void:
 		tiros_mios += 1
 	print("   ", visto, " tiros míos ", tiros_mios, " escondidos ", fallidos, " en ", reloj)
 	_revisar("2. pasó las tres oleadas (%d)" % _m.oleada, _m.oleada == Longdon.OLEADAS.size())
-	_revisar("2. cayeron los 30 (%d)" % a.todos.size(), a.todos.size() == 30 and a.todos.all(func(b: Britanico) -> bool: return not b.vivo()))
+	_revisar("2. cayeron todos (%d)" % a.todos.size(), a.todos.size() == 72 and a.todos.all(func(b: Britanico) -> bool: return not b.vivo()))
 	_revisar("2. a los británicos se les tira y se les pega", tiros_mios > 10)
 	_revisar("2. ellos también tiran, y silban", visto["tiros"] >= 3 and visto.get("silba", 0) > 5)
 	_revisar("2. y le aciertan alguna vez (%d)" % visto.get("aciertos", 0), visto.get("aciertos", 0) > 0)
@@ -374,3 +374,128 @@ func _rescate() -> void:
 	await _esperar(20.0)
 	_revisar("6. seis años antes, y sigue en La Plata", _titulo.text == "Seis años antes" and (_m.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).visible)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+## Camina hasta ahí por el camino del juego, corriendo. Devuelve los segundos que tardó.
+func _correr_a(meta: Vector3, cerca: float) -> float:
+	var tardo := 0.0
+	var trabado := 0.0
+	_apretar(KEY_SHIFT, true)
+	_apretar(KEY_W, true)
+	while Vector2(_t.global_position.x - meta.x, _t.global_position.z - meta.z).length() > cerca and tardo < 40.0:
+		var punto := meta
+		for p in _m._ataque.camino(_t.global_position, meta):
+			punto = p
+			if Vector2(p.x - _t.global_position.x, p.z - _t.global_position.z).length() > 0.25:
+				break
+		var d := punto - _t.global_position
+		_t.rotation.y = atan2(-d.x, -d.z)
+		var antes := _t.global_position
+		await _esperar(0.1)
+		tardo += 0.1
+		_t.vida = Combatiente.VIDA
+		trabado = trabado + 0.1 if _t.global_position.distance_to(antes) < 0.02 else 0.0
+		if trabado > 0.6:
+			print("   trabado en ", _t.global_position)
+			await _tecla(KEY_SPACE)
+			trabado = 0.0
+	_apretar(KEY_W, false)
+	_apretar(KEY_SHIFT, false)
+	await _esperar(0.3)
+	return tardo
+
+
+## Del puesto de la MAG se sale por atrás.
+func _salir_del_puesto() -> void:
+	var d := Vector3(5.4, 0, -3.3) - _t.global_position
+	_t.rotation.y = atan2(-d.x, -d.z)
+	_apretar(KEY_W, true)
+	await _esperar(1.0)
+	_apretar(KEY_W, false)
+
+
+## La segunda oleada entera: corre a la MAG, tira, se queda sin cinta, la va a buscar y vuelve.
+func _mag() -> void:
+	var a := _m._ataque
+	var mag := _m._mag
+	var beto := _m._companeros[0]
+	var dicho: Array[String] = []
+	_m._dialogo.linea.connect(func(quien: String, texto: String) -> void: if texto: dicho.append(quien + ": " + texto))
+	for b: Britanico in a.vivos.duplicate():
+		b.lastimar(500.0, _t.global_position)
+	for i in 200:
+		await _esperar(0.1)
+		if _objetivo.text.contains("Corré a la ametralladora"):
+			break
+	_revisar("7. en el respiro lo mandan a la MAG", _objetivo.text.contains("Corré a la ametralladora") and dicho.has("Sosa: ¡Martín! ¡A la MAG, a la derecha!"))
+	_revisar("7. la MAG está apoyada en las piedras (%.2f del suelo)" % (mag.global_position.y - mag._piso), mag.global_position.y - mag._piso > 0.45 and mag.global_position.y - mag._piso < 1.1)
+	_t.rotation.y = PI
+	_apretar(KEY_W, true)
+	await _esperar(2.2)
+	_apretar(KEY_W, false)
+	var tardo := await _correr_a(mag.global_position + Vector3(0.2, 0, 0.9), 0.35)
+	await _mirar_a(mag.global_position)
+	_revisar("7. llega en %.0f s: %s" % [tardo, _cartel.text], _cartel.visible and _cartel.text == "E   Agarrar la ametralladora")
+	if tardo > 30.0:
+		print("   quedó en ", _t.global_position, " la MAG en ", mag.global_position, " camino ", a.camino(_t.global_position, mag.global_position + Vector3(0.2, 0, 0.9)))
+		return
+	await _tecla(KEY_E)
+	await _esperar(0.6)
+	_revisar("7. la agarra y no camina", _t.montada == mag and _t.arma.id == "mag" and _t.postura == Recluta.Postura.AGACHADO)
+	_revisar("7. y empieza la oleada (%d)" % a.vivos.size(), _m.paso == Longdon.Paso.OLEADA and a.vivos.size() == 12)
+	var lugar := _t.global_position
+	_apretar(KEY_W, true)
+	await _esperar(0.5)
+	_apretar(KEY_W, false)
+	_revisar("7. la W no lo mueve", _t.global_position.distance_to(lugar) < 0.15)
+	_t.mirar(Vector2(-1.8, 0))
+	_revisar("7. no puede girarla para atrás (%.2f)" % _t.rotation.y, _t.rotation.y < 1.0 and _t.rotation.y > 0.8)
+	await _esperar(6.0)
+	_revisar("7. Beto está a su lado, con las manos en la cinta (%.2f m)" % beto.global_position.distance_to(_t.global_position), beto.alimentando() and beto.global_position.distance_to(_t.global_position) < 1.2 and beto._manos.fuerza == 1.0)
+	_revisar("7. Ramón pasó al puesto de Beto", Vector2(_m._ramon.global_position.x + 2.95, _m._ramon.global_position.z + 3.15).length() < 0.8)
+	# Tira de verdad hasta quedarse sin cinta
+	var tiros := {"n": 0}
+	_t.paso_un_tiro.connect(func(_d: Vector3, _h: Vector3) -> void: tiros.n += 1)
+	var bajas_antes := a.todos.filter(func(b: Britanico) -> bool: return not b.vivo()).size()
+	var reloj := 0.0
+	var cambio := false
+	var maximo := 0
+	while not mag.vacia() and reloj < 60.0:
+		_t.vida = Combatiente.VIDA
+		cambio = cambio or mag.cargando()
+		maximo = maxi(maximo, a.vivos.size())
+		var blancos := _a_la_vista().filter(func(b: Britanico) -> bool: return absf(angle_difference(0.0, atan2(-(b.global_position - _t.global_position).x, -(b.global_position - _t.global_position).z))) < 0.9)
+		if blancos:
+			await _apuntar_a((blancos[0] as Britanico).global_position + Vector3.UP * 0.8)
+		_mouse(MOUSE_BUTTON_LEFT, true)
+		await _esperar(0.35)
+		reloj += 0.35
+	_mouse(MOUSE_BUTTON_LEFT, false)
+	var cayeron := a.todos.filter(func(b: Britanico) -> bool: return not b.vivo()).size() - bajas_antes
+	print("   ", tiros.n, " tiros en ", reloj, " s, cayeron ", cayeron, ", a la vez ", maximo, " ", dicho)
+	_revisar("7. tira dos cintas de 100 (%d) y Beto cambió la cinta" % tiros.n, tiros.n >= 195 and tiros.n <= 200 and cambio)
+	_revisar("7. frena a muchos (%d)" % cayeron, cayeron >= 5)
+	await _esperar(0.5)
+	_revisar("7. sin cinta vuelve al fusil", not _t.montada and _t.arma.id == "l1a1" and _objetivo.text.contains("Buscá las cintas"))
+	_revisar("7. Beto agarra su fusil", not beto.alimentando())
+	await _salir_del_puesto()
+	var ida := await _correr_a(_m._cintas.global_position + Vector3(0.5, 0, 0.9), 0.5)
+	await _mirar_a(_m._cintas.global_position + Vector3.UP * 0.25)
+	_revisar("7. cruza en %.0f s: %s" % [ida, _cartel.text], _cartel.visible and _cartel.text == "E   Agarrar las cintas de la MAG")
+	await _tecla(KEY_E)
+	await _esperar(0.8)
+	_revisar("7. las lleva: " + _objetivo.text, _t.has_meta("cintas") and _objetivo.text.contains("Llevale las cintas a Beto"))
+	await _correr_a(mag.global_position + Vector3(0.2, 0, 0.9), 0.35)
+	await _mirar_a(mag.global_position)
+	await _tecla(KEY_E)
+	await _esperar(5.0)
+	_revisar("7. Beto pone la cinta y vuelve a tirar (%d, %d más)" % [mag.arma.cartuchos, mag.cintas], _t.montada == mag and mag.arma.cartuchos == 100 and mag.cintas == 3)
+	await _tecla(KEY_E)
+	await _esperar(0.5)
+	_revisar("7. con E la suelta", not _t.montada and _t.postura == Recluta.Postura.PARADO)
+	# Si cae en la MAG, vuelve al pozo y la MAG está lista
+	await _mirar_a(mag.global_position)
+	await _tecla(KEY_E)
+	_t.herir(500.0, Vector3(0, 0, -20))
+	await _esperar(7.0)
+	_revisar("7. si cae, empieza de nuevo la oleada", _t.en_pie() and _t.libre and not _t.montada and _m.oleada == 1 and a.vivos.size() == 12 and mag.arma.cartuchos == 100 and _t.global_position.distance_to(_m._pozo) < 1.0)

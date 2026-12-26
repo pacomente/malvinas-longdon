@@ -161,6 +161,12 @@ func asustar() -> void:
 		_pasar_a(Estado.CUBIERTO)
 
 
+## Ya cayó del todo: queda quieto y no gasta más.
+func aquietarse() -> void:
+	_soldado.process_mode = Node.PROCESS_MODE_DISABLED
+	set_physics_process(false)
+
+
 func _caer(desde: Vector3) -> void:
 	var corria := corriendo()
 	if estado == Estado.ASOMADO:

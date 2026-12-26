@@ -77,7 +77,7 @@ func _preparar_brazos(a: Arma) -> void:
 	reproductor.play("Apuntar" if reproductor.has_animation("Apuntar") else "Quieto")
 	reproductor.seek(0.0, true)
 	esqueleto.force_update_all_bone_transforms()
-	var en_mano := _manos.global_transform.affine_inverse() * esqueleto.global_transform * Punteria.donde(esqueleto, a.id)
+	var en_mano := _manos.global_transform.affine_inverse() * esqueleto.global_transform * Punteria.donde(esqueleto, a.huesos)
 	var linea := (a.punto_mira - a.alza).normalized()
 	var base := Basis(Vector3.LEFT, linea.cross(Vector3.LEFT).normalized() * -1.0, linea)
 	base = Basis(Vector3.UP.cross(linea).normalized(), linea.cross(Vector3.UP.cross(linea)).normalized(), linea)
@@ -227,9 +227,14 @@ func _abre_de_mas() -> float:
 	return 1.0
 
 
+## Dónde están los brazos cuando no apunta.
+func _desde_la_cadera() -> Transform3D:
+	return Transform3D.IDENTITY
+
+
 func _acomodar_manos(suave: float) -> void:
 	var libre_de_mira := 1.0 - suave * 0.88
-	var pose := Transform3D.IDENTITY.interpolate_with(_mirando[arma.id], suave)
+	var pose := _desde_la_cadera().interpolate_with(_mirando[arma.id], suave)
 	var paso := _ritmo * libre_de_mira * (1.6 if _corriendo else 1.0)
 	var t := Time.get_ticks_msec() * 0.001
 	var va := Vector3(sin(_marcha * PI) * 0.007, -absf(cos(_marcha * PI)) * 0.009, 0) * paso
@@ -292,7 +297,7 @@ func _cargar() -> void:
 func _mostrar_arma() -> void:
 	for a in armas:
 		(_brazos[a.id].modelo as Node3D).visible = a == arma
-	_soldado.poner_arma(arma.id)
+	_soldado.poner_arma(arma.huesos)
 
 
 func _reproducir(nombre: String) -> void:
@@ -388,9 +393,9 @@ func _empujar(contra: Node3D, punto: Vector3, hacia: Vector3) -> void:
 ## Un punto del arma en el mundo: de los brazos en primera persona, o del soldado visto de afuera.
 func punto_del_arma(punto: Vector3) -> Vector3:
 	if vista != Vista.PROPIA:
-		return _soldado.punto_del_arma(arma.id, punto)
+		return _soldado.punto_del_arma(arma.huesos, punto)
 	var esqueleto: Skeleton3D = _brazos[arma.id].esqueleto
-	return esqueleto.global_transform * Punteria.donde(esqueleto, arma.id) * punto
+	return esqueleto.global_transform * Punteria.donde(esqueleto, arma.huesos) * punto
 
 
 func _sonar(nombre: String, volumen: float) -> void:
@@ -425,7 +430,7 @@ func _mover_soldado() -> void:
 		brazos = "Correr"
 	elif not cambiando() and (Input.is_action_pressed("apuntar") or Input.is_action_pressed("disparar") or _patada > 0.02) and libre and not ocupado:
 		brazos = "Apuntar"
-	_soldado.posar(arma.id + "_" + brazos)
+	_soldado.posar(arma.huesos + "_" + brazos)
 	var sigue := 1.0 if brazos in ["Apuntar", "Tierra"] else 0.35
 	_soldado.apuntar_a(lerpf(_soldado_altura, _ojos.rotation.x * sigue, 0.25))
 	_soldado_altura = lerpf(_soldado_altura, _ojos.rotation.x * sigue, 0.25)

@@ -26,6 +26,9 @@ const SE_AGACHA_CON_OTROS := 0.2
 const A_MARTIN := 0.62
 ## Con Ramón del hombro, los otros tiran para que les apunten a ellos.
 const A_MARTIN_LLEVANDO := 0.3
+## Los caídos dejan de animarse a estos segundos, y se ven a lo sumo los últimos tantos: así no pesan.
+const SE_AQUIETA := 4.0
+const CAIDOS_A_LA_VISTA := 26
 const COLOR_TRAZADORA := Color(2.6, 0.9, 0.45, 0.85)
 
 @export var martin: Combatiente
@@ -127,6 +130,10 @@ func limpiar() -> void:
 
 func _al_caer(quien: Britanico) -> void:
 	vivos.erase(quien)
+	get_tree().create_timer(SE_AQUIETA, false).timeout.connect(quien.aquietarse)
+	var caidos := todos.filter(func(b: Britanico) -> bool: return not b.vivo() and b.visible)
+	if caidos.size() > CAIDOS_A_LA_VISTA:
+		(caidos[0] as Britanico).hide()
 	_ocupadas.erase(quien)
 	_avance.erase(quien)
 	bajas.emit(vivos.size())

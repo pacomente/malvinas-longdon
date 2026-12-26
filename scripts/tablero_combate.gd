@@ -67,6 +67,11 @@ func _dibujar_golpes() -> void:
 func actualizar() -> void:
 	super()
 	var martin := tirador as Combatiente
+	if martin.montada:
+		_cartuchos.text = "Cinta nueva…" if martin.montada.cargando() else "%d | %d" % [martin.arma.cartuchos, martin.montada.cintas * martin.arma.capacidad]
+		_modo.text = "Beto pone la cinta   ·   E: soltar"
+		_vista.text = ""
+		return
 	if martin.trabado:
 		_cartuchos.text = "Destrabando…" if martin.recargando() else "Trabado"
 		_cartuchos.modulate = Color(1.0, 0.55, 0.4)
