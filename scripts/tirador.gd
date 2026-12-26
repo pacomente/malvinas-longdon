@@ -10,8 +10,14 @@ signal recarga
 enum Vista { PROPIA, ATRAS, COSTADO, FRENTE }
 
 ## Metros por segundo a los que cada animación pisa sin patinar.
-const PASO := {"Caminar": 1.1, "CaminarAtras": 1.1, "Trotar": 2.9, "Lateral": 0.7, "LateralDerecha": 0.7, "AgachadoCaminar": 0.93, "AgachadoAtras": 0.93, "Arrastrarse": 0.5, "ArrastrarseAtras": 0.5}
+const PASO := {"Caminar": 1.1, "CaminarAtras": 1.1, "Trotar": 2.9, "Esprintar": 4.6, "Lateral": 0.7, "LateralDerecha": 0.7, "AgachadoCaminar": 0.93, "AgachadoAtras": 0.93, "Arrastrarse": 0.5, "ArrastrarseAtras": 0.5}
 const CAMPO := 62.0
+## Corriendo se abre el campo de visión y la cabeza se mueve con cada zancada: grados, metros y radianes.
+const ABRE_CORRIENDO := 7.0
+const ZANCADA := Vector2(0.032, 0.05)
+const LADEO := 0.014
+## Las manos están pegadas a la cámara: con la misma luz que el campo quedarían en negro.
+const LUZ_MANOS := 1.8
 const ALCANCE := 400.0
 ## Kilos por metro por segundo que un tiro le deja a lo que golpea.
 const EMPUJE := 2.2
@@ -42,6 +48,8 @@ var _bajada := 0.0
 var _levantado := 0.0
 var _patada := 0.0
 var _demora := Vector2.ZERO
+## De 0 a 1: cuánto se nota que corre con todo.
+var _carrera := 0.0
 var _brazos := {}
 var _mirando := {}
 var _sol_manos: DirectionalLight3D
@@ -102,7 +110,7 @@ func _preparar_sol() -> void:
 func _alumbrar_manos(delta: float) -> void:
 	var ojos := _ojos.global_position
 	var techo := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(ojos, ojos + sol.global_basis.z * 40.0, 1, [get_rid()]))
-	_sol_manos.light_energy = move_toward(_sol_manos.light_energy, 0.0 if techo else sol.light_energy, delta * 8.0)
+	_sol_manos.light_energy = move_toward(_sol_manos.light_energy, 0.0 if techo else sol.light_energy * LUZ_MANOS, delta * 8.0)
 
 
 # --- Lo que pide el jugador
@@ -206,7 +214,8 @@ func _process(delta: float) -> void:
 	var quiere := Input.is_action_pressed("apuntar") and _puede_apuntar() and not recargando() and not golpeando() and _proxima == null and not (cambiando() and arma.anima_cambio)
 	punteria = move_toward(punteria, 1.0 if quiere else 0.0, delta / 0.22)
 	var suave := smoothstep(0.0, 1.0, punteria)
-	_camara.fov = lerpf(CAMPO, arma.campo_apuntando, suave)
+	_carrera = move_toward(_carrera, clampf((Vector2(velocity.x, velocity.z).length() - 2.0) / 1.8, 0.0, 1.0) if _corriendo else 0.0, delta * 4.5)
+	_camara.fov = lerpf(CAMPO, arma.campo_apuntando, suave) + ABRE_CORRIENDO * smoothstep(0.0, 1.0, _carrera)
 	# El retroceso baja solo, y el brazo sigue a la vista con un poco de demora
 	var vuelve := _levantado * (1.0 - exp(-6.0 * delta))
 	_levantado -= vuelve
@@ -240,10 +249,21 @@ func _acomodar_manos(suave: float) -> void:
 	var va := Vector3(sin(_marcha * PI) * 0.007, -absf(cos(_marcha * PI)) * 0.009, 0) * paso
 	va += Vector3(sin(t * 0.9) * 0.0009, sin(t * 1.7) * 0.0014, 0) * (1.0 - suave * 0.75)
 	va += Vector3(0, -0.34 * _bajada, 0.05 * _bajada)
+	# Corriendo, el fusil va cruzado y se hamaca de un hombro al otro, un vaivén cada dos pasos
+	var vaiven := sin(_marcha * PI) * _carrera
+	var golpe := absf(cos(_marcha * PI)) * _carrera
+	va += Vector3(vaiven * 0.055 - 0.02 * _carrera, -golpe * 0.045 - 0.075 * _carrera, absf(vaiven) * 0.03)
 	va.z += _patada * lerpf(0.045, 0.022, suave)
 	va.y += _patada * lerpf(0.006, 0.0, suave)
 	var gira := Basis.from_euler(Vector3(_demora.y * 0.7 * libre_de_mira + _patada * lerpf(0.05, 0.006, suave) - _bajada * 0.5, _demora.x * 0.7 * libre_de_mira, -_demora.x * 0.4 * libre_de_mira))
+	gira = gira * Basis.from_euler(Vector3(-golpe * 0.10, vaiven * 0.13, -vaiven * 0.11))
 	_manos.transform = Transform3D(gira, va) * pose
+
+
+## La cabeza cae con cada pie y se ladea: la corrida pesa.
+func _zancada() -> Vector3:
+	var lado := sin(_marcha * PI)
+	return Vector3(lado * ZANCADA.x, -absf(cos(_marcha * PI)) * ZANCADA.y, -lado * LADEO) * _carrera
 
 
 func _physics_process(delta: float) -> void:
@@ -415,7 +435,7 @@ func _mover_soldado() -> void:
 	match postura:
 		Postura.PARADO:
 			if anda:
-				piernas = ("LateralDerecha" if v.x > 0 else "Lateral") if de_costado else "CaminarAtras" if v.z > 0 else "Trotar" if rapidez > 2.3 else "Caminar"
+				piernas = ("LateralDerecha" if v.x > 0 else "Lateral") if de_costado else "CaminarAtras" if v.z > 0 else "Esprintar" if _corriendo and rapidez > 3.4 else "Trotar" if rapidez > 2.3 else "Caminar"
 		Postura.AGACHADO: piernas = "Agachado" if not anda else "AgachadoAtras" if v.z > 0.1 else "AgachadoCaminar"
 		Postura.TIERRA: piernas = "Tierra" if not anda else "ArrastrarseAtras" if v.z > 0.1 else "Arrastrarse"
 	_soldado.mover(piernas, clampf(rapidez / PASO[piernas], 0.4, 2.2) if piernas in PASO else 1.0)

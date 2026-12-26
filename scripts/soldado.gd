@@ -2,15 +2,20 @@ class_name Soldado
 extends Node3D
 ## El soldado visto de afuera. Las piernas y el torso se animan por separado, así puede caminar y recargar a la vez.
 
-const PIERNAS: Array[String] = ["Quieto", "Caminar", "CaminarAtras", "Trotar", "Lateral", "LateralDerecha", "Agachado", "AgachadoCaminar", "AgachadoAtras", "Tierra", "Arrastrarse", "ArrastrarseAtras"]
+const PIERNAS: Array[String] = ["Quieto", "Caminar", "CaminarAtras", "Trotar", "Esprintar", "Lateral", "LateralDerecha", "Agachado", "AgachadoCaminar", "AgachadoAtras", "Tierra", "Arrastrarse", "ArrastrarseAtras"]
 const AL_REVES := {"CaminarAtras": "Caminar", "LateralDerecha": "Lateral", "AgachadoAtras": "AgachadoCaminar", "ArrastrarseAtras": "Arrastrarse"}
 const TORSOS: Array[String] = ["Apuntar", "Bajo", "Correr", "Recargar", "Tierra", "TierraRecargar", "Arrastrar", "Golpe", "DelHombro"]
 const DE_UNA_VEZ: Array[String] = ["Recargar", "TierraRecargar", "Golpe", "CaerAtras", "CaerAdelante"]
 ## De cuerpo entero. No los tienen todos los modelos.
 const CAIDAS: Array[String] = ["CaerAtras", "CaerAdelante", "Herido"]
 
+## Movimientos que no vienen en todos los modelos. El esqueleto es el mismo, así que se los prestan.
+const PRESTADAS := {"Esprintar": ["res://assets/modelos/carrera.glb", "Correr"], "CaerAtras": ["res://assets/modelos/britanico.glb", "CaerAtras"], "CaerAdelante": ["res://assets/modelos/britanico.glb", "CaerAdelante"]}
+
 ## La que lleva en las manos al empezar.
 @export var arma_inicial := "fal"
+
+static var _prestamos := {}
 
 var _arbol := AnimationTree.new()
 var _punteria := Punteria.new()
@@ -25,6 +30,9 @@ var _reproductor: AnimationPlayer
 func _ready() -> void:
 	_esqueleto = find_children("*", "Skeleton3D", true, false)[0]
 	_reproductor = find_children("*", "AnimationPlayer", true, false)[0]
+	for falta: String in PRESTADAS:
+		if not _reproductor.has_animation(falta):
+			_reproductor.get_animation_library("").add_animation(falta, _prestada(PRESTADAS[falta][0], PRESTADAS[falta][1]))
 	for nombre in _reproductor.get_animation_list():
 		if DE_UNA_VEZ.all(func(corte: String) -> bool: return not nombre.ends_with(corte)):
 			_reproductor.get_animation(nombre).loop_mode = Animation.LOOP_LINEAR
@@ -33,6 +41,15 @@ func _ready() -> void:
 	poner_arma(arma_inicial)
 	mover("Quieto", 1.0)
 	posar(arma_inicial + "_Bajo")
+
+
+static func _prestada(de: String, cual: String) -> Animation:
+	var clave := de + cual
+	if clave not in _prestamos:
+		var modelo := (load(de) as PackedScene).instantiate()
+		_prestamos[clave] = (modelo.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer).get_animation(cual)
+		modelo.free()
+	return _prestamos[clave]
 
 
 func _armar_arbol() -> void:
@@ -105,6 +122,7 @@ func _armar_arbol() -> void:
 ## Qué hacen las piernas y a qué ritmo.
 func mover(nombre: String, ritmo: float) -> void:
 	_arbol.set("parameters/ritmo/scale", ritmo)
+	_punteria.carrera = 1.0 if nombre == "Esprintar" else 0.0
 	if nombre != _piernas:
 		_piernas = nombre
 		_arbol.set("parameters/piernas/transition_request", nombre)

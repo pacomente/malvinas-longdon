@@ -65,6 +65,7 @@ func _init() -> void:
 	arma = armas[0]
 	reserva = arma.capacidad * CARGADORES
 	alcanza = 1 | Britanico.CAPA
+	rapidez_corriendo = 5.0
 
 
 func _ready() -> void:

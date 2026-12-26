@@ -9,7 +9,6 @@ signal bajas(quedan: int)
 const TIRAN_A_LA_VEZ := 5
 ## Metros entre un punto y otro al buscar rocas donde esconderse.
 const GRILLA := 1.3
-const TERRENO := Rect2(-30, -66, 60, 58)
 ## Lo más cerca que llegan del pozo.
 ## Con Ramón del hombro no se puede cubrir: los demás los tapan a tiros y les cuesta más.
 const LLEVANDO := 1.5
@@ -34,6 +33,9 @@ const COLOR_TRAZADORA := Color(2.6, 0.9, 0.45, 0.85)
 @export var martin: Combatiente
 @export var efectos: EfectosTiro
 @export var caminos: NavigationMesh
+## Dónde se pelea (x, z), y para qué lado están los británicos.
+@export var terreno := Rect2(-30, -66, 60, 58)
+@export var frente := Vector3(0, 0, -1)
 
 var vivos: Array[Britanico] = []
 var todos: Array[Britanico] = []
@@ -58,25 +60,32 @@ func reconocer() -> void:
 	# El mapa tarda unos pasos en estar listo; hasta entonces contesta cero
 	while NavigationServer3D.map_get_iteration_id(_mapa()) == 0 or NavigationServer3D.map_get_closest_point(_mapa(), Vector3(0, 0, -30)) == Vector3.ZERO:
 		await get_tree().physics_frame
-	var x := TERRENO.position.x
-	while x < TERRENO.end.x:
-		var z := TERRENO.position.y
-		while z < TERRENO.end.y:
+	_rocas = buscar_rocas(terreno, -frente)
+
+
+## Los lugares de esa zona con una roca que tapa de ese lado.
+func buscar_rocas(zona: Rect2, de_donde: Vector3) -> PackedVector3Array:
+	var hay := PackedVector3Array()
+	var x := zona.position.x
+	while x < zona.end.x:
+		var z := zona.position.y
+		while z < zona.end.y:
 			var punto := NavigationServer3D.map_get_closest_point(_mapa(), Vector3(x, suelo_en(Vector3(x, 0, z)), z))
-			if Vector2(punto.x - x, punto.z - z).length() < 0.6 and _tiene_roca(punto):
-				_rocas.append(punto)
+			if Vector2(punto.x - x, punto.z - z).length() < 0.6 and _tiene_roca(punto, de_donde):
+				hay.append(punto)
 			z += GRILLA
 		x += GRILLA
+	return hay
 
 
 func _mapa() -> RID:
 	return get_world_3d().navigation_map
 
 
-func _tiene_roca(punto: Vector3) -> bool:
+func _tiene_roca(punto: Vector3, de_donde: Vector3) -> bool:
 	for i in 8:
 		var hacia := Vector3.BACK.rotated(Vector3.UP, i * TAU / 8.0)
-		if hacia.z > -0.1 and not se_ve(punto + Vector3.UP * 0.55, punto + Vector3.UP * 0.55 + hacia * 1.6):
+		if hacia.dot(de_donde) > -0.1 and not se_ve(punto + Vector3.UP * 0.55, punto + Vector3.UP * 0.55 + hacia * 1.6):
 			return true
 	return false
 
@@ -91,13 +100,43 @@ func camino(desde: Vector3, hasta: Vector3) -> PackedVector3Array:
 func mandar(flancos: Array[int]) -> void:
 	for i in flancos.size():
 		var medio := Vector3(flancos[i] * 13.0 + randf_range(-4, 4), 0, randf_range(-37, -32) - i * 1.5)
-		var primero := _aparecer(medio + Vector3(-1.6, 0, 0), flancos[i])
-		var segundo := _aparecer(medio + Vector3(1.6, 0, -1.5), flancos[i])
-		primero.companero = segundo
-		segundo.companero = primero
-		_avance[primero] = randf_range(0.2, 1.2)
-		_avance[segundo] = randf_range(2.5, 4.5)
+		_pareja(medio, flancos[i])
 	bajas.emit(vivos.size())
+
+
+## Los que ya están adentro, esperando: cada uno atrás de una roca de esa zona, separados, y no avanzan.
+func guarnecer(zona: Rect2, cuantos: int, mira_a: Vector3) -> Array[Britanico]:
+	var puestos := Array(buscar_rocas(zona, (mira_a - Vector3(zona.get_center().x, mira_a.y, zona.get_center().y)).normalized()))
+	puestos.shuffle()
+	var sirve := func(p: Vector3) -> bool: return se_ve(p + Vector3.UP * Britanico.OJOS_PARADO, mira_a + Vector3.UP * 1.4)
+	puestos.sort_custom(func(a: Vector3, b: Vector3) -> bool: return sirve.call(a) and not sirve.call(b))
+	var nuevos: Array[Britanico] = []
+	for separados: float in [6.0, 3.5, 1.8]:
+		for p: Vector3 in puestos:
+			if nuevos.size() < cuantos and nuevos.all(func(b: Britanico) -> bool: return b.global_position.distance_to(p) > separados):
+				var b := _aparecer(p, 0)
+				b.companero = b
+				_ocupadas[b] = b.global_position
+				nuevos.append(b)
+	bajas.emit(vivos.size())
+	return nuevos
+
+
+## Varios que salen de ese lugar y avanzan de a dos.
+func mandar_desde(lugar: Vector3, parejas: int, ancho := 10.0) -> void:
+	for i in parejas:
+		var medio := lugar + frente.cross(Vector3.UP) * randf_range(-ancho, ancho) + frente * i * 1.5
+		_pareja(medio, 0)
+	bajas.emit(vivos.size())
+
+
+func _pareja(medio: Vector3, flanco: int) -> void:
+	var primero := _aparecer(medio + Vector3(-1.6, 0, 0), flanco)
+	var segundo := _aparecer(medio + Vector3(1.6, 0, -1.5), flanco)
+	primero.companero = segundo
+	segundo.companero = primero
+	_avance[primero] = randf_range(0.2, 1.2)
+	_avance[segundo] = randf_range(2.5, 4.5)
 
 
 func _aparecer(donde: Vector3, flanco: int) -> Britanico:
@@ -107,7 +146,7 @@ func _aparecer(donde: Vector3, flanco: int) -> Britanico:
 	var punto := NavigationServer3D.map_get_closest_point(_mapa(), Vector3(donde.x, suelo_en(donde), donde.z))
 	add_child(nuevo)
 	nuevo.global_position = Vector3(punto.x, suelo_en(punto), punto.z)
-	nuevo.rotation.y = PI
+	nuevo.rotation.y = atan2(frente.x, frente.z)
 	nuevo.reset_physics_interpolation()
 	nuevo.cayo.connect(_al_caer)
 	vivos.append(nuevo)

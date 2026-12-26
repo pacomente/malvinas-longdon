@@ -5,9 +5,9 @@ extends CharacterBody3D
 
 enum Estado { CORRE, CUBIERTO, ASOMADO, CAIDO }
 
-const RAPIDEZ := 3.8
+const RAPIDEZ := 4.6
 ## Metros por segundo a los que cada animación pisa sin patinar.
-const PASO := {"Trotar": 2.9, "AgachadoCaminar": 0.93}
+const PASO := {"Esprintar": 4.6, "AgachadoCaminar": 0.93}
 const ALTO := {Estado.CORRE: 1.7, Estado.CUBIERTO: 1.05, Estado.ASOMADO: 1.7}
 const OJOS_PARADO := 1.5
 const OJOS_AGACHADO := 0.95

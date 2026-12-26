@@ -1,15 +1,16 @@
 """Junta los movimientos captados de actores de la biblioteca Rocketbox (MIT) que usa el juego, como giros respecto de la postura de reposo.
-Uso: python3 movimientos_reales.py <carpeta Assets de Rocketbox> <salida.npz> [civil]"""
+Uso: python3 movimientos_reales.py <carpeta Assets de Rocketbox> <salida.npz> [civil | carrera]"""
 import glob, sys
 import numpy as np
 import bpy
 from mathutils import Matrix
 
-CIVIL = sys.argv[-1] == 'civil'; ROCKET, SALE = sys.argv[-3:-1] if CIVIL else sys.argv[-2:]
+CIVIL, CARRERA = sys.argv[-1] == 'civil', sys.argv[-1] == 'carrera'; ROCKET, SALE = sys.argv[-3:-1] if CIVIL or CARRERA else sys.argv[-2:]
 CLIPS = """gestic_talk_angry_01 gestic_talk_angry_02 gestic_talk_excited_01 gestic_talk_excited_02 gestic_talk_self_assured_01 gestic_talk_self_assured_02 gestic_talk_nervous_01 gestic_talk_sad_01
 gestic_listen_angry_01 gestic_listen_nervous_01 gestic_listen_sad_01 gestic_listen_neutral_01 idle_angry_01 idle_neutral_01 idle_neutral_03 idle_neutral_05 idle_breathe_01 idle_breathe_02 idle_nervous_01 idle_nervous_02 idle_look_around_01
 cheer_01 cheer_02 cheer_03 walk_neutral_01 walk_neutral_02 walk_slow_01 walk_bruised run_neutral_01""".split()
 if CIVIL: CLIPS = [g + c for g in ('m_', 'f_') for c in 'idle_neutral_01 idle_neutral_03 idle_breathe_01 gestic_talk_neutral_01 gestic_talk_neutral_02 gestic_talk_nervous_01 walk_neutral_01 walk_neutral_02 cheer_01 cheer_02 cheer_03 claphands_01 claphands_02'.split()]
+if CARRERA: CLIPS = ['run_fast_01', 'run_fast_02', 'run_neutral']
 MAXIMO = 240 if CIVIL else 330
 
 

@@ -32,6 +32,8 @@ const NOMBRE_MIRADA := 0.985
 
 @export var nombre := ""
 @export var modelo: PackedScene
+## Los que no tienen nombre pueden caer.
+@export var mortal := false
 ## Dónde pelea, atrás de un parapeto. Si tiene dos lugares, cambia en cada respiro.
 @export var puestos: Array[Vector3] = []
 
@@ -247,7 +249,7 @@ func _esconderse(delta: float) -> void:
 	if _mag:
 		_dar_cinta(delta)
 		return
-	_girar(Vector3(0, 0, -1), delta, 4.0)
+	_girar(ataque.frente, delta, 4.0)
 	if recargando():
 		_recargando -= delta
 		if not recargando():
@@ -304,7 +306,7 @@ func _pasar_a(nuevo: Estado) -> void:
 			_soldado.caer("Herido")
 		Estado.CORRE:
 			_recargando = 0.0
-			_soldado.mover("Trotar", RAPIDEZ / PASO["Trotar"])
+			_soldado.mover("Esprintar", RAPIDEZ / PASO["Esprintar"])
 			_soldado.posar("l1a1_Correr")
 		Estado.CUBIERTO:
 			_espera = randf_range(CAMBIA_DE_PUNTERIA.x, CAMBIA_DE_PUNTERIA.y)
@@ -336,7 +338,18 @@ func herir(cuanto: float) -> void:
 	_soldado.sacudir()
 	if estado == Estado.ASOMADO:
 		_pasar_a(Estado.CUBIERTO)
-	if vida <= 0.0:
+	if vida <= 0.0 and mortal:
+		_caer()
+	elif vida <= 0.0:
 		vida = VIDA * 0.5
 		_herido = SEGUNDOS_HERIDO
 		grita.emit(self, "herido")
+
+
+## No se levanta más.
+func _caer() -> void:
+	var corria := corriendo()
+	_pasar_a(Estado.CAIDO)
+	_soldado.caer("CaerAdelante" if corria else "CaerAtras")
+	var normal := ataque.pendiente_en(global_position)
+	create_tween().tween_property(self, "quaternion", Basis.looking_at((-global_basis.z).slide(normal), normal).get_rotation_quaternion(), 0.7)

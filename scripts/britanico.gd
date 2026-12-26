@@ -105,7 +105,7 @@ func _pasar_a(nuevo: Estado) -> void:
 	_soldado.apuntar_a(0.0)
 	match estado:
 		Estado.CORRE:
-			_soldado.mover("Trotar", RAPIDEZ / PASO["Trotar"])
+			_soldado.mover("Esprintar", RAPIDEZ / PASO["Esprintar"])
 			_soldado.posar("l1a1_Correr")
 		Estado.CUBIERTO:
 			_espera = randf_range(ESCONDIDO.x, ESCONDIDO.y)

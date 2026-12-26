@@ -1,5 +1,5 @@
 class_name Longdon
-extends Capitulo
+extends Combate
 ## La misión que abre el juego: Martín en el pozo, de noche, con Beto, Ramón y Sosa en las piedras de al lado, y los británicos que suben por la ladera.
 ## El monte domina el acceso a Puerto Argentino, que queda atrás: por eso hay que aguantar. Atacaron en silencio, hasta que uno pisó una mina.
 
@@ -14,8 +14,6 @@ const REFUERZOS: Array = [[], [[0, 1, -1], [0, 0, 1, -1, 0], [0, 1, -1, 0]], [[0
 const QUEDAN_POCOS := 5
 const DESCANSO := 13.0
 const LA_MINA := Vector3(5.5, 0, -30.0)
-## Hasta dónde lastima una granada.
-const ALCANCE_GRANADA := 7.0
 ## Las bengalas salen cada tantos segundos: más seguido mientras atacan.
 const BENGALAS := Vector2(16, 24)
 const BENGALAS_ATACANDO := Vector2(9, 14)
@@ -27,10 +25,6 @@ const FUEGOS: Array[Vector3] = [Vector3(-12.5, -39.0, 0.8), Vector3(16.0, -47.0,
 const NOCHE_PELEANDO := 0.16
 const LUNA_PELEANDO := 0.6
 const RELAMPAGOS := Vector2(1.2, 5.5)
-## Los compañeros avisan si uno se les va por el costado: a qué distancia y cuántos radianes afuera de donde mira Martín.
-const AVISAN_A := 27.0
-const AFUERA_DE_LA_VISTA := 0.45
-const GRANADA_CERCA := 14.0
 ## Hasta dónde baja Ramón a buscar munición, atrás de una roca, y los que suben mientras Martín lo trae.
 const DONDE_CAE := Vector3(8.3, 0, -18.0)
 const SUBEN_EN_EL_RESCATE: Array[int] = [0, 1]
@@ -49,7 +43,6 @@ const ESPERAN := 32.0
 ## Morteros que caen cerca mientras atacan: cada cuánto y a qué distancia. No lastiman: ensordecen y tapan la vista.
 const MORTEROS := Vector2(7, 13)
 const MORTERO_CAE := Vector2(9, 19)
-const MORTERO_ATURDE := 11.0
 ## La ametralladora de ellos, que barre la cresta desde abajo.
 const BARRIDOS := Vector2(4, 8)
 const CADA_LLAMADO := 11.0
@@ -63,8 +56,6 @@ var paso := Paso.DESPERTAR
 var oleada := 0
 
 var _pozo := Vector3.ZERO
-var _gritos := Gritos.new()
-var _companeros: Array[Companero] = []
 var _ramon: Companero
 var _herido: Herido
 var _espera: Espera
@@ -75,11 +66,6 @@ var _corrio := false
 ## Cuántos grupos de más mandaron porque Martín los paraba a todos con la MAG.
 var _de_mas := 0
 
-@onready var _martin: Combatiente = $Jugador
-@onready var _tablero: TableroCombate = $Tablero
-@onready var _ataque: Ataque = $Ataque
-@onready var _efectos: EfectosTiro = $Efectos
-
 
 func _ready() -> void:
 	preparar([[Vector3(-36, 0, -30), Vector3(1, 60, 130)], [Vector3(36, 0, -30), Vector3(1, 60, 130)], [Vector3(0, 0, 13), Vector3(90, 60, 1)], [Vector3(0, 0, -72), Vector3(90, 60, 1)]] as Array[Array])
@@ -89,13 +75,10 @@ func _ready() -> void:
 	_pozo = _martin.global_position
 	_preparar_monte()
 	_humear()
-	_martin.impacto.connect(_al_pegar)
-	_martin.lanzo.connect(func(g: Granada) -> void: g.exploto.connect(_al_explotar))
-	_martin.paso_un_tiro.connect(_ataque.paso_un_tiro)
-	_martin.cayo.connect(_al_caer_martin)
 	_ataque.bajas.connect(_contar)
 	_ataque.oleada_vencida.connect(_al_vencer)
-	_presentar_companeros()
+	preparar_combate()
+	_ramon = $Companeros/Ramon
 	# Al empezar de nuevo, los choques de la partida anterior duran un paso más y lo corren de lugar
 	for i in 2:
 		await get_tree().physics_frame
@@ -111,57 +94,8 @@ func _ready() -> void:
 		_despertar()
 
 
-# --- Los compañeros
-
-func _presentar_companeros() -> void:
-	_gritos.dialogo = _dialogo
-	_gritos.puede_hablar = func(quien: String) -> bool: return _companeros.all(func(c: Companero) -> bool: return c.nombre != quien or not c.herido())
-	add_child(_gritos)
-	for c: Companero in $Companeros.get_children():
-		c.ataque = _ataque
-		c.grita.connect(_al_gritar)
-		_companeros.append(c)
-		_dialogo.lugares[c.nombre] = c
-	_ramon = $Companeros/Ramon
-	_ataque.companeros = _companeros
-	_martin.herido.connect(func(_desde: Vector3) -> void:
-		if _martin.vida < 50.0:
-			_gritos.gritar("golpeado", "", true))
-	_martin.recarga.connect(func() -> void:
-		if paso in [Paso.OLEADA, Paso.RESCATE]:
-			_gritos.gritar("recargo", "Martín"))
-	_martin.lanzo.connect(func(_g: Granada) -> void:
-		_gritos.gritar("granada", "", true)
-		for c in _companeros:
-			if c.global_position.distance_to(_martin.global_position) < GRANADA_CERCA:
-				c.agacharse(1.8))
-	_martin.avisar.connect(func(_texto: String) -> void:
-		if _martin.reserva == 0 and _martin.arma.cartuchos == 0:
-			_gritos.gritar("sin_balas"))
-	_vigilar()
-
-
-func _al_gritar(quien: Companero, que: String) -> void:
-	# Al herido no lo tapa nadie: su grito es lo que avisa que dejó de tirar
-	_gritos.puede_hablar = func(_q: String) -> bool: return true
-	_gritos.gritar(que, quien.nombre, que == "herido")
-	_gritos.puede_hablar = func(q: String) -> bool: return _companeros.all(func(c: Companero) -> bool: return c.nombre != q or not c.herido())
-
-
-## Una vez por segundo se fijan si alguno rodea por donde Martín no está mirando.
-func _vigilar() -> void:
-	while is_inside_tree():
-		await _esperar(1.0)
-		if not paso in [Paso.OLEADA, Paso.RESCATE] or not _martin.libre:
-			continue
-		for b in _ataque.vivos:
-			if b.has_meta("avisado") or b.global_position.distance_to(_martin.global_position) > AVISAN_A:
-				continue
-			var hacia := _martin.to_local(b.global_position)
-			var costado := atan2(hacia.x, -hacia.z)
-			if absf(costado) > AFUERA_DE_LA_VISTA and absf(costado) < 2.4 and _gritos.gritar("derecha" if costado > 0 else "izquierda"):
-				b.set_meta("avisado", true)
-				break
+func peleando() -> bool:
+	return paso in [Paso.OLEADA, Paso.RESCATE]
 
 
 # --- La MAG
@@ -467,10 +401,6 @@ func _baja_ramon() -> void:
 	_rescatar()
 
 
-func _en_el_suelo(punto: Vector3) -> Vector3:
-	return Vector3(punto.x, _ataque.suelo_en(punto), punto.z)
-
-
 ## Martín tiene que bajar a buscarlo.
 func _rescatar() -> void:
 	paso = Paso.RESCATE
@@ -559,18 +489,6 @@ func _al_caer_martin() -> void:
 		_ramon.global_position = _en_el_suelo(DONDE_CAE)
 		_ramon.reset_physics_interpolation()
 		_rescatar()
-
-
-func _al_pegar(contra: Node3D) -> void:
-	if contra is RigidBody3D or contra is Britanico:
-		_tablero.acertar("")
-
-
-func _al_explotar(donde: Vector3) -> void:
-	_ataque.explotar(donde, ALCANCE_GRANADA)
-	var lejos := _martin.pecho().distance_to(donde)
-	if lejos < ALCANCE_GRANADA * 0.7 and _ataque.se_ve(donde + Vector3.UP * 0.3, _martin.pecho()):
-		_martin.herir(lerpf(110.0, 15.0, lejos / (ALCANCE_GRANADA * 0.7)), donde)
 
 
 # --- La batalla alrededor
@@ -682,11 +600,6 @@ func _morteros() -> void:
 		await _esperar(randf_range(MORTEROS.x, MORTEROS.y))
 		if paso in [Paso.OLEADA, Paso.RESCATE] and _martin.en_pie() and not _dialogo.activo():
 			_mortero(randf_range(MORTERO_CAE.x, MORTERO_CAE.y))
-
-
-func _mortero(lejos: float) -> void:
-	var hacia := Vector3.FORWARD.rotated(Vector3.UP, randf_range(-1.5, 1.5)) * lejos
-	Explosion.en(self, _en_el_suelo(_martin.global_position + hacia), false, MORTERO_ATURDE)
 
 
 ## Una ametralladora de ellos barre la cresta: las trazadoras pasan por arriba y pican en las piedras.
