@@ -474,3 +474,10 @@ Pedido del 26 de diciembre: "se ve muy mal", "correr parece cualquiera", "tambi�
 - Los carteles "Impacto" y "Neutralizado" quedaron como color de la cruz de la mira: clara si le pega, roja si lo baja. El cartel no llegaba a verse, porque la cruz que ya existía lo borraba en el acto.
 - Hasta `bf03143`: garúa y bruma en Longdon, vapor al respirar, y un temblor apenas perceptible cuando pasa una bala cerca. La bruma va más baja y menos clara; el vapor sale de la boca real (agachado también), solo a menos de 14 metros, y el de Martín no aparece al apuntar.
 - `pruebas/probar_inicio` abre cada capítulo desde su botón.
+
+## Tráiler
+
+- Un minuto, todo filmado dentro del juego. Primera mitad tranquila (1976, 1981, la llegada, el pozo) y segunda en la batalla de Longdon; la música es una milonga propia y cada corte cae en un compás.
+- Pasos: `pruebas/trailer_longdon.tscn` filma las tomas de Longdon cuadro por cuadro (usa `pruebas/toma.gd`, que sirve para cualquier escena), `herramientas/componer_trailer.py` hace la música y `herramientas/montar_trailer.py` corta, colorea, pone títulos y mezcla.
+- De ahí salió un arreglo del juego: `scripts/agarre.gd` cierra el pulgar y el índice de los compañeros sobre el fusil. De cerca se veía que no lo tenían.
+- No lleva las voces de la película hasta tener guardada la copia del permiso.

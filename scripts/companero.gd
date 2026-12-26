@@ -77,6 +77,7 @@ func _ready() -> void:
 	_cartel.no_depth_test = true
 	add_child(_cartel)
 	_soldado._esqueleto.add_child(_manos)
+	_soldado._esqueleto.add_child(Agarre.new())
 	set_physics_process(false)
 
 

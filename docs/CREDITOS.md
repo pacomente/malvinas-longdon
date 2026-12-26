@@ -178,5 +178,12 @@ Las carpas y las lomas del horizonte (lomas.glb) son propias: herramientas/gener
 
 - Living y televisor del capítulo tres: modelados con herramientas/generar_living.py. La tele es inventada, sin marca. El relato del partido es original.
 
+## Tráiler (el video, no el juego)
+
+- Música: original, compuesta con herramientas/componer_trailer.py. La guitarra y las cuerdas suenan con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.
+- Bombo legüero: "Bombo Leguero 122 Bpm", de CarlosCarty, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), recortado golpe por golpe. https://freesound.org/s/451314/ . Donde se publique el tráiler hay que nombrarlo; ya figura en el cartel del final.
+- Golpes de cine, CC0, de freesound.org: "Deep Cinematic Boom", de Alliare (https://freesound.org/s/825864/); "Drama Boom 02", de modusmogulus (https://freesound.org/s/802075/); "Reverse Swell 2.5s", de Qvantor (https://freesound.org/s/877966/).
+- El resto de los sonidos son los del juego. No usa las voces de la película.
+
 ## Motor
 - Godot Engine 4.8, © Juan Linietsky, Ariel Manzur y colaboradores. Licencia MIT - https://godotengine.org/license

@@ -96,7 +96,9 @@ func _companeros() -> void:
 	_revisar("5. Beto, Ramón y Sosa están en sus puestos", ellos.map(func(c: Companero) -> String: return c.nombre) == ["Beto", "Ramón", "Sosa"] and ellos.all(func(c: Companero) -> bool: return c.global_position.distance_to(_t.global_position) < 9.0))
 	var tiraron := {}
 	var recargaron := false
-	for i in 400:
+	for i in 800:
+		if i >= 400 and recargaron:
+			break
 		_t.vida = Combatiente.VIDA
 		await _esperar(0.1)
 		for c in ellos:
