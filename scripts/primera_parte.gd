@@ -413,6 +413,8 @@ func _en_rodilla() -> void:
 
 func _en_mireme() -> void:
 	_sargento.hacer("Pistola")
+	_sargento.mirar_a(_recluta.global_position)
+	_sargento.mirar_con_la_cabeza(_recluta.camara(), 1.0)
 	_mirar(_sargento, 1.6)
 
 

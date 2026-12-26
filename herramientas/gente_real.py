@@ -191,7 +191,7 @@ def grabar(nombre, poses, ritmo=1.):
     if nombre in bpy.data.actions: bpy.data.actions.remove(bpy.data.actions[nombre])
     a = bpy.data.actions.new(nombre); ranura = a.slots.new('OBJECT', arm.name); tira = a.layers.new('Capa').strips.new(type='KEYFRAME'); bolsa = tira.channelbag(ranura, ensure=True); cuadros = np.arange(n + 1) * ritmo
     for h, K in claves.items():
-        K = K + [K[0]] if K[0][0].dot(K[-1][0]) >= 0 else K + [(-K[0][0], K[0][1])]; q = np.array([k[0][:] for k in K]); p = np.array([k[1] for k in K]); vias = [('rotation_quaternion', i, q[:, i]) for i in range(4)] + ([('location', i, p[:, i]) for i in range(3)] if h == 'pelvis' or h in FAL else [])
+        K = K + [K[0]] if K[0][0].dot(K[-1][0]) >= 0 else K + [(-K[0][0], K[0][1])]; q = np.array([k[0][:] for k in K]); p = np.array([k[1] for k in K]); vias = [('rotation_quaternion', i, q[:, i]) for i in range(4)] + ([('location', i, p[:, i]) for i in range(3)] if h == 'pelvis' or h in FAL or h == 'pistola' else [])
         for via, i, v in vias:
             c = bolsa.fcurves.new(f'pose.bones["{h}"].{via}', index=i); c.keyframe_points.add(n + 1); c.keyframe_points.foreach_set('co', np.column_stack([cuadros, v]).ravel())
             c.keyframe_points.foreach_set('interpolation', [1] * (n + 1))
@@ -210,6 +210,18 @@ def aplastar():
             for r in ramas(h): T[r] = R @ T[r]
         poses.append(T)
     grabar('CuerpoATierra', poses)
+
+
+def respirar(nombre):
+    """La misma postura, con el pecho que sube y baja y el brazo que no está del todo firme."""
+    T0 = vieja(nombre); poses = []
+    for f in range(96):
+        T = dict(T0); u = f * 2 * math.pi / 96
+        for h, g in (('spine_02', 1.1 * math.sin(u)), ('spine_03', .9 * math.sin(u + .4)), ('neck_01', -1.6 * math.sin(u + .3)), ('clavicle_r', .5 * math.sin(3 * u))):
+            c, x = T[h][:3, 3].copy(), math.radians(g); R = np.eye(4); R[:3, :3] = ((1, 0, 0), (0, math.cos(x), -math.sin(x)), (0, math.sin(x), math.cos(x))); R[:3, 3] = c - R[:3, :3] @ c
+            for r in ramas(h): T[r] = R @ T[r]
+        poses.append(T)
+    grabar(nombre, poses)
 
 
 def bucle(R, P, n=14):
@@ -250,14 +262,14 @@ def actuar(nombre, clip, brazos={}, fal=None, inclina=0., desde=0, hasta=None, p
 
 
 
-FIJOS = {n: vieja(n) for n in ('Parado', 'ParadoCorrea', 'Formado', 'Pistola') if n in bpy.data.actions}
+FIJOS = {n: vieja(n) for n in ('Parado', 'ParadoCorrea', 'Formado') if n in bpy.data.actions}
 for b in arm.pose.bones: b.rotation_mode = 'QUATERNION'; b.matrix_basis = Matrix()
 if MANDO:
     for n in ('MarchaCorrea', 'MarchaSin', 'ParadoCorrea', 'ParadoSin', 'Arenga', 'Grita'): bpy.data.actions.remove(bpy.data.actions[n])
     for i, c in enumerate(('gestic_talk_angry_01', 'gestic_talk_self_assured_01', 'gestic_talk_excited_01', 'gestic_talk_self_assured_02')): actuar(f'Arenga_{i + 1}', c)
     for i, c in enumerate(('gestic_talk_angry_02', 'gestic_talk_excited_02', 'gestic_talk_angry_01')): actuar(f'Grita_{i + 1}', c)
     actuar('Parado', 'idle_angry_01'); actuar('Escucha', 'gestic_listen_angry_01'); actuar('Marcha', 'walk_neutral_01', paso=1.1); actuar('Correr', 'run_neutral_01', paso=2.9)
-    if 'Pistola' in FIJOS: bpy.data.actions.remove(bpy.data.actions['Pistola']); actuar('Pistola', 'idle_angry_01', {'r': FIJOS['Pistola']})
+    if 'Pistola' in bpy.data.actions: respirar('Pistola')
     cuantas = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=ENTRA.rsplit('/', 1)[0] + '/monte_1.glb')      # tirarse al suelo: la misma postura que la tropa
     [bpy.data.objects.remove(o) for o in set(bpy.data.objects) - cuantas]; [bpy.data.actions.remove(a) for a in list(bpy.data.actions) if a.name.endswith('.001') or a.name in ('CuatroPatas', 'Formado', 'Viva', 'MarchaCorrea', 'MarchaSin', 'ParadoCorrea', 'ParadoSin', 'Gatear')]
 elif 'Marcha' in bpy.data.actions:
