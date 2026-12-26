@@ -25,6 +25,8 @@ const A_LA_CARA := 93.0
 const SE_TIRA := 131.0
 const CAEN: Array[Vector2] = [Vector2(153, 9), Vector2(164, -3), Vector2(150, -24)]
 
+## El cajón que se lleva es más chico que los del campamento.
+const CAJON := 0.6
 const NOCHE := 49.2
 const EL_POZO := Vector2(50.5, -5.2)
 const ADENTRO := 1.5
@@ -70,6 +72,10 @@ func _ready() -> void:
 	for i in 2:
 		await get_tree().physics_frame
 	($Campamento as Campamento).armar()
+	var cajon := Campamento.pieza("CajonMilitar")
+	cajon.scale = Vector3.ONE * CAJON
+	cajon.position.y = -0.14
+	$Cajon.add_child(cajon)
 	if not has_meta("quieto"):
 		_empezar()
 

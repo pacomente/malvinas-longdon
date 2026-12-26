@@ -23,28 +23,6 @@
 [ext_resource type="PackedScene" path="res://escenas/pantalla.tscn" id="pantalla"]
 [ext_resource type="Script" path="res://scripts/dialogo.gd" id="dialogo"]
 
-[sub_resource type="StandardMaterial3D" id="madera"]
-albedo_color = Color(0.3, 0.31, 0.17, 1)
-roughness = 0.85
-
-[sub_resource type="BoxMesh" id="cajon"]
-material = SubResource("madera")
-size = Vector3(0.72, 0.28, 0.34)
-
-[sub_resource type="StandardMaterial3D" id="soga"]
-albedo_color = Color(0.36, 0.3, 0.2, 1)
-roughness = 1.0
-
-[sub_resource type="BoxMesh" id="liston"]
-material = SubResource("madera")
-size = Vector3(0.05, 0.3, 0.37)
-
-[sub_resource type="CylinderMesh" id="manija"]
-material = SubResource("soga")
-top_radius = 0.012
-bottom_radius = 0.012
-height = 0.2
-
 [sub_resource type="StandardMaterial3D" id="llama"]
 albedo_color = Color(1, 0.7, 0.35, 1)
 emission_enabled = true
@@ -227,25 +205,6 @@ shadow_enabled = true
 
 [node name="Cajon" type="Node3D" parent="."]
 visible = false
-
-[node name="Tapa" type="MeshInstance3D" parent="Cajon"]
-mesh = SubResource("cajon")
-
-[node name="Liston1" type="MeshInstance3D" parent="Cajon"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0, 0)
-mesh = SubResource("liston")
-
-[node name="Liston2" type="MeshInstance3D" parent="Cajon"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0, 0)
-mesh = SubResource("liston")
-
-[node name="Manija1" type="MeshInstance3D" parent="Cajon"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.38, 0.04, 0)
-mesh = SubResource("manija")
-
-[node name="Manija2" type="MeshInstance3D" parent="Cajon"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.38, 0.04, 0)
-mesh = SubResource("manija")
 
 [node name="Efectos" type="Node3D" parent="."]
 physics_interpolation_mode = 2

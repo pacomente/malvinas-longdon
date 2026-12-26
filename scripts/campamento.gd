@@ -14,16 +14,22 @@ const LUGARES := [
 ]
 
 
+## Una sola cosa del campamento, para usarla en otro lado.
+static func pieza(cual: String) -> MeshInstance3D:
+	var modelos := COSAS.instantiate()
+	var copia := (modelos.find_child(cual, true, false) as MeshInstance3D).duplicate() as MeshInstance3D
+	modelos.free()
+	return copia
+
+
 ## Hay que llamarla cuando el suelo ya tiene sus choques.
 func armar() -> void:
-	var modelos := COSAS.instantiate()
 	for l: Array in LUGARES:
-		var pieza := (modelos.find_child(l[0], true, false) as MeshInstance3D).duplicate() as MeshInstance3D
-		add_child(pieza)
+		var cosa := pieza(l[0])
+		add_child(cosa)
 		var donde := Repliegue.en_la_huella(l[1], l[2])
-		pieza.global_position = Vector3(donde.x, _suelo(donde), donde.z)
-		pieza.rotation.y = l[3]
-	modelos.free()
+		cosa.global_position = Vector3(donde.x, _suelo(donde), donde.z)
+		cosa.rotation.y = l[3]
 	var tubo := Repliegue.en_la_huella(142.4, 6.4)
 	add_child(_humo(Vector3(tubo.x, _suelo(tubo) + 1.0, tubo.z)))
 
