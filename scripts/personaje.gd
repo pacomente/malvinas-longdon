@@ -48,6 +48,9 @@ func usar() -> void:
 
 
 func animar(cual: String, repetir := true, escala := 1.0) -> void:
+	if escala <= 0.0:
+		push_warning("Personaje '%s': la velocidad de animación debe ser mayor que cero." % nombre)
+		return
 	if _animador:
 		_animador.speed_scale = escala
 	if not _animador or cual == "" or _animador.current_animation == cual:
@@ -102,6 +105,8 @@ func girar_hacia(punto: Vector3, segundos := 0.8) -> void:
 
 ## Sube o baja la sonrisa, si el modelo tiene esa forma en la cara.
 func sonreir(cuanto: float, segundos: float) -> void:
+	if modelo == null:
+		return
 	for malla: MeshInstance3D in modelo.find_children("*", "MeshInstance3D"):
 		if malla.find_blend_shape_by_name("Sonrisa") >= 0:
 			create_tween().tween_property(malla, "blend_shapes/Sonrisa", cuanto, segundos)
@@ -109,7 +114,14 @@ func sonreir(cuanto: float, segundos: float) -> void:
 
 ## La cabeza acompaña a ese punto, sin girar más de lo que puede un cuello. Con null vuelve a su lugar.
 func seguir_con_la_mirada(a_quien: Node3D) -> void:
+	if modelo == null:
+		return
 	if _cabeza == null:
-		_cabeza = Cuello.en(modelo.find_children("*", "Skeleton3D")[0])
-	_cabeza.target_node = _cabeza.get_path_to(a_quien) if a_quien else NodePath()
+		var esqueletos := modelo.find_children("*", "Skeleton3D")
+		if esqueletos.is_empty():
+			push_warning("Personaje '%s': el modelo no contiene un Skeleton3D para seguir la mirada." % nombre)
+			return
+		_cabeza = Cuello.en(esqueletos[0] as Skeleton3D)
+	if _cabeza:
+		_cabeza.target_node = _cabeza.get_path_to(a_quien) if a_quien else NodePath()
 
