@@ -50,7 +50,7 @@ func _ready() -> void:
 		_agujeros.append(agujero)
 	_preparar_vainas()
 	for i in SALPICADURAS:
-		_salpicaduras.append(_particulas(26, 0.9))
+		_salpicaduras.append(_particulas(16, 0.9, true))
 	_chispas = _particulas(14, 0.3)
 	var c := _chispas.process_material as ParticleProcessMaterial
 	c.color = Color(4.0, 2.4, 0.9, 1.0)
@@ -182,13 +182,13 @@ func impacto(punto: Vector3, normal: Vector3, contra: Node3D, tipo: String) -> v
 	s.global_position = punto + normal * 0.03
 	var m := s.process_material as ParticleProcessMaterial
 	m.direction = normal
-	m.color = {"tierra": Color(0.17, 0.12, 0.075, 0.9), "chapa": Color(3.0, 1.9, 0.8, 1.0), "madera": Color(0.42, 0.32, 0.2, 0.9), "roca": Color(0.55, 0.53, 0.5, 0.9)}[tipo]
+	m.color = {"tierra": Color(0.20, 0.15, 0.10, 0.8), "chapa": Color(0.25, 0.25, 0.25, 0.35), "madera": Color(0.42, 0.32, 0.2, 0.9), "roca": Color(0.55, 0.53, 0.5, 0.55)}[tipo]
 	m.initial_velocity_max = 5.0 if tipo in ["chapa", "roca"] else 3.2
-	m.scale_min = 0.15 if tipo == "chapa" else 0.5
-	m.scale_max = 0.3 if tipo == "chapa" else 1.6
-	s.lifetime = 0.35 if tipo == "chapa" else 0.9
+	m.scale_min = 0.4
+	m.scale_max = 1.5
+	s.lifetime = 0.5 if tipo == "chapa" else 0.9
 	s.restart()
-	if tipo == "roca":
+	if tipo in ["roca", "chapa"]:
 		_chispear(punto + normal * 0.02, normal)
 	var lejos := punto.distance_to(get_viewport().get_camera_3d().global_position)
 	await get_tree().create_timer(lejos / SONIDO, false).timeout
@@ -203,8 +203,8 @@ func polvo(punto: Vector3, normal: Vector3) -> void:
 	m.direction = normal
 	m.color = Color(0.42, 0.41, 0.38, 0.7)
 	m.initial_velocity_max = 1.6
-	m.scale_min = 0.8
-	m.scale_max = 2.2
+	m.scale_min = 0.5
+	m.scale_max = 1.1
 	s.lifetime = 0.6
 	s.restart()
 
@@ -284,7 +284,8 @@ func _al_caer_vaina(_con: Node, v: RigidBody3D) -> void:
 		_sonar(vaina_cae, v.global_position, 1.2, -6.0)
 
 
-func _particulas(cuantas: int, duran: float) -> GPUParticles3D:
+## es_polvo: nubecitas que toman la luz del lugar, en vez de puntos que brillan solos.
+func _particulas(cuantas: int, duran: float, es_polvo := false) -> GPUParticles3D:
 	var p := GPUParticles3D.new()
 	p.emitting = false
 	p.one_shot = true
@@ -316,6 +317,19 @@ func _particulas(cuantas: int, duran: float) -> GPUParticles3D:
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	q.material = mat
+	if es_polvo:
+		q.size = Vector2(0.45, 0.45)
+		var nube := Mancha.animado(Mancha.BOCANADAS, true, 2)
+		nube.proximity_fade_distance = 0.25
+		q.material = nube
+		m.anim_offset_max = 1.0
+		m.angle_max = 360.0
+		var crece := Curve.new()
+		crece.add_point(Vector2(0, 0.25))
+		crece.add_point(Vector2(1, 1))
+		var textura := CurveTexture.new()
+		textura.curve = crece
+		m.scale_curve = textura
 	p.draw_pass_1 = q
 	add_child(p)
 	return p
@@ -344,7 +358,7 @@ func _preparar_fogonazo() -> void:
 	_luz.omni_range = 5.0
 	_luz.hide()
 	add_child(_luz)
-	_humo = _particulas(9, 1.1)
+	_humo = _particulas(9, 1.1, true)
 	var h := _humo.process_material as ParticleProcessMaterial
 	h.color = Color(0.62, 0.62, 0.62, 0.16)
 	h.gravity = Vector3(0.25, 0.35, 0)

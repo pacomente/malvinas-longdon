@@ -18,6 +18,8 @@ const TRAMOS: Array[Dictionary] = [
 	{"linea": 80.0, "zona": Vector2(44, 62), "cuantos": 6, "cartel": "Avanzá hasta las piedras grandes", "al_llegar": "mag_1", "al_limpiar": "piedras_1"},
 	{"linea": 40.0, "zona": Vector2(12, 30), "cuantos": 6, "cartel": "Cruzá cuando la ametralladora cambia la cinta", "al_llegar": "cerca_1", "al_limpiar": "granadas_1"},
 ]
+## Beto y Sosa esperan la orden pegados a Martín.
+const AL_LADO := {"Beto": Vector2(2.1, -1.3), "Sosa": Vector2(-0.6, -2.9)}
 const EL_NIDO := 4.0
 ## Metros a los que ya llegó a la línea o al nido.
 const LLEGO := 3.0
@@ -84,7 +86,7 @@ func _ready() -> void:
 	_reconocer_costado()
 	_poner_martin(SALIDA)
 	_formar()
-	_teniente.poner_en(en(SALIDA - 0.4, -4.6), PI * 0.8)
+	_teniente.poner_en(en(SALIDA - 1.9, -1.7), PI * 0.8)
 	_teniente.sin_fusil = true
 	_dialogo.lugares["Teniente"] = _teniente
 	($Pantalla/Punto as Control).modulate.a = 0.0
@@ -141,7 +143,7 @@ func _preparar_cielo() -> void:
 	aire.sky = cielo
 	aire.sky_rotation = Vector3(0, GIRO_DEL_CIELO, 0)
 	aire.adjustment_saturation = 0.9
-	aire.adjustment_contrast = 1.22
+	aire.adjustment_contrast = 1.16
 	aire.fog_density = 0.0045
 	_paisaje.aire = aire
 	(_paisaje.get_node("Ambiente") as WorldEnvironment).environment = aire
@@ -274,6 +276,8 @@ func _puestos_en(linea: float) -> Array[Vector3]:
 func _formar() -> void:
 	var puestos := _puestos_en(SALIDA - 2.0)
 	for i in _companeros.size():
+		if _companeros[i].nombre in AL_LADO:
+			puestos[i] = _en_el_suelo(en(SALIDA + AL_LADO[_companeros[i].nombre].y, AL_LADO[_companeros[i].nombre].x))
 		_companeros[i].puestos = [puestos[i]]
 		_companeros[i].ubicar()
 
@@ -299,13 +303,21 @@ func _mision() -> void:
 	_pantalla.mostrar_titulo(TITULO)
 	Sonidos.bucle(&"viento_fuerte", 3.0)
 	Sonidos.antes_del_ataque()
-	_teniente.hacer("Grita")
+	_teniente.hacer("Arenga")
 	_teniente.mirar_a(_martin.global_position)
+	# Mientras hablan se escucha: el fusil vuelve cuando hay que correr
+	_martin._manos.hide()
+	_dialogo.linea.connect(_mirar_al_que_habla)
+	for c in _companeros:
+		c.acurrucarse(c.puestos[0], _martin.global_position)
 	await _esperar(3.0)
-	_guarnecer(0)
 	_pantalla.abrir_telon(2.4)
 	_martin.girar_hacia(_teniente.global_position + Vector3.UP * 1.5)
 	await _decir("antes_1")
+	_dialogo.linea.disconnect(_mirar_al_que_habla)
+	_martin._manos.show()
+	_guarnecer(0)
+	_teniente.hacer("Grita", 0.6)
 	_bengalas()
 	_alumbrar()
 	_martin.girar_hacia(en(80.0) + Vector3.UP * 4.0)
@@ -321,6 +333,12 @@ func _mision() -> void:
 	await _aguantar()
 	await _volver()
 	_terminar()
+
+
+func _mirar_al_que_habla(quien: String, _texto: String) -> void:
+	var c: Node3D = _dialogo.lugares.get(quien)
+	if c:
+		_martin.girar_hacia(c.global_position + Vector3.UP * (1.55 if c == _teniente else 1.0))
 
 
 func _decir(id: String) -> void:
@@ -512,7 +530,7 @@ func _amanecer(cuanto: float) -> void:
 	var antes: float = get_meta("luz", cuanto)
 	set_meta("luz", cuanto)
 	create_tween().tween_method(func(k: float) -> void:
-		_paisaje.iluminar(lerpf(0.2, 0.58, k), lerpf(0.3, 0.55, k), lerpf(0.7, 1.3, k), Color(0.68, 0.79, 1.0).lerp(Color(1.0, 0.74, 0.52), k), Color(0.10, 0.115, 0.15).lerp(Color(0.40, 0.33, 0.32), k)), antes, cuanto, 0.01 if antes == cuanto else 14.0)
+		_paisaje.iluminar(lerpf(0.24, 0.58, k), lerpf(0.42, 0.55, k), lerpf(0.9, 1.3, k), Color(0.68, 0.79, 1.0).lerp(Color(1.0, 0.74, 0.52), k), Color(0.10, 0.115, 0.15).lerp(Color(0.40, 0.33, 0.32), k)), antes, cuanto, 0.01 if antes == cuanto else 14.0)
 
 
 func _bengalas() -> void:
