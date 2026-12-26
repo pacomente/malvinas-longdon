@@ -72,6 +72,8 @@ var _mag := Ametralladora.new()
 var _cintas := CajaCintas.new()
 var _refuerzos: Array = []
 var _corrio := false
+## Cuántos grupos de más mandaron porque Martín los paraba a todos con la MAG.
+var _de_mas := 0
 
 @onready var _martin: Combatiente = $Jugador
 @onready var _tablero: TableroCombate = $Tablero
@@ -418,6 +420,11 @@ func _contar(quedan: int) -> void:
 func _al_vencer() -> void:
 	if not _martin.en_pie():
 		return
+	# Con buena puntería caen todos antes de que se acabe la cinta: siguen subiendo
+	if paso == Paso.OLEADA and oleada == 1 and _martin.montada and not _corrio and _de_mas < 2:
+		_de_mas += 1
+		_ataque.mandar(SUBEN_SIN_MAG)
+		return
 	oleada += 1
 	if paso == Paso.RESCATE or oleada > OLEADAS.size():
 		oleada = OLEADAS.size()
@@ -532,6 +539,7 @@ func _al_caer_martin() -> void:
 	if _martin.has_meta("cintas"):
 		_martin.remove_meta("cintas")
 	_corrio = false
+	_de_mas = 0
 	_mag.reponer(CINTAS[mini(oleada, CINTAS.size() - 1)])
 	_ataque.limpiar()
 	for c in _companeros:

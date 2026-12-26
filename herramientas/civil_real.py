@@ -49,7 +49,7 @@ def rapar(nombre, sale_):
     es = (h[..., 2] < .52) & (y < .56); es &= ~((x > .34) & (x < .66) & (y > .16) & (y < .5)); lugar = ((np.abs(x - .5) > .15) | (y < .14)) & (y < .60)
     m = Image.fromarray((es * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(9)); m = np.clip(np.asarray(m, np.float32) / 255 * 1.7 - .25, 0, 1) * lugar; m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5)), np.float32)[..., None] / 255
     piel = np.median(a[int(.14 * n):int(.2 * n), int(.42 * n):int(.58 * n)].reshape(-1, 3), 0); r = np.random.default_rng(4); fino = np.asarray(Image.fromarray((r.random((n, n)) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.7)), np.float32) / 255 - .5; ancho = np.asarray(Image.fromarray((r.random((n // 32, n // 32)) * 255).astype(np.uint8)).resize((n, n), Image.BICUBIC), np.float32) / 255 - .5
-    ras = (piel * np.array([.50, .47, .46]))[None, None] * (1 + fino * 1.1 + ancho * .10)[..., None]; Image.fromarray((np.clip(a * (1 - m) + ras * m, 0, 1) * 255).astype(np.uint8)).save(sale_, quality=92)
+    ras = (piel * np.array([.38, .32, .29]))[None, None] * (1 + fino * 1.1 + ancho * .10)[..., None]; Image.fromarray((np.clip(a * (1 - m) + ras * m, 0, 1) * 255).astype(np.uint8)).save(sale_, quality=92)
 
 
 def franjas(o):
@@ -74,7 +74,7 @@ a, m, juntas, ojos_, nuevos = traer(cuerpo_de); sale, deltas, pesos, matriz = ca
 todas = range(len(m.data.polygons)); solo_ropa = [c for c in todas if 'body' in que(c)] or [c for c in todas if 'head' not in que(c) and 'opacity' not in que(c)]
 if cuerpo_de == SOLDADO: ropa = material('tela_uniforme', f'uniforme_{tela}', 'uniforme_normal', .92, 1.3)
 else: ropa = material('ropa', textura(cuerpo_de, 'body_color', 1024, tela), textura(cuerpo_de, 'body_normal', 1024), .88, 1.1)
-if QUIEN == 'martin': solo_ropa = [c for c in solo_ropa if not any(sum(x for h, x in pesos[i].items() if h.startswith(('hand', 'lowerarm', 'thumb', 'index', 'middle', 'ring', 'pinky'))) > .3 for i in m.data.polygons[c].vertices)]      # los brazos van tapados por la capa
+if QUIEN == 'martin': solo_ropa = [c for c in solo_ropa if all(sum(x for h, x in pesos[i].items() if h.startswith(('calf', 'foot', 'ball'))) > .5 for i in m.data.polygons[c].vertices)]      # lo demás va tapado por la capa
 malla('Cuerpo', m, sale, None, pesos, solo_ropa, [ropa], lambda c: 0)
 if cara_de != cuerpo_de: [bpy.data.objects.remove(o) for o in nuevos]; a, m, juntas, ojos_, nuevos = traer(cara_de); sale, deltas, pesos, matriz = calzar(m, juntas, True)
 # La cara y el pelo
