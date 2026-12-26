@@ -460,4 +460,5 @@ Pedido del 26 de diciembre: "se ve muy mal", "correr parece cualquiera", "tambi�
 - Entró hasta `178ec82`: protecciones en personajes, soldados, sonidos, menú y preferencias, marcas de bala que se reponen, resolución que vuelve de a poco cuando sobra, y la cámara que tiembla cuando le pegan a Martín.
 - Cambios al unirla: el menú espera dos cuadros (con uno, "Cargando..." nunca se dibujaba); después de bajar la resolución espera 45 segundos para probar otra vez la que no alcanzó; el aviso de animación faltante sale una sola vez.
 - Los carteles "Impacto" y "Neutralizado" quedaron como color de la cruz de la mira: clara si le pega, roja si lo baja. El cartel no llegaba a verse, porque la cruz que ya existía lo borraba en el acto.
+- Hasta `bf03143`: garúa y bruma en Longdon, vapor al respirar, y un temblor apenas perceptible cuando pasa una bala cerca. La bruma va más baja y menos clara; el vapor sale de la boca real (agachado también), solo a menos de 14 metros, y el de Martín no aparece al apuntar.
 - `pruebas/probar_inicio` abre cada capítulo desde su botón.
