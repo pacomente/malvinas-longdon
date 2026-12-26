@@ -66,7 +66,7 @@ func _ready() -> void:
 	_cartel.text = nombre
 	_cartel.font = preload("res://assets/fuentes/barlow_500.woff2")
 	_cartel.font_size = 40
-	_cartel.pixel_size = 0.0035
+	_cartel.pixel_size = 0.0024
 	_cartel.outline_size = 10
 	_cartel.modulate = Color(0.96, 0.94, 0.89, 0.0)
 	_cartel.outline_modulate = Color(0, 0, 0, 0)

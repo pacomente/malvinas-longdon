@@ -454,3 +454,9 @@ Pedido del 26 de diciembre: "se ve muy mal", "correr parece cualquiera", "tambi�
 - **Correr:** los soldados usan una corrida de actor a 4,6 m/s; en primera persona cambian el paso, la cámara y cómo se lleva el fusil.
 - **Piedras mojadas** (`shaders/roca_mojada.gdshader`) y **acero gastado** en la MAG (`shaders/acero_gastado.gdshader`).
 - La lista de teclas se va a los 11 segundos y vuelve con la H.
+- **Explosiones y humo** (`scripts/explosion.gd`, `scripts/fuego.gd`): tierra en chorros, terrones con bulto, chispas en rayitas y humo de muchas bocanadas. De día las anteriores se veían como una bola negra con cuadraditos. Para mirarlas cuadro por cuadro: `pruebas/fotos_explosion`.
+
+### Lo que sumó la rama `malvinas-2.0/auditoria-plan`
+- Entró entera, hasta `de3e658`: protecciones en personajes, soldados, sonidos, menú y preferencias, marcas de bala que se reponen, y resolución que vuelve de a poco cuando sobra.
+- Cambios al unirla: el menú espera dos cuadros (con uno, "Cargando..." nunca se dibujaba); después de bajar la resolución espera 45 segundos para probar otra vez la que no alcanzó; el aviso de animación faltante sale una sola vez.
+- `pruebas/probar_inicio` abre cada capítulo desde su botón.
