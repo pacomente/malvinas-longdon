@@ -409,7 +409,6 @@ Pedido del 26 de diciembre: "hay que mejorar las animaciones, los personajes, qu
 - **La arenga:** en "No existe el frío. No existe el hambre" el teniente se mete entre las filas y se lo dice a Martín a un metro.
 - **Ambiente:** cielo nublado real, lomas, bruma, garúa (`scripts/clima.gd`), campamento (`scripts/campamento.gd`) y farol.
 - **Para rehacer un soldado:** su generador de siempre, y después `ropa_real.py`, `movimientos_reales.py` y `gente_real.py`.
-- **Pendiente:** los capítulos de La Plata y del cuartel siguen con los personajes anteriores.
 
 ### Errores corregidos (0.21.1)
 - El pasto y los arbustos habían perdido la transparencia y cada hoja se dibujaba con un cuadrado negro (`herramientas/recortar_matas.py`).
@@ -418,3 +417,21 @@ Pedido del 26 de diciembre: "hay que mejorar las animaciones, los personajes, qu
 - Al hablarle a la cara, el teniente mira a Martín. El sargento apunta a Martín y respira mientras lo hace, y el farol está sobre un cajón para que el brazo no le tape el pecho con su sombra.
 - Los cascos bajan en la nuca y los pies no se clavan en el suelo.
 - El camino: lajas grises en mogotes desparejos, cajones escaneados y mochilas en lugar de cajas lisas. En el repliegue la bruma ya no se ve como manchas blancas.
+
+## Más combate y los personajes que faltaban (0.22.0)
+Pedido del 26 de diciembre: "necesito que sigamos con los otros, necesitamos mas accion y arregla los otros". Se leyó así: más combate en Longdon, y los personajes de La Plata y del cuartel a la altura de los de Malvinas.
+
+### Longdon
+- **La MAG (`scripts/ametralladora.gd`):** en la segunda parte del combate Martín se sube a la ametralladora con la E y Beto le da la cinta. Tiros de a 100 por cinta, 700 por minuto, con trazadoras. Se baja con la E.
+- **La corrida:** cuando se acaban las cintas hay que ir a buscar más a un cajón (`scripts/caja_cintas.gd`), a unos 12 metros, con ellos subiendo. Se pueden llevar 4.
+- **Ellos:** 72 en las oleadas y 6 más si Martín hace la corrida (antes, 30), más 4 en el rescate de Ramón. Nunca hay más de 26 a la vista: los caídos más viejos se van.
+- **Morteros y ametralladora de ellos:** caen piques cerca del pozo y una ráfaga barre la cresta; el que está agachado no recibe.
+- Las líneas nuevas de Beto y Ramón (`lg_50` a `lg_58`) y todos estos números los eligió Claude, para confirmar.
+
+### La Plata y el cuartel
+- **Personas:** las 39 figuras pasan a la biblioteca Rocketbox con su propia ropa (`herramientas/civil_real.py`), sobre el esqueleto de siempre: cada escena conserva sus posturas y lo que tienen en las manos. Los que duermen en la cuadra: `herramientas/dormido_real.py`.
+- **Cara:** todos parpadean y mueven la boca con lo que dicen.
+- **Movimientos de actores:** estar parado, caminar, hablar, cantar y aplaudir.
+- **El corte de pelo:** la cabeza cambia por franjas junto con los mechones (`shaders/cara_corte.gdshader`).
+- **Quiénes son:** Laura es una chica de la edad de Martín; Elvira usa anteojos; Beto y Ramón tienen la misma cara que en Malvinas.
+- **Para rehacer uno:** su generador de siempre, `movimientos_reales.py ... civil`, `civil_real.py`, `compartir_texturas.py` e importar.

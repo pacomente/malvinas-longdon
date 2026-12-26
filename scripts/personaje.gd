@@ -19,6 +19,9 @@ const PASO := 1.15
 ## Animación con la que arranca.
 @export var animacion := ""
 
+## La cara, para que mueva la boca al hablar y parpadee.
+var cara: Cara
+
 var _animador: AnimationPlayer
 var _cabeza: LookAtModifier3D
 
@@ -30,6 +33,7 @@ func _ready() -> void:
 	for a in _animador.get_animation_list():
 		_animador.get_animation(a).loop_mode = Animation.LOOP_LINEAR
 	animar(animacion)
+	cara = Cara.en(modelo)
 
 
 func texto() -> String:
