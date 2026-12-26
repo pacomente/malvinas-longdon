@@ -55,6 +55,9 @@ func _init() -> void:
 
 func _ready() -> void:
 	_vestir(modelo)
+	if cara:
+		cara.gesto = "Miedo"
+		cara.tirita = true
 	_cartel.text = nombre
 	_cartel.font = preload("res://assets/fuentes/barlow_500.woff2")
 	_cartel.font_size = 40

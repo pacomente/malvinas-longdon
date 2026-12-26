@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://assets/modelos/avion.glb" id="avion"]
 [ext_resource type="Script" path="res://scripts/caminante.gd" id="caminante"]
 [ext_resource type="Script" path="res://scripts/pista.gd" id="pista"]
+[ext_resource type="Script" path="res://scripts/campamento.gd" id="campamento"]
 [ext_resource type="Script" path="res://scripts/recluta.gd" id="recluta"]
 [ext_resource type="Script" path="res://scripts/efectos_tiro.gd" id="efectos"]
 [ext_resource type="PackedScene" path="res://assets/modelos/monte_1.glb" id="monte_1"]
@@ -45,16 +46,51 @@ bottom_radius = 0.012
 height = 0.2
 
 [sub_resource type="StandardMaterial3D" id="llama"]
-albedo_color = Color(1, 0.6, 0.25, 1)
+albedo_color = Color(1, 0.7, 0.35, 1)
 emission_enabled = true
-emission = Color(1, 0.5, 0.16, 1)
-emission_energy_multiplier = 6.0
+emission = Color(1, 0.6, 0.25, 1)
+emission_energy_multiplier = 9.0
 
-[sub_resource type="CylinderMesh" id="farol"]
+[sub_resource type="SphereMesh" id="farol"]
 material = SubResource("llama")
-top_radius = 0.035
+radius = 0.011
+height = 0.045
+
+[sub_resource type="StandardMaterial3D" id="vidrio"]
+transparency = 1
+albedo_color = Color(1, 0.82, 0.6, 0.16)
+roughness = 0.1
+emission_enabled = true
+emission = Color(1, 0.55, 0.2, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="CylinderMesh" id="tubo"]
+material = SubResource("vidrio")
+top_radius = 0.032
 bottom_radius = 0.045
-height = 0.12
+height = 0.13
+
+[sub_resource type="StandardMaterial3D" id="chapa"]
+albedo_color = Color(0.17, 0.18, 0.12, 1)
+metallic = 0.6
+roughness = 0.55
+
+[sub_resource type="CylinderMesh" id="base"]
+material = SubResource("chapa")
+top_radius = 0.05
+bottom_radius = 0.075
+height = 0.06
+
+[sub_resource type="CylinderMesh" id="sombrero"]
+material = SubResource("chapa")
+top_radius = 0.018
+bottom_radius = 0.055
+height = 0.05
+
+[sub_resource type="TorusMesh" id="asa"]
+material = SubResource("chapa")
+inner_radius = 0.083
+outer_radius = 0.088
 
 [node name="PrimeraParte" type="Node3D"]
 script = ExtResource("capitulo")
@@ -62,6 +98,9 @@ script = ExtResource("capitulo")
 [node name="Paisaje" parent="." instance=ExtResource("paisaje")]
 
 [node name="Camion" parent="." instance=ExtResource("camion")]
+
+[node name="Campamento" type="Node3D" parent="."]
+script = ExtResource("campamento")
 
 [node name="Avion" parent="." instance=ExtResource("avion")]
 visible = false
@@ -160,10 +199,29 @@ visible = false
 mesh = SubResource("farol")
 cast_shadow = 0
 
+[node name="Tubo" type="MeshInstance3D" parent="Farol"]
+cast_shadow = 0
+mesh = SubResource("tubo")
+
+[node name="Base" type="MeshInstance3D" parent="Farol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0)
+cast_shadow = 0
+mesh = SubResource("base")
+
+[node name="Sombrero" type="MeshInstance3D" parent="Farol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.088, 0)
+cast_shadow = 0
+mesh = SubResource("sombrero")
+
+[node name="Asa" type="MeshInstance3D" parent="Farol"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.05, 0)
+cast_shadow = 0
+mesh = SubResource("asa")
+
 [node name="Luz" type="OmniLight3D" parent="Farol"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
-light_color = Color(1, 0.62, 0.3, 1)
-light_energy = 2.2
+light_color = Color(1, 0.7, 0.42, 1)
+light_energy = 2.0
 omni_range = 9.0
 shadow_enabled = true
 

@@ -8,7 +8,7 @@ signal llego
 enum Modo { QUIETO, VA, SENTADO, DEL_HOMBRO }
 
 ## Metros por segundo a los que cada animación pisa sin patinar.
-const PASO := {"Caminar": 1.15, "Trotar": 2.9, "AgachadoCaminar": 0.93, "Marcha": 1.1}
+const PASO := {"Caminar": 1.15, "Trotar": 2.9, "AgachadoCaminar": 0.93, "Marcha": 1.1, "Correr": 2.9}
 const CORRE_DESDE := 2.2
 const SUELO := 4
 ## A la izquierda de Martín y apenas adelante, para que se lo vea de reojo.
@@ -19,6 +19,12 @@ const VENCIDO := -0.35
 
 ## Los gestos que se hacen una vez; las demás animaciones se repiten.
 const UNA_VEZ: Array[String] = ["Viva", "Saludo"]
+## Con qué cara andan, si nadie les pide otra.
+const CARAS: Array[String] = ["Frio", "Miedo", "Triste"]
+## El vapor de la boca se ve hasta esta distancia de la cámara.
+const VAPOR_HASTA := 14.0
+## Cada cuánto cambia, si de ese movimiento hay varios (Arenga_1, Arenga_2...).
+const CAMBIA := Vector2(5.0, 9.0)
 ## Metros por segundo a los que Gatear apoya sin patinar.
 const PASO_GATEANDO := 0.42
 
@@ -26,6 +32,13 @@ const PASO_GATEANDO := 0.42
 @export var modelo: PackedScene
 ## Con el fusil colgado de la correa, para los de la columna.
 @export var con_correa := false
+
+## Le sale vapor de la boca, más seguido cuando habla, y tirita.
+@export var con_frio := true:
+	set(si):
+		con_frio = si
+		if cara:
+			cara.tirita = si
 
 var modo := Modo.QUIETO
 ## Ya entregó el arma. Solo para los de la columna.
@@ -40,7 +53,13 @@ var _rapidez := 1.2
 var _agachado := false
 var _mira := Vector3.ZERO
 var _de_quien: Jugador
-var _bocas: Array[MeshInstance3D] = []
+var _cabeza: LookAtModifier3D
+var _movimiento := ""
+var _cambia := 0.0
+var _respira := randf_range(0.0, 3.0)
+
+## La cara, o null si el modelo no la puede mover.
+var cara: Cara
 
 
 func _ready() -> void:
@@ -57,9 +76,10 @@ func _ready() -> void:
 			_animador.get_animation(a).loop_mode = Animation.LOOP_NONE if a in UNA_VEZ else Animation.LOOP_LINEAR
 	(cuerpo as Node3D).rotation.y = PI
 	add_child(cuerpo)
-	for m: MeshInstance3D in cuerpo.find_children("*", "MeshInstance3D", true, false):
-		if m.find_blend_shape_by_name("Boca") >= 0:
-			_bocas.append(m)
+	cara = Cara.en(cuerpo)
+	con_frio = con_frio
+	if cara:
+		cara.gesto = CARAS.pick_random()
 	quieto()
 
 
@@ -86,18 +106,57 @@ func ir_a(punto: Vector3, rapidez := 1.2) -> void:
 ## Hace ese gesto o se queda en esa postura, hasta que se le pida otra cosa. Solo los de la columna.
 func hacer(que: String, mezcla := 0.4) -> void:
 	modo = Modo.QUIETO
-	_animador.speed_scale = 1.0
-	_animador.play(que, mezcla)
-	if _animador.get_animation(que).loop_mode != Animation.LOOP_NONE:
+	_animar(que, mezcla)
+	if _animador.current_animation != "" and _animador.get_animation(_animador.current_animation).loop_mode != Animation.LOOP_NONE:
 		# Que no se muevan todos a la vez
 		_animador.seek(randf() * _animador.current_animation_length)
 	_ver_el_arma()
 
 
-## Cuánto abre la boca, de 0 a 1.
-func hablar(cuanto: float) -> void:
-	for m in _bocas:
-		m.set("blend_shapes/Boca", cuanto)
+## Pone ese movimiento. Si hay varios parecidos elige uno, y los va cambiando mientras dure.
+func _animar(que: String, mezcla: float, ritmo := 1.0) -> void:
+	var cuales := _parecidos(que)
+	_movimiento = que if cuales.size() > 1 else ""
+	_cambia = randf_range(CAMBIA.x, CAMBIA.y)
+	cuales.erase(_animador.assigned_animation)
+	_animador.speed_scale = ritmo
+	_animador.play(cuales.pick_random() if not cuales.is_empty() else StringName(_animador.assigned_animation), mezcla)
+
+
+func _parecidos(que: String) -> Array:
+	return Array(_animador.get_animation_list()).filter(func(a: String) -> bool: return a == que or (a.begins_with(que + "_") and a.trim_prefix(que + "_").is_valid_int()))
+
+
+## Dónde tiene la boca, y para dónde sopla.
+func boca() -> Transform3D:
+	var huesos: Skeleton3D = find_children("*", "Skeleton3D", true, false)[0]
+	var h := huesos.find_bone("head")
+	var reposo := huesos.get_bone_global_rest(h)
+	return huesos.global_transform * huesos.get_bone_global_pose(h) * reposo.affine_inverse() * Transform3D(Basis.IDENTITY, reposo.origin + Vector3(0, 0.05, 0.14))
+
+
+func _process(delta: float) -> void:
+	if con_frio:
+		_respira -= delta
+		if _respira < 0.0 and is_visible_in_tree():
+			var habla := cara != null and cara.hablando()
+			_respira = randf_range(0.9, 1.6) if habla else randf_range(2.6, 3.8)
+			var b := boca()
+			if b.origin.distance_to(get_viewport().get_camera_3d().global_position) < VAPOR_HASTA:
+				Aliento.soplar(get_parent(), b.origin, b.basis.z.normalized(), 0.06 if habla else 0.05)
+	if _movimiento == "":
+		return
+	_cambia -= delta
+	if _cambia < 0.0:
+		_animar(_movimiento, 0.9)
+
+
+## La cabeza sigue a ese punto de la escena; cuanto va de 0 a 1. Con null vuelve a lo que haga el cuerpo.
+func mirar_con_la_cabeza(a_quien: Node3D, cuanto := 0.7) -> void:
+	if _cabeza == null:
+		_cabeza = Cuello.en(find_children("*", "Skeleton3D", true, false)[0])
+	_cabeza.influence = cuanto
+	_cabeza.target_node = _cabeza.get_path_to(a_quien) if a_quien else NodePath()
 
 
 ## Esconde o muestra una parte del modelo: "Mochila", "Fal".
@@ -119,7 +178,7 @@ func sentarse() -> void:
 	if _soldado:
 		_soldado.caer("Herido")
 	else:
-		_animador.play("Sentado", 0.4)
+		_animar("Sentado", 0.4)
 		_animador.seek(randf() * 3.0)
 
 
@@ -188,11 +247,12 @@ func _mostrar(que: String, rapidez: float) -> void:
 	else:
 		var anda := que in ["Caminar", "Trotar"]
 		if gateando:
-			_animador.play("Gatear" if anda else "CuatroPatas", 0.35)
-			_animador.speed_scale = rapidez / PASO_GATEANDO if anda else 1.0
+			_animar("Gatear" if anda else "CuatroPatas", 0.35, rapidez / PASO_GATEANDO if anda else 1.0)
 		else:
-			_animador.play(("Marcha" if anda else "Parado") + ("Sin" if sin_fusil else "Correa" if con_correa else ""), 0.35)
-			_animador.speed_scale = rapidez / PASO["Marcha"] if anda else 1.0
+			var corre := que == "Trotar" and _animador.has_animation("Correr")
+			var base := "Correr" if corre else "Marcha" if anda else "Parado"
+			var variante := base + ("Sin" if sin_fusil else "Correa" if con_correa else "")
+			_animar(base if _parecidos(variante).is_empty() else variante, 0.35, rapidez / PASO["Correr" if corre else "Marcha"] if anda else 1.0)
 		_ver_el_arma()
 
 

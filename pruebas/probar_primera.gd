@@ -42,7 +42,7 @@ func _ready() -> void:
 
 
 func _boca(quien: Caminante) -> float:
-	return quien._bocas[0].get("blend_shapes/Boca") if quien._bocas else 0.0
+	return Cara.FORMAS.map(func(f: String) -> float: return quien.cara._valores.get(f, 0.0)).max()
 
 
 func _arma_a_la_vista() -> bool:

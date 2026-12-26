@@ -399,3 +399,14 @@ Pedido del 25 de diciembre: ver al soldado con un arma y comprobar movimientos, 
 - **Soldado:** casco, chaqueta con charreteras, correaje con cartucheras, cantimplora y rollo atrás, pantalón con bolsillos metido en los borceguíes. Con la M se pone una mochila grande. Sigue las siete imágenes del autor (docs/referencias/soldado_argentino_1 a 7).
 
 Elegido al programarlo, para confirmar: la pistola como segunda arma, los cartuchos sin límite y la ráfaga. Los FAL militares salían de fábrica con ráfaga, a diferencia del SLR británico, que era solo de tiro a tiro ([American Rifleman](https://www.americanrifleman.org/articles/2017/3/16/when-argentina-had-to-choose-a-new-service-rifle), [gunsopedia](https://gunsopedia.com/FAL)).
+
+## Personajes, movimientos y ambiente (0.21.0)
+Pedido del 26 de diciembre: "hay que mejorar las animaciones, los personajes, que quede todo bien hecho con los audios, porque parece de cartón, mejora los gráficos el ambiente".
+
+- **Soldados:** caras, cuerpos y movimientos de la biblioteca Rocketbox (ver CREDITOS.md) sobre el esqueleto que ya tenía el juego.
+- **Cara (`scripts/cara.gd`):** los labios salen del texto del subtítulo y de la fuerza de la grabación. Además parpadea y tiene gestos: enojo en los mandos; frío, miedo o tristeza en los conscriptos.
+- **Cuerpo (`scripts/caminante.gd`):** si un movimiento tiene variantes (Arenga_1, Arenga_2...), las va encadenando. La cabeza sigue a quien le habla. Con frío, sale vapor de la boca.
+- **La arenga:** en "No existe el frío. No existe el hambre" el teniente se mete entre las filas y se lo dice a Martín a un metro.
+- **Ambiente:** cielo nublado real, lomas, bruma, garúa (`scripts/clima.gd`), campamento (`scripts/campamento.gd`) y farol.
+- **Para rehacer un soldado:** su generador de siempre, y después `ropa_real.py`, `movimientos_reales.py` y `gente_real.py`.
+- **Pendiente:** los capítulos de La Plata y del cuartel siguen con los personajes anteriores.

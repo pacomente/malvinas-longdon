@@ -3,7 +3,7 @@ extends Node
 
 ## Parte, segundo del video y espera hasta la foto.
 const VISTAS := {
-	"formacion": ["arenga", 40.0, 1.5], "viva": ["arenga", 105.3, 0.9], "suelo": ["arenga", 126.0, 6.2], "avion": ["arenga", 126.0, 12.2], "bomba": ["arenga", 126.0, 12.7], "humo": ["arenga", 126.0, 15.6],
+	"formacion": ["arenga", 40.0, 1.5], "viva": ["arenga", 105.3, 0.9], "cara": ["arenga", 97.0, 2.6], "suelo": ["arenga", 126.0, 6.2], "avion": ["arenga", 126.0, 12.2], "bomba": ["arenga", 126.0, 12.7], "humo": ["arenga", 126.0, 15.6],
 	"pistola": ["noche", 165.2, 2.5], "patas": ["noche", 159.0, 2.2], "gatear": ["noche", 203.9, 4.0], "llora": ["al_frente", 226.0, 1.5], "salen": ["al_frente", 247.9, 14.0], "cajon": ["cajon", 0.0, 2.0], "camino": ["camino", 0.0, 3.0],
 }
 
@@ -31,6 +31,8 @@ func _ready() -> void:
 			p._pista.tocar(v[0])
 			p._pista.saltar_a(v[1])
 			p._mirar(p._teniente if v[0] == "arenga" else p._sargento, 1.5)
+			if nombre == "cara":
+				p._a_la_cara()
 			if v[1] > 162.0 and v[0] == "noche":
 				p._recluta.altura_ojos = 0.95
 				p._en_cuatro_patas()

@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/escaneados/matas_wild_rooibos_bush_diff_1k.png" id="t_arbusto"]
 [ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_03_diff.jpg" id="t_barro"]
 [ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_03_nor.jpg" id="t_barro_n"]
-[ext_resource type="Texture2D" path="res://assets/texturas/cielo_tormenta.jpg" id="t_cielo"]
+[ext_resource type="Texture2D" path="res://assets/texturas/cielo_nublado.jpg" id="t_cielo"]
 [ext_resource type="Texture2D" path="res://assets/escaneados/matas_grass_medium_02_diff_1k.png" id="t_pasto"]
 [ext_resource type="Texture2D" path="res://assets/texturas/burned_ground_01_diff.jpg" id="t_quemado"]
 [ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_rocks_01_diff.jpg" id="t_turba"]
@@ -17,10 +17,14 @@
 [ext_resource type="AudioStream" path="res://assets/sonidos/pasos_pasto.tres" id="pasos"]
 [ext_resource type="Script" path="res://scripts/pedregal.gd" id="pedregal"]
 [ext_resource type="Script" path="res://scripts/matorral.gd" id="matorral"]
+[ext_resource type="Script" path="res://scripts/clima.gd" id="clima"]
+[ext_resource type="Texture2D" path="res://assets/modelos/comunes/lona_color_ce0f8a64.jpg" id="t_lona"]
+[ext_resource type="Texture2D" path="res://assets/modelos/comunes/lona_normal_7d5968b0.jpg" id="t_lona_n"]
+[ext_resource type="PackedScene" path="res://assets/modelos/lomas.glb" id="lomas"]
 
 [sub_resource type="PanoramaSkyMaterial" id="cielo_m"]
 panorama = ExtResource("t_cielo")
-energy_multiplier = 1.15
+energy_multiplier = 1.0
 
 [sub_resource type="Sky" id="cielo"]
 sky_material = SubResource("cielo_m")
@@ -29,9 +33,10 @@ radiance_size = 4
 [sub_resource type="Environment" id="ambiente"]
 background_mode = 2
 sky = SubResource("cielo")
-sky_rotation = Vector3(0, 0, 0)
+sky_rotation = Vector3(0, 2.2, 0)
 ambient_light_source = 2
-ambient_light_color = Color(0.74, 0.8, 0.72, 1)
+ambient_light_color = Color(0.76, 0.8, 0.78, 1)
+ambient_light_sky_contribution = 0.6
 ambient_light_energy = 0.5
 reflected_light_source = 2
 tonemap_mode = 4
@@ -45,7 +50,8 @@ glow_bloom = 0.04
 glow_hdr_threshold = 1.1
 fog_enabled = true
 fog_light_color = Color(0.6, 0.63, 0.56, 1)
-fog_density = 0.005
+fog_density = 0.0028
+fog_aerial_perspective = 0.55
 fog_sky_affect = 0.0
 adjustment_enabled = true
 adjustment_saturation = 0.72
@@ -104,6 +110,18 @@ uv1_scale = Vector3(0.45, 0.45, 0.45)
 uv1_triplanar = true
 uv1_world_triplanar = true
 
+[sub_resource type="StandardMaterial3D" id="toldo"]
+albedo_texture = ExtResource("t_lona")
+albedo_color = Color(0.8, 0.82, 0.76, 1)
+roughness = 0.95
+cull_mode = 2
+normal_enabled = true
+normal_scale = 1.3
+normal_texture = ExtResource("t_lona_n")
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.55, 0.55, 0.55)
+
 [sub_resource type="ShaderMaterial" id="pasto_esc"]
 shader = ExtResource("mata_esc")
 shader_parameter/color = ExtResource("t_pasto")
@@ -115,7 +133,7 @@ shader = ExtResource("mata_esc")
 shader_parameter/color = ExtResource("t_arbusto")
 shader_parameter/viento = 0.03
 shader_parameter/seco = 0.35
-shader_parameter/tinte = Vector3(2.4, 2.5, 1.9)
+shader_parameter/tinte = Vector3(2.8, 2.7, 1.9)
 
 [sub_resource type="FastNoiseLite" id="ruido_olas"]
 frequency = 0.02
@@ -143,6 +161,7 @@ script = ExtResource("paisaje")
 suelo = SubResource("suelo")
 roca = SubResource("roca")
 pisadas = ExtResource("pasos")
+toldo = SubResource("toldo")
 
 [node name="Ambiente" type="WorldEnvironment" parent="."]
 environment = SubResource("ambiente")
@@ -177,3 +196,9 @@ huella = 1.35
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -34.2, -1500)
 mesh = SubResource("plano")
 cast_shadow = 0
+
+[node name="Lomas" parent="." instance=ExtResource("lomas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -80)
+
+[node name="Clima" type="Node3D" parent="."]
+script = ExtResource("clima")

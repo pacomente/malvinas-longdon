@@ -23,9 +23,8 @@ var _elegida := 0
 var _sigue := ""
 var _activo := false
 
-## Quién está hablando, si es de los que mueven la boca, y cuánto la abre en cada momento de su grabación.
-var _habla: Caminante
-var _boca: Array = []
+## La cara del que está hablando, si la puede mover.
+var _habla: Cara
 var _dicho := 0.0
 
 @onready var _reloj: Timer = $Reloj
@@ -54,14 +53,10 @@ func _process(delta: float) -> void:
 	if _habla == null:
 		return
 	_dicho += delta
-	var i := int(_dicho * Pista.CUADROS_BOCA)
 	if not is_instance_valid(_habla) or _reloj.is_stopped():
 		_habla = null
-	elif not _boca.is_empty():
-		_habla.hablar(_boca[i] if i < _boca.size() else 0.0)
 	else:
-		# Sin grabación, abre y cierra a un ritmo de sílabas y se calla apenas antes que el subtítulo
-		_habla.hablar(absf(sin(_dicho * 10.0)) * absf(sin(_dicho * 3.3)) * 0.6 if _reloj.time_left > 0.6 else 0.0)
+		_habla.va_por(_dicho)
 
 
 func activo() -> bool:
@@ -104,9 +99,11 @@ func _decir(fila: Dictionary) -> void:
 	linea.emit(fila["personaje"], fila["texto"])
 	_callar()
 	var grabacion := Voces.buscar(fila.get("voz", ""))
-	_habla = lugares.get(fila["personaje"]) as Caminante
-	_boca = Pista.boca_de(fila.get("voz", "")) if grabacion else []
+	var quien: Node3D = lugares.get(fila["personaje"])
+	_habla = quien.get("cara") as Cara if is_instance_valid(quien) else null
 	_dicho = 0.0
+	if _habla:
+		_habla.decir(fila["texto"], Pista.boca_de(fila.get("voz", "")) if grabacion else [], 0.0, grabacion.get_length() if grabacion else fila["segundos"] - 0.5)
 	if grabacion:
 		var lugar: Node3D = lugares.get(fila["personaje"], get_viewport().get_camera_3d())
 		_voz.global_position = lugar.global_position
@@ -118,7 +115,7 @@ func _decir(fila: Dictionary) -> void:
 
 func _callar() -> void:
 	if is_instance_valid(_habla):
-		_habla.hablar(0.0)
+		_habla.callar()
 	_habla = null
 
 

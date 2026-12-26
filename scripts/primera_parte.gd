@@ -17,6 +17,10 @@ const FILAS: Array[Vector2] = [
 const ADELANTE := 136.4
 ## El que hace fuego contra el avión es el último de la primera fila.
 const EL_DE_LA_MAG := 5
+## El que se burla por lo bajo del frío, a la derecha de Martín.
+const EL_DE_CORRIENTES := 7
+## Segundo del video en que el teniente se le acerca a Martín.
+const A_LA_CARA := 93.0
 ## Si a esta altura del audio Martín sigue parado, se tira solo.
 const SE_TIRA := 131.0
 const CAEN: Array[Vector2] = [Vector2(153, 9), Vector2(164, -3), Vector2(150, -24)]
@@ -56,12 +60,16 @@ func _ready() -> void:
 	for c: Caminante in [_teniente, _sargento, _beto, _ramon]:
 		_dialogo.lugares[c.nombre] = c
 		_pista.hablantes[c.nombre] = c
+	for c: Caminante in [_teniente, _sargento]:
+		c.cara.gesto = ""
+		c.cara.gesto_al_hablar = "Enojo"
 	_recluta.camara().near = 0.05
 	_recluta.camara().far = VISTA
 	_recluta.libre = false
 	_recluta.puede_saltar = false
 	for i in 2:
 		await get_tree().physics_frame
+	($Campamento as Campamento).armar()
 	if not has_meta("quieto"):
 		_empezar()
 
@@ -101,6 +109,10 @@ func recorrido() -> float:
 
 func _mostrar_linea(quien: String, texto: String) -> void:
 	_pantalla.mostrar_subtitulo(texto, quien)
+	if quien == "Soldados":
+		# Contestan a coro
+		for c: Caminante in _tropa + [_beto, _ramon]:
+			c.cara.gritar(texto, 0.5 + texto.length() * 0.07)
 
 
 func _ofrecer(cartel: String, donde: Vector3, medida: Vector3) -> Gesto:
@@ -139,7 +151,7 @@ func _sacudir(fuerza: float) -> void:
 
 func preparar_arenga() -> void:
 	parte = Parte.ARENGA
-	_paisaje.iluminar(1.0, 0.6, 1.0, Color(1, 0.93, 0.74), Color(0.6, 0.63, 0.56))
+	_paisaje.iluminar(1.0, 0.85, 1.1, Color(1, 0.93, 0.74), Color(0.6, 0.63, 0.56))
 	_poner_martin(Vector2(FORMACION, 0.0), Vector2(ADELANTE, 0.0))
 	for i in _tropa.size():
 		_poner(_tropa[i], FILAS[i], FILAS[i] + Vector2(6, 0))
@@ -152,6 +164,8 @@ func preparar_arenga() -> void:
 	_teniente.show()
 	_poner(_teniente, Vector2(ADELANTE, 0.0), Vector2(FORMACION, 0.0))
 	_teniente.hacer("Arenga")
+	_teniente.mirar_con_la_cabeza(_recluta.camara(), 0.6)
+	_pista.hablantes["Soldado"] = _tropa[EL_DE_CORRIENTES]
 	_sargento.sin_fusil = true
 	_sargento.show()
 	_poner(_sargento, Vector2(ADELANTE - 0.6, 5.4), Vector2(FORMACION, 0.0))
@@ -172,6 +186,7 @@ func _arenga() -> void:
 	await _pista.termino
 	_pasea = false
 	await _pantalla.cerrar_telon(0.3)
+	_pista.hablantes.erase("Soldado")
 	for c: Caminante in _tropa:
 		c.queue_free()
 	_tropa.clear()
@@ -183,7 +198,7 @@ func _pasear() -> void:
 	_pasea = true
 	var lado := 1.0
 	await _esperar(9.0)
-	while _pasea:
+	while _pasea and _pista.segundo() < A_LA_CARA - 9.0:
 		_teniente.ir_a(Repliegue.en_la_huella(ADELANTE + randf_range(-0.6, 0.5), lado * randf_range(1.2, 2.6)), 0.75)
 		await _teniente.llego
 		if not _pasea:
@@ -192,6 +207,19 @@ func _pasear() -> void:
 		_teniente.mirar_a(_recluta.global_position)
 		await _esperar(randf_range(6.0, 9.0))
 		lado = -lado
+	while _pasea and _pista.segundo() < A_LA_CARA:
+		await get_tree().process_frame
+	if _pasea:
+		await _a_la_cara()
+
+
+## Se mete entre las filas y se lo dice a Martín a un metro: no existe el frío, no existe el hambre.
+func _a_la_cara() -> void:
+	_teniente.ir_a(Repliegue.en_la_huella(FORMACION + 1.15, 0.0), 1.1)
+	await _teniente.llego
+	_teniente.hacer("Arenga", 0.7)
+	_teniente.mirar_a(_recluta.global_position)
+	_mirar(_teniente, 1.6)
 
 
 func _en_descanso() -> void:
@@ -216,14 +244,22 @@ func _en_viva() -> void:
 
 
 func _en_vivan() -> void:
-	for vez in 3:
-		for c: Caminante in _tropa + [_beto, _ramon]:
-			if is_instance_valid(c):
-				c.hacer("Viva", 0.15)
-		await _esperar(1.35)
 	for c: Caminante in _tropa + [_beto, _ramon]:
-		c.hacer("Formado")
+		_vivar(c, randf_range(0.0, 0.35))
+	await _esperar(4.3)
+	# Vuelve adelante de todos
+	_teniente.ir_a(Repliegue.en_la_huella(ADELANTE, 0.4), 1.2)
+	await _teniente.llego
 	_teniente.hacer("Grita")
+	_teniente.mirar_a(_recluta.global_position)
+
+
+func _vivar(quien: Caminante, espera: float) -> void:
+	await _esperar(espera)
+	quien.hacer("Viva", 0.2)
+	await _esperar(4.0)
+	if is_instance_valid(quien):
+		quien.hacer("Formado", 0.6)
 
 
 func _en_alerta() -> void:
@@ -251,10 +287,7 @@ func _en_corren() -> void:
 
 func _al_suelo(quien: Caminante, espera: float) -> void:
 	await _esperar(espera)
-	quien.hacer("CuerpoATierra" if quien != _teniente and quien != _sargento else "Grita", 0.5)
-	if quien in [_teniente, _sargento]:
-		# Los mandos no tienen la postura: se tiran detrás de la primera fila, fuera de la vista
-		quien.ir_a(quien.global_position + Vector3(6 if quien == _sargento else -7, 0, -9), 3.0)
+	quien.hacer("CuerpoATierra", 0.5)
 
 
 ## La ráfaga de abajo hacia el avión que viene.
@@ -307,6 +340,7 @@ func preparar_noche() -> void:
 	_recluta.libre = false
 	_poner_martin(Vector2(NOCHE, 0.0), Vector2(NOCHE + 2.0, 0.1))
 	_sargento.sin_fusil = true
+	_sargento.mirar_con_la_cabeza(_recluta.camara(), 0.6)
 	_poner(_sargento, Vector2(NOCHE + 1.75, 0.15), Vector2(NOCHE, 0.0))
 	_sargento.quieto()
 	_poner(_beto, Vector2(NOCHE + 0.5, -1.7), Vector2(NOCHE + 2.0, 0.0))
@@ -319,7 +353,7 @@ func preparar_noche() -> void:
 		c.quieto()
 	var farol := $Farol as Node3D
 	farol.position = Repliegue.en_la_huella(NOCHE + 0.75, -0.95)
-	farol.position.y = _beto.suelo_en(farol.position) + 0.06
+	farol.position.y = _beto.suelo_en(farol.position) + 0.11
 	farol.show()
 
 
@@ -387,7 +421,7 @@ func _en_el_pozo() -> bool:
 
 func preparar_al_frente() -> void:
 	parte = Parte.AL_FRENTE
-	_paisaje.iluminar(0.9, 0.62, 0.7, Color(0.95, 0.95, 0.9), Color(0.55, 0.58, 0.54))
+	_paisaje.iluminar(0.9, 0.85, 0.8, Color(0.95, 0.95, 0.9), Color(0.55, 0.58, 0.54))
 	_recluta.ponerse(Recluta.Postura.PARADO)
 	_recluta.altura_ojos = 1.5
 	_recluta.libre = false
@@ -505,7 +539,7 @@ func _marchar() -> void:
 		var d := recorrido()
 		# Se va haciendo de noche a medida que se acercan
 		var k := clampf((d - EL_FRENTE) / 38.0, 0.0, 1.0)
-		_paisaje.iluminar(lerpf(0.26, 0.9, k), lerpf(0.26, 0.62, k), lerpf(0.2, 0.7, k), Color(0.95, 0.95, 0.9).lerp(Color(0.9, 0.6, 0.45), 1.0 - k), Color(0.12, 0.12, 0.12).lerp(Color(0.55, 0.58, 0.54), k))
+		_paisaje.iluminar(lerpf(0.26, 0.9, k), lerpf(0.26, 0.85, k), lerpf(0.2, 0.8, k), Color(0.95, 0.95, 0.9).lerp(Color(0.9, 0.6, 0.45), 1.0 - k), Color(0.12, 0.12, 0.12).lerp(Color(0.55, 0.58, 0.54), k))
 		var en := _recluta.global_position
 		en.x = clampf(en.x, Repliegue.medio(d) - 6.0, Repliegue.medio(d) + 6.0)
 		en.z = maxf(en.z, -EL_POZO.x - 4.0)

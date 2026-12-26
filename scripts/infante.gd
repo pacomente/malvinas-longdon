@@ -17,6 +17,9 @@ var estado := Estado.CUBIERTO
 var vida := VIDA
 var ataque: Ataque
 
+## La cara, o null si el modelo no la puede mover.
+var cara: Cara
+
 var _soldado: Soldado
 var _forma := CollisionShape3D.new()
 var _camino := PackedVector3Array()
@@ -40,6 +43,7 @@ func _vestir(modelo: PackedScene) -> void:
 	_soldado = cuerpo as Soldado
 	_soldado.rotation.y = PI
 	add_child(_soldado)
+	cara = Cara.en(_soldado)
 	_poner_alto(ALTO[Estado.CUBIERTO])
 	_soldado.mover("Agachado", 1.0)
 

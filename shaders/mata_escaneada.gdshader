@@ -19,6 +19,8 @@ void fragment() {
 	vec4 c = texture(color, UV);
 	vec3 paja = vec3(dot(c.rgb, vec3(0.4))) * vec3(1.35, 1.12, 0.66);
 	ALBEDO = mix(c.rgb, paja, seco) * mix(0.65, 1.25, COLOR.r) * mix(0.45, 1.0, COLOR.g) * tinte;
+	// Reciben la luz del cielo como si miraran para arriba: si no, las hojas dadas vuelta quedan negras
+	NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, 0.65));
 	ALPHA = c.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.4;
 	BACKLIGHT = ALBEDO * 0.7;

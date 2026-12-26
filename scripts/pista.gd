@@ -79,8 +79,8 @@ func _process(delta: float) -> void:
 		_pasar(_filas.pop_front())
 	if habla != "" and segundo() >= _calla:
 		_callar()
-	if habla in hablantes:
-		hablantes[habla].hablar(_abre_la_boca())
+	if _cara():
+		_cara().va_por(_reloj)
 	if _reloj >= _hasta:
 		cortar()
 		termino.emit()
@@ -92,21 +92,23 @@ func _pasar(fila: Dictionary) -> void:
 		habla = fila.personaje
 		_calla = fila.hasta
 		linea.emit(habla, fila.texto)
+		if _cara():
+			_cara().decir(fila.texto, _bocas, _reloj, fila.hasta - _inicio)
 	if fila.marca != "":
 		marca.emit(fila.marca)
 
 
 func _callar() -> void:
-	if habla in hablantes:
-		hablantes[habla].hablar(0.0)
+	if _cara():
+		_cara().callar()
 	if habla != "":
 		habla = ""
 		linea.emit("", "")
 
 
-func _abre_la_boca() -> float:
-	var i := int(_reloj * CUADROS_BOCA)
-	return _bocas[i] if i >= 0 and i < _bocas.size() else 0.0
+## La cara del que está hablando, si está en la escena.
+func _cara() -> Cara:
+	return hablantes[habla].cara if habla in hablantes and is_instance_valid(hablantes[habla]) else null
 
 
 ## Cuánto se abre la boca en esa grabación, o vacío si no se midió.
