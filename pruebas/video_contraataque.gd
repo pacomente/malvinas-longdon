@@ -2,7 +2,7 @@ extends Node
 ## Juega el contraataque solo, para filmarlo: corre, se tira atrás de una piedra y le tira al que se asoma.
 ## godot --path . --write-movie x.avi --fixed-fps 24 res://pruebas/video_contraataque.tscn -- <salida|cruce|nido> <segundos>
 
-const ESCALA := 0.8
+const ESCALA := 0.7
 
 var _m: Contraataque
 var _t: Combatiente
@@ -34,6 +34,8 @@ func _ready() -> void:
 		return
 	while not _t.libre:
 		await get_tree().process_frame
+	await _pasa(0.3)
+	_m._dialogo.cortar()
 	if args[0] == "cruce":
 		_m._poner_martin(74.0)
 		_m._que_avancen(48.0, 0.3)

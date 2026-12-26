@@ -16,7 +16,7 @@ const SALIDA := 117.5
 const TRAMOS: Array[Dictionary] = [
 	{"linea": 98.0, "zona": Vector2(62, 83), "cuantos": 6, "cartel": "Corré hasta el camión (Mayúsculas)", "al_llegar": "camion_1", "al_limpiar": "camion_2"},
 	{"linea": 80.0, "zona": Vector2(44, 62), "cuantos": 6, "cartel": "Avanzá hasta las piedras grandes", "al_llegar": "mag_1", "al_limpiar": "piedras_1"},
-	{"linea": 40.0, "zona": Vector2(12, 30), "cuantos": 6, "cartel": "Cruzá cuando la ametralladora cambia la cinta", "al_llegar": "cerca_1", "al_limpiar": "granadas_1"},
+	{"linea": 40.0, "zona": Vector2(11, 28), "cuantos": 5, "cartel": "Cruzá cuando la ametralladora cambia la cinta", "al_llegar": "cerca_1", "al_limpiar": "granadas_1"},
 ]
 ## Beto y Sosa esperan la orden pegados a Martín.
 const AL_LADO := {"Beto": Vector2(2.1, -1.3), "Sosa": Vector2(-0.6, -2.9)}
@@ -36,8 +36,10 @@ const CADA_OLA := 21.0
 ## De dónde vienen: el costado izquierdo.
 const VIENEN_DE := Vector3(-36, 0, -30)
 const HASTA_DONDE_VUELVE := 40.0
-const MORTEROS := Vector2(4.5, 9.0)
+const MORTEROS := Vector2(3.0, 6.5)
 const MORTEROS_AL_FINAL := Vector2(0.9, 1.9)
+## Trazadoras que cruzan el campo todo el tiempo. No lastiman: las que lastiman las tiran los que se ven.
+const CRUZAN := Vector2(0.10, 0.75)
 const BENGALAS := Vector2(13, 20)
 ## Los fuegos: metros de huella, costado y tamaño.
 const FUEGOS: Array[Vector3] = [Vector3(97.0, -6.2, 1.25), Vector3(58.0, 13.0, 0.8), Vector3(30.0, -15.0, 1.0), Vector3(10.0, 24.0, 1.2), Vector3(71.0, -24.0, 1.0)]
@@ -282,7 +284,7 @@ func _formar() -> void:
 		_companeros[i].ubicar()
 
 
-func _que_avancen(linea: float, demora := 1.6) -> void:
+func _que_avancen(linea: float, demora := 0.7) -> void:
 	var puestos := _puestos_en(linea)
 	for i in _companeros.size():
 		_correr_en(_companeros[i], puestos[i], randf_range(0.0, demora))
@@ -311,6 +313,7 @@ func _mision() -> void:
 	for c in _companeros:
 		c.acurrucarse(c.puestos[0], _martin.global_position)
 	await _esperar(3.0)
+	_alumbrar_en(en(SALIDA - 26.0, 9.0))
 	_pantalla.abrir_telon(2.4)
 	_martin.girar_hacia(_teniente.global_position + Vector3.UP * 1.5)
 	await _decir("antes_1")
@@ -327,6 +330,7 @@ func _mision() -> void:
 	_dialogo.empezar("viva_1")
 	await _esperar(1.5)
 	_morteros()
+	_cruzar_tiros()
 	for i in range(tramo, TRAMOS.size()):
 		await _un_tramo(i)
 	await _tomar_el_nido()
@@ -545,6 +549,36 @@ func _alumbrar() -> void:
 
 func _alumbrar_en(donde: Vector3) -> void:
 	Bengala.lanzar(self, _en_el_suelo(donde))
+
+
+## El resto del combate, que no se ve: ráfagas que bajan de la cima y las nuestras que suben. Algunas pegan cerca.
+func _cruzar_tiros() -> void:
+	while is_inside_tree() and not _termino:
+		await _esperar(randf_range(CRUZAN.x, CRUZAN.y))
+		var de_ellos := randf() < 0.65
+		var desde := en(randf_range(-6.0, 6.0), randf_range(-34, 34)) + Vector3.UP * 2.0
+		if paso == Paso.AGUANTA:
+			desde = Vector3(randf_range(-46, -38), 1.5, randf_range(-60, 14))
+		var hasta := _martin.global_position + Vector3([-1.0, 1.0].pick_random() * randf_range(2.5, 16.0), 0, randf_range(-6.0, 12.0))
+		if not de_ellos:
+			desde = _martin.global_position + Vector3([-1.0, 1.0].pick_random() * randf_range(8, 26), 1.3, randf_range(-26, -8))
+			hasta = en(randf_range(-8.0, 10.0), randf_range(-30, 30))
+		desde.y += _ataque.suelo_en(desde) if de_ellos else 0.0
+		hasta = _en_el_suelo(hasta)
+		for i in randi_range(1, 4):
+			_un_tiro_de_fondo(desde, hasta + Vector3(randf_range(-1.2, 1.2), 0, randf_range(-1.5, 1.5)), de_ellos)
+			await _esperar(0.09)
+
+
+func _un_tiro_de_fondo(desde: Vector3, hasta: Vector3, de_ellos: bool) -> void:
+	var rumbo := (hasta - desde).normalized()
+	var toque := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(desde, hasta + rumbo * 4.0, Ataque.MUNDO, [_martin.get_rid()]))
+	var fin: Vector3 = toque.position if toque else hasta + rumbo * 4.0
+	_efectos.trazadora(desde, fin, Ataque.COLOR_TRAZADORA if de_ellos else Companero.COLOR_TRAZADORA)
+	if de_ellos:
+		Sonidos.pasa_bala(desde, fin)
+		if toque:
+			_efectos.impacto(fin, toque.normal, toque.collider, EfectosTiro.material_de(toque.collider))
 
 
 ## Buscan al pelotón: caen adelante y a los costados. Al volver, sin parar.

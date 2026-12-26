@@ -10,7 +10,7 @@ const ENTRE_RAFAGAS := 0.35
 const DESCANSO := Vector2(2.8, 4.6)
 const SEGUNDOS_RAFAGA := 1.35
 ## Metros que erra a 30 m, al empezar la ráfaga y al terminarla: va corrigiendo.
-const ERROR := Vector2(3.6, 1.7)
+const ERROR := Vector2(4.2, 2.3)
 ## Cada tanto barre a los compañeros aunque vea a Martín.
 const TIRA_A_LOS_OTROS := 0.45
 const SE_AGACHA := 1.8
