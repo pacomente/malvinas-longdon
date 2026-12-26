@@ -141,7 +141,7 @@ func _preparar_cielo() -> void:
 	aire.sky = cielo
 	aire.sky_rotation = Vector3(0, GIRO_DEL_CIELO, 0)
 	aire.adjustment_saturation = 0.9
-	aire.adjustment_contrast = 1.14
+	aire.adjustment_contrast = 1.22
 	aire.fog_density = 0.0045
 	_paisaje.aire = aire
 	(_paisaje.get_node("Ambiente") as WorldEnvironment).environment = aire
@@ -512,7 +512,7 @@ func _amanecer(cuanto: float) -> void:
 	var antes: float = get_meta("luz", cuanto)
 	set_meta("luz", cuanto)
 	create_tween().tween_method(func(k: float) -> void:
-		_paisaje.iluminar(lerpf(0.2, 0.7, k), lerpf(0.3, 0.6, k), lerpf(0.7, 1.3, k), Color(0.68, 0.79, 1.0).lerp(Color(1.0, 0.74, 0.52), k), Color(0.10, 0.115, 0.15).lerp(Color(0.40, 0.33, 0.32), k)), antes, cuanto, 0.01 if antes == cuanto else 14.0)
+		_paisaje.iluminar(lerpf(0.2, 0.58, k), lerpf(0.3, 0.55, k), lerpf(0.7, 1.3, k), Color(0.68, 0.79, 1.0).lerp(Color(1.0, 0.74, 0.52), k), Color(0.10, 0.115, 0.15).lerp(Color(0.40, 0.33, 0.32), k)), antes, cuanto, 0.01 if antes == cuanto else 14.0)
 
 
 func _bengalas() -> void:

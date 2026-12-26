@@ -382,7 +382,7 @@ theme_override_colors/font_color = Color(0.86, 0.83, 0.76, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 25
-text = "Clic izquierdo  disparar\nClic derecho  apuntar\nR  recargar o destrabar\nB  ráfaga      G  granada\nV  culatazo      Q y E  asomarse\nCtrl  agacharse      Z  a tierra\nMayús  correr      Esc  pausa"
+text = "Clic izquierdo  disparar\nClic derecho  apuntar\nR  recargar o destrabar\nB  ráfaga      G  granada\nV  culatazo      Q y E  asomarse\nCtrl  agacharse      Z  a tierra\nMayús  correr      Esc  pausa      H  estas teclas"
 horizontal_alignment = 0
 vertical_alignment = 1
 

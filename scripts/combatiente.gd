@@ -351,6 +351,10 @@ func montar(cual: Ametralladora, donde: Vector3, ojos: float) -> void:
 	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
 	t.tween_property(self, "global_position:x", donde.x, 0.35)
 	t.tween_property(self, "global_position:z", donde.z, 0.35)
+	# Queda mirando para donde apunta la ametralladora, aunque la haya agarrado de costado
+	var frente := cual.global_rotation.y
+	t.tween_property(self, "rotation:y", rotation.y + clampf(angle_difference(rotation.y, frente), -PI, PI), 0.35)
+	t.tween_property(_ojos, "rotation:x", 0.0, 0.35)
 	if _tween_ojos:
 		_tween_ojos.kill()
 	_tween_ojos = create_tween()

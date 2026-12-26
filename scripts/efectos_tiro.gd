@@ -57,8 +57,18 @@ func _ready() -> void:
 	c.initial_velocity_min = 2.5
 	c.initial_velocity_max = 8.0
 	c.spread = 55.0
-	c.scale_min = 0.12
-	c.scale_max = 0.28
+	c.scale_min = 0.5
+	c.scale_max = 1.3
+	# Rayitas en la dirección en que vuelan
+	_chispas.transform_align = GPUParticles3D.TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY
+	var raya := (_chispas.draw_pass_1 as QuadMesh).duplicate() as QuadMesh
+	raya.size = Vector2(0.007, 0.11)
+	var brasa := (raya.material as StandardMaterial3D).duplicate() as StandardMaterial3D
+	brasa.billboard_mode = BaseMaterial3D.BILLBOARD_DISABLED
+	brasa.cull_mode = BaseMaterial3D.CULL_DISABLED
+	brasa.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	raya.material = brasa
+	_chispas.draw_pass_1 = raya
 	_preparar_fogonazo()
 	_preparar_ajenos()
 
@@ -88,7 +98,7 @@ static func material_de(contra: Node3D) -> String:
 ## Fogonazo y humo en la boca del caño.
 func fogonazo(boca: Vector3, hacia: Vector3, tamano: float) -> void:
 	_fogonazo.global_position = boca + hacia * 0.05
-	_fogonazo.scale = Vector3.ONE * tamano * randf_range(0.8, 1.2)
+	_fogonazo.scale = Vector3.ONE * tamano * randf_range(0.6, 0.95)
 	(_fogonazo.material_override as StandardMaterial3D).uv1_offset.x = randi() % 2 * 0.5
 	_luz.global_position = boca + hacia * 0.15
 	_luz.light_energy = 2.2 * tamano
@@ -107,7 +117,7 @@ func fogonazo_ajeno(boca: Vector3, hacia: Vector3) -> void:
 	var f := _ajenos[_siguiente("ajeno", AJENOS)]
 	var lejos := boca.distance_to(get_viewport().get_camera_3d().global_position)
 	f.global_position = boca + hacia * 0.06
-	f.get_child(0).scale = Vector3.ONE * (2.0 + lejos * 0.07) * randf_range(0.8, 1.2)
+	f.get_child(0).scale = Vector3.ONE * (0.9 + lejos * 0.065) * randf_range(0.8, 1.2)
 	f.reset_physics_interpolation()
 	f.set_meta("cuadro", Engine.get_process_frames())
 	f.set_meta("hasta", Time.get_ticks_msec() + 45)

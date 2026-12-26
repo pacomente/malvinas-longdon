@@ -22,6 +22,8 @@ const ENTRADA := Vector3(0.076, 0.127, 0.150)
 ## La culata está abajo del ojo.
 const OJO := 0.19
 
+static var _aceros := {}
+
 var arma := Arma.mag()
 ## Cuántas cintas quedan además de la puesta.
 var cintas := 1
@@ -82,7 +84,35 @@ static func pieza() -> Node3D:
 	var nueva := MODELO.instantiate() as Node3D
 	for sobra: String in ["MallaLata", "MallaCartucho"]:
 		nueva.find_child(sobra).free()
+	_vestir(nueva)
 	return nueva
+
+
+## El metal del modelo es un color liso: acá se cambia por acero usado.
+static func _vestir(pieza_: Node3D) -> void:
+	if _aceros.is_empty():
+		var ruido := FastNoiseLite.new()
+		ruido.frequency = 0.02
+		ruido.fractal_octaves = 5
+		var marcas := NoiseTexture2D.new()
+		marcas.noise = ruido
+		marcas.seamless = true
+		marcas.generate_mipmaps = true
+		# Pavonado, metal y cuánto está gastado
+		for cual: Array in [["acero", Color(0.075, 0.078, 0.085), 0.55, 0.36, 0.8], ["acero_gastado", Color(0.10, 0.10, 0.10), 1.0, 0.34, 1.0], ["plastico", Color(0.016, 0.015, 0.014), 0.0, 0.55, 0.0]]:
+			var m := ShaderMaterial.new()
+			m.shader = preload("res://shaders/acero_gastado.gdshader")
+			m.set_shader_parameter("ruido", marcas)
+			m.set_shader_parameter("pavonado", cual[1])
+			m.set_shader_parameter("metal", cual[2])
+			m.set_shader_parameter("lustre", cual[3])
+			m.set_shader_parameter("gasto", cual[4])
+			_aceros[cual[0]] = m
+	for malla: MeshInstance3D in pieza_.find_children("*", "MeshInstance3D", true, false):
+		for i in malla.mesh.get_surface_count():
+			var de := malla.mesh.surface_get_material(i).resource_name
+			if de in _aceros:
+				malla.set_surface_override_material(i, _aceros[de])
 
 
 func texto() -> String:

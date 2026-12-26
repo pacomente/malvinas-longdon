@@ -3,7 +3,7 @@ extends Capitulo
 ## Los días antes del ataque: tres momentos en el pozo de Longdon, entre mayo y el 11 de junio.
 ## La promesa del oficial, el hambre y el agua, y la última tarde.
 
-const SIGUE := "res://escenas/repliegue.tscn"
+const SIGUE := "res://escenas/contraataque.tscn"
 const VISTA := 900.0
 const DIAS: Array[String] = ["Monte Longdon, mayo de 1982", "Veinte días después", "11 de junio de 1982, a la tarde"]
 const EL_POZO := Vector3(0, -0.5, 0.1)
@@ -220,7 +220,7 @@ func _ultima_tarde() -> void:
 	Sonidos.tocar(&"explosion_lejos")
 	_pantalla.mostrar_titulo("Esa noche subieron.")
 	await _esperar(3.5)
-	_pantalla.mostrar_final("Seguir: el repliegue", SIGUE)
+	_pantalla.mostrar_final("Seguir: el contraataque", SIGUE)
 
 
 func _exit_tree() -> void:

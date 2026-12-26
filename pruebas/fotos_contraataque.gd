@@ -4,7 +4,7 @@ extends Node
 ## Metros que faltan, costado, giro e inclinación en grados, cuánto amaneció, tramo de los británicos y si corre.
 const VISTAS := {
 	"salida": [117.5, 0.4, 0.0, 1.0, 0.0, 0, false], "corre": [108.0, -0.5, 4.0, 1.0, 0.0, 0, true], "camion": [100.5, 0.2, 0.0, 1.0, 0.1, 0, false], "piedras": [82.0, 0.0, 0.0, 3.0, 0.25, 1, false],
-	"cruza": [62.0, 1.0, 0.0, 4.0, 0.4, 2, true], "cerca": [42.0, 0.0, 0.0, 4.0, 0.55, 2, false], "nido": [12.0, 0.0, 0.0, 6.0, 0.7, 2, false], "aguanta": [4.2, 0.0, 90.0, -5.0, 0.9, -1, false], "teniente": [117.5, 0.4, 100.0, 0.0, 0.0, 0, false],
+	"cruza": [62.0, 1.0, 0.0, 4.0, 0.4, 2, true], "cerca": [42.0, 0.0, 0.0, 4.0, 0.55, 2, false], "nido": [12.0, 0.0, 0.0, 6.0, 0.7, 2, false], "aguanta": [4.2, 0.0, -90.0, -5.0, 0.9, -1, false], "teniente": [117.5, 0.4, 100.0, 0.0, 0.0, 0, false],
 }
 
 
