@@ -94,11 +94,6 @@ for o in bpy.data.objects:
     if o.type == 'MESH' and o.name.startswith(('Panuelo', 'Gorra')):
         W = o.matrix_world; Wi = W.inverted()
         for v in o.data.vertices: p = W @ v.co - viejos_ojos; v.co = Wi @ (ojos + (Vector((p.x * 1.05, p.y * 1.06 + .004, p.z * 1.03 + .006)) if o.name.startswith('Panuelo') else Vector((p.x * 1.13, (p.y - .1) * 1.17 + .1, p.z * 1.03 - .020))))
-# La capa del peluquero, más suelta: abajo ahora hay ropa de verdad
-for o in bpy.data.objects:
-    if o.type == 'MESH' and o.name.startswith('Capa'):
-        n = [v.normal.copy() for v in o.data.vertices]; alto_ = max(v.co.z for v in o.data.vertices)
-        for v, d in zip(o.data.vertices, n): v.co += d * .035 * suave((alto_ - v.co.z) / .15)
 arm.data.pose_position = 'POSE'
 
 preparar_movimientos('movimientos_civil.npz', matriz_cuerpo); G, CUAL = 'f_' if MUJER else 'm_', sum(map(ord, QUIEN)) % 3; hay = lambda n: n in bpy.data.actions
