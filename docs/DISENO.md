@@ -96,6 +96,17 @@ Orden del 25/12: primero "El pueblo" (capítulo siete, parte 1) y después la et
 - **La batalla:** soldados que suben por los costados, fuera de donde llega Martín, tiran y caen (scripts/lejanos.gd).
 - Las escenas, los personajes y las líneas son propios. El audio de la película espera el permiso escrito.
 
+### El primer ataque como el boceto (0.24.0)
+
+La persona rechazó la misión "El contraataque" entera, así que quedó afuera de la historia y del menú. Lo que sigue es dejar bien un tramo corto de Longdon, comparado con docs/referencias/objetivo_visual_monte_longdon.png.
+
+- Luz: noche azul cerrada. Casi todo lo alumbran la bengala, las explosiones y los fogonazos. Las piedras están mojadas.
+- scripts/contraluz.gd: la bengala aclara el aire a lo lejos y los británicos se recortan en oscuro. shaders/silueta.gdshader les apaga los brillos de lejos, que los confundían con las piedras. Un borde claro alrededor los hacía parecer fantasmas.
+- Los británicos salen más cerca, tiran hasta ocho a la vez, tres de cada cinco veces de pie, y los que llegan cerca cambian de piedra hacia los costados (`rodean` en scripts/ataque.gd). En el primer ataque suben 14 y después 6 más.
+- Los compañeros aguantan más y no se agachan con cada tiro: con ocho tirando casi no contestaban.
+- Martín lleva guantes de lana y, al correr, el fusil cruzado sobre el pecho. La lista de teclas aparece con la H.
+- Para mirarlo: pruebas/fotos_boceto (encuadre armado), fotos_combate (el ataque de verdad), fotos_correr y medir_vista (cuántos británicos se ven por segundo).
+
 ### Cómo sigue la historia después de Longdon
 El 25 de diciembre el autor mandó un video de 20 minutos ("La Guerra De Malvina Representacion") "para que haga la historia". Es un montaje de la película *Iluminados por el fuego* (Tristán Bauer, 2005). De ahí se toma el recorrido: la arenga, el hambre y el maltrato, el combate de noche, el amigo herido, el repliegue y el final en el pueblo. Las escenas, los personajes y los diálogos del juego son propios, como pidió el autor ("no copies ninguna película"). El audio de la película no se usa hasta que confirme que tiene el permiso escrito de sus dueños.
 

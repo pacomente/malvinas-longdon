@@ -6,7 +6,7 @@ const ALTURA := 72.0
 const ARDE := 16.0
 const SE_APAGA := 4.0
 const BAJA := 2.2
-const DESTELLO := 15.0
+const DESTELLO := 9.0
 const ENERGIA := 9.0
 
 static var _en_el_aire: Array[Bengala] = []

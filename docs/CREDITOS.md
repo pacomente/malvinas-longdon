@@ -173,6 +173,7 @@ Las carpas y las lomas del horizonte (lomas.glb) son propias: herramientas/gener
 - "L1A1 SLR - Animated", de user77, licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). https://sketchfab.com/3d-models/l1a1-slr-animated-a7bf6558c54443e7ab9a75e07eb0a1cd
 - Ese modelo parte de otros dos: los brazos y las animaciones de "battle rifle animated", de DJMaesen (bumstrum), CC BY-SA 4.0, https://sketchfab.com/3d-models/battle-rifle-animated-83307e082fe14162960712d22d25b5e4; y el fusil de "[FREE - Modular] L1A1 SLR", de Apeture_Aerospace, CC BY 4.0, https://sketchfab.com/3d-models/free-modular-l1a1-slr-d63c3e0d97464bc5b2a58cadf35e52f5
 - Cambios (herramientas/preparar_l1a1.py): tamaño real, texturas más chicas, manga del color de la campera del soldado, una pose para correr y las animaciones separadas por movimiento. Los archivos modificados siguen con la licencia CC BY-SA 4.0.
+- Otros cambios (0.24.0): el juego pinta de negro las piezas de plástico, y herramientas/tejer_guantes.py teje guantes de lana sobre la textura de los brazos (assets/texturas/guante_lana_*.jpg, dibujo propio sobre esa textura, también CC BY-SA 4.0).
 - Los tiros del L1A1 salen de las mismas grabaciones del FAL, porque usa el mismo cartucho.
 
 - Living y televisor del capítulo tres: modelados con herramientas/generar_living.py. La tele es inventada, sin marca. El relato del partido es original.
