@@ -13,12 +13,15 @@ var _meta := Vector2.INF
 
 
 func _ready() -> void:
-	get_viewport().scaling_3d_scale = 0.6
+	get_viewport().scaling_3d_scale = 0.5
 	seed(7)
 	var toma: Array = TOMAS[OS.get_cmdline_user_args()[0]]
 	_p = (load("res://escenas/primera_parte.tscn") as PackedScene).instantiate()
 	_p.set_meta("quieto", true)
 	add_child(_p)
+	# Sin placa de video, las sombras en cuatro tramos llevan la mitad del tiempo
+	_p._paisaje.luz.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	_p._paisaje.luz.directional_shadow_max_distance = 26.0
 	for i in 10:
 		await get_tree().physics_frame
 	match toma[0]:
