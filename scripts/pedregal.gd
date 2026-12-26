@@ -3,11 +3,18 @@ extends Node3D
 ## Pone las rocas escaneadas donde dice monte_rocas.json (lo escribe herramientas/generar_monte.py). Los choques vienen en monte.glb.
 
 const MODELOS := "res://assets/escaneados/rocas.glb"
+const MOJADA: Shader = preload("res://shaders/roca_mojada.gdshader")
+const GRANO: Texture2D = preload("res://assets/texturas/rock_boulder_dry_diff.jpg")
+const GRANO_RELIEVE: Texture2D = preload("res://assets/texturas/rock_boulder_dry_nor.jpg")
 ## Metros de cada parche: los que no se ven no se dibujan, y los lejanos se dibujan con menos caras.
 const PARCHE := 18.0
 
 @export_file("*.json") var lugares: String
-@export var material: Material
+## Cuánta agua tienen encima: 0 secas, 1 chorreando.
+@export_range(0.0, 1.0) var mojadas := 0.7
+@export var tinte := Color.WHITE
+
+var _vestidas := {}
 
 
 func _ready() -> void:
@@ -38,6 +45,21 @@ func _poner(malla: Mesh, donde: Array) -> void:
 		m.set_instance_transform(i, donde[i])
 	var nodo := MultiMeshInstance3D.new()
 	nodo.multimesh = m
-	if material:
-		nodo.material_override = material
+	nodo.material_override = _mojar(malla.surface_get_material(0))
 	add_child(nodo)
+
+
+## El mismo escaneo, con agua y con grano de cerca.
+func _mojar(seca: BaseMaterial3D) -> ShaderMaterial:
+	if seca not in _vestidas:
+		var m := ShaderMaterial.new()
+		m.shader = MOJADA
+		m.set_shader_parameter("color", seca.albedo_texture)
+		m.set_shader_parameter("relieve", seca.normal_texture)
+		m.set_shader_parameter("aspereza", seca.roughness_texture)
+		m.set_shader_parameter("grano", GRANO)
+		m.set_shader_parameter("grano_relieve", GRANO_RELIEVE)
+		m.set_shader_parameter("mojada", mojadas)
+		m.set_shader_parameter("tinte", tinte)
+		_vestidas[seca] = m
+	return _vestidas[seca]

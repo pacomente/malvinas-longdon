@@ -23,7 +23,7 @@ const PUESTOS := {
 
 
 func _ready() -> void:
-	get_viewport().scaling_3d_scale = 0.6
+	get_viewport().scaling_3d_scale = 1.0
 	var args := OS.get_cmdline_user_args()
 	if "comienzo" in args or "costados" in args:
 		await _filmar_comienzo(args[0], "costados" in args)
