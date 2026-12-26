@@ -32,7 +32,7 @@ func _empezar() -> void:
 			break
 		await _esperar(0.1)
 	_revisar("0. la mina lo despierta y queda de pie en el pozo (%.2f)" % _t.global_position.y, _t.libre and _t.postura == Recluta.Postura.PARADO and _t.global_position.y < -0.4 and _t.global_position.y > -0.8)
-	_revisar("0. ya suben %d" % _m._ataque.todos.size(), _m.paso == Longdon.Paso.OLEADA and _m._ataque.todos.size() == 8)
+	_revisar("0. ya suben %d" % _m._ataque.todos.size(), _m.paso == Longdon.Paso.OLEADA and _m._ataque.todos.size() == Longdon.OLEADAS[0].size() * 2)
 
 
 ## La espera completa, sin saltearla.
@@ -229,7 +229,7 @@ func _oleadas() -> void:
 		tiros_mios += 1
 	print("   ", visto, " tiros míos ", tiros_mios, " escondidos ", fallidos, " en ", reloj)
 	_revisar("2. pasó las tres oleadas (%d)" % _m.oleada, _m.oleada == Longdon.OLEADAS.size())
-	_revisar("2. cayeron todos (%d)" % a.todos.size(), a.todos.size() == 72 and a.todos.all(func(b: Britanico) -> bool: return not b.vivo()))
+	_revisar("2. cayeron todos (%d)" % a.todos.size(), a.todos.size() == 88 and a.todos.all(func(b: Britanico) -> bool: return not b.vivo()))
 	_revisar("2. a los británicos se les tira y se les pega", tiros_mios > 10)
 	_revisar("2. ellos también tiran, y silban", visto["tiros"] >= 3 and visto.get("silba", 0) > 5)
 	_revisar("2. y le aciertan alguna vez (%d)" % visto.get("aciertos", 0), visto.get("aciertos", 0) > 0)
@@ -252,7 +252,7 @@ func _herido() -> void:
 	await _esperar(0.5)
 	_revisar("3. cae", not _t.en_pie() and not _t.libre)
 	await _esperar(7.0)
-	_revisar("3. y vuelve a la misma oleada con todo (%.0f, %d)" % [_t.vida, a.todos.size()], _t.vida > 60.0 and _t.libre and _m.oleada == 0 and a.todos.size() == 8 and _t.postura == Recluta.Postura.PARADO)
+	_revisar("3. y vuelve a la misma oleada con todo (%.0f, %d)" % [_t.vida, a.todos.size()], _t.vida > 60.0 and _t.libre and _m.oleada == 0 and a.todos.size() == Longdon.OLEADAS[0].size() * 2 and _t.postura == Recluta.Postura.PARADO)
 	# Sin moverse ni tirar, ¿cuánto aguanta de pie? ¿Y agachado?
 	for agachado: bool in [false, true]:
 		await _esperar(0.5)
@@ -421,9 +421,10 @@ func _mag() -> void:
 	var beto := _m._companeros[0]
 	var dicho: Array[String] = []
 	_m._dialogo.linea.connect(func(quien: String, texto: String) -> void: if texto: dicho.append(quien + ": " + texto))
-	for b: Britanico in a.vivos.duplicate():
-		b.lastimar(500.0, _t.global_position)
 	for i in 200:
+		for b: Britanico in a.vivos.duplicate():
+			if _m.oleada == 0 and _m.paso == Longdon.Paso.OLEADA:
+				b.lastimar(500.0, _t.global_position)
 		await _esperar(0.1)
 		if _objetivo.text.contains("Corré a la ametralladora"):
 			break
@@ -442,7 +443,7 @@ func _mag() -> void:
 	await _tecla(KEY_E)
 	await _esperar(0.6)
 	_revisar("7. la agarra y no camina", _t.montada == mag and _t.arma.id == "mag" and _t.postura == Recluta.Postura.AGACHADO)
-	_revisar("7. y empieza la oleada (%d)" % a.vivos.size(), _m.paso == Longdon.Paso.OLEADA and a.vivos.size() == 12)
+	_revisar("7. y empieza la oleada (%d)" % a.vivos.size(), _m.paso == Longdon.Paso.OLEADA and a.vivos.size() == Longdon.OLEADAS[1].size() * 2)
 	var lugar := _t.global_position
 	_apretar(KEY_W, true)
 	await _esperar(0.5)
@@ -498,4 +499,4 @@ func _mag() -> void:
 	await _tecla(KEY_E)
 	_t.herir(500.0, Vector3(0, 0, -20))
 	await _esperar(7.0)
-	_revisar("7. si cae, empieza de nuevo la oleada", _t.en_pie() and _t.libre and not _t.montada and _m.oleada == 1 and a.vivos.size() == 12 and mag.arma.cartuchos == 100 and _t.global_position.distance_to(_m._pozo) < 1.0)
+	_revisar("7. si cae, empieza de nuevo la oleada", _t.en_pie() and _t.libre and not _t.montada and _m.oleada == 1 and a.vivos.size() == Longdon.OLEADAS[1].size() * 2 and mag.arma.cartuchos == 100 and _t.global_position.distance_to(_m._pozo) < 1.0)

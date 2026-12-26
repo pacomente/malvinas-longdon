@@ -16,14 +16,16 @@ const TIROS := Vector2i(3, 6)
 const CARGADOR := 20
 const SEGUNDOS_RECARGA := 2.7
 ## Metros que puede errar a 30 m. Ayudan, pero la pelea la gana Martín.
-const ERROR := 3.1
+const ERROR := 3.0
 const ALCANCE := 48.0
 const TRAZADOR := 3
 const COLOR_TRAZADORA := Color(1.0, 2.2, 0.9, 0.7)
 const REPONE := 6.0
 const SEGUNDOS_HERIDO := 9.0
 ## Cuánto de cada tiro les hace daño: si cayeran seguido, Martín se quedaría solo.
-const AGUANTE := 0.45
+const AGUANTE := 0.2
+## Con qué probabilidad se tira al suelo cuando le pegan cerca: si fuera siempre, no contestaría nunca.
+const SE_CUBRE := 0.4
 ## Dónde va el herido respecto de Martín: a su izquierda y apenas adelante, para que se lo vea de reojo.
 const AL_HOMBRO := Vector3(-0.5, 0, -0.26)
 ## El nombre aparece si Martín lo mira: a qué distancia y cuán derecho (coseno).
@@ -341,7 +343,7 @@ func herir(cuanto: float) -> void:
 		return
 	vida -= cuanto
 	_soldado.sacudir()
-	if estado == Estado.ASOMADO:
+	if estado == Estado.ASOMADO and (vida <= 0.0 or randf() < SE_CUBRE):
 		_pasar_a(Estado.CUBIERTO)
 	if vida <= 0.0 and mortal:
 		_caer()

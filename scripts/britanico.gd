@@ -15,6 +15,7 @@ const TIRO_AL_CUERPO := 60.0
 const TIRO_A_LA_CABEZA := 200.0
 const CULATAZO := 100.0
 const CADENCIA := Vector2(0.24, 0.55)
+const TIRA_PARADO := 0.6
 const TIROS := Vector2i(3, 7)
 const ESCONDIDO := Vector2(0.5, 1.6)
 ## Los primeros tiros de cada uno siempre pasan de largo: dan tiempo a reaccionar.
@@ -119,8 +120,8 @@ func _pasar_a(nuevo: Estado) -> void:
 			_soldado.mover("Agachado", 1.0)
 			_soldado.posar("l1a1_Bajo")
 		Estado.ASOMADO:
-			# Si agachado ya lo ve, no hace falta que se pare
-			_parado_para_tirar = not ataque.se_ve(global_position + Vector3.UP * OJOS_AGACHADO, _blanco())
+			# Si agachado ya lo ve, a veces igual se para: de pie se lo distingue contra la bengala
+			_parado_para_tirar = randf() < TIRA_PARADO or not ataque.se_ve(global_position + Vector3.UP * OJOS_AGACHADO, _blanco())
 			_soldado.mover("Quieto" if _parado_para_tirar else "Agachado", 1.0)
 			_soldado.posar("l1a1_Apuntar")
 			_quedan = randi_range(TIROS.x, TIROS.y)

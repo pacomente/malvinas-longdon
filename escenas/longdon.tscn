@@ -229,10 +229,11 @@ script = ExtResource("ataque_gd")
 martin = NodePath("../Jugador")
 efectos = NodePath("../Efectos")
 caminos = ExtResource("monte_caminos_res")
-erran = 1.25
+erran = 1.45
 tiran_a_la_vez = 8
 cerca = 7.5
-salen = Vector2(17, 27)
+salen = Vector2(15, 23)
+rodean = true
 cada_avance = Vector2(1.3, 3.2)
 
 [node name="Companeros" type="Node3D" parent="."]

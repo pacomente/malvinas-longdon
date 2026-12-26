@@ -15,6 +15,8 @@ const PASO := {"Caminar": 1.1, "CaminarAtras": 1.1, "Trotar": 2.9, "Esprintar": 
 const CAMPO := 62.0
 ## Corriendo se abre el campo de visión y la cabeza se mueve con cada zancada: grados, metros y radianes.
 const ABRE_CORRIENDO := 7.0
+## Cuánto se cruza el fusil sobre el pecho al correr, en radianes.
+const CRUZADO := 0.6
 const ZANCADA := Vector2(0.032, 0.05)
 const LADEO := 0.014
 ## Las manos están pegadas a la cámara: con la misma luz que el campo quedarían en negro.
@@ -269,7 +271,7 @@ func _acomodar_manos(suave: float) -> void:
 	va.z += _patada * lerpf(0.045, 0.022, suave)
 	va.y += _patada * lerpf(0.006, 0.0, suave)
 	var gira := Basis.from_euler(Vector3(_demora.y * 0.7 * libre_de_mira + _patada * lerpf(0.05, 0.006, suave) - _bajada * 0.5, _demora.x * 0.7 * libre_de_mira, -_demora.x * 0.4 * libre_de_mira))
-	gira = gira * Basis.from_euler(Vector3(-golpe * 0.10, vaiven * 0.13, -vaiven * 0.11))
+	gira = gira * Basis.from_euler(Vector3(-golpe * 0.10, vaiven * 0.13, -vaiven * 0.11 + CRUZADO * smoothstep(0.0, 1.0, _carrera)))
 	_manos.transform = Transform3D(gira, va) * pose
 
 

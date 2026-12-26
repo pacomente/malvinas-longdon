@@ -39,6 +39,8 @@ const COLOR_TRAZADORA := Color(4.2, 1.9, 0.6, 0.9)
 ## Lo más cerca que llegan de Martín.
 @export var cerca := 10.0
 @export var salen := Vector2(32, 37)
+## Los que ya llegaron cerca cambian de piedra hacia los costados en lugar de quedarse.
+@export var rodean := false
 @export var cada_avance := Vector2(2.0, 4.5)
 
 var vivos: Array[Britanico] = []
@@ -213,14 +215,15 @@ func _physics_process(delta: float) -> void:
 func _elegir_roca(b: Britanico) -> Vector3:
 	var pozo := martin.global_position
 	var ahora := _plano(b.global_position).distance_to(_plano(pozo))
-	if ahora < cerca + 2.0:
+	var llego := ahora < cerca + 6.0
+	if ahora < cerca + 2.0 and not rodean:
 		return Vector3.INF
 	var mejor := Vector3.INF
 	var puntaje := -INF
 	for roca in _rocas:
 		var falta := _plano(roca).distance_to(_plano(pozo))
 		var viaje := _plano(roca).distance_to(_plano(b.global_position))
-		if falta < cerca or falta > ahora - 2.0 or viaje < 3.0 or viaje > AVANZA.y + 4.0 or _ocupada(roca, b):
+		if falta < cerca or falta > (ahora + 4.0 if rodean and llego else ahora - 2.0) or viaje < 3.0 or viaje > AVANZA.y + 4.0 or _ocupada(roca, b):
 			continue
 		var costado := clampf(falta * 0.5, 0.0, 15.0) * b.flanco
 		var al_lado := (roca - pozo).dot(frente.cross(Vector3.UP))

@@ -10,7 +10,7 @@ const TITULO := "Monte Longdon, noche del 11 de junio de 1982"
 const OLEADAS: Array = [[0, 0, 1, -1, 0, 1, 0], [0, -1, 1, 0, 1, 0, -1, 0], [-1, 0, 1, 0, -1, 1, 0]]
 ## Los que suben detrás cuando de la oleada quedan pocos.
 const SUBEN_SIN_MAG: Array[int] = [0, -1, 1]
-const REFUERZOS: Array = [[], [[0, 1, -1], [0, 0, 1, -1, 0], [0, 1, -1, 0]], [[0, -1, 1, 0], [1, 0, -1]]]
+const REFUERZOS: Array = [[[0, 1, 0]], [[0, 1, -1], [0, 0, 1, -1, 0], [0, 1, -1, 0]], [[0, -1, 1, 0], [1, 0, -1]]]
 const QUEDAN_POCOS := 5
 const DESCANSO := 13.0
 const LA_MINA := Vector3(5.5, 0, -30.0)
@@ -346,6 +346,10 @@ func _despertar() -> void:
 	lejanos.ataque = _ataque
 	lejanos.efectos = _efectos
 	add_child(lejanos)
+	var contraluz := Contraluz.new()
+	contraluz.name = "Contraluz"
+	contraluz.aire = aire
+	add_child(contraluz)
 	for f in FUEGOS:
 		Fuego.en(self, _en_el_suelo(Vector3(f.x, 0, f.y)), f.z)
 	await _esperar(1.0)
