@@ -96,6 +96,17 @@ Orden del 25/12: primero "El pueblo" (capítulo siete, parte 1) y después la et
 - **La batalla:** soldados que suben por los costados, fuera de donde llega Martín, tiran y caen (scripts/lejanos.gd).
 - Las escenas, los personajes y las líneas son propios. El audio de la película espera el permiso escrito.
 
+### El primer ataque como el boceto (0.24.0)
+
+La persona rechazó la misión "El contraataque" entera, así que quedó afuera de la historia y del menú. Lo que sigue es dejar bien un tramo corto de Longdon, comparado con docs/referencias/objetivo_visual_monte_longdon.png.
+
+- Luz: noche azul cerrada. Casi todo lo alumbran la bengala, las explosiones y los fogonazos. Las piedras están mojadas.
+- scripts/contraluz.gd: la bengala aclara el aire a lo lejos y los británicos se recortan en oscuro. shaders/silueta.gdshader les apaga los brillos de lejos, que los confundían con las piedras. Un borde claro alrededor los hacía parecer fantasmas.
+- Los británicos salen más cerca, tiran hasta ocho a la vez, tres de cada cinco veces de pie, y los que llegan cerca cambian de piedra hacia los costados (`rodean` en scripts/ataque.gd). En el primer ataque suben 14 y después 6 más.
+- Los compañeros aguantan más y no se agachan con cada tiro: con ocho tirando casi no contestaban.
+- Martín lleva guantes de lana y, al correr, el fusil cruzado sobre el pecho. La lista de teclas aparece con la H.
+- Para mirarlo: pruebas/fotos_boceto (encuadre armado), fotos_combate (el ataque de verdad), fotos_correr y medir_vista (cuántos británicos se ven por segundo).
+
 ### Cómo sigue la historia después de Longdon
 El 25 de diciembre el autor mandó un video de 20 minutos ("La Guerra De Malvina Representacion") "para que haga la historia". Es un montaje de la película *Iluminados por el fuego* (Tristán Bauer, 2005). De ahí se toma el recorrido: la arenga, el hambre y el maltrato, el combate de noche, el amigo herido, el repliegue y el final en el pueblo. Las escenas, los personajes y los diálogos del juego son propios, como pidió el autor ("no copies ninguna película"). El audio de la película no se usa hasta que confirme que tiene el permiso escrito de sus dueños.
 
@@ -409,7 +420,6 @@ Pedido del 26 de diciembre: "hay que mejorar las animaciones, los personajes, qu
 - **La arenga:** en "No existe el frío. No existe el hambre" el teniente se mete entre las filas y se lo dice a Martín a un metro.
 - **Ambiente:** cielo nublado real, lomas, bruma, garúa (`scripts/clima.gd`), campamento (`scripts/campamento.gd`) y farol.
 - **Para rehacer un soldado:** su generador de siempre, y después `ropa_real.py`, `movimientos_reales.py` y `gente_real.py`.
-- **Pendiente:** los capítulos de La Plata y del cuartel siguen con los personajes anteriores.
 
 ### Errores corregidos (0.21.1)
 - El pasto y los arbustos habían perdido la transparencia y cada hoja se dibujaba con un cuadrado negro (`herramientas/recortar_matas.py`).
@@ -418,3 +428,56 @@ Pedido del 26 de diciembre: "hay que mejorar las animaciones, los personajes, qu
 - Al hablarle a la cara, el teniente mira a Martín. El sargento apunta a Martín y respira mientras lo hace, y el farol está sobre un cajón para que el brazo no le tape el pecho con su sombra.
 - Los cascos bajan en la nuca y los pies no se clavan en el suelo.
 - El camino: lajas grises en mogotes desparejos, cajones escaneados y mochilas en lugar de cajas lisas. En el repliegue la bruma ya no se ve como manchas blancas.
+
+## Más combate y los personajes que faltaban (0.22.0)
+Pedido del 26 de diciembre: "necesito que sigamos con los otros, necesitamos mas accion y arregla los otros". Se leyó así: más combate en Longdon, y los personajes de La Plata y del cuartel a la altura de los de Malvinas.
+
+### Longdon
+- **La MAG (`scripts/ametralladora.gd`):** en la segunda parte del combate Martín se sube a la ametralladora con la E y Beto le da la cinta. Tiros de a 100 por cinta, 700 por minuto, con trazadoras. Se baja con la E.
+- **La corrida:** cuando se acaban las cintas hay que ir a buscar más a un cajón (`scripts/caja_cintas.gd`), a unos 12 metros, con ellos subiendo. Se pueden llevar 4.
+- **Ellos:** 72 en las oleadas y 6 más si Martín hace la corrida (antes, 30), más 4 en el rescate de Ramón. Nunca hay más de 26 a la vista: los caídos más viejos se van.
+- **Morteros y ametralladora de ellos:** caen piques cerca del pozo y una ráfaga barre la cresta; el que está agachado no recibe.
+- Las líneas nuevas de Beto y Ramón (`lg_50` a `lg_58`) y todos estos números los eligió Claude, para confirmar.
+
+### La Plata y el cuartel
+- **Personas:** las 39 figuras pasan a la biblioteca Rocketbox con su propia ropa (`herramientas/civil_real.py`), sobre el esqueleto de siempre: cada escena conserva sus posturas y lo que tienen en las manos. Los que duermen en la cuadra: `herramientas/dormido_real.py`.
+- **Cara:** todos parpadean y mueven la boca con lo que dicen.
+- **Movimientos de actores:** estar parado, caminar, hablar, cantar y aplaudir.
+- **El corte de pelo:** la cabeza cambia por franjas junto con los mechones (`shaders/cara_corte.gdshader`).
+- **Quiénes son:** Laura es una chica de la edad de Martín; Elvira usa anteojos; Beto y Ramón tienen la misma cara que en Malvinas.
+- **Para rehacer uno:** su generador de siempre, `movimientos_reales.py ... civil`, `civil_real.py`, `compartir_texturas.py` e importar.
+
+## El contraataque y la imagen de Longdon (0.23.0)
+Pedido del 26 de diciembre: "se ve muy mal", "correr parece cualquiera", "también usa otras escenas", "busca y recrea escenas".
+
+### El contraataque (`scripts/contraataque.gd`): fuera de la historia
+**El 26 de diciembre la persona rechazó la misión entera.** No está en la historia ni en el menú; quedan los archivos. Se piensa de nuevo cuando apruebe el tramo de Longdon. Lo que sigue describe cómo era.
+- **En qué se basa:** en la madrugada del 12 de junio de 1982 hubo un contraataque argentino en Longdon que los hizo retroceder, hasta que lo frenó el fuego de mortero (argentina.gob.ar). Las personas, los diálogos y los detalles son inventados.
+- **Cómo se juega:** Martín sube con Beto, Sosa y cuatro conscriptos. Tres tramos de piedra en piedra, desde el segundo con una ametralladora enfrente (`scripts/nido_mag.gd`); hay que callarla, subir al nido, usarla contra los que vienen por la izquierda y volver cuando empiezan los morteros.
+- **La ametralladora de ellos:** tira a ráfagas y se calla para cambiar la cinta: ahí se corre. La atienden dos; si le pasan balas cerca, agacha la cabeza.
+- **Si le dan:** vuelve a la última línea tomada, con el pelotón entero.
+- **Luz:** va de la noche al amanecer a medida que se avanza.
+- Va entre el pozo y el repliegue. Las líneas `ca_01` a `ca_18` y los números los eligió Claude, para confirmar.
+- `scripts/combate.gd` tiene lo que comparten Longdon y esta misión.
+- Si cambia el lugar del nido o del camión, hay que cambiarlo también en `herramientas/hornear_caminos.gd` y volver a correrlo.
+
+### Imagen y movimiento
+- **Borroso:** las texturas del suelo no tenían versiones chicas para lejos, y `scripts/rendimiento.gd` bajaba la resolución hasta la mitad. Ahora primero saca efectos y no baja del 72 %.
+- **Correr:** los soldados usan una corrida de actor a 4,6 m/s; en primera persona cambian el paso, la cámara y cómo se lleva el fusil.
+- **Piedras mojadas** (`shaders/roca_mojada.gdshader`) y **acero gastado** en la MAG (`shaders/acero_gastado.gdshader`).
+- La lista de teclas se va a los 11 segundos y vuelve con la H.
+- **Explosiones y humo** (`scripts/explosion.gd`, `scripts/fuego.gd`): tierra en chorros, terrones con bulto, chispas en rayitas y humo de muchas bocanadas. De día las anteriores se veían como una bola negra con cuadraditos. Para mirarlas cuadro por cuadro: `pruebas/fotos_explosion`.
+
+### Lo que sumó la rama `malvinas-2.0/auditoria-plan`
+- Entró hasta `178ec82`: protecciones en personajes, soldados, sonidos, menú y preferencias, marcas de bala que se reponen, resolución que vuelve de a poco cuando sobra, y la cámara que tiembla cuando le pegan a Martín.
+- Cambios al unirla: el menú espera dos cuadros (con uno, "Cargando..." nunca se dibujaba); después de bajar la resolución espera 45 segundos para probar otra vez la que no alcanzó; el aviso de animación faltante sale una sola vez.
+- Los carteles "Impacto" y "Neutralizado" quedaron como color de la cruz de la mira: clara si le pega, roja si lo baja. El cartel no llegaba a verse, porque la cruz que ya existía lo borraba en el acto.
+- Hasta `bf03143`: garúa y bruma en Longdon, vapor al respirar, y un temblor apenas perceptible cuando pasa una bala cerca. La bruma va más baja y menos clara; el vapor sale de la boca real (agachado también), solo a menos de 14 metros, y el de Martín no aparece al apuntar.
+- `pruebas/probar_inicio` abre cada capítulo desde su botón.
+
+## Tráiler
+
+- Un minuto, todo filmado dentro del juego. Primera mitad tranquila (1976, 1981, la llegada, el pozo) y segunda en la batalla de Longdon; la música es una milonga propia y cada corte cae en un compás.
+- Pasos: `pruebas/trailer_longdon.tscn` filma las tomas de Longdon cuadro por cuadro (usa `pruebas/toma.gd`, que sirve para cualquier escena), `herramientas/componer_trailer.py` hace la música y `herramientas/montar_trailer.py` corta, colorea, pone títulos y mezcla.
+- De ahí salió un arreglo del juego: `scripts/agarre.gd` cierra el pulgar y el índice de los compañeros sobre el fusil. De cerca se veía que no lo tenían.
+- No lleva las voces de la película hasta tener guardada la copia del permiso.

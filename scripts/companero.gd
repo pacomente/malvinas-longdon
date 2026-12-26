@@ -16,14 +16,16 @@ const TIROS := Vector2i(3, 6)
 const CARGADOR := 20
 const SEGUNDOS_RECARGA := 2.7
 ## Metros que puede errar a 30 m. Ayudan, pero la pelea la gana Martín.
-const ERROR := 3.1
+const ERROR := 3.0
 const ALCANCE := 48.0
 const TRAZADOR := 3
 const COLOR_TRAZADORA := Color(1.0, 2.2, 0.9, 0.7)
 const REPONE := 6.0
 const SEGUNDOS_HERIDO := 9.0
 ## Cuánto de cada tiro les hace daño: si cayeran seguido, Martín se quedaría solo.
-const AGUANTE := 0.45
+const AGUANTE := 0.2
+## Con qué probabilidad se tira al suelo cuando le pegan cerca: si fuera siempre, no contestaría nunca.
+const SE_CUBRE := 0.4
 ## Dónde va el herido respecto de Martín: a su izquierda y apenas adelante, para que se lo vea de reojo.
 const AL_HOMBRO := Vector3(-0.5, 0, -0.26)
 ## El nombre aparece si Martín lo mira: a qué distancia y cuán derecho (coseno).
@@ -32,6 +34,8 @@ const NOMBRE_MIRADA := 0.985
 
 @export var nombre := ""
 @export var modelo: PackedScene
+## Los que no tienen nombre pueden caer.
+@export var mortal := false
 ## Dónde pelea, atrás de un parapeto. Si tiene dos lugares, cambia en cada respiro.
 @export var puestos: Array[Vector3] = []
 
@@ -46,6 +50,9 @@ var _tirados := 0
 ## Quién lo lleva del hombro, si no puede caminar solo.
 var _apoyado_en: Combatiente
 var _cartel := Label3D.new()
+## La MAG que alimenta, o null.
+var _mag: Ametralladora
+var _manos := ManosA.new()
 
 
 func _init() -> void:
@@ -55,19 +62,22 @@ func _init() -> void:
 
 func _ready() -> void:
 	_vestir(modelo)
+	_poner_red()
 	if cara:
 		cara.gesto = "Miedo"
 		cara.tirita = true
 	_cartel.text = nombre
 	_cartel.font = preload("res://assets/fuentes/barlow_500.woff2")
 	_cartel.font_size = 40
-	_cartel.pixel_size = 0.0035
+	_cartel.pixel_size = 0.0024
 	_cartel.outline_size = 10
 	_cartel.modulate = Color(0.96, 0.94, 0.89, 0.0)
 	_cartel.outline_modulate = Color(0, 0, 0, 0)
 	_cartel.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_cartel.no_depth_test = true
 	add_child(_cartel)
+	_soldado._esqueleto.add_child(_manos)
+	_soldado._esqueleto.add_child(Agarre.new())
 	set_physics_process(false)
 
 
@@ -121,14 +131,18 @@ func acurrucarse(donde: Vector3, mira_a: Vector3) -> void:
 	_soldado.posar("l1a1_Bajo")
 
 
+func _poner_red() -> void:
+	for malla: MeshInstance3D in _soldado.find_children("Casco*", "MeshInstance3D", true, false):
+		var liso := malla.mesh.surface_get_material(0) as BaseMaterial3D
+		var red := ShaderMaterial.new()
+		red.shader = preload("res://shaders/casco_red.gdshader")
+		red.set_shader_parameter("color", liso.albedo_texture)
+		malla.set_surface_override_material(0, red)
+
+
 ## Corre el cuerpo apenas, desde su lugar: así tiembla de frío.
 func temblar(cuanto: Vector3) -> void:
 	_soldado.position = cuanto
-
-
-## Dónde tiene la boca, para el vapor.
-func boca() -> Vector3:
-	return _soldado.punto_del_arma("head", Vector3(0, 1.53, 0.13))
 
 
 ## Deja de apuntarle al que tenía. Hay que llamarla antes de sacar a los británicos.
@@ -140,6 +154,30 @@ func olvidar() -> void:
 ## Corre hasta ahí, aunque no sea un puesto.
 func correr_a(punto: Vector3) -> void:
 	correr_por(ataque.camino(global_position, punto))
+
+
+## Deja el fusil y le da la cinta a Martín, hasta que lo llamen con null.
+func alimentar(cual: Ametralladora) -> void:
+	_mag = cual
+	if cual and corriendo():
+		return
+	_soldado.poner_arma("nada" if cual else "l1a1")
+	if not cual:
+		_pasar_a(Estado.CUBIERTO)
+
+
+func alimentando() -> bool:
+	return _mag != null and estado == Estado.CUBIERTO
+
+
+func _dar_cinta(delta: float) -> void:
+	_soldado.poner_arma("nada")
+	_soldado.mover("Agachado", 0.7)
+	_soldado.posar("l1a1_Bajo")
+	_girar(_mag.global_position + _mag.global_basis * Vector3(0, 0, -0.35) - global_position, delta, 6.0)
+	var van := _mag.manos_de_beto()
+	_manos.derecha = van[0]
+	_manos.izquierda = van[1]
 
 
 # --- Cuando no puede seguir solo
@@ -200,6 +238,7 @@ func _physics_process(delta: float) -> void:
 	if _apoyado_en:
 		_acompanar(delta)
 		return
+	_manos.fuerza = move_toward(_manos.fuerza, 1.0 if alimentando() else 0.0, delta * 3.0)
 	_espera -= delta
 	_herido = maxf(0.0, _herido - delta)
 	if not herido():
@@ -215,7 +254,10 @@ func _physics_process(delta: float) -> void:
 
 
 func _esconderse(delta: float) -> void:
-	_girar(Vector3(0, 0, -1), delta, 4.0)
+	if _mag:
+		_dar_cinta(delta)
+		return
+	_girar(ataque.frente, delta, 4.0)
 	if recargando():
 		_recargando -= delta
 		if not recargando():
@@ -262,6 +304,8 @@ func _elegir_blanco() -> Britanico:
 
 func _pasar_a(nuevo: Estado) -> void:
 	super(nuevo)
+	if not _mag:
+		_soldado.poner_arma("l1a1")
 	_soldado.apuntar_a(0.0)
 	_poner_alto(ALTO.get(estado, 0.5))
 	collision_layer = CAPA if vivo() else 0
@@ -270,7 +314,7 @@ func _pasar_a(nuevo: Estado) -> void:
 			_soldado.caer("Herido")
 		Estado.CORRE:
 			_recargando = 0.0
-			_soldado.mover("Trotar", RAPIDEZ / PASO["Trotar"])
+			_soldado.mover("Esprintar", RAPIDEZ / PASO["Esprintar"])
 			_soldado.posar("l1a1_Correr")
 		Estado.CUBIERTO:
 			_espera = randf_range(CAMBIA_DE_PUNTERIA.x, CAMBIA_DE_PUNTERIA.y)
@@ -300,9 +344,20 @@ func herir(cuanto: float) -> void:
 		return
 	vida -= cuanto
 	_soldado.sacudir()
-	if estado == Estado.ASOMADO:
+	if estado == Estado.ASOMADO and (vida <= 0.0 or randf() < SE_CUBRE):
 		_pasar_a(Estado.CUBIERTO)
-	if vida <= 0.0:
+	if vida <= 0.0 and mortal:
+		_caer()
+	elif vida <= 0.0:
 		vida = VIDA * 0.5
 		_herido = SEGUNDOS_HERIDO
 		grita.emit(self, "herido")
+
+
+## No se levanta más.
+func _caer() -> void:
+	var corria := corriendo()
+	_pasar_a(Estado.CAIDO)
+	_soldado.caer("CaerAdelante" if corria else "CaerAtras")
+	var normal := ataque.pendiente_en(global_position)
+	create_tween().tween_property(self, "quaternion", Basis.looking_at((-global_basis.z).slide(normal), normal).get_rotation_quaternion(), 0.7)

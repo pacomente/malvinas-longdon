@@ -4,6 +4,8 @@ extends Infante
 ## Decide solo cuándo tirar y cuándo cubrirse. A dónde va, a quién le tira y cuándo le toca avanzar lo decide Ataque.
 
 signal cayo(quien: Britanico)
+## Una bala le pasó cerca.
+signal susto
 
 const MODELO: PackedScene = preload("res://assets/modelos/britanico.glb")
 const SILUETA: Shader = preload("res://shaders/silueta.gdshader")
@@ -13,6 +15,7 @@ const TIRO_AL_CUERPO := 60.0
 const TIRO_A_LA_CABEZA := 200.0
 const CULATAZO := 100.0
 const CADENCIA := Vector2(0.24, 0.55)
+const TIRA_PARADO := 0.6
 const TIROS := Vector2i(3, 7)
 const ESCONDIDO := Vector2(0.5, 1.6)
 ## Los primeros tiros de cada uno siempre pasan de largo: dan tiempo a reaccionar.
@@ -28,6 +31,8 @@ const TRAZADOR := 2
 var companero: Britanico
 ## Hacia qué lado rodea: -1, 0 o 1.
 var flanco := 0
+## Atiende la ametralladora: no se mueve de ahí ni tira con el fusil.
+var fijo := false
 ## A quién le tira: Martín o uno de sus compañeros.
 var objetivo: CharacterBody3D
 
@@ -58,6 +63,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not vivo():
+		return
+	if fijo:
+		_girar(_blanco() - global_position, delta, 5.0)
 		return
 	_espera -= delta
 	match estado:
@@ -105,15 +113,15 @@ func _pasar_a(nuevo: Estado) -> void:
 	_soldado.apuntar_a(0.0)
 	match estado:
 		Estado.CORRE:
-			_soldado.mover("Trotar", RAPIDEZ / PASO["Trotar"])
+			_soldado.mover("Esprintar", RAPIDEZ / PASO["Esprintar"])
 			_soldado.posar("l1a1_Correr")
 		Estado.CUBIERTO:
 			_espera = randf_range(ESCONDIDO.x, ESCONDIDO.y)
 			_soldado.mover("Agachado", 1.0)
 			_soldado.posar("l1a1_Bajo")
 		Estado.ASOMADO:
-			# Si agachado ya lo ve, no hace falta que se pare
-			_parado_para_tirar = not ataque.se_ve(global_position + Vector3.UP * OJOS_AGACHADO, _blanco())
+			# Si agachado ya lo ve, a veces igual se para: de pie se lo distingue contra la bengala
+			_parado_para_tirar = randf() < TIRA_PARADO or not ataque.se_ve(global_position + Vector3.UP * OJOS_AGACHADO, _blanco())
 			_soldado.mover("Quieto" if _parado_para_tirar else "Agachado", 1.0)
 			_soldado.posar("l1a1_Apuntar")
 			_quedan = randi_range(TIROS.x, TIROS.y)
@@ -151,14 +159,38 @@ func lastimar(cuanto: float, desde: Vector3) -> void:
 	_soldado.sacudir()
 	if vida <= 0.0:
 		_caer(desde)
-	elif estado == Estado.ASOMADO:
+	elif estado == Estado.ASOMADO and not fijo:
 		_pasar_a(Estado.CUBIERTO)
 
 
 ## Una bala le pasó cerca: se agacha.
 func asustar() -> void:
+	if fijo:
+		susto.emit()
+		return
 	if estado == Estado.ASOMADO:
 		_pasar_a(Estado.CUBIERTO)
+
+
+## Agachado atrás de la ametralladora, con la cara en la mira.
+func al_arma() -> void:
+	estado = Estado.ASOMADO
+	_soldado.mover("Agachado", 1.0)
+	_soldado.posar("l1a1_Apuntar")
+	_soldado.poner_arma("nada")
+	_poner_alto(1.1)
+
+
+func cubrirse() -> void:
+	estado = Estado.CUBIERTO
+	_soldado.posar("l1a1_Bajo")
+	_poner_alto(0.8)
+
+
+## Ya cayó del todo: queda quieto y no gasta más.
+func aquietarse() -> void:
+	_soldado.process_mode = Node.PROCESS_MODE_DISABLED
+	set_physics_process(false)
 
 
 func _caer(desde: Vector3) -> void:

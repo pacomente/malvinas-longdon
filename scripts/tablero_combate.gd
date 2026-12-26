@@ -4,11 +4,14 @@ extends Tablero
 
 const SEGUNDOS_AVISO := 1.6
 const RADIO_AVISO := 150.0
+## La lista de teclas aparece solo al apretar H, y se va sola.
+const SEGUNDOS_AYUDA := 11.0
 
 var _borde := TextureRect.new()
 ## Desde dónde le pegaron y cuánto falta para que se borre el aviso.
 var _golpes: Array[Dictionary] = []
 var _pulso := 0.0
+var _ayuda := 0.0
 
 
 func _ready() -> void:
@@ -24,8 +27,16 @@ func _ready() -> void:
 		_golpes.append({"desde": desde, "queda": SEGUNDOS_AVISO}))
 
 
+func _unhandled_key_input(evento: InputEvent) -> void:
+	if evento is InputEventKey and evento.pressed and evento.physical_keycode == KEY_H:
+		_ayuda = SEGUNDOS_AYUDA
+
+
 func _process(delta: float) -> void:
 	super(delta)
+	if tirador.libre:
+		_ayuda = maxf(0.0, _ayuda - delta)
+	($Ayuda as Label).modulate.a = minf(1.0, _ayuda)
 	_pulso = maxf(0.0, _pulso - delta * 1.8)
 	var martin := tirador as Combatiente
 	_borde.modulate.a = clampf((1.0 - martin.vida / Combatiente.VIDA) * 0.95 + _pulso * 0.45, 0.0, 1.0)
@@ -67,6 +78,11 @@ func _dibujar_golpes() -> void:
 func actualizar() -> void:
 	super()
 	var martin := tirador as Combatiente
+	if martin.montada:
+		_cartuchos.text = "Cinta nueva…" if martin.montada.cargando() else "%d | %d" % [martin.arma.cartuchos, martin.montada.cintas * martin.arma.capacidad]
+		_modo.text = "Beto pone la cinta   ·   E: soltar"
+		_vista.text = ""
+		return
 	if martin.trabado:
 		_cartuchos.text = "Destrabando…" if martin.recargando() else "Trabado"
 		_cartuchos.modulate = Color(1.0, 0.55, 0.4)

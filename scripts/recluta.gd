@@ -30,6 +30,8 @@ var postura := Postura.PARADO
 var resistencia := 1.0
 ## En falso, Espacio no hace nada.
 var puede_saltar := true
+## Metros por segundo corriendo.
+var rapidez_corriendo := RAPIDEZ_CORRIENDO
 ## La escena le puso la postura y no la puede cambiar.
 var postura_fija := false
 
@@ -134,7 +136,7 @@ func _physics_process(delta: float) -> void:
 	if _corriendo and postura != Postura.PARADO:
 		ponerse(Postura.PARADO)
 	_corriendo = _corriendo and postura == Postura.PARADO and not _agotado
-	var rapidez: float = RAPIDEZ_CORRIENDO if _corriendo else RAPIDEZ[postura] * _freno() * soltura * (0.7 if entrada.y > 0.1 else 1.0)
+	var rapidez: float = rapidez_corriendo if _corriendo else RAPIDEZ[postura] * _freno() * soltura * (0.7 if entrada.y > 0.1 else 1.0)
 	var meta := global_basis * Vector3(entrada.x, 0.0, entrada.y) * rapidez
 	var plana := Vector3(velocity.x, 0.0, velocity.z)
 	# En el aire sigue con el envión que traía

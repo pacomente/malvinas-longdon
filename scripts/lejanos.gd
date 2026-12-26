@@ -4,7 +4,7 @@ extends Node3D
 ## Están afuera de donde llega Martín. No le tiran ni cuentan para la oleada.
 
 const CUANTOS := 9
-const CORREN := 3.6
+const CORREN := 4.4
 ## A cuántos metros a cada costado y entre qué profundidades suben.
 const COSTADO := Vector2(33, 52)
 const DESDE := Vector2(-88, -66)
@@ -39,7 +39,7 @@ func _mandar(demora: float, avanzado: float) -> void:
 		var paso := (meta - aqui).limit_length(randf_range(TRAMO.x, TRAMO.y)).rotated(Vector3.UP, randf_range(-0.35, 0.35))
 		var va := _apoyar(aqui + paso)
 		soldado.rotation.y = atan2(paso.x, paso.z)
-		soldado.mover("Trotar", 1.15)
+		soldado.mover("Esprintar", CORREN / Infante.PASO["Esprintar"])
 		soldado.posar("l1a1_Correr")
 		var t := create_tween()
 		t.tween_method(func(k: float) -> void: soldado.global_position = _apoyar(aqui.lerp(aqui + paso, k)), 0.0, 1.0, paso.length() / CORREN)

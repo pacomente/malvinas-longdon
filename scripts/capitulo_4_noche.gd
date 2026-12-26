@@ -42,7 +42,7 @@ var _sentado: Marker3D
 func _ready() -> void:
 	preparar(CHOQUES)
 	Inventario.agregar(preload("res://datos/foto_laura.tres"))
-	_rapar()
+	_apagar_ojos()
 	_ver_en_ramon("CartaDoblada", false)
 	_agarrar.hecho.connect(_leer_la_carta)
 	_cama.hecho.connect(_mirar_la_foto)
@@ -59,17 +59,16 @@ func _al_cambiar_linea(quien: String, _texto: String) -> void:
 		_beto.animar("Hablar" if quien == _beto.nombre else "Asomado")
 
 
-## Las cabezas al ras, y los ojos sin el reflejo de la linterna, que los hacía brillar.
-func _rapar() -> void:
-	var ras := ShaderMaterial.new()
-	ras.shader = preload("res://shaders/rapado.gdshader")
-	for malla: MeshInstance3D in find_children("Rapado", "MeshInstance3D", true, false):
-		malla.material_override = ras
-	for malla: MeshInstance3D in find_children("Ojos*", "MeshInstance3D", true, false):
-		var ojo := malla.get_active_material(0).duplicate() as BaseMaterial3D
-		ojo.roughness = 0.45
-		ojo.metallic_specular = 0.25
-		malla.material_override = ojo
+## Los ojos sin el reflejo de la linterna, que los hacía brillar.
+func _apagar_ojos() -> void:
+	for malla: MeshInstance3D in find_children("Cara*", "MeshInstance3D", true, false):
+		for i in malla.mesh.get_surface_count():
+			var ojo := malla.get_active_material(i) as BaseMaterial3D
+			if ojo and ojo.resource_name == "ojos":
+				ojo = ojo.duplicate()
+				ojo.roughness = 0.5
+				ojo.metallic_specular = 0.2
+				malla.set_surface_override_material(i, ojo)
 
 
 func _ver_en_ramon(que: String, si: bool) -> void:

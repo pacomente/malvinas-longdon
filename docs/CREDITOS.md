@@ -2,11 +2,11 @@
 
 Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar sin pedir permiso.
 
-## Personajes (assets/modelos: padre, madre, padre_camara, padre_living, madre_living, padre_pie, madre_pie, laura, martin, elvira, elvira_panuelo, hombre, zapato, vecino_1 a vecino_12 y siluetas)
-- Cuerpo, piel, pelo y ropa de base: MakeHuman / MPFB, "MakeHuman system assets". CC0 1.0 - https://static.makehumancommunity.org
-- Postura sentada de base: "Universal Animation Library", Quaternius. CC0 1.0 - https://quaternius.com/packs/universalanimationlibrary.html
-- Chaleco, camisa, saco, vestido, rodete y postura: hechos para este proyecto (herramientas/generar_padres.py).
-- Ropa, posturas y cámara de fotos de Laura, Martín y el papá de pie: hechos para este proyecto (herramientas/generar_vecinos.py). Los gestos al hablar y la respiración parten de la "Universal Animation Library".
+## Personajes (assets/modelos: padre, madre, padre_camara, padre_living, madre_living, padre_pie, madre_pie, laura, martin, elvira, elvira_panuelo, hombre, zapato, vecino_1 a vecino_12 y gente_lejos)
+- Cuerpos, caras, ropa y movimientos (desde la 0.22.0): "Microsoft Rocketbox Avatar Library", © 2020 Microsoft, licencia MIT (el texto está más abajo). https://github.com/microsoft/Microsoft-Rocketbox. Se usan 26 personas de la biblioteca, con los colores de la ropa retocados. No son personas reales del relato. Se arman con herramientas/civil_real.py.
+- Zapato, camisas y camas de los que duermen, y proporciones del esqueleto: MakeHuman / MPFB, "MakeHuman system assets". CC0 1.0 - https://static.makehumancommunity.org
+- Posturas de sentado, y el salto y los gestos del festejo: parten de la "Universal Animation Library", Quaternius. CC0 1.0 - https://quaternius.com/packs/universalanimationlibrary.html
+- Cámara de fotos, pañuelo, gorra, mantita, carta, máquina de cortar el pelo y capa: hechos para este proyecto (herramientas/generar_padres.py y generar_vecinos.py).
 
 ## Texturas
 - painted_plaster_wall: Amal Kumar, Poly Haven. CC0 1.0 - https://polyhaven.com/a/painted_plaster_wall
@@ -106,6 +106,8 @@ Todos CC0, https://polyhaven.com. Preparados con herramientas/preparar_escaneado
 - Cajones (assets/escaneados/cajones.glb, todavía sin usar): "Old Military Crate" y "Ammo Box".
 - Suelo (assets/texturas): "Brown Mud 03", "Brown Mud Rocks 01" y "Burned Ground 01".
 - Cielo de tormenta (assets/texturas/cielo_tormenta.jpg): "Mud Road (Pure Sky)".
+- Grano de las piedras (0.23.0, assets/texturas/rock_boulder_dry_*.jpg): "Rock Boulder Dry", Dimitrios Savva y Rico Cilliers. https://polyhaven.com/a/rock_boulder_dry
+- Cielo del amanecer (0.23.0, assets/texturas/cielo_amanecer.jpg): "Belfast Sunset (Pure Sky)", Dimitrios Savva, Greg Zaal y Jarod Guest, achicado y con menos color. https://polyhaven.com/a/belfast_sunset_puresky
 
 El fuego y el humo de las explosiones (assets/texturas/explosion_fuego.png y explosion_humo.png) salen de una simulación propia: herramientas/simular_explosion.py. Las bocanadas del humo que queda (bocanadas.png) son ruido generado por herramientas/generar_bocanadas.py.
 
@@ -120,6 +122,7 @@ Grabaciones reales de freesound.org, CC0, con el volumen parejo y recortadas.
 ## Voces de la película (0.20.0, assets/voces_pelicula)
 
 - Película "Iluminados por el fuego" (2005), dirigida por Tristán Bauer. El audio sale del video La_Guerra_De_Malvina_Representacion.mp4 que mandó el autor del juego, cortado con herramientas/cortar_pelicula.py. Los subtítulos están en datos/voces_pelicula.csv.
+- En el contraataque (0.23.0) se agregaron "Ahí es donde se combate de verdad", "Rápido, muévanse", "Viva la patria" y "Vamos, soldados".
 - **Permiso:** el autor del juego declaró el 25/12/2026 que tiene el permiso escrito. **Falta guardar la copia acá: hasta que esté, el juego no se publica ni se reparte con estas voces.**
 - Las voces van en su propia carpeta para poder sacarlas sin tocar lo demás. No se clonó ni se modificó ninguna.
 - Los personajes del juego tienen nombre, cara y uniforme propios: no reproducen a los actores.
@@ -129,6 +132,7 @@ Grabaciones reales de freesound.org, CC0, con el volumen parejo y recortadas.
 - "Microsoft Rocketbox Avatar Library", © 2020 Microsoft, licencia MIT. https://github.com/microsoft/Microsoft-Rocketbox. Referencia: M. Gonzalez-Franco y otros, "The Rocketbox Library and the Utility of Freely Available Rigged Avatars", Frontiers in Virtual Reality, 2020.
 - De ahí salen los cuerpos, las caras y los movimientos de actores del teniente, el sargento, Beto, Ramón, Sosa, los conscriptos y los británicos de la primera parte, Longdon, el pozo, el repliegue y el pueblo (assets/modelos: teniente, sargento, beto_pozo, ramon_pozo, monte_1 a 5, beto_longdon, ramon_longdon, sosa_longdon y britanico).
 - Cambios (herramientas/ropa_real.py, movimientos_reales.py y gente_real.py): el uniforme pasa a verde oliva o a un camuflado propio, sin insignias ni nombres; las caras tienen tierra y frío; el cuerpo y los movimientos se adaptan al esqueleto del juego. El equipo, los fusiles y las posturas de combate son los de antes.
+- La corrida de combate (0.23.0, assets/modelos/carrera.glb) sale de la misma biblioteca, con herramientas/carrera_real.py.
 - Son personajes de una biblioteca: no representan a ningún soldado ni a ningún actor de la película.
 
 Texto de la licencia:
@@ -169,9 +173,17 @@ Las carpas y las lomas del horizonte (lomas.glb) son propias: herramientas/gener
 - "L1A1 SLR - Animated", de user77, licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). https://sketchfab.com/3d-models/l1a1-slr-animated-a7bf6558c54443e7ab9a75e07eb0a1cd
 - Ese modelo parte de otros dos: los brazos y las animaciones de "battle rifle animated", de DJMaesen (bumstrum), CC BY-SA 4.0, https://sketchfab.com/3d-models/battle-rifle-animated-83307e082fe14162960712d22d25b5e4; y el fusil de "[FREE - Modular] L1A1 SLR", de Apeture_Aerospace, CC BY 4.0, https://sketchfab.com/3d-models/free-modular-l1a1-slr-d63c3e0d97464bc5b2a58cadf35e52f5
 - Cambios (herramientas/preparar_l1a1.py): tamaño real, texturas más chicas, manga del color de la campera del soldado, una pose para correr y las animaciones separadas por movimiento. Los archivos modificados siguen con la licencia CC BY-SA 4.0.
+- Otros cambios (0.24.0): el juego pinta de negro las piezas de plástico, y herramientas/tejer_guantes.py teje guantes de lana sobre la textura de los brazos (assets/texturas/guante_lana_*.jpg, dibujo propio sobre esa textura, también CC BY-SA 4.0).
 - Los tiros del L1A1 salen de las mismas grabaciones del FAL, porque usa el mismo cartucho.
 
 - Living y televisor del capítulo tres: modelados con herramientas/generar_living.py. La tele es inventada, sin marca. El relato del partido es original.
+
+## Tráiler (el video, no el juego)
+
+- Música: original, compuesta con herramientas/componer_trailer.py. La guitarra y las cuerdas suenan con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.
+- Bombo legüero: "Bombo Leguero 122 Bpm", de CarlosCarty, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), recortado golpe por golpe. https://freesound.org/s/451314/ . Donde se publique el tráiler hay que nombrarlo; ya figura en el cartel del final.
+- Golpes de cine, CC0, de freesound.org: "Deep Cinematic Boom", de Alliare (https://freesound.org/s/825864/); "Drama Boom 02", de modusmogulus (https://freesound.org/s/802075/); "Reverse Swell 2.5s", de Qvantor (https://freesound.org/s/877966/).
+- El resto de los sonidos son los del juego. No usa las voces de la película.
 
 ## Motor
 - Godot Engine 4.8, © Juan Linietsky, Ariel Manzur y colaboradores. Licencia MIT - https://godotengine.org/license

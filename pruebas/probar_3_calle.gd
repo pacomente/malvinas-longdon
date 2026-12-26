@@ -40,7 +40,7 @@ func _probar_fiesta() -> void:
 	_revisar("2. sale a la calle y se puede mover", _jugador.libre and _se_ve_objetivo("Festejá con el barrio"))
 	_revisar("2. doce vecinos animados", calle._festejo._animadores.size() == 12 and calle._festejo._animadores.all(func(a: AnimationPlayer) -> bool: return a.is_playing()))
 	var fondo := calle._festejo.find_children("*", "MultiMeshInstance3D", false, false)
-	_revisar("2. la gente del fondo no hace sombra", fondo.size() == 3 and fondo.all(func(m: MultiMeshInstance3D) -> bool: return m.cast_shadow == 0))
+	_revisar("2. la gente del fondo no hace sombra", fondo.size() == 10 and fondo.all(func(m: MultiMeshInstance3D) -> bool: return m.cast_shadow == 0))
 	_revisar("2. fiesta a todo volumen", _volumen() > -0.5)
 	await _caminar_hasta(Vector3(1.2, 0, -3.3))
 	await _mirar_a(BANDERA)

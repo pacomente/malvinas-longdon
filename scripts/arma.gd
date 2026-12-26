@@ -6,6 +6,9 @@ enum Modo { TIRO_A_TIRO, RAFAGA }
 
 var id: String
 var nombre: String
+## De qué arma usa los huesos, los brazos y las posturas, si no tiene propios.
+var huesos: String:
+	get: return huesos if huesos else id
 var capacidad: int
 var cartuchos: int
 ## Segundos entre un disparo y el que sigue.
@@ -114,6 +117,29 @@ static func fal_de_combate() -> Arma:
 	a.punto_mira.y += 0.003
 	a.distancia_ojo = 0.16
 	a.campo_apuntando = 36.0
+	return a
+
+
+## La ametralladora de cinta, apoyada en su bípode. Los brazos son los del FAL; la cinta la pone un compañero.
+static func mag() -> Arma:
+	var a := Arma.new()
+	a.id = "mag"
+	a.huesos = "l1a1"
+	a.nombre = "MAG"
+	a.capacidad = 100
+	a.cadencia = 0.085
+	a.modos = [Modo.RAFAGA]
+	a.modo = Modo.RAFAGA
+	a.retroceso = Vector2(0.0028, 0.0042)
+	a.abertura = 0.016
+	a.fogonazo = 2.0
+	a.boca = Vector3(0, 0.092, 0.908)
+	a.expulsion = Vector3(-0.004, 0.036, 0.16)
+	a.alza = Vector3(0, 0.176, -0.034)
+	a.punto_mira = Vector3(0, 0.171, 0.793)
+	a.distancia_ojo = 0.24
+	a.campo_apuntando = 42.0
+	a.cartuchos = a.capacidad
 	return a
 
 

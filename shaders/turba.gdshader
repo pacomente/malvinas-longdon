@@ -48,10 +48,10 @@ void fragment() {
 	c = mix(c, texture(quemado, p * 0.6).rgb * 0.35, pozo);
 	ALBEDO = c * (0.55 + 0.7 * texture(manchas, p * 0.006).r) * tinte;
 	NORMAL_MAP = mix(texture(turba_normal, p * 0.42).rgb, texture(barro_normal, p * 0.45).rgb, b);
-	NORMAL_MAP_DEPTH = 1.6;
+	NORMAL_MAP_DEPTH = 1.15;
 	float charco = max(b * smoothstep(0.42, 0.33, fina), rodada * smoothstep(0.52, 0.42, fina)) * mojado;
 	ROUGHNESS = mix(0.92, 0.26, max(charco, b * mojado * 0.30));
-	SPECULAR = mix(0.35, 0.16, charco);
+	SPECULAR = mix(0.12, 0.16, charco);
 	ALBEDO *= 1.0 - 0.5 * charco;
 	NORMAL_MAP_DEPTH *= 1.0 - 0.88 * charco;
 }

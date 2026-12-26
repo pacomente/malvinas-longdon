@@ -40,6 +40,7 @@ const CHOQUES: Array[Array] = [
 
 var paso := Paso.ENTRAR
 var _pelo: ShaderMaterial
+var _cabeza: ShaderMaterial
 
 @onready var _beto: Personaje = $Beto
 @onready var _ramon: Personaje = $Ramon
@@ -75,15 +76,16 @@ func _preparar_a_martin() -> void:
 			_pelo.set_shader_parameter("pelo", original.albedo_texture)
 			_pelo.set_shader_parameter("tinte", original.albedo_color)
 			malla.material_override = _pelo
-		elif malla.name == "Rapado":
-			var ras := ShaderMaterial.new()
-			ras.shader = preload("res://shaders/rapado.gdshader")
-			malla.material_override = ras
-		elif malla.name == "Cuerpo":
-			# Adentro, de frente a la ventana: la piel recibe la luz que rebota en la capa blanca
-			var piel := malla.get_active_material(0).duplicate() as BaseMaterial3D
-			piel.albedo_color *= PIEL_EN_EL_ESPEJO
-			malla.material_override = piel
+		elif malla.name == "Cara":
+			# La cabeza cambia por franjas junto con los mechones. Adentro, de frente a la ventana, la piel recibe la luz que rebota en la capa blanca
+			var piel := malla.get_active_material(0) as BaseMaterial3D
+			_cabeza = ShaderMaterial.new()
+			_cabeza.shader = preload("res://shaders/cara_corte.gdshader")
+			_cabeza.set_shader_parameter("con_pelo", piel.albedo_texture)
+			_cabeza.set_shader_parameter("rapada", preload("res://assets/texturas/martin_rapado.jpg"))
+			_cabeza.set_shader_parameter("relieve", piel.normal_texture)
+			_cabeza.set_shader_parameter("tinte", Color.WHITE * PIEL_EN_EL_ESPEJO)
+			malla.set_surface_override_material(0, _cabeza)
 	_martin.hide()
 
 
@@ -227,6 +229,7 @@ func _cortar() -> void:
 
 func _pasar_la_maquina(cuanto: float) -> void:
 	_pelo.set_shader_parameter("corte", cuanto)
+	_cabeza.set_shader_parameter("corte", cuanto)
 
 
 func _terminar() -> void:

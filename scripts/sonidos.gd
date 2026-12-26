@@ -29,11 +29,20 @@ var _recuperar: Tween
 ## 0 oye bien, 1 aturdido.
 var _sordera := 0.0:
 	set(valor):
-		_sordera = valor
+		_sordera = clampf(valor, 0.0, 1.0)
 		var canal := AudioServer.get_bus_index(&"Mundo")
-		AudioServer.set_bus_volume_db(canal, SORDO_DB * valor)
-		AudioServer.set_bus_effect_enabled(canal, 0, valor > 0.0)
-		(AudioServer.get_bus_effect(canal, 0) as AudioEffectLowPassFilter).cutoff_hz = CORTE_ABIERTO * pow(SORDO_CORTE / CORTE_ABIERTO, valor)
+		if canal < 0:
+			push_warning("Sonidos: no existe el bus de audio 'Mundo'.")
+			return
+		AudioServer.set_bus_volume_db(canal, SORDO_DB * _sordera)
+		if AudioServer.get_bus_effect_count(canal) == 0:
+			return
+		var filtro := AudioServer.get_bus_effect(canal, 0) as AudioEffectLowPassFilter
+		if filtro == null:
+			push_warning("Sonidos: el primer efecto del bus 'Mundo' no es un filtro pasa-bajos.")
+			return
+		AudioServer.set_bus_effect_enabled(canal, 0, _sordera > 0.0)
+		filtro.cutoff_hz = CORTE_ABIERTO * pow(SORDO_CORTE / CORTE_ABIERTO, _sordera)
 
 
 # --- Lo básico
@@ -117,6 +126,13 @@ func disparo_propio(desde: Vector3, hacia: Vector3) -> void:
 	disparo_fal(desde)
 	for eco: Vector2 in ECOS:
 		_en(eco.x, _eco.bind(desde + hacia.rotated(Vector3.UP, eco.y) * eco.x * VELOCIDAD / 2.0))
+
+
+## Un tiro de la MAG de Martín. Se corta cuando suelta el gatillo, por eso va de a uno.
+func tiro_mag(desde: Vector3, hacia: Vector3, con_eco: bool) -> void:
+	tocar_en(&"mag_tiro", desde)
+	if con_eco:
+		_en(ECOS[0].x, _eco.bind(desde + hacia.rotated(Vector3.UP, ECOS[0].y) * ECOS[0].x * VELOCIDAD / 2.0))
 
 
 func _eco(donde: Vector3) -> void:

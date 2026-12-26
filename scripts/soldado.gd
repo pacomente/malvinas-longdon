@@ -2,19 +2,25 @@ class_name Soldado
 extends Node3D
 ## El soldado visto de afuera. Las piernas y el torso se animan por separado, así puede caminar y recargar a la vez.
 
-const PIERNAS: Array[String] = ["Quieto", "Caminar", "CaminarAtras", "Trotar", "Lateral", "LateralDerecha", "Agachado", "AgachadoCaminar", "AgachadoAtras", "Tierra", "Arrastrarse", "ArrastrarseAtras"]
+const PIERNAS: Array[String] = ["Quieto", "Caminar", "CaminarAtras", "Trotar", "Esprintar", "Lateral", "LateralDerecha", "Agachado", "AgachadoCaminar", "AgachadoAtras", "Tierra", "Arrastrarse", "ArrastrarseAtras"]
 const AL_REVES := {"CaminarAtras": "Caminar", "LateralDerecha": "Lateral", "AgachadoAtras": "AgachadoCaminar", "ArrastrarseAtras": "Arrastrarse"}
 const TORSOS: Array[String] = ["Apuntar", "Bajo", "Correr", "Recargar", "Tierra", "TierraRecargar", "Arrastrar", "Golpe", "DelHombro"]
 const DE_UNA_VEZ: Array[String] = ["Recargar", "TierraRecargar", "Golpe", "CaerAtras", "CaerAdelante"]
 ## De cuerpo entero. No los tienen todos los modelos.
 const CAIDAS: Array[String] = ["CaerAtras", "CaerAdelante", "Herido"]
 
+## Movimientos que no vienen en todos los modelos. El esqueleto es el mismo, así que se los prestan.
+const PRESTADAS := {"Esprintar": ["res://assets/modelos/carrera.glb", "Correr"], "CaerAtras": ["res://assets/modelos/britanico.glb", "CaerAtras"], "CaerAdelante": ["res://assets/modelos/britanico.glb", "CaerAdelante"]}
+
 ## La que lleva en las manos al empezar.
 @export var arma_inicial := "fal"
+
+static var _prestamos := {}
 
 var _arbol := AnimationTree.new()
 var _punteria := Punteria.new()
 var _piernas := ""
+var _faltan: Array[String] = []
 var _torso := ""
 var _arma := "fal"
 var _con_mochila := false
@@ -23,8 +29,25 @@ var _reproductor: AnimationPlayer
 
 
 func _ready() -> void:
-	_esqueleto = find_children("*", "Skeleton3D", true, false)[0]
-	_reproductor = find_children("*", "AnimationPlayer", true, false)[0]
+	var esqueletos := find_children("*", "Skeleton3D", true, false)
+	var reproductores := find_children("*", "AnimationPlayer", true, false)
+	if esqueletos.is_empty():
+		push_error("Soldado: falta un nodo Skeleton3D en el modelo.")
+		return
+	if reproductores.is_empty():
+		push_error("Soldado: falta un nodo AnimationPlayer en el modelo.")
+		return
+	_esqueleto = esqueletos[0] as Skeleton3D
+	_reproductor = reproductores[0] as AnimationPlayer
+	if _esqueleto == null or _reproductor == null:
+		push_error("Soldado: los nodos de esqueleto o animación no tienen el tipo esperado.")
+		return
+	if _reproductor.get_node_or_null(_reproductor.root_node) == null:
+		push_error("Soldado: el root_node del AnimationPlayer no existe.")
+		return
+	for falta: String in PRESTADAS:
+		if not _reproductor.has_animation(falta):
+			_reproductor.get_animation_library("").add_animation(falta, _prestada(PRESTADAS[falta][0], PRESTADAS[falta][1]))
 	for nombre in _reproductor.get_animation_list():
 		if DE_UNA_VEZ.all(func(corte: String) -> bool: return not nombre.ends_with(corte)):
 			_reproductor.get_animation(nombre).loop_mode = Animation.LOOP_LINEAR
@@ -33,6 +56,15 @@ func _ready() -> void:
 	poner_arma(arma_inicial)
 	mover("Quieto", 1.0)
 	posar(arma_inicial + "_Bajo")
+
+
+static func _prestada(de: String, cual: String) -> Animation:
+	var clave := de + cual
+	if clave not in _prestamos:
+		var modelo := (load(de) as PackedScene).instantiate()
+		_prestamos[clave] = (modelo.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer).get_animation(cual)
+		modelo.free()
+	return _prestamos[clave]
 
 
 func _armar_arbol() -> void:
@@ -104,7 +136,10 @@ func _armar_arbol() -> void:
 
 ## Qué hacen las piernas y a qué ritmo.
 func mover(nombre: String, ritmo: float) -> void:
-	_arbol.set("parameters/ritmo/scale", ritmo)
+	if _arbol == null or not (nombre in PIERNAS and _tiene(AL_REVES.get(nombre, nombre))):
+		return
+	_arbol.set("parameters/ritmo/scale", maxf(ritmo, 0.0))
+	_punteria.carrera = 1.0 if nombre == "Esprintar" else 0.0
 	if nombre != _piernas:
 		_piernas = nombre
 		_arbol.set("parameters/piernas/transition_request", nombre)
@@ -112,9 +147,21 @@ func mover(nombre: String, ritmo: float) -> void:
 
 ## Qué hacen los brazos: arma y pose, por ejemplo "fal_Apuntar".
 func posar(nombre: String) -> void:
+	if _arbol == null or not _tiene(nombre):
+		return
 	if nombre != _torso:
 		_torso = nombre
 		_arbol.set("parameters/torso/transition_request", nombre)
+
+
+## Avisa una sola vez por animación: esto se pregunta en cada cuadro.
+func _tiene(animacion: String) -> bool:
+	if _reproductor.has_animation(animacion):
+		return true
+	if not animacion in _faltan:
+		_faltan.append(animacion)
+		push_warning("Soldado: falta la animación '%s'." % animacion)
+	return false
 
 
 ## Se desploma y queda tirado, hasta levantarse().
