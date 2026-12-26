@@ -17,6 +17,11 @@ const INCLINADO := -0.16
 ## Cuánto dobla la espalda, en radianes.
 const VENCIDO := -0.35
 
+## Los gestos que se hacen una vez; las demás animaciones se repiten.
+const UNA_VEZ: Array[String] = ["Viva", "Saludo"]
+## Metros por segundo a los que Gatear apoya sin patinar.
+const PASO_GATEANDO := 0.42
+
 @export var nombre := ""
 @export var modelo: PackedScene
 ## Con el fusil colgado de la correa, para los de la columna.
@@ -25,6 +30,8 @@ const VENCIDO := -0.35
 var modo := Modo.QUIETO
 ## Ya entregó el arma. Solo para los de la columna.
 var sin_fusil := false
+## Va en cuatro patas.
+var gateando := false
 
 var _soldado: Soldado
 var _animador: AnimationPlayer
@@ -33,6 +40,7 @@ var _rapidez := 1.2
 var _agachado := false
 var _mira := Vector3.ZERO
 var _de_quien: Jugador
+var _bocas: Array[MeshInstance3D] = []
 
 
 func _ready() -> void:
@@ -45,10 +53,13 @@ func _ready() -> void:
 		_soldado = cuerpo as Soldado
 	else:
 		_animador = animador
-		for a: String in ["Marcha", "Parado", "MarchaCorrea", "ParadoCorrea", "MarchaSin", "ParadoSin", "Sentado"]:
-			_animador.get_animation(a).loop_mode = Animation.LOOP_LINEAR
+		for a in _animador.get_animation_list():
+			_animador.get_animation(a).loop_mode = Animation.LOOP_NONE if a in UNA_VEZ else Animation.LOOP_LINEAR
 	(cuerpo as Node3D).rotation.y = PI
 	add_child(cuerpo)
+	for m: MeshInstance3D in cuerpo.find_children("*", "MeshInstance3D", true, false):
+		if m.find_blend_shape_by_name("Boca") >= 0:
+			_bocas.append(m)
 	quieto()
 
 
@@ -70,6 +81,29 @@ func ir_por(camino: PackedVector3Array, rapidez := 1.2) -> void:
 
 func ir_a(punto: Vector3, rapidez := 1.2) -> void:
 	ir_por(PackedVector3Array([punto]), rapidez)
+
+
+## Hace ese gesto o se queda en esa postura, hasta que se le pida otra cosa. Solo los de la columna.
+func hacer(que: String, mezcla := 0.4) -> void:
+	modo = Modo.QUIETO
+	_animador.speed_scale = 1.0
+	_animador.play(que, mezcla)
+	if _animador.get_animation(que).loop_mode != Animation.LOOP_NONE:
+		# Que no se muevan todos a la vez
+		_animador.seek(randf() * _animador.current_animation_length)
+	_ver_el_arma()
+
+
+## Cuánto abre la boca, de 0 a 1.
+func hablar(cuanto: float) -> void:
+	for m in _bocas:
+		m.set("blend_shapes/Boca", cuanto)
+
+
+## Esconde o muestra una parte del modelo: "Mochila", "Fal".
+func mostrar_parte(cual: String, si: bool) -> void:
+	for m in find_children(cual + "*", "MeshInstance3D", true, false):
+		(m as MeshInstance3D).visible = si
 
 
 ## Gira hacia ese punto cuando está quieto.
@@ -153,5 +187,15 @@ func _mostrar(que: String, rapidez: float) -> void:
 		_soldado.posar("l1a1_Correr" if que == "Trotar" else "l1a1_Bajo")
 	else:
 		var anda := que in ["Caminar", "Trotar"]
-		_animador.play(("Marcha" if anda else "Parado") + ("Sin" if sin_fusil else "Correa" if con_correa else ""), 0.35)
-		_animador.speed_scale = rapidez / PASO["Marcha"] if anda else 1.0
+		if gateando:
+			_animador.play("Gatear" if anda else "CuatroPatas", 0.35)
+			_animador.speed_scale = rapidez / PASO_GATEANDO if anda else 1.0
+		else:
+			_animador.play(("Marcha" if anda else "Parado") + ("Sin" if sin_fusil else "Correa" if con_correa else ""), 0.35)
+			_animador.speed_scale = rapidez / PASO["Marcha"] if anda else 1.0
+		_ver_el_arma()
+
+
+## La pistola del sargento se ve solo cuando la tiene en la mano.
+func _ver_el_arma() -> void:
+	mostrar_parte("Pistola", _animador.assigned_animation == "Pistola")

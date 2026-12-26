@@ -1,0 +1,91 @@
+pista,desde,hasta,personaje,texto,marca
+arenga,0,,,,inicio
+arenga,0.3,2.2,Teniente,"¡Soldados, buenos días!",
+arenga,2.5,5,Soldados,"¡Buenos días, mi teniente!",
+arenga,6.6,8.4,Teniente,¡Descanso!,descanso
+arenga,23.1,25.3,Teniente,"No veo fibra, soldados.",
+arenga,25.5,27.9,Teniente,No veo moral.,
+arenga,28.9,33,Teniente,Veo un grupo de tagarnas y reclutones,
+arenga,33.2,35.9,Teniente,"cagados de frío y de miedo,",
+arenga,36.1,38.6,Teniente,que no entienden nada. ¡No entienden nada!,
+arenga,38.7,43,Teniente,Que no quieren creer que vamos a ganar esta guerra.,
+arenga,43.5,52.6,Teniente,"Si pensaran un poco, se darían cuenta que nosotros llevamos acá meses.",
+arenga,53.3,57.2,Teniente,Meses preparando nuestras defensas.,
+arenga,57.8,61.6,Teniente,Preparando cuidadosamente nuestras defensas.,
+arenga,62.3,64.4,Teniente,Pero nuestras defensas...,
+arenga,64.6,67,Teniente,"Ellos, en cambio...",
+arenga,67.3,69.4,Teniente,Piénsenlo bien.,
+arenga,69.7,73,Teniente,Se han pasado todo este tiempo adentro de los barcos.,
+arenga,73.2,76.9,Teniente,Imagínense el desgaste que tienen.,
+arenga,77.4,83,Teniente,Venir en barco desde tan lejos para adentrarse en estas islas desconocidas.,
+arenga,83.4,87.2,Teniente,"Por favor, soldados: ni siquiera están adaptados al frío.",
+arenga,87.4,89.7,Soldado,"Ah, en cambio yo me entrené para el frío allá en Corrientes, chabón.",bajito
+arenga,89.9,96,Teniente,Ustedes han sido elegidos para defender a la patria del invasor enemigo.,
+arenga,97.3,99.2,Teniente,No existe el frío.,
+arenga,99.5,101.2,Teniente,No existe el hambre.,
+arenga,101.4,103.3,Teniente,Solo Dios y la patria.,
+arenga,104,105.4,Teniente,¡Viva la patria!,viva
+arenga,105.5,109,Soldados,¡Viva!,vivan
+arenga,112.6,114.6,Teniente,¡Me cago en los gurkas!,
+arenga,115.2,117,Teniente,"¡Me cago en los gurkas, soldados!",
+arenga,117.9,119.8,Teniente,¡Esos tipos están muertos de entrada!,
+arenga,120,122.6,Teniente,¡Se van a tener que ir como vinieron!,
+arenga,122.8,126,Centinela,¡Alerta roja! ¡Alerta roja!,alerta
+arenga,126.2,,,,corren
+arenga,132.6,,,,tiran
+arenga,136,,,,avion
+arenga,138.4,,,,explota
+noche,143.4,,,,inicio
+noche,144.2,146.4,Beto,Fuimos los tres.,
+noche,149.4,152.8,Beto,La matamos los tres porque teníamos hambre.,
+noche,153.3,155.5,Sargento,¡Cuerpo a tierra!,
+noche,159.1,161.6,Sargento,¡Los quiero en cuatro patas!,cuatro_patas
+noche,162,164.8,Sargento,¡Usted! ¡Rodilla a tierra!,rodilla
+noche,165.4,167.6,Sargento,¡Míreme!,mireme
+noche,171.9,175.2,Sargento,Vos a mí no me conocés. ¿Sabés?,
+noche,175.4,179.6,Sargento,¿Sabés a cuántos nenitos lindos como vos me bajé?,
+noche,180,182.6,Sargento,¿Sabés? ¿Sabés a cuántos?,
+noche,182.7,183.4,Martín,"No, mi sargento primero.",
+noche,183.6,186.6,Sargento,Mirame.,
+noche,187,190.8,Sargento,Rogá que en una noche de estas no se me vaya a escapar un tiro.,
+noche,191,192.1,Sargento,¿Me entendés?,
+noche,192.2,193.6,Martín,"Sí, mi sargento primero.",
+noche,193.8,195.6,Sargento,Rezá.,
+noche,196.1,197.3,Sargento,¿Y usted entendió?,al_otro
+noche,197.4,199.4,Ramón,"Sí, mi sargento primero.",
+noche,204,210.8,Sargento,Los quiero gateando lentamente a los pozos. ¡Mar!,gatear
+al_frente,218,,,,inicio
+al_frente,218.6,223,Sargento,¡Firme! ¡Firme!,
+al_frente,223.4,225.6,Sargento,¿Qué le pasa?,
+al_frente,225.9,228,Sargento,¡Cagón!,
+al_frente,229.2,231.6,Sargento,"¿Qué, está llorando?",
+al_frente,232,235.2,Sargento,"¿Está llorando, soldado? ¡Conteste!",
+al_frente,235.5,237.6,Sargento,¿Qué le pasa?,
+al_frente,237.9,241.2,Sargento,"¿Qué, me quiere romper el corazón con sus lágrimas? ¿Eh?",
+al_frente,241.5,244.4,Sargento,"Acá no está su mamita, soldado.",
+al_frente,244.6,246.2,Sargento,No tiene nadie quien lo cuide.,
+al_frente,246.4,247.8,Sargento,"Está su valor, nada más.",
+al_frente,248,251.8,Sargento,Ahora va a agarrar sus pertenencias y va a volver a salir,pertenencias
+al_frente,252,256.2,Sargento,"y va a acompañar a los otros dos tagarnas a juntar sus cosas, y vuelve.",
+al_frente,256.5,261.6,Sargento,"Y ustedes dos, bípedos, ¿qué hacen allá adentro que no salen? ¡Vamos, afuera!",afuera
+al_frente,262,264.8,Sargento,"Vamos, señoritas, que no me sobra el tiempo.",
+al_frente,265,268.6,Sargento,"A mover las tetas, a mover las tetas.",
+al_frente,269,272.6,Sargento,Ustedes dos agarren esas cosas que están ahí.,cosas
+al_frente,273,277.4,Sargento,"¡Rápido, rápido! ¡Muévanse, muévanse!",
+al_frente,278,281.8,Sargento,Ahora escuchen muy bien lo que les voy a decir.,escuchen
+al_frente,282,289,Sargento,"Van a ir a llevar estas cosas al frente, a las primeras líneas.",
+al_frente,289.4,292.2,Sargento,Ahí es donde se combate de verdad.,
+al_frente,292.5,296.3,Sargento,Ahí van a encontrar soldados que están dando su vida por la patria. Soldados,
+al_frente,296.5,300.8,Sargento,"no maricas como ustedes, cagones, bípedos.",
+al_frente,301.3,304.6,Sargento,"Vamos, a mover el culo.",salir
+discurso,1136.4,,,,inicio
+discurso,1137.8,1141,Oficial,Ustedes han peleado como verdaderos soldados,
+discurso,1145.4,1151.6,Oficial,y van a ser recordados por todos los argentinos,
+discurso,1152.2,1155.6,Oficial,como héroes.,
+discurso,1160.4,1163,Oficial,Tienen que estar muy tranquilos.,
+discurso,1163.6,1166.2,Oficial,Han dado todo lo que tenían que dar,
+discurso,1166.2,1169.6,Oficial,para defender a nuestra patria.,
+discurso,1170.8,1175,Oficial,En poco tiempo van a estar en el continente.,
+discurso,1176,1179,Oficial,"Se van a reencontrar con sus familias,",
+discurso,1179.9,1184.8,Oficial,pero esto que han vivido aquí los va a acompañar,
+discurso,1185,1186.8,Oficial,siempre.,

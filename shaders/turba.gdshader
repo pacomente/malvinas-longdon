@@ -12,6 +12,8 @@ uniform vec3 tinte = vec3(1.0);
 uniform vec3 pisado[8];
 uniform vec3 crateres[16];
 uniform float mojado : hint_range(0.0, 1.0) = 0.7;
+// La huella del repliegue: medio ancho en metros, 0 si no hay. Pasa por donde dice Repliegue.medio().
+uniform float huella = 0.0;
 varying vec3 mundo;
 
 void vertex() {
@@ -26,6 +28,14 @@ void fragment() {
 	for (int i = 0; i < 8; i++) {
 		sucio = max(sucio, (1.0 - smoothstep(pisado[i].z * 0.6, pisado[i].z, distance(p, pisado[i].xy) + (fina - 0.5) * 1.6)) * step(0.01, pisado[i].z));
 	}
+	float rodada = 0.0;
+	if (huella > 0.0) {
+		float d = clamp(-p.y, -20.0, 170.0);
+		float lado = abs(p.x - 5.0 * sin(d / 23.0) - 2.2 * sin(d / 11.0));
+		float en = 1.0 - smoothstep(huella * 0.7, huella * 1.3, lado + (fina - 0.5) * 1.1);
+		rodada = en * exp(-pow((lado - 0.6) / 0.24, 2.0));
+		sucio = max(sucio, en);
+	}
 	float pozo = 0.0;
 	for (int i = 0; i < 16; i++) {
 		pozo = max(pozo, (1.0 - smoothstep(0.9, 1.9, distance(p, crateres[i].xy) / max(crateres[i].z, 0.01) + (fina - 0.5) * 0.9)) * step(0.01, crateres[i].z));
@@ -39,7 +49,7 @@ void fragment() {
 	ALBEDO = c * (0.55 + 0.7 * texture(manchas, p * 0.006).r) * tinte;
 	NORMAL_MAP = mix(texture(turba_normal, p * 0.42).rgb, texture(barro_normal, p * 0.45).rgb, b);
 	NORMAL_MAP_DEPTH = 1.6;
-	float charco = b * smoothstep(0.52, 0.36, fina) * mojado;
+	float charco = max(b * smoothstep(0.52, 0.36, fina), rodada * smoothstep(0.62, 0.46, fina)) * mojado;
 	ROUGHNESS = mix(0.92, 0.28, max(charco, b * mojado * 0.35));
 	SPECULAR = 0.35;
 	NORMAL_MAP_DEPTH *= 1.0 - 0.7 * charco;

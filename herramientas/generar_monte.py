@@ -2,11 +2,13 @@
 Uso: python generar_monte.py <carpeta de texturas> <monte.glb>
 Las rocas son escaneadas (preparar_escaneados.py): acá se decide dónde va cada una y salen en monte_rocas.json; el modelo solo trae sus choques.
 Y = hacia abajo de la ladera, por donde vienen; Z = arriba. El pozo está en el origen. Lo que termina en -col choca."""
-import sys, math, random, json
+import sys, math, random
 from pathlib import Path
 import bpy, bmesh
 from mathutils import Vector, Matrix, noise
 from modelado import material, objeto, caja, torno, tubo, juntar, exportar
+import rocas_escaneadas
+from rocas_escaneadas import roca
 
 SALIDA = Path(sys.argv[-1]); random.seed(1982)
 for args in (dict(nombre='suelo', color=(.1, .1, .07), rug=1.), dict(nombre='roca', color=(.3, .3, .29), rug=.95), dict(nombre='lejos', color=(.02, .025, .035), rug=1.),
@@ -18,7 +20,7 @@ for args in (dict(nombre='suelo', color=(.1, .1, .07), rug=1.), dict(nombre='roc
 suave = lambda t: (lambda x: x * x * (3 - 2 * x))(max(0., min(1., t)))
 ruido = lambda x, y, f, s: noise.noise(Vector((x * f, y * f, s)))
 POZO, HONDO = 1.25, .66
-ROCAS = json.loads((SALIDA.parent.parent / 'escaneados' / 'rocas.json').read_text()); PUESTAS = []
+rocas_escaneadas.cargar(SALIDA.parent.parent / 'escaneados')
 # Lo que dejó la artillería: x, y, radio
 CRATERES = [(-6.5, 14.5, 1.7), (5.2, 17.5, 2.1), (-3.2, 21.0, 1.5), (13.5, 25.5, 2.4), (-15.5, 28.5, 2.2), (4.5, 36.0, 2.3), (-7.5, 40.5, 2.6), (17, 47, 2.4), (-21, 13.0, 1.8), (-2, 51, 2.5), (9.5, 7.0, 1.2)]
 
@@ -58,21 +60,6 @@ bm = bmesh.new(); V = [[bm.verts.new((x, y, altura(x, y))) for x in X] for y in 
 for j in range(len(Y) - 1):
     for i in range(len(X) - 1): bm.faces.new((V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i]))
 objeto('Suelo-col', bm, 'suelo', True, 1., None, 180)
-
-
-def roca(medida, semilla, M):
-    """Elige la roca escaneada, parada o acostada, que menos hay que estirar para que mida eso. Anota dónde va y deja su choque."""
-    r = random.Random(semilla); mejor = None
-    for nombre, d in ROCAS.items():
-        for vuelta in (Matrix(), Matrix.Rotation(math.pi / 2, 4, 'Z'), Matrix.Rotation(math.pi / 2, 4, 'X'), Matrix.Rotation(math.pi / 2, 4, 'Y'), Matrix.Rotation(math.pi / 2, 4, 'Z') @ Matrix.Rotation(math.pi / 2, 4, 'X'), Matrix.Rotation(math.pi / 2, 4, 'Z') @ Matrix.Rotation(math.pi / 2, 4, 'Y')):
-            m = [abs(x) for x in vuelta @ Vector(d['media'])]; k = [a / b for a, b in zip(medida, m)]; feo = max(k) / min(k) + r.random() * 1.1
-            if not mejor or feo < mejor[0]: mejor = (feo, nombre, vuelta, k)
-    _, nombre, vuelta, k = mejor; medio = sorted(k)[1]; k = [max(min(x, medio * 1.5), medio / 1.5) * 1.06 for x in k]
-    T = M @ Matrix.Diagonal((*k, 1)) @ vuelta; PUESTAS.append((nombre, T)); bm = bmesh.new(); V = [bm.verts.new(T @ Vector(p)) for p in ROCAS[nombre]['puntos']]
-    for c in ROCAS[nombre]['caras']:
-        try: bm.faces.new([V[i] for i in c])
-        except ValueError: pass
-    return bm
 
 
 def poner_roca(x, y, medida, semilla, giro=None, hundida=.35, inclina=.2, nombre='Roca'):
@@ -159,9 +146,4 @@ SUELTOS = ('Lata', 'Tambor', 'Cajon')
 juntar(('Suelo-col', 'Lejos') + tuple(o.name for o in bpy.data.objects if nombre(o) in SUELTOS), lambda o: 'Rocas-colonly' if nombre(o) == 'Roca' else 'Madera-col' if nombre(o) == 'Poste' else 'Bolsas-col' if nombre(o) == 'Bolsa' else 'CajonPozo-col' if nombre(o) == 'CajonPozo' else 'Resto')
 print('caras', sum(len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH'), 'fondo del pozo', altura(0, 0))
 exportar(str(SALIDA))
-# De Blender (Z arriba) a Godot (Y arriba): cada roca con sus doce números, base por columnas y lugar
-G = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1))); salida = {}
-for nombre_r, T in PUESTAS:
-    M = G @ T @ G.inverted(); salida.setdefault(nombre_r, []).append([round(M[i][j], 4) for j in range(4) for i in range(3)])
-SALIDA.with_name('monte_rocas.json').write_text(json.dumps({'rocas': salida, 'crateres': [[x, -y, r] for x, y, r in CRATERES]}))
-print('rocas', {k: len(v) for k, v in salida.items()})
+rocas_escaneadas.escribir(SALIDA.with_name('monte_rocas.json'), [[x, -y, r] for x, y, r in CRATERES])

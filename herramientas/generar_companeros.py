@@ -7,7 +7,7 @@ from mathutils import Vector, Matrix
 import personajes
 from personajes import QUIEN, importar, esqueleto, act, girar, brazo, pata
 from generar_vecinos import sin_acciones, achicar
-from uniforme_soldado import vestir_soldado
+from uniforme_soldado import vestir_soldado, forma_boca
 from generar_soldado import armar, llevar, girado, grabar, limpiar, animar, juntar_equipo, aligerar, exportar
 
 # Cuerpo, lo que lleva en la cabeza, piel y pelo: los mismos que tienen en los otros capítulos
@@ -43,4 +43,5 @@ armar(arm, ['l1a1']); esqueleto(arm); sin_acciones(arm); achicar(1024); act()
 m = animar(arm, ('l1a1',)); QUIEN == 'ramon_longdon' and malherido(arm, m); equipo = juntar_equipo()
 aligerar(arm, P['Cuerpo'], {'Equipo': .42, 'Camisa': .7, 'Arma_l1a1_Fija': .5, 'Arma_l1a1_Manija': .15, 'Arma_l1a1_Carg': .5})
 print('caras', sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == 'MESH' for p in o.data.polygons))
+forma_boca(P)
 exportar(arm)

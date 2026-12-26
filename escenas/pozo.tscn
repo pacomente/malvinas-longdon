@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" path="res://assets/modelos/ramon_pozo.glb" id="ramon"]
 [ext_resource type="PackedScene" path="res://assets/modelos/beto_pozo.glb" id="beto"]
 [ext_resource type="PackedScene" path="res://assets/modelos/sosa_longdon.glb" id="sosa"]
-[ext_resource type="PackedScene" path="res://assets/modelos/marcha_2.glb" id="marcha_2"]
+[ext_resource type="PackedScene" path="res://assets/modelos/teniente.glb" id="teniente"]
 [ext_resource type="Texture2D" path="res://assets/texturas/leafy_grass_diff.jpg" id="leafy_grass_diff"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/pasos_pasto.tres" id="pasos"]
 [ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="jugador"]
@@ -190,7 +190,7 @@ modelo = ExtResource("ramon")
 [node name="Oficial" type="Node3D" parent="."]
 script = ExtResource("caminante")
 nombre = "Oficial"
-modelo = ExtResource("marcha_2")
+modelo = ExtResource("teniente")
 
 [node name="Sosa" type="Node3D" parent="."]
 script = ExtResource("caminante")

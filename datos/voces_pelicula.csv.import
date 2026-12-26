@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://3kuwqyk7ylfi"
+
+[deps]
+
+files=["res://datos/voces_pelicula.desde.translation", "res://datos/voces_pelicula.hasta.translation", "res://datos/voces_pelicula.personaje.translation", "res://datos/voces_pelicula.texto.translation", "res://datos/voces_pelicula.marca.translation"]
+
+source_file="res://datos/voces_pelicula.csv"
+dest_files=["res://datos/voces_pelicula.desde.translation", "res://datos/voces_pelicula.hasta.translation", "res://datos/voces_pelicula.personaje.translation", "res://datos/voces_pelicula.texto.translation", "res://datos/voces_pelicula.marca.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

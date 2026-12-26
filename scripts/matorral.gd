@@ -13,6 +13,8 @@ const PARCHE := 9.0
 ## Sin matas a esta distancia del origen.
 @export var pelado := 2.4
 @export var semilla := 12
+## Con esto, las matas acompañan la huella del repliegue y dejan libre este medio ancho.
+@export var huella := 0.0
 
 
 func _ready() -> void:
@@ -30,7 +32,15 @@ func _ready() -> void:
 		var parches := {}
 		for i in grupo[1]:
 			# Más tupido cerca del pozo, que es donde se mira de cerca
-			var p := Vector2(azar.randf_range(zona.position.x, zona.end.x), azar.randf_range(zona.position.y, zona.end.y)) * (1.0 if azar.randf() < 0.55 else 0.45)
+			var p := Vector2(azar.randf_range(zona.position.x, zona.end.x), azar.randf_range(zona.position.y, zona.end.y))
+			var cerca := 1.0 if azar.randf() < 0.55 else 0.45
+			if huella > 0.0:
+				p.x *= cerca
+				if absf(p.x) < huella:
+					continue
+				p.x += Repliegue.medio(-p.y)
+			else:
+				p *= cerca
 			if p.length() < pelado or ruido.get_noise_2dv(p) + azar.randf_range(-0.25, 0.25) < -0.12:
 				continue
 			var toque := _tocar(p)

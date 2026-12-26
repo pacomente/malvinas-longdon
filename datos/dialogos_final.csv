@@ -135,3 +135,9 @@ once_6,Ramón,Si pasa algo...,,once_7,fin_133_ramon_si_pasa_algo
 once_7,Martín,No pasa nada. Dormí.,,once_8,fin_134_martin_no_pasa_nada_dormi
 once_8,Ramón,"Si pasa algo, no me dejes acá.",,once_9,fin_135_ramon_si_pasa_algo_no
 once_9,Martín,No te voy a dejar.,2.6,,fin_136_martin_no_te_voy_a
+frente_1,Ramón,¿Eso son truenos?,,frente_1b,pp_01_ramon_truenos
+frente_1b,Beto,"Si son truenos, están tirando con todo.",,frente_1c,pp_02_beto_truenos
+frente_1c,Martín,Caminen. No miren.,,,pp_03_martin_caminen
+frente_2,Ramón,¿Vos sabés usar bien el fusil?,,frente_2b,pp_04_ramon_sabes_usar
+frente_2b,Martín,Tiré cinco tiros en la instrucción.,,frente_2c,pp_05_martin_cinco_tiros
+frente_2c,Beto,"Cinco más que yo, entonces.",,,pp_06_beto_cinco_mas

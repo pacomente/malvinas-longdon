@@ -130,7 +130,7 @@ def bvh(*mallas):
 
 
 def vestir_soldado(base='ema', cabeza='casco', piel=(.95, .96, .98), pelo=(.30, .21, .16), abrigado=False):
-    """cabeza: 'casco', 'gorro' de lana o 'boina', los dos últimos sin insignia. abrigado: como después de dos meses en el monte, con la campera larga, la capucha recogida, bufanda y la cara sucia."""
+    """cabeza: 'casco', 'casco_liso' (sin red), 'gorro' de lana, 'boina' o 'quepi' (la gorra de visera de los que mandan), sin insignias. abrigado: como después de dos meses en el monte, con la campera larga, la capucha recogida, bufanda y la cara sucia."""
     arm, P, camisa, pantalon, negro = uniforme(base); D = arm.data.bones; tela_campera = tela('Camisa', None, 'pliegues_normal', .93, CAMPERA); tela_pantalon = tela('Pantalon', None, 'pliegues_normal', .95, PANTALON)
     drapear(camisa, arm, [(f'{h}_{l}', f'{q}_{l}', m, x) for l in 'lr' for h, q, m, x in (('upperarm', 'lowerarm', .010, .017), ('lowerarm', 'hand', .013, .018))], .010, .011 if abrigado else .004)
     drapear(pantalon, arm, [(f'{h}_{l}', f'{q}_{l}', m, x) for l in 'lr' for h, q, m, x in (('thigh', 'calf', .009, .017), ('calf', 'foot', .012, .012))], .006, .009)
@@ -214,7 +214,8 @@ def vestir_soldado(base='ema', cabeza='casco', piel=(.95, .96, .98), pelo=(.30, 
         poner('Bolsillo', bolsa((.155, .034, .190), .32, 5., 0, 40. + s, .004), marco(Vector((c.x, c.y, z)) + d * (radio(V, z, d, Vector((c.x, c.y, 0)), .05) - .006), d), tela_pantalon, arm, hueso=f'thigh_{l}')
     # Casco de acero con su barbijo. Del pelo queda solo lo de abajo
     ojos = centro_ojos(P); borde = ojos.z + .034; c = Vector((0, ojos.y + .092, 0)); C = [v.co for v in P['Cuerpo'].data.vertices if v.co.z > ojos.z]; alto = max(v.z for v in C)
-    if cabeza == 'casco': borde = poner_casco(arm, P, ojos, borde, c, alto, lona)
+    if cabeza.startswith('casco'): borde = poner_casco(arm, P, ojos, borde, c, alto, lona)
+    elif cabeza == 'quepi': borde = poner_quepi(arm, P, ojos, c, alto)
     else: borde = poner_gorro(arm, P, ojos, c, alto, cabeza)
     melena = P['Pelo']; bm = bmesh.new(); bm.from_mesh(melena.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > borde + .004], context='VERTS'); bm.to_mesh(melena.data); bm.free(); tenir(melena, pelo); tenir(P['Cuerpo'], piel)
     # Borceguíes: caña con pliegues, cordones, puntera y suela
@@ -246,11 +247,11 @@ def vestir_soldado(base='ema', cabeza='casco', piel=(.95, .96, .98), pelo=(.30, 
         contorno = [(x - w, y) for y, x, w in borde] + [(x + w, y) for y, x, w in borde[::-1]]; bm = anillo([[Vector((x, y, suelo + z_)) for x, y in contorno] for z_ in (-.004, .016)])
         bm.verts.ensure_lookup_table(); bm.faces.new(bm.verts[:48]); bm.faces.new(bm.verts[48:]); malla('Suela', bm, suela, arm, hueso=f'foot_{l}')
     vestir_mochila(arm, camisa, arbol, zc)
-    if abrigado: abrigar(arm, P, camisa, tela_campera, cabeza == 'casco')
+    if abrigado: abrigar(arm, P, camisa, tela_campera, cabeza == 'casco', .026 if cabeza == 'quepi' else 0)
     return arm, P, camisa
 
 
-def abrigar(arm, P, camisa, tela_campera, con_casco):
+def abrigar(arm, P, camisa, tela_campera, con_casco, baja=0.):
     """La capucha de la campera, recogida atrás; la bufanda; la red del casco, y la mugre de la cara."""
     D = arm.data.bones; cuello = D['neck_01'].head_local; V = [v.co.copy() for v in camisa.data.vertices if v.co.z > cuello.z - .12]; C = [v.co.copy() for v in P['Cuerpo'].data.vertices if abs(v.co.x) < .10]
     def rosca(n, alto, gordo, grosor, sale, semilla, vueltas=1., pliegue=.20):
@@ -267,7 +268,7 @@ def abrigar(arm, P, camisa, tela_campera, con_casco):
     mezcla = lambda a, b: lambda t: a + (b - a) * t
     bm = rosca(72, mezcla(-.020, .000), mezcla(.030, .068), mezcla(.016, .044), mezcla(.012, .004), 3.); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); malla('Capucha', bm, tela_campera, arm, hueso='spine_03', uv=TELA)
     lana = tela('bufanda', None, 'lana_gris_normal', 1., (.085, .070, .045))
-    bm = rosca(96, mezcla(.004, .046), mezcla(.031, .032), mezcla(.013, .012), mezcla(.001, .002), 9., 1.5, .55); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); malla('Bufanda', bm, lana, arm, hueso='neck_01', uv=.12)
+    bm = rosca(96, mezcla(.004 - baja, .046 - baja), mezcla(.031, .032), mezcla(.013, .012), mezcla(.001, .002), 9., 1.5, .55); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); malla('Bufanda', bm, lana, arm, hueso='neck_01', uv=.12)
     if con_casco: enredar(next(o for o in bpy.data.objects if o.name.startswith('Casco')))
     ensuciar(P['Cuerpo'])
 
@@ -321,6 +322,64 @@ def poner_gorro(arm, P, ojos, c, alto, cual):
         filas.append(f)
     bm = anillo(filas); bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=.003)
     malla('Casco', bm, tela('gorro', None, 'lana_gris_normal', 1., (.020, .030, .018) if boina else (.050, .054, .034)), arm, hueso='head', uv=.10); return borde
+
+
+def poner_quepi(arm, P, ojos, c, alto):
+    """Gorra de campaña verde con visera y las orejeras forradas, dobladas para arriba. Devuelve la altura del borde."""
+    V = [v.co for o in (P['Cuerpo'], P['Pelo']) for v in o.data.vertices if v.co.z > ojos.z + .01]; borde = ojos.z + .040; techo = alto + .014; paño = tela('gorro', None, 'pliegues_normal', .95, (.034, .044, .024)); N_ = 64
+    ancho = lambda a, h: max((v - c).dot(Vector((math.cos(a), math.sin(a), 0))) for v in V if abs(v.z - min(h, borde + .030)) < .022)
+    def vuelta(z, k, sale, atras=0.):
+        f = []
+        for j in range(N_):
+            a = 2 * math.pi * j / N_; d = Vector((math.cos(a), math.sin(a), 0)); h = borde + (techo - borde) * z; p = c + d * (ancho(a, h) * k + sale + .003 * noise.noise(Vector((d.x * 3, d.y * 3, z * 6)))); p.z = h - .012 * suave(.5 + .9 * math.sin(a)) * (1 - z) + .010 * z * -math.sin(a); f.append(p)
+        return f
+    bm = anillo([vuelta(z, k, s) for z, k, s in ((-.02, 1, .003), (0, 1, .008), (.30, 1, .009), (.34, 1.0, .006), (.70, 1.02, .006), (.93, 1.0, .004), (1.0, .93, 0), (1.02, .55, 0), (1.02, .02, 0))]); bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=.003); malla('Casco', bm, paño, arm, hueso='head', uv=TELA)
+    # Las orejeras dan la vuelta por los costados y por atrás
+    filas = []
+    for z, s in ((-.05, .006), (-.04, .014), (.30, .017), (.58, .015), (.62, .008)):
+        f = []
+        for j in range(41):
+            a = math.radians(-38 + 256 * j / 40); d = Vector((math.cos(a), math.sin(a), 0)); h = borde + (techo - borde) * z * (.72 + .28 * abs(math.cos(a))); p = c + d * (ancho(a, h) + s); p.z = h - .012 * suave(.5 + .9 * math.sin(a)); f.append(p)
+        filas.append(f)
+    bm = anillo(filas, False); bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=.004); malla('Casco', bm, tela('corderito', None, 'lana_gris_normal', 1., (.062, .046, .026)), arm, hueso='head', uv=.08)
+    filas = []
+    for i in range(9):      # la visera
+        t = i / 8; f = []
+        for j in range(25):
+            a = math.radians(-90 - 52 + 104 * j / 24); d = Vector((math.cos(a), math.sin(a), 0)); r = ancho(a, borde) + .006 + .062 * t * max(0, math.cos((a + math.pi / 2) * 1.55)) ** .5; p = c + d * r; p.z = borde + .004 - .024 * t - .016 * abs(math.cos(a)) * t; f.append(p)
+        filas.append(f)
+    bm = anillo(filas, False); bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=.003); malla('Casco', bm, paño, arm, hueso='head', uv=TELA); return borde
+
+
+def linea_de_la_boca(cuerpo, ojos):
+    """Altura donde se juntan los labios: el labio de arriba termina mirando para abajo y el otro empieza mirando para arriba."""
+    V = sorted((v for v in cuerpo.data.vertices if abs(v.co.x) < .0015 and -.095 < v.co.z - ojos.z < -.055 and v.co.y < ojos.y + .015 and v.normal.y < .2), key=lambda v: -v.co.z)
+    return next((a.co.z + b.co.z) / 2 for a, b in zip(V, V[1:]) if a.normal.z < -.25 and b.normal.z > .4)
+
+
+def bigote(arm, P, color, ancho=.029):
+    """Pelo tupido entre la nariz y el labio, sobre la piel."""
+    cuerpo = P['Cuerpo']; ojos = centro_ojos(P); boca = linea_de_la_boca(cuerpo, ojos); piel = BVHTree.FromPolygons([v.co.copy() for v in cuerpo.data.vertices], [tuple(p.vertices) for p in cuerpo.data.polygons]); bm = bmesh.new()
+    for i in range(420):
+        k = noise.random() * 2 - 1; q = noise.random(); x = k * ancho; z = boca + .0075 + .0085 * (1 - .75 * abs(k)) * q - .0055 * abs(k) ** 2; h, n, *_ = piel.ray_cast(Vector((x, ojos.y - .10, z)), Vector((0, 1, 0)), .2)
+        if not h: continue
+        l = .0065 + .004 * noise.random(); d = (Vector((k * .8, -.15, -1)) + n * .25).normalized(); w = d.cross(n).normalized() * .0009; p = h + n * .0006; m = p + d * l * .5 + n * .0022; f = p + d * l + n * .0010
+        v = [bm.verts.new(x) for x in (p - w, p + w, m + w, m - w, f)]; bm.faces.new(v[:4]); bm.faces.new((v[3], v[2], v[4]))
+    m = tela('bigote', None, None, .8, color); m.use_backface_culling = False; return malla('Bigote', bm, m, arm, hueso='head')
+
+
+def forma_boca(P, cuanto=9.):
+    """Forma "Boca" en la cara: baja la mandíbula y separa los labios. El juego la mueve con la voz."""
+    cuerpo = P['Cuerpo']; ojos = centro_ojos(P); boca = linea_de_la_boca(cuerpo, ojos); N = [v.normal.copy() for v in cuerpo.data.vertices]
+    if not cuerpo.data.shape_keys: cuerpo.shape_key_add(name='Basis')
+    clave = cuerpo.shape_key_add(name='Boca', from_mix=False); clave.value = 0.; forma = clave.data; eje = Vector((0, ojos.y + .078, boca + .030))
+    for v, n, f in zip(cuerpo.data.vertices, N, forma):
+        p = v.co; dz = p.z - boca
+        if dz > .012 or dz < -.085: continue
+        abajo = suave(-dz / .004 + .5) if abs(dz) > .004 else float(n.z > 0)
+        peso = abajo * suave((eje.y - .012 - p.y) / .055) * suave((dz + .085) / .045) * (1 - .55 * suave((abs(p.x) - .018) / .030))
+        if peso <= 0: continue
+        a = math.radians(cuanto) * peso; q = p - eje; f.co = eje + Vector((q.x * (1 - .06 * peso), q.y * math.cos(a) - q.z * math.sin(a), q.y * math.sin(a) + q.z * math.cos(a)))
 
 
 def vestir_mochila(arm, camisa, arbol, zc):

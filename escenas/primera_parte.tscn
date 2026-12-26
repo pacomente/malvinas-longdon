@@ -1,0 +1,218 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/primera_parte.gd" id="capitulo"]
+[ext_resource type="PackedScene" path="res://escenas/paisaje_huella.tscn" id="paisaje"]
+[ext_resource type="PackedScene" path="res://assets/modelos/camion.glb" id="camion"]
+[ext_resource type="PackedScene" path="res://assets/modelos/avion.glb" id="avion"]
+[ext_resource type="Script" path="res://scripts/caminante.gd" id="caminante"]
+[ext_resource type="Script" path="res://scripts/pista.gd" id="pista"]
+[ext_resource type="Script" path="res://scripts/recluta.gd" id="recluta"]
+[ext_resource type="Script" path="res://scripts/efectos_tiro.gd" id="efectos"]
+[ext_resource type="PackedScene" path="res://assets/modelos/monte_1.glb" id="monte_1"]
+[ext_resource type="PackedScene" path="res://assets/modelos/monte_2.glb" id="monte_2"]
+[ext_resource type="PackedScene" path="res://assets/modelos/monte_3.glb" id="monte_3"]
+[ext_resource type="PackedScene" path="res://assets/modelos/monte_4.glb" id="monte_4"]
+[ext_resource type="PackedScene" path="res://assets/modelos/monte_5.glb" id="monte_5"]
+[ext_resource type="PackedScene" path="res://assets/modelos/teniente.glb" id="teniente"]
+[ext_resource type="PackedScene" path="res://assets/modelos/sargento.glb" id="sargento"]
+[ext_resource type="PackedScene" path="res://assets/modelos/beto_pozo.glb" id="beto"]
+[ext_resource type="PackedScene" path="res://assets/modelos/ramon_pozo.glb" id="ramon"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/arrastre.wav" id="arrastre"]
+[ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="jugador"]
+[ext_resource type="PackedScene" path="res://escenas/pantalla.tscn" id="pantalla"]
+[ext_resource type="Script" path="res://scripts/dialogo.gd" id="dialogo"]
+
+[sub_resource type="StandardMaterial3D" id="madera"]
+albedo_color = Color(0.3, 0.31, 0.17, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="cajon"]
+material = SubResource("madera")
+size = Vector3(0.72, 0.28, 0.34)
+
+[sub_resource type="StandardMaterial3D" id="soga"]
+albedo_color = Color(0.36, 0.3, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="liston"]
+material = SubResource("madera")
+size = Vector3(0.05, 0.3, 0.37)
+
+[sub_resource type="CylinderMesh" id="manija"]
+material = SubResource("soga")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="llama"]
+albedo_color = Color(1, 0.6, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.5, 0.16, 1)
+emission_energy_multiplier = 6.0
+
+[sub_resource type="CylinderMesh" id="farol"]
+material = SubResource("llama")
+top_radius = 0.035
+bottom_radius = 0.045
+height = 0.12
+
+[node name="PrimeraParte" type="Node3D"]
+script = ExtResource("capitulo")
+
+[node name="Paisaje" parent="." instance=ExtResource("paisaje")]
+
+[node name="Camion" parent="." instance=ExtResource("camion")]
+
+[node name="Avion" parent="." instance=ExtResource("avion")]
+visible = false
+
+[node name="Teniente" type="Node3D" parent="."]
+script = ExtResource("caminante")
+nombre = "Teniente"
+modelo = ExtResource("teniente")
+
+[node name="Sargento" type="Node3D" parent="."]
+script = ExtResource("caminante")
+nombre = "Sargento"
+modelo = ExtResource("sargento")
+
+[node name="Beto" type="Node3D" parent="."]
+script = ExtResource("caminante")
+nombre = "Beto"
+modelo = ExtResource("beto")
+con_correa = true
+
+[node name="Ramon" type="Node3D" parent="."]
+script = ExtResource("caminante")
+nombre = "Ramón"
+modelo = ExtResource("ramon")
+con_correa = true
+
+[node name="Tropa" type="Node3D" parent="."]
+
+[node name="Soldado0" type="Node3D" parent="Tropa"]
+script = ExtResource("caminante")
+modelo = ExtResource("monte_1")
+con_correa = true
+
+[node name="Soldado1" type="Node3D" parent="Tropa"]
+script = ExtResource("caminante")
+modelo = ExtResource("monte_2")
+con_correa = true
+
+[node name="Soldado2" type="Node3D" parent="Tropa"]
+script = ExtResource("caminante")
+modelo = ExtResource("monte_3")
+con_correa = true
+
+[node name="Soldado3" type="Node3D" parent="Tropa"]
+script = ExtResource("caminante")
+modelo = ExtResource("monte_4")
+con_correa = true
+
+[node name="Soldado4" type="Node3D" parent="Tropa"]
+script = ExtResource("caminante")
+modelo = ExtResource("monte_5")
+con_correa = true
+
+[node name="Soldado5" type="Node3D" parent="Tropa"]
+script = ExtResource("caminante")
+modelo = ExtResource("monte_1")
+con_correa = true
+
+[node name="Soldado6" type="Node3D" parent="Tropa"]
+script = ExtResource("caminante")
+modelo = ExtResource("monte_2")
+con_correa = true
+
+[node name="Soldado7" type="Node3D" parent="Tropa"]
+script = ExtResource("caminante")
+modelo = ExtResource("monte_3")
+con_correa = true
+
+[node name="Soldado8" type="Node3D" parent="Tropa"]
+script = ExtResource("caminante")
+modelo = ExtResource("monte_4")
+con_correa = true
+
+[node name="Soldado9" type="Node3D" parent="Tropa"]
+script = ExtResource("caminante")
+modelo = ExtResource("monte_5")
+con_correa = true
+
+[node name="Soldado10" type="Node3D" parent="Tropa"]
+script = ExtResource("caminante")
+modelo = ExtResource("monte_1")
+con_correa = true
+
+[node name="Soldado11" type="Node3D" parent="Tropa"]
+script = ExtResource("caminante")
+modelo = ExtResource("monte_2")
+con_correa = true
+
+[node name="Soldado12" type="Node3D" parent="Tropa"]
+script = ExtResource("caminante")
+modelo = ExtResource("monte_3")
+con_correa = true
+
+[node name="Farol" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("farol")
+cast_shadow = 0
+
+[node name="Luz" type="OmniLight3D" parent="Farol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 2.2
+omni_range = 9.0
+shadow_enabled = true
+
+[node name="Cajon" type="Node3D" parent="."]
+visible = false
+
+[node name="Tapa" type="MeshInstance3D" parent="Cajon"]
+mesh = SubResource("cajon")
+
+[node name="Liston1" type="MeshInstance3D" parent="Cajon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0, 0)
+mesh = SubResource("liston")
+
+[node name="Liston2" type="MeshInstance3D" parent="Cajon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0, 0)
+mesh = SubResource("liston")
+
+[node name="Manija1" type="MeshInstance3D" parent="Cajon"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.38, 0.04, 0)
+mesh = SubResource("manija")
+
+[node name="Manija2" type="MeshInstance3D" parent="Cajon"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.38, 0.04, 0)
+mesh = SubResource("manija")
+
+[node name="Efectos" type="Node3D" parent="."]
+physics_interpolation_mode = 2
+script = ExtResource("efectos")
+
+[node name="Jugador" parent="." instance=ExtResource("jugador")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("recluta")
+
+[node name="Roce" type="AudioStreamPlayer" parent="Jugador"]
+stream = ExtResource("arrastre")
+
+[node name="Dialogo" type="Node" parent="."]
+script = ExtResource("dialogo")
+archivo = "res://datos/dialogos_final.csv"
+
+[node name="Reloj" type="Timer" parent="Dialogo"]
+one_shot = true
+
+[node name="Pista" type="Node" parent="."]
+script = ExtResource("pista")
+
+[node name="CamaraGuion" type="Camera3D" parent="."]
+fov = 58.0
+near = 0.03
+far = 2500.0
+
+[node name="Pantalla" parent="." instance=ExtResource("pantalla")]

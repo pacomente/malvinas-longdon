@@ -1,14 +1,16 @@
 """Modela el camino del repliegue: la huella que baja de Longdon, las piedras donde cubrirse, los cráteres, lo que fueron dejando y, al fondo, el pueblo y la bahía.
 Uso: python generar_huella.py <carpeta de texturas> <huella.glb>
 Y = hacia adelante, hacia el pueblo; Z = arriba. La huella pasa por x = medio(y): la misma cuenta está en repliegue.gd. Lo que termina en -col choca.
-Sin texturas: el pasto y la roca los pone el juego, los mismos del monte."""
+Sin texturas: el suelo y las rocas escaneadas los pone el juego, los mismos del monte. Las rocas salen en huella_rocas.json; el modelo solo trae sus choques."""
 import sys, math, random
 from pathlib import Path
 import bpy, bmesh
 from mathutils import Vector, Matrix, noise
 from modelado import material, objeto, caja, torno, juntar, exportar
+import rocas_escaneadas
+from rocas_escaneadas import roca
 
-SALIDA = Path(sys.argv[-1]); random.seed(1406)
+SALIDA = Path(sys.argv[-1]); random.seed(1406); rocas_escaneadas.cargar(SALIDA.parent.parent / 'escaneados')
 for args in (dict(nombre='suelo', color=(.1, .1, .07), rug=1.), dict(nombre='roca', color=(.3, .3, .29), rug=.95), dict(nombre='lejos', color=(.05, .055, .062), rug=1.), dict(nombre='tabla', color=(.17, .14, .10), rug=.95),
              dict(nombre='verde', color=(.07, .08, .04), rug=.6), dict(nombre='lona', color=(.10, .11, .06), rug=1.), dict(nombre='pared', color=(.42, .42, .41), rug=.9), dict(nombre='pared_2', color=(.25, .27, .27), rug=.9),
              dict(nombre='techo_rojo', color=(.22, .05, .035), rug=.7), dict(nombre='techo_verde', color=(.045, .10, .07), rug=.7), dict(nombre='techo_gris', color=(.14, .15, .16), rug=.7)):
@@ -20,6 +22,10 @@ medio = lambda y: 5 * math.sin(y / 23) + 2.2 * math.sin(y / 11)
 LOMA = 146          # desde acá se ve el pueblo
 # Cráteres: x respecto de la huella, y, radio
 CRATERES = [(3.4, 14, 1.5), (-4.6, 24, 2.1), (5.6, 33, 1.7), (-2.6, 56, 1.3), (6.8, 61, 2.4), (-6.2, 68, 1.8), (3.0, 92, 1.4), (-5.0, 99, 2.2), (7.5, 105, 1.9), (-3.4, 128, 1.6), (5.0, 134, 2.0), (-9, 44, 2.3), (10, 84, 2.2), (-11, 118, 2.4)]
+
+
+# Los pozos del campamento, a los costados de la huella: x respecto de la huella, y, radio. Los usa primera_parte.gd
+POZOS = [(-5.2, 50.5, 1.25), (5.0, 48.0, 1.25)]
 
 
 def base(x, y):
@@ -35,6 +41,9 @@ def altura(x, y):
     for cx, cy, r in CRATERES:
         d = math.hypot(x - medio(cy) - cx, y - cy) / r
         if d < 2: h += (-.42 * r * (1 - suave(d / .95)) + .16 * r * math.exp(-((d - 1.1) / .25) ** 2)) * (1 + .5 * ruido(x, y, 1.6, 5))
+    for cx, cy, r in POZOS:
+        d = math.hypot(x - medio(cy) - cx, y - cy)
+        h += -.75 * (1 - suave((d - r + .35) / .6)) + .2 * math.exp(-((d - r - .65) / .4) ** 2)
     return h
 
 
@@ -45,7 +54,7 @@ def tramo(a, b, n, k):
 
 
 X = [90 * math.sinh(2.6 * u) / math.sinh(2.6) for u in ((i / 75 - 1) for i in range(151))]
-Y = [-24 + i * .75 for i in range(264)]
+Y = sorted([-24 + i * .75 for i in range(264)] + [45.375 + i * .375 for i in range(22) if i % 2 == 0])      # más fino donde están los pozos
 bm = bmesh.new(); V = [[bm.verts.new((x + medio(max(-20, min(y, 170))) * math.exp(-(x / 40) ** 2), y, 0)) for x in X] for y in Y]
 for f in V:
     for v in f: v.co.z = altura(v.co.x, v.co.y)
@@ -60,30 +69,13 @@ lejos = objeto('SueloLejos', bm, 'suelo', True, 1., None, 180)
 if lejos.data.polygons[0].normal.z < 0: lejos.data.flip_normals()
 
 
-def roca(medida, semilla, achatada=1.):
-    """Un bloque de cuarcita: caras planas, aristas gastadas y una inclinación."""
-    r = random.Random(semilla); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2)
-    for k in range(9):
-        n = Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-.5, 1))).normalized()
-        g = bm.verts[:] + bm.edges[:] + bm.faces[:]
-        corte = bmesh.ops.bisect_plane(bm, geom=g, plane_co=n * r.uniform(.72, 1.02), plane_no=n, clear_outer=True)
-        bordes = [e for e in corte['geom_cut'] if isinstance(e, bmesh.types.BMEdge)]
-        if bordes: bmesh.ops.holes_fill(bm, edges=bordes, sides=0)
-    bmesh.ops.scale(bm, vec=medida, verts=bm.verts)
-    bmesh.ops.triangulate(bm, faces=bm.faces)
-    for _ in range(3):
-        largas = [e for e in bm.edges if e.calc_length() > max(.28, max(medida) * .30)]
-        if largas: bmesh.ops.subdivide_edges(bm, edges=largas, cuts=1); bmesh.ops.triangulate(bm, faces=bm.faces)
-    bm.normal_update()
-    for v in bm.verts: v.co += v.normal * (noise.noise(v.co * 1.7 + Vector((semilla, 0, 0))) * .13 + noise.noise(v.co * 5 + Vector((0, semilla, 0))) * .035) * min(1.5, max(medida))
-    return bm
-
-
 def poner_roca(x, y, medida, semilla, giro=None, hundida=.35, inclina=.2, nombre='Roca'):
-    r = random.Random(semilla * 7 + 1); bm = roca(medida, semilla)
+    if nombre != 'Parapeto' and any(math.hypot(x - medio(cy) - cx, y - cy) < r + .5 + medida[0] for cx, cy, r in POZOS): return
+    r = random.Random(semilla * 7 + 1)
     M = Matrix.Translation((x, y, base(x, y) + medida[2] * (1 - hundida * 2))) @ Matrix.Rotation(giro if giro is not None else r.uniform(0, 6.3), 4, 'Z') @ Matrix.Rotation(r.uniform(-inclina, inclina), 4, 'X') @ Matrix.Rotation(r.uniform(-inclina, inclina), 4, 'Y')
-    bmesh.ops.transform(bm, matrix=M, verts=bm.verts)
-    return objeto(nombre, bm, 'roca', True, 1., None, 32)
+    bm = roca(medida, semilla, M)
+    if nombre != 'Roca': bm.free(); return      # las chicas no frenan a nadie
+    return objeto(nombre, bm, 'roca')
 
 
 n = 0
@@ -105,6 +97,25 @@ for cx, cy, r in CRATERES:
     for k in range(14):
         a = random.uniform(0, 6.283); d = r * random.uniform(.9, 2.1); x, y = medio(cy) + cx + math.cos(a) * d, cy + math.sin(a) * d; s = random.uniform(.04, .13); n += 1
         if abs(x - medio(y)) > .9: poner_roca(x, y, (s, s, s * .7), n, hundida=.2, nombre='Terron')
+
+
+# El parapeto de cada pozo, abierto del lado de la huella, y un paño de carpa que lo tapa a medias
+for cx, cy, r in POZOS:
+    x0 = medio(cy) + cx; afuera = math.pi if cx < 0 else 0; r2 = random.Random(int(cy * 10))
+    for k in range(11):
+        a = afuera + (k - 5) * .42; s = r2.uniform(.2, .34); n += 1
+        poner_roca(x0 + math.cos(a) * (r + .5), cy + math.sin(a) * (r + .5), (s * 1.3, s, s * .8), n, hundida=.12, inclina=.25, nombre='Parapeto')
+    bm = bmesh.new(); m = 9; G = []
+    for i in range(m):
+        for j in range(m):
+            u, v = i / (m - 1) * 2 - 1, j / (m - 1) * 2 - 1; x, y = x0 + math.cos(afuera) * (.55 + u * 1.25), cy + v * 1.75
+            borde = altura(x0 + math.cos(afuera) * (r + .6), cy) + .3
+            G.append(bm.verts.new((x, y, borde + .62 * (1 - v * v * .8) - .30 * (u + 1) / 2 - .10 * math.cos(u * 5) * (1 - abs(v)) + .03 * noise.noise(Vector((x * 3, y * 3, 1))))))
+    for i in range(m - 1):
+        for j in range(m - 1): bm.faces.new((G[i * m + j], G[i * m + j + 1], G[(i + 1) * m + j + 1], G[(i + 1) * m + j]))
+    q = objeto('Carpa', bm, 'lona', True); q.modifiers.new('g', 'SOLIDIFY').thickness = .012
+    for v in (-1.72, 1.72):
+        z = altura(x0 - math.cos(afuera) * .7, cy + v); o = caja('Palo', (x0 - math.cos(afuera) * .68, cy + v, z + .3), (.05, .05, .75), 'tabla', .006)
 
 
 # Lo que fueron dejando los que pasaron antes
@@ -148,6 +159,7 @@ for a, b in zip(f, f[1:]): bm.faces.new((a[0], a[1], b[1], b[0]))
 objeto('Lejos', bm, 'lejos', True)
 
 nombre = lambda o: o.name.split('.')[0]
-juntar(('Suelo-col', 'SueloLejos', 'Lejos'), lambda o: {'Roca': 'Rocas-col', 'Piedra': 'Piedras', 'Terron': 'Terrones', 'Pared': 'Pueblo', 'Techo': 'Pueblo', 'Cajon': 'Dejado-col'}.get(nombre(o), 'Resto'))
+juntar(('Suelo-col', 'SueloLejos', 'Lejos'), lambda o: {'Roca': 'Rocas-colonly', 'Pared': 'Pueblo', 'Techo': 'Pueblo', 'Cajon': 'Dejado-col'}.get(nombre(o), 'Resto'))
 print('alturas', [round(altura(medio(y), y), 2) for y in (0, 40, 80, 114, 146, 170)], 'agua', base(0, 480))
 exportar(str(SALIDA))
+rocas_escaneadas.escribir(SALIDA.with_name('huella_rocas.json'), [[medio(y) + x, -y, r] for x, y, r in CRATERES])

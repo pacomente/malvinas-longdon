@@ -22,10 +22,6 @@ const VISTA := 2500.0
 ## Cuánto lo frena la carga según lo que dejó.
 const SOLTURA := {"Nada": 0.64, "Fusil": 0.82, "Mochila": 0.82}
 
-@export var suelo: Material
-@export var roca: Material
-@export var pisadas: AudioStream
-
 ## Cuántos bombardeos pasó.
 var tramo := 0
 var bombardeando := false
@@ -52,7 +48,6 @@ static func en_la_huella(recorrido: float, costado := 0.0) -> Vector3:
 func _ready() -> void:
 	preparar([])
 	Sonidos.temblo.connect(_sacudir)
-	Terreno.vestir($Huella, suelo, roca, pisadas)
 	for c: Caminante in [_ramon, _beto, _sosa]:
 		_dialogo.lugares[c.nombre] = c
 	# Los choques del terreno se pueden consultar recién después de dos pasos de física

@@ -8,6 +8,7 @@ const SEGUNDOS := 9.0
 ## Una granada de mano es más chica y aturde solo de cerca.
 const DE_MANO := 0.5
 const ATURDE_DE_MANO := 9.0
+const DE_AVION := 2.0
 
 var _medida := 1.0
 
@@ -19,6 +20,16 @@ static func en(mundo: Node3D, donde: Vector3, de_mano := false) -> Explosion:
 	nueva.position = mundo.global_transform.affine_inverse() * donde
 	mundo.add_child(nueva)
 	Sonidos.explosion(donde, ATURDE_DE_MANO if de_mano else Sonidos.EXPLOSION_CERCA)
+	return nueva
+
+
+## La bomba de un avión: el doble de grande. No aturde, para que se siga oyendo a los demás.
+static func bomba(mundo: Node3D, donde: Vector3) -> Explosion:
+	var nueva := Explosion.new()
+	nueva._medida = DE_AVION
+	nueva.position = mundo.global_transform.affine_inverse() * donde
+	mundo.add_child(nueva)
+	Sonidos.explosion(donde, 0.0)
 	return nueva
 
 
