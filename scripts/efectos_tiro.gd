@@ -20,6 +20,7 @@ const LARGO_TRAZADORA := 5.0
 @export var vaina_cae: AudioStream
 
 var _agujeros: Array[MeshInstance3D] = []
+var _malla_agujero: QuadMesh
 var _vainas: Array[RigidBody3D] = []
 var _salpicaduras: Array[GPUParticles3D] = []
 var _turno := {"agujero": 0, "vaina": 0, "salpicadura": 0, "ajeno": 0, "trazadora": 0}
@@ -41,13 +42,9 @@ func _ready() -> void:
 	var cuadro := QuadMesh.new()
 	cuadro.size = Vector2(0.035, 0.035)
 	cuadro.material = quemado
+	_malla_agujero = cuadro
 	for i in AGUJEROS:
-		var agujero := MeshInstance3D.new()
-		agujero.mesh = cuadro
-		agujero.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		agujero.hide()
-		add_child(agujero)
-		_agujeros.append(agujero)
+		_agujeros.append(_crear_agujero())
 	_preparar_vainas()
 	for i in SALPICADURAS:
 		_salpicaduras.append(_particulas(26, 0.9))
@@ -75,6 +72,15 @@ func _process(delta: float) -> void:
 	for t in _trazadoras:
 		if t.visible:
 			_volar(t, delta)
+
+
+func _crear_agujero() -> MeshInstance3D:
+	var agujero := MeshInstance3D.new()
+	agujero.mesh = _malla_agujero
+	agujero.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	agujero.hide()
+	add_child(agujero)
+	return agujero
 
 
 ## De qué está hecho lo que tocó la bala: elige la salpicadura y el ruido.
@@ -164,7 +170,13 @@ func impacto(punto: Vector3, normal: Vector3, contra: Node3D, tipo: String) -> v
 	var hondo := normal.cross(Vector3.UP if absf(normal.y) < 0.9 else Vector3.RIGHT).normalized()
 	var base := Basis(hondo, normal.cross(hondo).normalized(), normal).orthonormalized()
 	if tipo != "tierra":
-		var a := _agujeros[_siguiente("agujero", AGUJEROS)]
+		var indice := _siguiente("agujero", AGUJEROS)
+		var a := _agujeros[indice]
+		# El objeto impactado puede desaparecer; en ese caso Godot libera también el agujero.
+		# Se reconstruye esa entrada del conjunto antes de volver a utilizarla.
+		if not is_instance_valid(a):
+			a = _crear_agujero()
+			_agujeros[indice] = a
 		a.reparent(contra, false)
 		a.global_transform = Transform3D(base, punto + normal * 0.004)
 		a.show()
