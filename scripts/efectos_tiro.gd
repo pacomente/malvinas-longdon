@@ -12,6 +12,8 @@ const AJENOS := 10
 const TRAZADORAS := 28
 const RAPIDEZ_TRAZADORA := 260.0
 const LARGO_TRAZADORA := 6.5
+## A esta distancia la trazadora tiene su tamaño; más cerca se afina y se acorta, para que sea un chispazo y no un rayo.
+const TRAZADORA_ENTERA := 26.0
 
 @export var golpe_tierra: AudioStream
 @export var golpe_chapa: AudioStream
@@ -152,7 +154,14 @@ func _volar(t: MeshInstance3D, delta: float) -> void:
 		t.hide()
 		return
 	var rumbo := hacia.normalized()
-	t.global_transform = Transform3D(Basis.looking_at(rumbo, Vector3.UP if absf(rumbo.y) < 0.95 else Vector3.RIGHT).scaled_local(Vector3(1, 1, largo)), desde + rumbo * (va + largo * 0.5))
+	var camara := get_viewport().get_camera_3d()
+	var chico := 1.0
+	if camara:
+		var en := camara.global_position
+		var lejos := en.distance_to(Geometry3D.get_closest_point_to_segment(en, desde + rumbo * va, desde + rumbo * (va + largo)))
+		chico = clampf(lejos / TRAZADORA_ENTERA, 0.06, 1.0)
+	largo *= lerpf(0.3, 1.0, chico)
+	t.global_transform = Transform3D(Basis.looking_at(rumbo, Vector3.UP if absf(rumbo.y) < 0.95 else Vector3.RIGHT).scaled_local(Vector3(chico, chico, largo)), desde + rumbo * (va + largo * 0.5))
 	viaje[2] = va + RAPIDEZ_TRAZADORA * delta
 
 

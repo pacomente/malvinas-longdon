@@ -328,7 +328,6 @@ func _despertar() -> void:
 	_espera.soltar()
 	manos.show()
 	_martin.ponerse(Recluta.Postura.PARADO)
-	_alumbrar()
 	_martin.girar_hacia(_en_el_suelo(LA_MINA) + Vector3.UP)
 	var vuelve := create_tween().set_parallel()
 	vuelve.tween_property(_martin, "global_position:x", _pozo.x, 0.8)

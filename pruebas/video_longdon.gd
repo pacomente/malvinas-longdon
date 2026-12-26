@@ -22,6 +22,9 @@ func _ready() -> void:
 		get_tree().create_timer(float(args[2])).timeout.connect(func() -> void:
 			get_viewport().disable_3d = false
 			print("desde el cuadro ", Engine.get_frames_drawn()))
+	if args.size() == 3 and int(args[0]) == 0:
+		# Con tercer dato, el primer ataque sin los cuarenta segundos de espera
+		get_tree().create_timer(1.5).timeout.connect(func() -> void: _m._espera.cortar())
 	if int(args[0]) > 0:
 		get_viewport().disable_3d = true
 		await _pasa(1.5)
