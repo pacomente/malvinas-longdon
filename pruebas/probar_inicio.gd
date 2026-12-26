@@ -1,6 +1,7 @@
 extends Node
 ## Abre cada capítulo desde su botón del menú, y mira que "Cargando..." llegue a dibujarse. También las preferencias y la resolución automática.
 ## godot --headless --fixed-fps 60 --path . res://pruebas/probar_inicio.tscn
+## Sin ventana no se dibuja nada: lo de "Cargando..." solo se mira corriéndola con ventana.
 
 var _fallas := 0
 var _pasaron := 0
@@ -35,7 +36,7 @@ func _ready() -> void:
 		var abrio := _ruta()
 		for i in 20:
 			await get_tree().process_frame
-		_revisar("%s abre %s" % [boton.text if is_instance_valid(boton) else String(cual), abrio.get_file()], abrio != "" and not abrio in vistas and dibujos.n > 0)
+		_revisar("%s abre %s" % [boton.text if is_instance_valid(boton) else String(cual), abrio.get_file()], abrio != "" and not abrio in vistas and (dibujos.n > 0 or DisplayServer.get_name() == "headless"))
 		vistas[abrio] = true
 		get_tree().paused = false
 	print("%d pasaron, %d fallaron" % [_pasaron, _fallas])

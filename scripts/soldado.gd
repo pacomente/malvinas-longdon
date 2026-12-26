@@ -20,6 +20,7 @@ static var _prestamos := {}
 var _arbol := AnimationTree.new()
 var _punteria := Punteria.new()
 var _piernas := ""
+var _faltan: Array[String] = []
 var _torso := ""
 var _arma := "fal"
 var _con_mochila := false
@@ -135,7 +136,9 @@ func _armar_arbol() -> void:
 
 ## Qué hacen las piernas y a qué ritmo.
 func mover(nombre: String, ritmo: float) -> void:
-	_arbol.set("parameters/ritmo/scale", ritmo)
+	if _arbol == null or not (nombre in PIERNAS and _tiene(AL_REVES.get(nombre, nombre))):
+		return
+	_arbol.set("parameters/ritmo/scale", maxf(ritmo, 0.0))
 	_punteria.carrera = 1.0 if nombre == "Esprintar" else 0.0
 	if nombre != _piernas:
 		_piernas = nombre
@@ -144,9 +147,21 @@ func mover(nombre: String, ritmo: float) -> void:
 
 ## Qué hacen los brazos: arma y pose, por ejemplo "fal_Apuntar".
 func posar(nombre: String) -> void:
+	if _arbol == null or not _tiene(nombre):
+		return
 	if nombre != _torso:
 		_torso = nombre
 		_arbol.set("parameters/torso/transition_request", nombre)
+
+
+## Avisa una sola vez por animación: esto se pregunta en cada cuadro.
+func _tiene(animacion: String) -> bool:
+	if _reproductor.has_animation(animacion):
+		return true
+	if not animacion in _faltan:
+		_faltan.append(animacion)
+		push_warning("Soldado: falta la animación '%s'." % animacion)
+	return false
 
 
 ## Se desploma y queda tirado, hasta levantarse().
