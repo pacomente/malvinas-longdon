@@ -21,7 +21,8 @@ func _ready() -> void:
 	martin.avisar.connect(avisar)
 	martin.impacto.connect(func(contra: Node3D) -> void:
 		if contra is Britanico:
-			acertar("Impacto"))
+			var enemigo := contra as Britanico
+			acertar("Neutralizado" if not enemigo.vivo() else "Impacto"))
 	martin.herido.connect(func(desde: Vector3) -> void:
 		_pulso = 1.0
 		_golpes.append({"desde": desde, "queda": SEGUNDOS_AVISO}))
