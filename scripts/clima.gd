@@ -15,6 +15,8 @@ var _gota := StandardMaterial3D.new()
 func _ready() -> void:
 	_armar_garua()
 	_armar_bruma()
+	# Garúa fría y bruma baja: la silueta del monte se pierde por capas, no en una niebla blanca uniforme.
+	iluminar(Color(0.58, 0.68, 0.76), 0.24)
 
 
 func _armar_garua() -> void:
