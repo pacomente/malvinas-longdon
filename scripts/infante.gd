@@ -46,6 +46,19 @@ func _vestir(modelo: PackedScene) -> void:
 	cara = Cara.en(_soldado)
 	_poner_alto(ALTO[Estado.CUBIERTO])
 	_soldado.mover("Agachado", 1.0)
+	# En el frío, todos los personajes respiran vapor de forma irregular.
+	call_deferred("_ciclo_aliento")
+
+
+func _ciclo_aliento() -> void:
+	while is_inside_tree():
+		await get_tree().create_timer(randf_range(3.2, 5.8)).timeout
+		if not is_inside_tree() or not is_instance_valid(_soldado):
+			return
+		if estado == Estado.CAIDO:
+			continue
+		var boca := _soldado.punto_del_arma("head", Vector3(0, 1.53, 0.13))
+		Aliento.soplar(self, boca, -global_basis.z, randf_range(0.045, 0.075))
 
 
 func vivo() -> bool:
