@@ -1,0 +1,8 @@
+PACK DE SONIDO - JUEGO MALVINAS (WAV 48 kHz, 16 bits, mono)
+
+Combate y Ambiente: sonidos sintetizados desde cero para este proyecto. No salen de peliculas ni de bancos de sonido.
+Archivo_Rotondo: recortes del video de Eduardo Rotondo. Usar solo si el permiso escrito cubre tambien el audio.
+Los archivos terminados en _loop se repiten sin corte: activar Looping en Unreal.
+
+CREDITO SUGERIDO
+Audio de archivo: Eduardo Rotondo. Usado con autorizacion.

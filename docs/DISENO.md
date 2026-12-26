@@ -1,0 +1,420 @@
+# Diseño
+
+> **Falta el diseño completo.** Hasta ahora llegaron solo la idea general, dos descripciones de imagen, un boceto y dos imágenes de referencia. Acá está eso, sin agregados.
+
+## Idea general
+Juego narrativo en primera persona, sobre un conscripto ficticio de La Plata: prólogo 1976-1982 y batalla de Monte Longdon.
+
+El juego se hace en Godot 4.8 (antes iba a ser en Unreal).
+
+## Referencias visuales
+
+### Trinchera en Monte Longdon
+Captura de videojuego en primera persona, estilo Unreal Engine 5 realista, formato 16:9. Noche del 11 de junio de 1982, Monte Longdon, Islas Malvinas. Manos con guantes de lana gastados sostienen un fusil FAL desde una trinchera embarrada. Monte rocoso, turba y pasto mojado, niebla y llovizna. Una bengala blanca ilumina el cielo, trazadoras a lo lejos. Al lado, un conscripto argentino ficticio de 19 años, con casco y campera verde oliva, mira hacia la oscuridad. Sobrio, tenso, cinematográfico. Sin sangre, texto ni interfaz.
+
+Objetivo visual (imagen de referencia, no es una captura del juego):
+
+![Objetivo visual de la trinchera](referencias/objetivo_visual_monte_longdon.png)
+
+Boceto:
+
+![Boceto de la trinchera](referencias/boceto_monte_longdon.png)
+
+### Capítulo uno: cocina en La Plata
+Captura de videojuego narrativo en primera persona, estilo Unreal Engine 5 realista, formato 16:9. Madrugada del 24 de marzo de 1976, cocina de una casa trabajadora en La Plata, Argentina, vista desde la puerta a la altura de un chico de 13 años. Radio antigua encendida sobre un mantel de hule, mate y pava. Padre y madre ficticios, con ropa de los 70, escuchan en silencio, preocupados. Luz azul por la persiana entreabierta, lámpara cálida, azulejos viejos. Íntimo, tenso, cinematográfico. Sin texto ni interfaz.
+
+Objetivo visual (imagen de referencia, no es una captura del juego):
+
+![Objetivo visual de la cocina](referencias/objetivo_visual_cocina.png)
+
+#### Secuencia
+1. Martín, de 13 años, se despierta en su pieza. Se escucha la radio de fondo.
+2. Objetivo: "Andá a la cocina".
+3. Se acerca a la radio y escucha el comunicado.
+4. Se habilita la charla con mamá y papá.
+5. Objetivo: "Mirá por la ventana".
+6. Pasa un camión militar, fundido a negro y texto "1977".
+
+#### Diálogo
+- **Mamá:** Volvé a la cama, Martín. Hoy no hay escuela.
+- **Martín (elige):** "¿Qué pasó?" / "¿Quién habla en la radio?" / (quedarse callado)
+- **Papá:** Los militares. Tomaron el gobierno.
+- **Mamá:** Bajá la voz, que se escucha todo.
+- **Papá:** Escuchame bien: de lo que se habla en esta casa, afuera ni una palabra.
+
+Agregado al programarlo, no estaba en el diseño: entre los pasos 3 y 5 aparece el objetivo "Hablá con mamá o papá".
+
+## Misión de apertura: combate en Longdon
+Pedido del 25 de diciembre, con prioridad sobre la historia: "antes de seguir la historia, hacé 5 minutos de combate divertidos en primera persona. Esta misión abre el juego y después se amplía como batalla final". Reutiliza lo que ya existe. Por etapas, esperando la prueba de cada una. No se agrega historia hasta que disparar sea divertido.
+
+- **Etapa 1, disparar:** FAL con retroceso, recarga, trabas, impactos en tierra y roca, fogonazo y sonido con eco. Granadas. Agacharse, cuerpo a tierra y asomarse desde una cobertura.
+- **Etapa 2, enemigos:** soldados británicos que se cubren, avanzan por parejas, flanquean y tiran bengalas. De noche se los ve por fogonazos y siluetas. Que fallen los primeros tiros, para que el jugador reaccione.
+- **Etapa 3, la misión "Longdon":** 0:00 Martín se despierta en el pozo por una explosión. 0:30 defender el pozo de la primera oleada. 1:30 correr hasta la ametralladora MAG y cubrir a Beto. 2:30 se acaba la munición: buscar cajas entre el fuego. 3:30 Ramón grita desde la ladera: ir a buscarlo y cargarlo, disparando solo con una mano. 4:30 una explosión cercana: zumbido, negro, "Seis años antes".
+- **Etapa 4, compañeros:** Beto y Ramón disparan, se cubren y avisan por dónde vienen. Beto: "¡Izquierda, Martín! ¡Atrás de la piedra!" Sosa: "¡Nadie se queda atrás! ¡Nadie!" Ramón: "¡Martín! ¡Acá!"
+- **Etapa 5, ritmo:** tres dificultades, puntos de control cada minuto y nunca más de 40 segundos sin algo para hacer.
+
+**Etapa 1 hecha (0.15.0):** "Longdon, 1982", lo primero del menú (escenas/longdon.tscn). Martín se despierta en el pozo por una explosión, de noche y sin enemigos. El fusil es el modelo animado que eligió el autor; se llama FAL y también tira en ráfaga. Lo que eligió Claude y falta probar: 5 cargadores y 4 granadas; una traba cada unos 55 tiros, que se saca con R; asomarse con Q y E; granada con G y culatazo con V; el eco del monte; y el orden de los objetivos (latas del alambre, tambores con una granada, cubrirse, cajas de munición). A Martín todavía no lo hieren ni las explosiones.
+
+**Etapa 2, los enemigos (0.16.0):** el 25/12 el autor pidió el combate de verdad ("estamos en una guerra, tenemos que estar cagando disparos con los ingleses"), así que las latas, los tambores y los objetivos de práctica salieron de la misión. También pidió que la zona tenga un motivo: el Longdon es una loma de roca larga y angosta que domina el acceso a Puerto Argentino; lo defendía una compañía del Regimiento 7 de La Plata y los británicos atacaron la noche del 11 al 12 de junio, desde el oeste y en silencio, con campos minados al sur (https://en.wikipedia.org/wiki/Battle_of_Mount_Longdon). En el juego, la mina que pisa uno de ellos ladera abajo despierta a Martín. Suben tres oleadas (8, 10 y 12 soldados) hacia el pozo y hay 13 segundos de respiro entre una y otra.
+- La ladera baja fuerte y después se aplana: desde el pozo se domina todo lo que sube, que es la razón de pelear ahí. No copia el lugar exacto.
+- Se mueven de roca en roca (scripts/ataque.gd): de cada pareja corre uno mientras el otro tira, algunas rodean por los costados y nunca tiran más de cinco a la vez. Los dos primeros tiros de cada uno siempre erran. Si una bala les pasa cerca, se agachan.
+- Dos tiros de FAL al cuerpo o uno a la cabeza los voltean; también la granada (hasta 7 m, si no hay una roca en el medio) y el culatazo. Caen sin sangre y quedan en la ladera.
+- A los costados se cruzan ráfagas de ametralladora con trazadoras: se pelea en todo el monte, no solo en el pozo.
+- A Martín cada tiro le saca entre 11 y 18 de 100. Los bordes de la pantalla se oscurecen y un arco marca de dónde vino. A los 4 segundos sin golpes se repone. Si cae, vuelve al principio de esa oleada.
+- Todos esos números los eligió Claude y falta que el autor los pruebe.
+
+**Etapa 4, los compañeros (0.17.0):** adelantada porque el autor la pidió después de la 0.16.0 ("¿Y tus compañeros?"). Beto pelea a la izquierda del pozo, Ramón adelante a la derecha y Sosa más lejos; en cada respiro Sosa corre al otro costado. Cada uno tiene su parapeto de piedras.
+- Se asoman, les tiran a los que ven, se agachan, recargan y se cubren cuando Martín tira una granada (scripts/companero.gd). Ayudan sin ganar la pelea: en la prueba, solos no terminan la primera oleada en 40 segundos.
+- Los británicos reparten los tiros: a Martín le toca un poco más de la mitad. A los compañeros los pueden herir; quedan 9 segundos agachados y vuelven. No mueren, porque la historia los necesita.
+- Avisan solo si es verdad: cuando uno rodea por un lado que Martín no está mirando (scripts/gritos.gd). Ninguna línea se repite antes de 30 segundos. Por ahora son subtítulos.
+- Las líneas están en datos/dialogos_longdon.csv. Son del autor: "¡Izquierda, Martín! ¡Atrás de la piedra!", "¡Ahí vienen, a la derecha!", "¡Cubrime, estoy cargando!", "¡Me dieron! ¡No me dejen!", "¡Granada! ¡Al piso!", "¡No me queda nada!" y "¡Nadie se queda atrás! ¡Nadie!". Las demás las escribió Claude y falta que el autor las apruebe.
+- Si Martín los mira de cerca, aparece el nombre.
+
+**Imagen:** noche azulada, humo y bengalas cada 20 o 30 segundos. Subir el brillo de las siluetas para que se entienda la acción. Sin gore. 60 FPS.
+
+El pedido menciona C++ y pasos en el editor. Sigue valiendo la elección de Godot: se programa en GDScript y el autor no compila ni usa el editor.
+
+### Después: ampliar la misión
+Segundo texto del 25 de diciembre. Da por hecha la misión, así que va después de lo anterior: "La misión Longdon ya existe. No la rehagas: mejorala con lo que sigue. Objetivo: combate nocturno intenso, con sonido de cine bélico. Personajes, diálogos y escenas originales: no copies ninguna película."
+
+- **Etapa 1, sistema de sonido:** atenuación y clases separadas (armas, explosiones, voces, ambiente, música). Cada sonido sale de una tabla, para cambiar el archivo sin tocar código. Provisorios con origen y licencia anotados. Disparos: versión cerca y lejos, con eco del monte. Balas que pasan silbando cerca de la cabeza. Explosiones: golpe grave, tierra que cae y zumbido de oído. Viento constante, radio con estática, respiración que se acelera. "Hacé SOLO la etapa 1 y frená. Después te paso los sonidos reales, antes de la etapa 2."
+- **Etapa 2, combate en cuatro momentos:** la espera (silencio, viento, un ruido en la oscuridad; una bengala muestra al enemigo muy cerca). La defensa (tres oleadas; FAL, granadas y MAG). El caos (el pozo queda destruido; avanzar de piedra en piedra, juntar munición y ayudar a heridos). El repliegue (bajar el monte cubriendo a los compañeros, con artillería cayendo atrás).
+- **Etapa 3, voces de combate:** gritos según lo que pasa, sin repetir la misma línea en 30 segundos. Solo subtítulos hasta que el autor grabe las voces. Recargar: "¡Cubrime, estoy cargando!" Enemigo: "¡Ahí vienen, a la derecha!" Granada: "¡Granada! ¡Al piso!" Herido: "¡Me dieron! ¡No me dejen!" Sin munición: "¡No me queda nada!" Repliegue: "¡Abajo, vamos, no paren!"
+- **Etapa 4, sensación:** temblor de cámara, tierra en la pantalla, visión borrosa al ser alcanzado y sonido apagado tras una explosión. Todo se puede reducir en opciones.
+- **Etapa 5, ritmo:** picos de acción y pausas de 15 segundos para respirar. 60 FPS.
+
+**Sonidos (25/12/2026):** el autor mandó 24 archivos y la forma de conectarlos. Están en assets/audio, la tabla en datos/sonidos.csv y la lógica en scripts/sonidos.gd. El 25/12 el autor pidió no más salas de prueba ("estamos haciendo un juego"): la sala salió del menú y del juego exportado, y el combate usa estos sonidos sin esperar otra aprobación. Reglas suyas: FAL al azar entre tres, con variación de tono, y fal_lejos a más de 150 m; MAG con un fogonazo cada 0,085 s; explosión cercana con temblor, zumbido y el resto bajo por 3 s; la lejana llega a 340 m por segundo; silba el tiro que pasa a menos de 2 m; la bengala se prende a los 2,2 s; viento siempre y batalla lejana antes de cada ataque. "Cercana" es a menos de 40 m: ese número lo eligió Claude.
+
+En Godot, MetaSounds y Sound Classes son canales de audio (buses) y la Data Table es datos/sonidos.csv.
+
+Orden del 25/12: primero "El pueblo" (capítulo siete, parte 1) y después la etapa 1 de esta misión, que va a abrir el juego.
+
+**La imagen y el comienzo (0.19.0):** el 25/12 el autor vio la 0.18.0 y pidió que se parezca al video que mandó: "se ve muy mal todo, no parece nada de una guerra", "cómo comienza y cosas así", "las voces y el frío del video, para que se sienta". Se rehizo:
+
+- **La imagen:** noche casi negra, y las bengalas, la artillería y los fuegos iluminan el humo desde atrás. Rocas, pasto, barro y cielo escaneados. Fuego y humo simulados. Beto, Ramón y Sosa con casco con red, capucha recogida, bufanda y la cara sucia. El pozo de los días anteriores usa el mismo monte y la misma ropa.
+- **El comienzo:** antes del combate, unos 40 segundos en el pozo con Beto y Ramón, a oscuras, tiritando alrededor de una lata con brasas y hablando bajito. Sosa los calla, tapan la lata y estalla la mina. Se saltea con Espacio.
+- **La batalla:** soldados que suben por los costados, fuera de donde llega Martín, tiran y caen (scripts/lejanos.gd).
+- Las escenas, los personajes y las líneas son propios. El audio de la película espera el permiso escrito.
+
+### Cómo sigue la historia después de Longdon
+El 25 de diciembre el autor mandó un video de 20 minutos ("La Guerra De Malvina Representacion") "para que haga la historia". Es un montaje de la película *Iluminados por el fuego* (Tristán Bauer, 2005). De ahí se toma el recorrido: la arenga, el hambre y el maltrato, el combate de noche, el amigo herido, el repliegue y el final en el pueblo. Las escenas, los personajes y los diálogos del juego son propios, como pidió el autor ("no copies ninguna película"). El audio de la película no se usa hasta que confirme que tiene el permiso escrito de sus dueños.
+
+1. **El pozo (antes del ataque):** días de frío, hambre y espera. Un oficial promete que ya está ganado; Beto, por lo bajo, pregunta cuándo se come. Martín, Beto y Ramón reparten lo poco que tienen.
+2. **La noche del 11 de junio:** el combate, con Beto, Ramón y Sosa al lado. Ya empezado: es la misión Longdon.
+3. **"¡Martín! ¡Acá!":** a Ramón lo hieren ladera abajo. Hay que ir a buscarlo y cargarlo, tirando con una sola mano.
+4. **El repliegue:** al amanecer bajan hacia Puerto Argentino con Ramón a cuestas, entre humo y artillería. Martín elige con qué se queda y qué deja para poder llevarlo.
+5. **El pueblo otra vez:** la misma calle del capítulo siete, ahora con humo, heridos y silencio.
+6. **La mañana del 14 de junio:** empieza a nevar. Dejan los fusiles y los cascos. Un oficial les habla del regreso, y Martín mira a los que están y a los que faltan.
+
+El 25/12 a las 19:24 UTC el autor pidió hacer todo seguido ("hace todo y usando todo") y dijo que manda después el permiso escrito de la película. Hasta entonces no hay nada de ella en el juego.
+
+**Hecho en la 0.18.0** (los diálogos los escribió Claude y falta que el autor los apruebe; por ahora son subtítulos):
+- **El pozo** (escenas/pozo.tscn): tres días de junio. La promesa del oficial y la primera guardia; la lluvia, sacar agua con el jarro, una sola lata para tres (se guarda en `LaLata`) y la carta de mamá; el atardecer del 11, cuando Ramón pide que no lo dejen ahí. Viene después de "El pueblo".
+- **"¡Martín! ¡Acá!"** (en Longdon, después de la tercera oleada): hieren a Ramón cuando baja a buscar munición. Martín sale del pozo por atrás, lo levanta y lo trae del hombro: camina lento, no apunta, no recarga ni tira granadas y dispara con una mano. Después, la explosión y "Seis años antes".
+- **El repliegue** (escenas/repliegue.tscn): la huella al amanecer con Ramón del hombro y tres tandas de artillería, que hay que pasar atrás de las piedras. Martín elige dejar el fusil, la mochila o nada (`QueDejo`). Si no deja nada, camina más lento y tiene que elegir en el descanso.
+- **El pueblo otra vez y el 14 de junio** (escenas/final_pueblo.tscn): la misma calle con humo y heridos, la casa de sanidad donde queda Ramón, la nevada, la entrega de fusiles y cascos, y las palabras del oficial. Lo que Martín dejó en el camino vuelve en esas charlas. Al final, los muertos de la guerra: 649 argentinos, 255 británicos y 3 habitantes de las islas.
+- Ramón vive: se va en el buque hospital. Es una decisión de Claude, para que el autor la confirme.
+- En el menú, Longdon sigue primero, porque abre el juego. Al terminar "El pozo" se pasa a "El repliegue", para no repetir la batalla.
+
+## Mejoras del capítulo uno
+Pedidas el 24 de diciembre de 2026. Van en cinco etapas, una por vez; cada una se prueba antes de seguir. El capítulo dos no empieza hasta terminar estas. Objetivo general: 60 FPS.
+
+1. **Movimiento:** caminar con aceleración suave, balanceo leve de cámara (se puede desactivar), pasos según el piso, altura de un chico de 13 años.
+2. **Voces:** cada línea de la tabla tiene audio y subtítulo sincronizados. Si falta el audio, el subtítulo dura según el largo del texto. La radio suena desde su lugar, con filtro de parlante viejo y estática. Lista de líneas a grabar, con nombre de archivo y emoción.
+3. **Animaciones:** mamá parada y papá sentado, con respiración, gestos al hablar y mirada que sigue a Martín. Estados: quieto, hablando, escuchando. Explicar cómo importar y adaptar animaciones de Mixamo.
+4. **Camión** (adelantado en la 0.4.0: forma, lona, ruedas que giran y faros; el modelo cambió al de `docs/referencias/objetivo_visual_camion.png`, sin marca ni insignias. Falta la curva y el temblor de vidrios)**:** Unimog 416 verde oliva con caja de lona, sin inventar insignias. Pasa despacio de noche siguiendo una curva, con ruedas que giran, faros que entran por la persiana, motor que se acerca y se aleja y un leve temblor de vidrios. Modelo provisorio fácil de reemplazar.
+5. **Ambiente:** madrugada, luz cálida en la cocina y azul afuera, polvo en el aire, reloj, perro lejano. Menú de pausa, volumen y tamaño de subtítulos.
+
+**Radio:** a las 3:21 suena una marcha militar y la interrumpe un locutor. Texto propio, inspirado en los hechos:
+
+> Se comunica a la población que, desde esta madrugada, el país se encuentra bajo el control de las Fuerzas Armadas. Se recomienda permanecer en los hogares y acatar las disposiciones de la autoridad militar.
+
+Reemplaza al Comunicado N.º 1 en la etapa 2.
+
+**Reglas:** no usar voces clonadas de personas reales. Anotar cada recurso externo y su licencia en [CREDITOS.md](CREDITOS.md).
+
+### Estado de las mejoras
+El 24 de diciembre de 2026 el capítulo uno se dio por terminado con la etapa 1 (movimiento) hecha. Las etapas 2 a 5 y el texto nuevo de la radio quedaron sin hacer.
+
+## Capítulo dos: "1977"
+Reutiliza casa, diálogos, voces e interacción. Cuatro etapas, una por vez; cada una se prueba antes de seguir.
+
+**Tono:** sobrio y respetuoso. Personajes ficticios, sin nombrar víctimas ni represores reales. Aviso de contenido sensible al empezar.
+
+### Etapa 1: la tarde
+Vereda con dos fachadas. Charla con Laura y foto que queda en el inventario; se puede mirar cuando quieras.
+
+- **Laura:** ¿Terminaste el libro o lo usás para trabar la puerta?
+- **Martín (elige):** "Me falta el final" / "Es medio aburrido" / "¿Me prestás otro?"
+- **Laura:** Cuando lo termines, me contás. Vení, que nos sacan una foto.
+- **Laura:** Guardala vos. Yo pierdo todo.
+
+Agregado al programarlo, no estaba en el diseño: la foto la saca el papá con una cámara instantánea, los objetivos "Hablá con Laura" y "Volvé a casa", y el título "La Plata, 1977".
+
+### Etapa 2: la noche
+Martín se despierta por una frenada. Se corta la luz. Objetivo: "Mirá qué pasa". Camina a oscuras; si corre, el piso cruje.
+
+- **Papá (susurra):** Alejate de la ventana.
+
+### Etapa 3: la persiana
+Se mira por las rendijas, con visión limitada. Ford Falcon sin patente, tres hombres de civil sin rostro visible. Casi todo se entiende por el sonido: golpes, voces tapadas, puertas del auto, motor que se va. El jugador puede apartarse. No hay forma de intervenir ni de perder. Sin golpes ni sangre en pantalla.
+
+- **Laura (desde afuera):** ¡Avisenle a mi mamá!
+
+Después, 10 segundos de silencio total.
+
+Modelo del Falcon propuesto: https://cults3d.com/es/modelo-3d/juegos/ford-falcon-rural-ghia-clasico-argentino (falta el archivo y confirmar la licencia).
+
+### Etapa 4: la mañana
+Vereda vacía, un zapato. Elvira golpea la puerta.
+
+- **Elvira:** ¿Escucharon algo anoche? Lo que sea.
+- **Mamá:** No, Elvira. Dormíamos.
+- **Elvira:** ¿Y vos, Martín?
+- **Martín (elige):** "Vi un auto" / "No vi nada" / (bajar la mirada)
+
+La elección se guarda en `VioLaVerdad` (Conto, Nego, Callo) y se usa en capítulos siguientes. Final: Martín mira la foto en su pieza. Fundido a negro: "1978".
+
+Agregado al programar las etapas 2 a 4, no estaba en el diseño: el objetivo "Mirá la foto", y que Elvira encuentra el zapato al irse. Lo de afuera pasa igual aunque el jugador no se asome. El auto es un modelo propio, porque el archivo propuesto no llegó.
+
+## Capítulo tres: "1978"
+Reutiliza los sistemas existentes. Cuatro etapas, una por vez; cada una se prueba antes de seguir. Rendimiento: 60 FPS; la gente del fondo sin IA ni sombras.
+
+### Etapa 1: el living
+25/6/1978, tele blanco y negro. El partido no se ve: solo reflejo de luz en las caras y un relato original, sin audio real ni marcas. El jugador puede acomodar la antena.
+
+- **Papá:** ¡No la toques! Así, así. Quedate ahí parado.
+- **Martín (elige):** "¿Todo el partido?" / "Se me duerme el brazo" / (aguantar)
+
+Llega el gol y se escucha gritar a todo el barrio.
+
+- **Papá:** ¡Vamos a la calle! ¡Dale, Martín!
+
+Agregado al programarlo, no estaba en el diseño: mamá también está en el living, el texto del relato, los objetivos "Acomodá la antena" y "Salí a la calle", y que atardece (la final empezó a las 15 y tuvo alargue, así que el último gol fue casi de noche).
+
+### Etapa 2: la calle
+Una sola cuadra, de noche. 12 personajes animados cerca y siluetas simples al fondo. Papelitos con Niagara (en Godot: partículas GPU), bocinas, bombos. Interacciones: agitar una bandera, tirar papelitos, abrazar a un vecino. Cánticos originales.
+
+### Etapa 3: Elvira
+Está quieta entre la gente, con pañuelo blanco y la foto de Laura. Al acercarse, el festejo se va apagando hasta oírse solo la respiración. Primera línea según `VioLaVerdad`:
+
+- **Conto:** "Vos fuiste el único que me dijo algo."
+- **Nego:** "Vos dormías esa noche, ¿no?"
+- **Callo:** "Aquella mañana miraste para abajo. Yo te vi."
+- **Elvira:** Ya hace más de un año. En la comisaría me dicen que se habrá ido con un novio.
+- **Martín (elige):** "Tengo una foto de ella" / "Lo siento, Elvira" / (irse)
+- Si muestra la foto, Elvira la mira y se la devuelve: "Guardala. Que alguien más la tenga."
+
+La elección se guarda en `MostroLaFoto`.
+
+- **Papá:** Vamos, Martín. Ahora.
+
+El festejo vuelve de golpe, a todo volumen.
+
+`VioLaVerdad` se elige en la etapa 4 del capítulo dos (`scripts/decisiones.gd`). Si alguien empieza directo por el capítulo tres, vale Callo.
+
+### Etapa 4: la vuelta
+Pieza de Martín. La fiesta se oye lejos.
+
+- **Papá (desde la puerta):** No es que no me importe. Es que te tengo a vos.
+
+Fundido a negro: "1981".
+
+Agregado al programar las etapas 2 a 4, no estaba en el diseño: la letra de los dos cánticos, los objetivos "Festejá con el barrio" y "Acercate a Elvira", que la foto que lleva Elvira es un retrato de Laura en blanco y negro, y que quien va directo hacia ella puede saltearse los festejos.
+
+## Capítulo cuatro: "1981"
+Reutiliza los sistemas existentes. Cinco etapas, una por vez; cada una se prueba antes de seguir. Tono: humor entre compañeros y dureza sin crueldad gratuita. Personajes ficticios.
+
+### Etapa 1: la llegada
+Cuartel de día, fila de conscriptos, corte de pelo frente al espejo. Es la primera vez que se ve la cara de Martín. Charla con Beto y Ramón.
+
+- **Beto:** ¿Acá dan de comer o hay que ganárselo?
+- **Ramón:** Yo con que no haga frío, me arreglo.
+- **Sosa:** ¡Silencio! Acá se habla cuando yo digo.
+
+Agregado al programarla, no estaba en el diseño: el título "El cuartel, 1981", los objetivos "Hablá con Beto" y "Es tu turno: entrá a la peluquería", el peluquero (no habla), dos conscriptos más en la fila, la bandera y el camión en el patio. La fila va de civil porque todavía no les dieron la ropa; Sosa lleva uniforme verde sin insignias.
+
+### Etapa 2: entrenamiento (fuera de la historia por ahora)
+Desde el 25 de diciembre de 2026 se juega solo desde el inicio: a los conscriptos los mandaron casi sin preparación, y el autor decide más adelante si la pista queda. La historia no puede dar por hecho que `AyudoARamon` tiene valor.
+
+Pista que enseña correr, agacharse, cuerpo a tierra y saltar, con barra de resistencia. Ramón se cae.
+
+- **Sosa:** ¡Nadie para! ¡Sigan!
+
+El jugador puede ayudarlo o seguir. Se guarda en `AyudoARamon` ("Si" o "No"). Si lo ayuda, todo el grupo repite la pista.
+
+- **La pista:** 66 metros. Barras a 22 m (1,30 de alto), alambre de púa sobre barro de 33 a 38 m (64 cm), troncos a 47 y 51 m, bolsas de arena a 55 m.
+- **Resistencia:** corriendo alcanza para 10 segundos (40 metros). Cada salto gasta una décima. Se recupera caminando y, más rápido, quieto. Si llega a cero, no se puede correr hasta juntar un 30 %. La barra se pone roja y se oye el jadeo.
+- **Ramón** corre adelante, espera al jugador con las manos en las rodillas y se lleva puesto el primer tronco.
+
+Agregado al programarla, no estaba en el diseño: el título "El entrenamiento", los objetivos con las teclas, el cartel "Ayudar a Ramón", el cartel "Todo el grupo repite la pista", el silbato, dos conscriptos más, y qué pasa si el jugador sigue: desde la llegada ve a Ramón levantarse solo y terminar la pista. En la segunda vuelta Martín arranca cansado y Ramón no se cae.
+
+### Etapa 3: el FAL
+Polígono de tiro con blancos de papel. Apuntar, contener la respiración, disparar, recargar. Retroceso fuerte y sonido potente. El arma se traba una vez y hay que destrabarla: vuelve a pasar en Longdon.
+
+- **Sosa:** No es un juguete. Pesa, patea y falla. Como ustedes.
+
+### Etapa 4: la noche
+Cuadra con cuchetas. Ramón recibe una carta y le pide a Martín que se la lea en voz baja.
+
+> Hijo, acá todos bien. La perra tuvo cría y te guardamos uno. Volvé pronto.
+
+- **Ramón:** Leela otra vez.
+- Beto ve la foto de Laura. **Beto:** ¿Tu novia?
+- **Martín (elige):** "Mi vecina" / "Se la llevaron" / (guardar la foto)
+
+La elección se guarda en `HabloDeLaura`: `Vecina`, `Llevaron` o `Callo` (guardar la foto sin contestar).
+
+- **La cuadra:** 7,40 por 16 metros, dieciséis cuchetas de dos camas. La de Martín es la de abajo; Beto duerme en la de arriba de al lado y Ramón, enfrente.
+- **La carta** se lee entera las dos veces, en las manos de Martín. La primera, con la hoja cerca; la segunda, más baja, para ver a Ramón mientras escucha.
+
+Agregado al programarla, no estaba en el diseño: el título "La noche", los objetivos "Acercate a Ramón" y "Volvé a tu cucheta", la linterna colgada con la que se lee, que Ramón se guarde la carta contra el pecho, que a Beto se le vaya la sonrisa si Martín contesta "Se la llevaron", y el final acostado mirando el elástico de arriba.
+
+### Etapa 5: la baja
+Los tres se despiden en la puerta del cuartel.
+
+- **Beto:** Cuando abra la panadería, ustedes no pagan.
+- **Ramón:** Eso dicen todos.
+
+Fundido a negro: "1982".
+
+## La primera parte (0.20.0): la arenga, la noche y el frente
+
+Pedido del 26/12/2026: la primera parte del video con todo su guion y su audio, la historia continua y la imagen de Longdon en todo el juego. Reemplaza, para esta parte, la regla de no copiar ninguna película.
+
+1. **La arenga.** De día, en formación. El teniente habla, se grita "¡Viva la patria!" (E), suena la alerta y hay que tirarse (Z). Pasa un avión y caen tres bombas.
+2. **La noche del sargento.** De rodillas frente a la pistola. Después, gatear hasta el pozo.
+3. **Al frente.** El sargento manda a juntar las cosas y a llevar un cajón a las primeras líneas. El camino oscurece y termina en Longdon.
+
+Orden de la historia, sin volver al menú: primera parte, Longdon, 1976, 1977, 1978, 1981, la noche, el pueblo, el pozo, el repliegue, 14 de junio.
+
+## Capítulos cinco y seis: "1982"
+**Cambio del 25 de diciembre de 2026, pedido por el autor ("saquemos eso y vamos directo abril"):** la plaza sale de la historia. No van las etapas 1 a 4 (la plaza, la marcha, la corrida y el festejo) y `AQuienAyudo` no se va a guardar nunca. La etapa 1 se llegó a construir; sus archivos quedan en el repositorio, fuera del menú y del juego exportado. Sigue en pie la etapa 5, la citación, que es la entrada a abril y guarda `Bolso`.
+
+Un solo mapa de la plaza con dos versiones: represión y festejo. Cinco etapas, una por vez; cada una se prueba antes de seguir. Tono: sin bajar línea, cada personaje piensa distinto. Sin figuras históricas en pantalla. 60 FPS, multitud en capas.
+
+### Etapa 1: la plaza
+Plaza de Mayo simplificada: pirámide, palmeras, fachada de la Casa Rosada al fondo y dos calles de salida. Lo demás, tapado por edificios y humo.
+
+- **Medidas:** 97 metros de ancho entre edificios y unos 115 desde la entrada hasta la Casa Rosada. Las proporciones son de juego, no las reales. Las calles de salida miden 10 metros de ancho y 55 de largo.
+- **Zaguanes:** de 1,60 por 1,75 metros, varios en cada calle y algunos en los costados de la plaza. Ya se puede entrar en ellos, para la etapa 3.
+- **Las dos versiones** se eligen en `scripts/plaza.gd`. Lo que es solo de una va adentro del nodo `Represion` o del nodo `Festejo` de `escenas/plaza.tscn`.
+
+Agregado al programarla, no estaba en el diseño: faroles, bancos, fuentes, cercos y la bandera de la Casa Rosada. No están el Cabildo, la Catedral ni el monumento a Belgrano: en su lugar hay edificios inventados.
+
+### Etapa 2: la marcha (30 de marzo de 1982)
+Caminata con papá entre la gente. Carteles "Paz, pan y trabajo". Cánticos originales.
+
+- **Papá:** Seis años callado, Martín. Hoy no.
+- **Martín (elige):** "Vamos juntos" / "¿Y si nos agarran?" / "Mamá está asustada"
+
+### Etapa 3: la corrida
+Gases, caballos que se oyen antes de verse, gente que corre. Objetivo: "Salí de la plaza con papá". Esconderse en zaguanes y cruzar entre patrullas. El gas nubla la vista y hace toser. El jugador no tiene armas ni puede pelear. Si lo ven, reintenta desde el último zaguán. Papá tropieza y un muchacho pide ayuda: solo da tiempo a uno. Se guarda en `AQuienAyudo` (Papa, Muchacho).
+
+### Etapa 4: el festejo (2 de abril de 1982)
+Mismo mapa, de día, con banderas y papelitos. En el piso todavía queda un cartel pisoteado de la marcha: se puede levantar.
+
+- **Papá:** Hace tres días nos corrían de acá.
+- **Martín (elige):** "Pero las islas son nuestras" / "No entiendo nada" / (mirar la plaza)
+- **Papá:** Las dos cosas pueden ser ciertas, hijo.
+- Aparece Beto con una bandera. **Beto:** ¿Y si nos llaman?
+- **Martín:** Ya hicimos la colimba.
+- **Beto:** Por eso.
+
+### Etapa 5: la citación
+La cocina del capítulo uno, misma mesa y misma radio. Mamá tiene un papel en la mano y no habla. El jugador lo lee: "Preséntese en el Regimiento 7".
+
+- **Mamá:** Decime que es un error.
+
+Martín prepara el bolso y elige 3 objetos de 6: foto de Laura (siempre va), pulóver, libro, radio chica, cartas, chocolate, cuchillo de bolsillo. La lista se guarda en `Bolso` y cambia escenas en las islas. Fundido a negro: "Abril de 1982".
+
+## Capítulo siete, la llegada al pueblo
+Texto del autor del 25 de diciembre de 2026, posterior a las cinco etapas de más abajo. Rehace la llegada y agrega la escena de los planos; después sigue la escena de Sosa en el monte. Falta que el autor diga cómo se combina con las etapas 1 a 3. Cuatro partes, una por vez: **empezar solo por la 1**. Las referencias son de un video de 1982.
+
+Imagen: cielo gris rosado, colores lavados y luz fría. Personajes ficticios: no se copian caras reales.
+
+### Parte 1: el pueblo
+Calle asfaltada y mojada que refleja el cielo, casas de madera blanca con techos de color, cercos, postes y la bahía al costado. Dos filas de soldados caminan por los bordes con mochilas muy cargadas. Martín va en la fila; se oyen botas, viento y pocas palabras.
+
+**Hecho (0.14.0)**, desde el inicio, "Capítulo 7: el pueblo" (escenas/capitulo_7_pueblo.tscn). Sigue la marcha del video: el edificio blanco, el buzón y la señal, las casas, el chalet de techo rojo, el cerco y la bahía, la máquina amarilla. El sonido de la columna es el del video. Son 30 soldados; Ramón y Beto van justo delante de Martín. Lo que agregó Claude: el título "Puerto Argentino, abril de 1982", el objetivo "Seguí a la fila", que la fila espere a Martín si se queda, y que Ramón y Beto giren la cabeza hacia la bahía. Nadie habla con subtítulos: las palabras son las de la grabación. La mochila de Martín no se ve, pero camina más lento.
+
+### Parte 2: el campo
+Pasto amarillento junto al agua, tambores rojos, mochilas en el piso, un arco de fútbol, camión con lona, helicóptero y un edificio blanco con cruz roja. Grupos que charlan, fuman, leen y se ríen.
+
+### Parte 3: los planos
+Seis comandos con boina se inclinan sobre un plano apoyado en cajones de madera. Uno señala con guantes gastados, otro piensa con la mano en la boca. El jugador puede acercarse y espiar unos segundos.
+
+- **Comando:** ¿Te perdiste, pibe?
+- **Martín (elige):** "¿Por dónde vienen?" / "Busco a mi grupo" / (seguir mirando)
+- **Comando:** Por donde menos te guste. Andá, abrigate.
+
+### Parte 4: el humor
+Suena una explosión lejana. Todos miran, silencio, y alguien hace un chiste. Beto se ríe; Ramón no.
+
+## Capítulo siete: "La llegada", primer texto
+Cinco etapas, una por vez. Tono: humor nervioso, frío y espera. Sin combate. El mapa del monte es el mismo de la batalla: hay que dejarlo preparado. 60 FPS. Sin empezar.
+
+### Etapa 1: despedida y avión
+Un minuto en la puerta del cuartel. Mamá le acomoda el cuello a Martín.
+
+- **Mamá:** Escribime. Aunque sea una línea.
+
+Corte al avión: interior oscuro, soldados en el piso, turbulencia, luz roja.
+
+- **Beto:** Primera vez que vuelo y ni ventanilla me dieron.
+- **Ramón:** ¿Hace mucho frío allá?
+- **Martín (elige):** "Como en La Plata" / "Más del que pensás" / "Quedate cerca mío"
+
+### Etapa 2: la pista de aterrizaje
+Se abre la puerta: luz blanca, viento fuerte, llovizna de costado. Vuela una gorra.
+
+- **Ramón:** ¿Eso es el mar?
+- **Beto:** Eso es el mar. Y nosotros del lado equivocado.
+- **Sosa:** ¡A caminar! ¡El que se queda, se congela!
+
+### Etapa 3: la caminata
+Terreno abierto con pasto, turba y rocas. Sistema nuevo de frío: baja con viento y ropa mojada; sube con reparo, fuego o cerca de compañeros. Si es bajo, tiembla la mano y se empaña la vista. Se muestra en el cuerpo, sin barra en pantalla. Ramón se atrasa. Si `AyudoARamon` es verdadero, le pide ayuda a Martín; si no, la rechaza.
+
+### Etapa 4: el pozo
+Cavar entre tres con pala. A mitad de camino el pozo se llena de agua y hay que poner piedras y chapas. Aparecen los objetos de `Bolso`: pulóver, menos frío; radio chica, noticias; chocolate, se comparte; libro, escena con Ramón; cartas, escribir a casa; cuchillo, abrir latas. Sosa les deja una manta sin decir nada y se va.
+
+### Etapa 5: la primera noche
+Guardia. Oscuridad, viento y luces lejanas del pueblo. Un ruido: el jugador apunta. Es una oveja.
+
+- **Beto:** Casi matás la cena.
+
+Se ríen los tres. Martín mira la foto de Laura. Fundido a negro: "1 de mayo".
+
+## Campo de tiro: prueba del soldado armado
+Pedido del 25 de diciembre: ver al soldado con un arma y comprobar movimientos, disparos y cambio de arma antes de seguir la historia. Es una escena aparte, fuera de los capítulos. Se abre desde el inicio.
+
+- **Movimiento:** caminar 1,7 m/s, correr 4, agachado 1, cuerpo a tierra 0,55.
+- **FAL:** 20 cartuchos, 650 por minuto, tiro a tiro o ráfaga. Recarga de 3 segundos.
+- **Pistola 9 mm:** 13 cartuchos, tiro a tiro. Recarga de 2,2 segundos. Mientras se usa, el FAL va en la espalda.
+- **L1A1:** el fusil de los británicos, pariente del FAL. Modelo y animaciones de Sketchfab, elegidos por el autor (ver CREDITOS.md). 20 cartuchos, solo tiro a tiro. Recarga de 2 segundos, o 2,7 si quedó vacío, porque además tira del cerrojo. Golpe con la G. Está para compararlo con el FAL.
+- **Puntería:** la mira real del arma, sin retícula. Desde la cadera el tiro se abre; agachado o cuerpo a tierra se abre y patea menos.
+- **Cámaras:** primera persona, desde atrás, de costado y de frente.
+- **Blancos:** chapas a 10, 25, 50 y 100 metros, que caen y se levantan, y papel a 15.
+
+- **Soldado:** casco, chaqueta con charreteras, correaje con cartucheras, cantimplora y rollo atrás, pantalón con bolsillos metido en los borceguíes. Con la M se pone una mochila grande. Sigue las siete imágenes del autor (docs/referencias/soldado_argentino_1 a 7).
+
+Elegido al programarlo, para confirmar: la pistola como segunda arma, los cartuchos sin límite y la ráfaga. Los FAL militares salían de fábrica con ráfaga, a diferencia del SLR británico, que era solo de tiro a tiro ([American Rifleman](https://www.americanrifleman.org/articles/2017/3/16/when-argentina-had-to-choose-a-new-service-rifle), [gunsopedia](https://gunsopedia.com/FAL)).
+
+## Personajes, movimientos y ambiente (0.21.0)
+Pedido del 26 de diciembre: "hay que mejorar las animaciones, los personajes, que quede todo bien hecho con los audios, porque parece de cartón, mejora los gráficos el ambiente".
+
+- **Soldados:** caras, cuerpos y movimientos de la biblioteca Rocketbox (ver CREDITOS.md) sobre el esqueleto que ya tenía el juego.
+- **Cara (`scripts/cara.gd`):** los labios salen del texto del subtítulo y de la fuerza de la grabación. Además parpadea y tiene gestos: enojo en los mandos; frío, miedo o tristeza en los conscriptos.
+- **Cuerpo (`scripts/caminante.gd`):** si un movimiento tiene variantes (Arenga_1, Arenga_2...), las va encadenando. La cabeza sigue a quien le habla. Con frío, sale vapor de la boca.
+- **La arenga:** en "No existe el frío. No existe el hambre" el teniente se mete entre las filas y se lo dice a Martín a un metro.
+- **Ambiente:** cielo nublado real, lomas, bruma, garúa (`scripts/clima.gd`), campamento (`scripts/campamento.gd`) y farol.
+- **Para rehacer un soldado:** su generador de siempre, y después `ropa_real.py`, `movimientos_reales.py` y `gente_real.py`.
+- **Pendiente:** los capítulos de La Plata y del cuartel siguen con los personajes anteriores.
+
+### Errores corregidos (0.21.1)
+- El pasto y los arbustos habían perdido la transparencia y cada hoja se dibujaba con un cuadrado negro (`herramientas/recortar_matas.py`).
+- Los de la columna llevan el mismo fusil que en Longdon (`herramientas/sacar_fusil.py`) y no les salta de la espalda a la mano. Cuerpo a tierra queda acostado al lado.
+- El fuego contra el avión sale de un puesto detrás de las carpas y solo una bala de cada tres deja estela.
+- Al hablarle a la cara, el teniente mira a Martín. El sargento apunta a Martín y respira mientras lo hace, y el farol está sobre un cajón para que el brazo no le tape el pecho con su sombra.
+- Los cascos bajan en la nuca y los pies no se clavan en el suelo.
+- El camino: lajas grises en mogotes desparejos, cajones escaneados y mochilas en lugar de cajas lisas. En el repliegue la bruma ya no se ve como manchas blancas.

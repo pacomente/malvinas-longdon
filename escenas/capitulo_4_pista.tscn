@@ -1,0 +1,332 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/capitulo_4_pista.gd" id="capitulo_4_pista_gd"]
+[ext_resource type="PackedScene" path="res://assets/modelos/pista.glb" id="pista_glb"]
+[ext_resource type="Shader" path="res://shaders/pista.gdshader" id="pista_gdshader"]
+[ext_resource type="Texture2D" path="res://assets/texturas/leafy_grass_diff.jpg" id="leafy_grass_diff_jpg"]
+[ext_resource type="Texture2D" path="res://assets/texturas/sparse_grass_diff.jpg" id="sparse_grass_diff_jpg"]
+[ext_resource type="Texture2D" path="res://assets/texturas/leafy_grass_nor.jpg" id="leafy_grass_nor_jpg"]
+[ext_resource type="Texture2D" path="res://assets/texturas/sparse_grass_nor.jpg" id="sparse_grass_nor_jpg"]
+[ext_resource type="Shader" path="res://shaders/mata.gdshader" id="mata_gdshader"]
+[ext_resource type="Script" path="res://scripts/pastizal.gd" id="pastizal_gd"]
+[ext_resource type="Script" path="res://scripts/piso.gd" id="piso_gd"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/pasos_pasto.tres" id="pasos_pasto_tres"]
+[ext_resource type="Script" path="res://scripts/corredor.gd" id="corredor_gd"]
+[ext_resource type="PackedScene" path="res://assets/modelos/beto_recluta.glb" id="beto_recluta_glb"]
+[ext_resource type="PackedScene" path="res://assets/modelos/ramon_recluta.glb" id="ramon_recluta_glb"]
+[ext_resource type="PackedScene" path="res://assets/modelos/recluta_1.glb" id="recluta_1_glb"]
+[ext_resource type="PackedScene" path="res://assets/modelos/recluta_2.glb" id="recluta_2_glb"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/caida.wav" id="caida_wav"]
+[ext_resource type="Script" path="res://scripts/personaje.gd" id="personaje_gd"]
+[ext_resource type="PackedScene" path="res://assets/modelos/sosa.glb" id="sosa_glb"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/silbato.wav" id="silbato_wav"]
+[ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="jugador_tscn"]
+[ext_resource type="Script" path="res://scripts/recluta.gd" id="recluta_gd"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/arrastre.wav" id="arrastre_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/campo.wav" id="campo_wav"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/jadeo.wav" id="jadeo_wav"]
+[ext_resource type="FontFile" path="res://assets/fuentes/barlow_500.woff2" id="barlow_500_woff2"]
+[ext_resource type="Script" path="res://scripts/barra_resistencia.gd" id="barra_resistencia_gd"]
+[ext_resource type="Script" path="res://scripts/dialogo.gd" id="dialogo_gd"]
+[ext_resource type="PackedScene" path="res://escenas/pantalla.tscn" id="pantalla_tscn"]
+
+[sub_resource type="ProceduralSkyMaterial" id="cielo_m"]
+sky_top_color = Color(0.34, 0.44, 0.56, 1)
+sky_energy_multiplier = 1.1
+sky_horizon_color = Color(0.78, 0.78, 0.76, 1)
+sky_curve = 0.2
+ground_bottom_color = Color(0.16, 0.15, 0.11, 1)
+ground_horizon_color = Color(0.64, 0.64, 0.6, 1)
+sun_angle_max = 14.0
+
+[sub_resource type="Sky" id="cielo"]
+sky_material = SubResource("cielo_m")
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 2
+sky = SubResource("cielo")
+ambient_light_source = 3
+ambient_light_color = Color(0.86, 0.92, 1, 1)
+ambient_light_sky_contribution = 0.6
+ambient_light_energy = 0.85
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 0.95
+ssao_enabled = true
+ssao_radius = 0.7
+ssao_intensity = 2.0
+glow_enabled = true
+glow_intensity = 0.4
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.76, 0.77, 0.75, 1)
+fog_density = 0.003
+fog_sky_affect = 0.0
+
+[sub_resource type="CapsuleShape3D" id="cuerpo"]
+radius = 0.26
+height = 1.6
+
+[sub_resource type="FastNoiseLite" id="ruido"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="manchas"]
+width = 512
+height = 512
+seamless = true
+generate_mipmaps = true
+noise = SubResource("ruido")
+
+[sub_resource type="ShaderMaterial" id="suelo"]
+shader = ExtResource("pista_gdshader")
+shader_parameter/tupido = ExtResource("leafy_grass_diff_jpg")
+shader_parameter/ralo = ExtResource("sparse_grass_diff_jpg")
+shader_parameter/tupido_normal = ExtResource("leafy_grass_nor_jpg")
+shader_parameter/ralo_normal = ExtResource("sparse_grass_nor_jpg")
+shader_parameter/manchas = SubResource("manchas")
+
+[sub_resource type="ShaderMaterial" id="mata"]
+shader = ExtResource("mata_gdshader")
+
+[sub_resource type="BoxShape3D" id="p_todo"]
+size = Vector3(60, 0.2, 130)
+
+[sub_resource type="Theme" id="tema"]
+default_font = ExtResource("barlow_500_woff2")
+default_font_size = 26
+
+[sub_resource type="StyleBoxFlat" id="fondo"]
+bg_color = Color(0.05, 0.05, 0.045, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05, 0.05, 0.045, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="lleno"]
+bg_color = Color(0.86, 0.83, 0.76, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0)
+
+[node name="Capitulo4Pista" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("capitulo_4_pista_gd")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.58168, -0.45929, 0.67134, 0.00000, 0.82534, 0.56464, -0.81342, -0.32844, 0.48008, 0, 10, 0)
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 2.3
+light_angular_distance = 0.6
+shadow_enabled = true
+shadow_blur = 1.1
+directional_shadow_max_distance = 55.0
+directional_shadow_split_1 = 0.08
+directional_shadow_split_2 = 0.2
+directional_shadow_split_3 = 0.45
+
+[node name="Pista" parent="." instance=ExtResource("pista_glb")]
+
+
+[node name="Suelo" parent="Pista"]
+material_override = SubResource("suelo")
+
+[node name="Pastizal" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("pastizal_gd")
+cast_shadow = 0
+material = SubResource("mata")
+medio_ancho = 20.0
+desde_z = 12.0
+largo = 96.0
+pelado = Rect2(-3.9, -75, 7.8, 82)
+medio_gastado = 5.0
+
+[node name="Tierra" type="StaticBody3D" parent="."]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, -0.05, -40)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("piso_gd")
+pasos = ExtResource("pasos_pasto_tres")
+
+[node name="Forma" type="CollisionShape3D" parent="Tierra"]
+shape = SubResource("p_todo")
+
+[node name="Beto" type="StaticBody3D" parent="." node_paths=PackedStringArray("modelo")]
+transform = Transform3D(-1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -0.00000, 0.00000, -1.00000, -1.25, 0, 0)
+script = ExtResource("corredor_gd")
+nombre = "Beto"
+modelo = NodePath("Modelo")
+altura_cara = 1.5
+animacion = "Quieto"
+ventaja = 2.0
+frena_en = 68.6
+pasos = ExtResource("pasos_pasto_tres")
+
+[node name="Forma" type="CollisionShape3D" parent="Beto"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.8, 0)
+shape = SubResource("cuerpo")
+
+[node name="Modelo" parent="Beto" instance=ExtResource("beto_recluta_glb")]
+
+
+[node name="Ramon" type="StaticBody3D" parent="." node_paths=PackedStringArray("modelo")]
+transform = Transform3D(-1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -0.00000, 0.00000, -1.00000, 1.15, 0, 0)
+script = ExtResource("corredor_gd")
+nombre = "Ramón"
+modelo = NodePath("Modelo")
+altura_cara = 1.5
+animacion = "Quieto"
+ventaja = 3.5
+frena_en = 69.2
+pasos = ExtResource("pasos_pasto_tres")
+cartel = "Ayudar a Ramón"
+
+[node name="Forma" type="CollisionShape3D" parent="Ramon"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.8, 0)
+shape = SubResource("cuerpo")
+
+[node name="Modelo" parent="Ramon" instance=ExtResource("ramon_recluta_glb")]
+
+
+[node name="Recluta1" type="StaticBody3D" parent="." node_paths=PackedStringArray("modelo")]
+transform = Transform3D(-1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -0.00000, 0.00000, -1.00000, -2.45, 0, 0)
+script = ExtResource("corredor_gd")
+nombre = ""
+modelo = NodePath("Modelo")
+altura_cara = 1.5
+animacion = "Quieto"
+ventaja = 6.0
+frena_en = 70.5
+pasos = ExtResource("pasos_pasto_tres")
+
+[node name="Forma" type="CollisionShape3D" parent="Recluta1"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.8, 0)
+shape = SubResource("cuerpo")
+
+[node name="Modelo" parent="Recluta1" instance=ExtResource("recluta_1_glb")]
+
+
+[node name="Recluta2" type="StaticBody3D" parent="." node_paths=PackedStringArray("modelo")]
+transform = Transform3D(-1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -0.00000, 0.00000, -1.00000, 2.4, 0, 0)
+script = ExtResource("corredor_gd")
+nombre = ""
+modelo = NodePath("Modelo")
+altura_cara = 1.5
+animacion = "Quieto"
+ventaja = 8.0
+frena_en = 71.2
+pasos = ExtResource("pasos_pasto_tres")
+
+[node name="Forma" type="CollisionShape3D" parent="Recluta2"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.8, 0)
+shape = SubResource("cuerpo")
+
+[node name="Modelo" parent="Recluta2" instance=ExtResource("recluta_2_glb")]
+
+
+[node name="Caida" type="AudioStreamPlayer3D" parent="Ramon"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.3, 0)
+stream = ExtResource("caida_wav")
+unit_size = 5.0
+
+[node name="Sosa" type="StaticBody3D" parent="." node_paths=PackedStringArray("modelo")]
+transform = Transform3D(0.00000, 0.00000, -1.00000, 0.00000, 1.00000, 0.00000, 1.00000, 0.00000, 0.00000, 4.55, 0, -2.5)
+script = ExtResource("personaje_gd")
+nombre = "Sosa"
+charla = ""
+modelo = NodePath("Modelo")
+altura_cara = 1.72
+animacion = "Quieto"
+
+[node name="Forma" type="CollisionShape3D" parent="Sosa"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.8, 0)
+shape = SubResource("cuerpo")
+
+[node name="Modelo" parent="Sosa" instance=ExtResource("sosa_glb")]
+
+
+[node name="Silbato" type="AudioStreamPlayer3D" parent="Sosa"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 1.6, 0.1)
+stream = ExtResource("silbato_wav")
+unit_size = 9.0
+volume_db = -6.0
+
+[node name="Jugador" parent="." instance=ExtResource("jugador_tscn")]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.05, 1.3)
+script = ExtResource("recluta_gd")
+se_cansa = true
+
+[node name="Camara" parent="Jugador/Ojos"]
+far = 400.0
+fov = 62.0
+
+[node name="Roce" type="AudioStreamPlayer" parent="Jugador"]
+stream = ExtResource("arrastre_wav")
+
+[node name="Campo" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("campo_wav")
+volume_db = -9.0
+autoplay = true
+
+[node name="Jadeo" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("jadeo_wav")
+volume_db = -60.0
+
+[node name="Resistencia" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Nombre" type="Label" parent="Resistencia"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64
+offset_top = -124
+offset_right = 420
+offset_bottom = -88
+theme = SubResource("tema")
+theme_override_colors/font_color = Color(0.86, 0.83, 0.76, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 7
+text = "Resistencia"
+
+[node name="Barra" type="ProgressBar" parent="Resistencia" node_paths=PackedStringArray("jugador", "jadeo")]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64
+offset_top = -82
+offset_right = 424
+offset_bottom = -62
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+value = 1.0
+show_percentage = false
+script = ExtResource("barra_resistencia_gd")
+jugador = NodePath("../../Jugador")
+jadeo = NodePath("../../Jadeo")
+theme_override_styles/background = SubResource("fondo")
+theme_override_styles/fill = SubResource("lleno")
+
+[node name="Dialogo" type="Node" parent="."]
+script = ExtResource("dialogo_gd")
+archivo = "res://datos/dialogos_4.csv"
+saltable = false
+
+[node name="Reloj" type="Timer" parent="Dialogo"]
+one_shot = true
+
+[node name="CamaraGuion" type="Camera3D" parent="."]
+fov = 62.0
+near = 0.03
+far = 400.0
+
+[node name="Pantalla" parent="." instance=ExtResource("pantalla_tscn")]
+
+
+[editable path="Jugador"]
+[editable path="Pista"]

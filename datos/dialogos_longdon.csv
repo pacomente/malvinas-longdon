@@ -1,0 +1,49 @@
+id,personaje,texto,segundos,sigue,voz
+espera_1,Ramón,Martín... ¿Dormís?,3.0,espera_1b,lg_40_ramon_dormis
+espera_1b,Martín,No. Con este frío no puedo.,3.2,espera_1c,lg_41_martin_con_este_frio
+espera_1c,Ramón,Se me pegan los dedos al fusil.,3.4,espera_1d,lg_42_ramon_los_dedos
+espera_1d,Beto,"Acercalas a la lata, que algo de brasa queda.",4.4,,lg_43_beto_acercalas_a_la_lata
+espera_2,Martín,¿Qué hora es?,2.4,espera_2b,lg_44_martin_que_hora_es
+espera_2b,Beto,Las nueve y pico. En casa están cenando.,3.8,,lg_45_beto_estan_cenando
+espera_3,Sosa,Cállense. Escuchen.,2.4,,lg_46_sosa_escuchen
+espera_4,Ramón,No se oye nada.,2.2,,lg_47_ramon_no_se_oye_nada
+espera_5,Sosa,¡Una mina! ¡Están en la ladera!,2.6,,lg_48_sosa_una_mina
+despierta_1,Beto,"¡Martín, arriba! ¡Están acá nomás!",,despierta_1b,lg_01_beto_arriba
+despierta_1b,Sosa,¡Fuego! ¡Que no lleguen a la cresta!,,,lg_02_sosa_fuego
+oleada_1,Ramón,¡Suben otra vez! ¡Allá abajo!,,,lg_03_ramon_suben
+oleada_2,Sosa,¡Arriba todos! ¡Vuelven!,,,lg_04_sosa_vuelven
+izquierda_1,Beto,"¡Izquierda, Martín! ¡Atrás de la piedra!",,,lg_05_beto_izquierda
+izquierda_2,Beto,"¡Por la izquierda, Martín! ¡Te rodean!",,,lg_06_beto_te_rodean
+izquierda_3,Sosa,¡Cuidado a la izquierda!,,,lg_07_sosa_izquierda
+derecha_1,Ramón,"¡Ahí vienen, a la derecha!",,,lg_08_ramon_derecha
+derecha_2,Ramón,¡A la derecha! ¡Entre las piedras!,,,lg_09_ramon_piedras
+derecha_3,Sosa,"¡Ojo, a la derecha!",,,lg_10_sosa_derecha
+recargo_1,Beto,"¡Cubrime, estoy cargando!",,,lg_11_beto_cargando
+recargo_2,Ramón,"¡Cargo! ¡Cubrime, Martín!",,,lg_12_ramon_cargo
+recargo_3,Sosa,¡Cambio cargador!,,,lg_13_sosa_cargador
+recargo_4,Martín,"¡Cubrime, Beto, estoy cargando!",,,lg_14_martin_cargando
+herido_1,Ramón,¡Me dieron! ¡No me dejen!,,,lg_15_ramon_me_dieron
+herido_2,Beto,"¡Me dieron! ¡Estoy bien, estoy bien!",,,lg_16_beto_me_dieron
+herido_3,Sosa,¡Me rozó! ¡Sigan tirando!,,,lg_17_sosa_me_rozo
+golpeado_1,Ramón,¡Martín! ¡Agachate!,,,lg_18_ramon_agachate
+golpeado_2,Beto,"¡Abajo, Martín! ¡Bajá la cabeza!",,,lg_19_beto_abajo
+granada_1,Martín,¡Granada! ¡Al piso!,,,lg_20_martin_granada
+sin_balas_1,Martín,¡No me queda nada!,,,lg_21_martin_nada
+respiro_1,Sosa,"¡Alto el fuego! Recarguen, que van a volver.",,respiro_1b,lg_22_sosa_recarguen
+respiro_1b,Beto,"¿Estás entero, Martín?",,respiro_1c,lg_23_beto_entero
+respiro_1c,Martín,Sí. Creo que sí.,,,lg_24_martin_creo_que_si
+respiro_2,Ramón,No siento las manos.,,respiro_2b,lg_25_ramon_manos
+respiro_2b,Beto,"Yo no siento las piernas, y acá me ves.",,respiro_2c,lg_26_beto_piernas
+respiro_2c,Sosa,Agarren munición. Esto no terminó.,,,lg_27_sosa_municion
+municion_1,Beto,¡Me quedan dos cargadores!,,municion_1b,lg_28_beto_dos_cargadores
+municion_1b,Ramón,Hay un cajón ahí abajo. Voy yo.,,,lg_29_ramon_voy_yo
+cae_1,Ramón,¡No me dejen acá! ¡No me dejen acá!,,cae_1b,no_me_dejen
+cae_1b,Beto,¡Es Ramón! ¡Le dieron a Ramón!,,cae_1c,lg_30_beto_es_ramon
+cae_1c,Ramón,¡Martín! ¡Acá!,,cae_1d,lg_31_ramon_aca
+cae_1d,Sosa,"¡Andá, Martín! ¡Nosotros te cubrimos!",,,lg_32_sosa_anda
+llama_1,Ramón,¡Martín! ¡Acá!,,,lg_31_ramon_aca
+levanta_1,Martín,Agarrate de mí. Vamos.,,levanta_1b,lg_33_martin_agarrate
+levanta_1b,Ramón,"No me sueltes, Martín.",,levanta_1c,lg_34_ramon_no_me_sueltes
+levanta_1c,Martín,No te suelto.,,,lg_35_martin_no_te_suelto
+final_1,Sosa,¡Nadie se queda atrás! ¡Nadie!,,final_1b,lg_36_sosa_nadie
+final_1b,Beto,Acá estamos. Los cuatro.,,,lg_37_beto_los_cuatro

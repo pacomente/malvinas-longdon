@@ -1,0 +1,32 @@
+id,personaje,texto,segundos,sigue,voz
+cortado_1,Relator,"…la recupera en el medio, levanta la ca…",4,cortado_2,c3_01_relator_cortado_1
+cortado_2,Relator,"…se juega el supl… (ruido) …nadie se mueve de su…",4.5,cortado_3,c3_02_relator_cortado_2
+cortado_3,Relator,"…abre a la izquierda… (ruido) …otra vez al…",4,cortado_1,c3_03_relator_cortado_3
+papa_1,Papá,"¡No la toques! Así, así. Quedate ahí parado.",,martin_1,c3_04_papa_no_la_toques
+martin_1,Martín,¿Todo el partido?,,,c3_05a_martin_todo_el_partido
+martin_1,Martín,Se me duerme el brazo,,,c3_05b_martin_se_me_duerme_el_brazo
+martin_1,Martín,(aguantar),0,,
+jugada_1,Relator,"Alargue. Las piernas ya no dan más, pero nadie quiere perderla.",4.5,jugada_2,c3_06_relator_alargue
+jugada_2,Relator,La recupera en la mitad de la cancha. Levanta la cabeza. Arranca.,4.2,jugada_3,c3_07_relator_arranca
+jugada_3,Relator,"Deja a uno. Deja a otro. Entra al área, sigue, ¡sigue!",3.6,jugada_4,c3_08_relator_entra_al_area
+jugada_4,Relator,"¡Le queda! ¡Le queda otra vez…!",2.2,,c3_09_relator_le_queda
+gol,Relator,¡Gol! ¡Gooool! ¡Gol de Argentina!,4.8,,c3_10_relator_gol
+papa_2,Papá,"¡Vamos a la calle! ¡Dale, Martín!",,,c3_12_papa_vamos_a_la_calle
+cantico_a1,La gente,"¡Dale, dale, barrio querido,",2.4,cantico_a2,c3_13a1_calle_cantico
+cantico_a2,La gente,esta noche no se duerme nadie!,2.4,cantico_a3,c3_13a2_calle_cantico
+cantico_a3,La gente,¡Que se enteren en la luna,2.4,cantico_a4,c3_13a3_calle_cantico
+cantico_a4,La gente,que hay fiesta en toda la calle!,2.8,,c3_13a4_calle_cantico
+cantico_b1,La gente,"¡Que salten los balcones,",2.4,cantico_b2,c3_13b1_calle_cantico
+cantico_b2,La gente,"que salte la vereda,",2.4,cantico_b3,c3_13b2_calle_cantico
+cantico_b3,La gente,y el que no trajo bombo,2.4,cantico_b4,c3_13b3_calle_cantico
+cantico_b4,La gente,que pegue en lo que pueda!,2.8,,c3_13b4_calle_cantico
+elvira_conto,Elvira,Vos fuiste el único que me dijo algo.,,elvira_4,c3_14a_elvira_el_unico
+elvira_nego,Elvira,"Vos dormías esa noche, ¿no?",,elvira_4,c3_14b_elvira_vos_dormias
+elvira_callo,Elvira,Aquella mañana miraste para abajo. Yo te vi.,,elvira_4,c3_14c_elvira_yo_te_vi
+elvira_4,Elvira,Ya hace más de un año. En la comisaría me dicen que se habrá ido con un novio.,,martin_3,c3_15_elvira_mas_de_un_ano
+martin_3,Martín,Tengo una foto de ella,3.2,elvira_5,c3_16a_martin_tengo_una_foto
+martin_3,Martín,"Lo siento, Elvira",,,c3_16b_martin_lo_siento
+martin_3,Martín,(irse),0,,
+elvira_5,Elvira,Guardala. Que alguien más la tenga.,4,,c3_17_elvira_guardala
+papa_3,Papá,"Vamos, Martín. Ahora.",,,c3_18_papa_vamos_martin
+papa_4,Papá,No es que no me importe. Es que te tengo a vos.,,,c3_19_papa_te_tengo_a_vos

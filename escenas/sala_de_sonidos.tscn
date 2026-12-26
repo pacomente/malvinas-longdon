@@ -1,0 +1,202 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/sala_de_sonidos.gd" id="sala"]
+[ext_resource type="PackedScene" path="res://assets/modelos/campo.glb" id="campo_glb"]
+[ext_resource type="Shader" path="res://shaders/pasto.gdshader" id="pasto_gdshader"]
+[ext_resource type="Texture2D" path="res://assets/texturas/leafy_grass_diff.jpg" id="leafy_grass_diff_jpg"]
+[ext_resource type="Texture2D" path="res://assets/texturas/sparse_grass_diff.jpg" id="sparse_grass_diff_jpg"]
+[ext_resource type="Texture2D" path="res://assets/texturas/leafy_grass_nor.jpg" id="leafy_grass_nor_jpg"]
+[ext_resource type="Texture2D" path="res://assets/texturas/sparse_grass_nor.jpg" id="sparse_grass_nor_jpg"]
+[ext_resource type="Shader" path="res://shaders/mata.gdshader" id="mata_gdshader"]
+[ext_resource type="Script" path="res://scripts/pastizal.gd" id="pastizal_gd"]
+[ext_resource type="Script" path="res://scripts/efectos_tiro.gd" id="efectos"]
+[ext_resource type="Script" path="res://scripts/temblor.gd" id="temblor"]
+[ext_resource type="FontFile" path="res://assets/fuentes/barlow_500.woff2" id="barlow_500"]
+[ext_resource type="FontFile" path="res://assets/fuentes/barlow_700.woff2" id="barlow_700"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/tiros_fal.tres" id="tiros_fal"]
+
+[sub_resource type="ProceduralSkyMaterial" id="cielo_m"]
+sky_top_color = Color(0.02, 0.028, 0.05, 1)
+sky_horizon_color = Color(0.1, 0.125, 0.18, 1)
+sky_curve = 0.12
+ground_bottom_color = Color(0.01, 0.01, 0.012, 1)
+ground_horizon_color = Color(0.04, 0.05, 0.07, 1)
+sun_angle_max = 3.0
+
+[sub_resource type="Sky" id="cielo"]
+sky_material = SubResource("cielo_m")
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 2
+sky = SubResource("cielo")
+ambient_light_source = 2
+ambient_light_color = Color(0.42, 0.52, 0.75, 1)
+ambient_light_energy = 0.42
+tonemap_mode = 4
+tonemap_exposure = 1.1
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.7
+glow_hdr_threshold = 1.0
+fog_enabled = true
+fog_light_color = Color(0.09, 0.112, 0.16, 1)
+fog_density = 0.004
+fog_sky_affect = 0.0
+
+[sub_resource type="FastNoiseLite" id="ruido"]
+frequency = 0.012
+fractal_octaves = 4
+
+
+[sub_resource type="NoiseTexture2D" id="manchas"]
+width = 512
+height = 512
+seamless = true
+generate_mipmaps = true
+noise = SubResource("ruido")
+
+
+[sub_resource type="ShaderMaterial" id="suelo"]
+shader = ExtResource("pasto_gdshader")
+shader_parameter/tupido = ExtResource("leafy_grass_diff_jpg")
+shader_parameter/ralo = ExtResource("sparse_grass_diff_jpg")
+shader_parameter/tupido_normal = ExtResource("leafy_grass_nor_jpg")
+shader_parameter/ralo_normal = ExtResource("sparse_grass_nor_jpg")
+shader_parameter/manchas = SubResource("manchas")
+
+
+[sub_resource type="ShaderMaterial" id="mata"]
+shader = ExtResource("mata_gdshader")
+
+
+[sub_resource type="Theme" id="tema"]
+default_font = ExtResource("barlow_500")
+default_font_size = 25
+
+[sub_resource type="StyleBoxFlat" id="fondo"]
+bg_color = Color(0.03, 0.028, 0.026, 0.88)
+
+[node name="SalaDeSonidos" type="Node3D"]
+script = ExtResource("sala")
+suelo = SubResource("suelo")
+fal_grabado = ExtResource("tiros_fal")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Luna" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.73169, -0.44946, 0.51246, 0, 0.75181, 0.65938, -0.68164, -0.48246, 0.55009, 0, 10, 0)
+light_color = Color(0.6, 0.72, 1, 1)
+light_energy = 0.5
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Campo" parent="." instance=ExtResource("campo_glb")]
+
+[node name="Pastizal" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("pastizal_gd")
+cast_shadow = 0
+material = SubResource("mata")
+
+[node name="Efectos" type="Node3D" parent="."]
+script = ExtResource("efectos")
+
+[node name="Temblor" type="Node3D" parent="."]
+script = ExtResource("temblor")
+
+[node name="Camara" type="Camera3D" parent="Temblor"]
+transform = Transform3D(0.92388, 0, 0.38268, 0, 1, 0, -0.38268, 0, 0.92388, 0, 1.65, -6)
+current = true
+fov = 62.0
+far = 1500.0
+
+[node name="Panel" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = SubResource("tema")
+
+[node name="Fondo" type="Panel" parent="Panel"]
+layout_mode = 0
+anchor_bottom = 1.0
+offset_right = 980.0
+theme_override_styles/panel = SubResource("fondo")
+
+[node name="Lista" type="ScrollContainer" parent="Panel"]
+layout_mode = 0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = 26.0
+offset_right = 956.0
+offset_bottom = -96.0
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Renglones" type="VBoxContainer" parent="Panel/Lista"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="TituloJuego" type="Label" parent="Panel/Lista/Renglones"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("barlow_700")
+theme_override_font_sizes/font_size = 32
+text = "Cómo suenan en el juego"
+
+[node name="Juego" type="GridContainer" parent="Panel/Lista/Renglones"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="TituloArchivos" type="Label" parent="Panel/Lista/Renglones"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("barlow_700")
+theme_override_font_sizes/font_size = 32
+text = "Los 24 archivos, tal como vinieron"
+
+[node name="Archivos" type="GridContainer" parent="Panel/Lista/Renglones"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="Pie" type="HBoxContainer" parent="Panel"]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -76.0
+offset_right = 944.0
+offset_bottom = -24.0
+theme_override_constants/separation = 10
+
+[node name="Silencio" type="Button" parent="Panel/Pie"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cortar todo"
+
+[node name="Volver" type="Button" parent="Panel/Pie"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Volver al menú (Esc)"
+
+[node name="Estado" type="Label" parent="Panel"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1020.0
+offset_top = -170.0
+offset_right = -40.0
+offset_bottom = -28.0
+theme_override_font_sizes/font_size = 32
+theme_override_constants/outline_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+text = "Tocá un botón"
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1

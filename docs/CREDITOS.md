@@ -1,0 +1,177 @@
+# Malvinas - créditos y licencias
+
+Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar sin pedir permiso.
+
+## Personajes (assets/modelos: padre, madre, padre_camara, padre_living, madre_living, padre_pie, madre_pie, laura, martin, elvira, elvira_panuelo, hombre, zapato, vecino_1 a vecino_12 y siluetas)
+- Cuerpo, piel, pelo y ropa de base: MakeHuman / MPFB, "MakeHuman system assets". CC0 1.0 - https://static.makehumancommunity.org
+- Postura sentada de base: "Universal Animation Library", Quaternius. CC0 1.0 - https://quaternius.com/packs/universalanimationlibrary.html
+- Chaleco, camisa, saco, vestido, rodete y postura: hechos para este proyecto (herramientas/generar_padres.py).
+- Ropa, posturas y cámara de fotos de Laura, Martín y el papá de pie: hechos para este proyecto (herramientas/generar_vecinos.py). Los gestos al hablar y la respiración parten de la "Universal Animation Library".
+
+## Texturas
+- painted_plaster_wall: Amal Kumar, Poly Haven. CC0 1.0 - https://polyhaven.com/a/painted_plaster_wall
+- asphalt_04: Jenelle van Heerden y Sergej Majboroda, Poly Haven. CC0 1.0 - https://polyhaven.com/a/asphalt_04
+- concrete_pavement_02: Charlotte Baglioni, Poly Haven. CC0 1.0 - https://polyhaven.com/a/concrete_pavement_02
+- bark_platanus: Dimitrios Savva, Poly Haven. CC0 1.0 - https://polyhaven.com/a/bark_platanus
+- brick_wall_006: Jan Burghardt, Poly Haven. CC0 1.0 - https://polyhaven.com/a/brick_wall_006
+- worn_plaster_wall: Dimitrios Savva, Poly Haven. CC0 1.0 - https://polyhaven.com/a/worn_plaster_wall
+- leafy_grass, sparse_grass, weathered_planks y worn_corrugated_iron: Poly Haven. CC0 1.0 - https://polyhaven.com/textures
+- hojas.png: hecha para Bahía Brava, del mismo autor de este proyecto.
+- foto_laura.jpg y retrato_laura.jpg: capturas del propio juego (herramientas/revelar_foto.py). No es la foto de una persona real.
+- Las demás: hechas para este proyecto (herramientas/generar_texturas.py).
+
+## Sonidos de los capítulos dos, tres y cuatro
+Grabaciones CC0 1.0 (herramientas/sonidos_base), mezcladas con herramientas/mezclar_tarde.py, mezclar_noche.py, mezclar_living.py, mezclar_calle.py, mezclar_cuartel.py y mezclar_cuadra.py. Se tomaron del paquete "game-sound-effects" de npm, que las junta y declara CC0: https://www.npmjs.com/package/game-sound-effects
+- Pasos en la vereda (footstep_concrete): Kenney, "Impact Sounds". https://kenney.nl
+- Puertas y crujidos del piso (doorClose, doorOpen, creak): Kenney, "RPG Audio". Golpes en la puerta (impactWood, impactPlank): Kenney, "Impact Sounds". https://kenney.nl
+- Pájaros, aire libre, hojas, perro, cámara, motor, multitud, aplausos y bocinas (forest, bird, leaves, dog, camera, drill, crowd, applause, car_horn, bicycle_horn, car_start, lever, hammer, wood_chop, drum, clap): autores de OpenGameArt. El paquete no trae el nombre de cada autor; falta anotarlo. https://opengameart.org
+
+Grabaciones reales CC0 1.0 agregadas en la 0.8.1, recortadas en herramientas/sonidos_base:
+- auto_frena, auto_puerta: "1970s Ford; in; skid; out of car; footsteps" y "Car in and skids to stop; car doors", USC Cinema / Sunset Editorial. https://archive.org/details/SSE_Library_VEHICLES
+- maquina_pelo: "Shave Head", qubodup. https://freesound.org/s/50856/
+- marcha: "squad march.wav", martian. https://freesound.org/s/333907/
+- hombres_discuten: "crowd ext medium loud walla Cuban men shouting arguing about basketball", kyles. En el juego suena detrás de una pared y no se entiende. https://freesound.org/s/362088/
+- respira: "Man breathing regularly then faster", exe2be. https://freesound.org/s/512741/
+- bandera_viento: "A flag flapping in the wind in the Mojave Desert", felix.blume. https://freesound.org/s/187364/
+- plaza_asuncion: "220130_Asuncion_PlazaDeLaIndependentia_Morning", blaukreuz. https://freesound.org/s/747197/
+- palomas: "pidgeons cooing city park.wav", pawsound. https://freesound.org/s/154865/
+- palomas_vuelan: "Calm square ambience with pigeons and birds at St Saturnin Les Apt, France", Raphael.Malfliet. https://freesound.org/s/690572/
+- plaza_nublada: "city square calm traffic wet quality and distant people in front of opera Marseille", kyles. https://freesound.org/s/451030/
+- marcha_lejana: "protestcrowd.aiff", klangfabrik. En el juego suena a varias cuadras y no se entiende. https://freesound.org/s/131613/
+- hinchada_calle: "Soccer Supporters in the Street.wav", Julien_Matthey. https://freesound.org/s/99496/
+- festejo_argentino: "festejos Final Mundial de Futbol 2022 Argentina Campeon", Atilio_Sanchez. https://freesound.org/s/722993/
+- grillos_noche: "Quiet Night Atmosphere – Soft Crickets (Eagle Mountain, Utah)", Goldenboy76. https://freesound.org/s/857163/
+- ronquido_a: "Man Snoring - Freesound.wav", trentbh. https://freesound.org/s/233312/
+- ronquido_b: "Light snores of a man sleeping", khenshom. https://freesound.org/s/500803/
+- papel_carta: "Handling a letter.mp3", MarcelWagner. https://freesound.org/s/632116/
+- elastico: "Bed Creak Slow", bmusic92. https://freesound.org/s/251449/
+
+## Sonidos del campo de tiro
+Grabaciones reales CC0 1.0 de freesound.org, recortadas en herramientas/sonidos_base y mezcladas con herramientas/mezclar_tiro.py:
+- fusil_308: "308. calliber gun shots", Christian.Combrinck. Es el mismo cartucho del FAL, 7,62 x 51. https://freesound.org/s/764954/
+- fusil_g3: "Heckler & Koch G3", areniporgen. https://freesound.org/s/712577/
+- fusil_lejos: "Gun_Shot_87", SignatureSoundsOrg. https://freesound.org/s/876006/
+- pistola_9mm: "9mm Pistol Gunshots", DledeSOUND. https://freesound.org/s/731942/
+- recarga_fusil, manipular_fusil, gatillo_seco: "An M16 Rifle being reloaded while empty", "A rifle being moved around and handled" y "A rifle being dry fired once", serøutōnin--deprivəd. https://freesound.org/s/725397/ https://freesound.org/s/725403/ https://freesound.org/s/725402/
+- recarga_pistola: "A generic 9mm pistol being reloaded once", serøutōnin--deprivəd. https://freesound.org/s/854499/
+- vaina_cae: "Brass bullet shell casing drop onto concrete", GrayJoy. https://freesound.org/s/210102/
+- tiro_en_tierra: "Single Rock hit Dirt.wav", worthahep88. https://freesound.org/s/319222/
+- tiro_en_chapa: "S31-15 Shooting gallery; hitting metal targets.wav", craigsmith. https://freesound.org/s/675951/
+- arrastre: "pine-forest--ww2-soldier--crawl--grass.wav", elonen. https://freesound.org/s/478381/
+- respira_corriendo: "Heavy Breathing", Under7dude. https://freesound.org/s/163383/
+- silbato: "Coach whistle", Chaos-Kid. https://freesound.org/s/817398/
+- caida_tierra: "BODY FALL - V HVY - DIRT", leonelmail. https://freesound.org/s/504626/
+- pasos_pasto: "Hiking Boot Footsteps on Grass", Fission9. https://freesound.org/s/521587/
+
+## Tipografía (assets/fuentes)
+- Barlow Condensed, © 2017 The Barlow Project Authors. SIL Open Font License 1.1 (ver OFL.txt)
+
+- Letra de la carta de Ramón: Cedarville Cursive, © 2010 Kimberly Geswein. SIL Open Font License 1.1. Está en herramientas/texturas_base; en el juego va solo la imagen de la carta.
+
+## Texto de la radio
+- Comunicado N.º 1 de la Junta de Comandantes Generales, 24 de marzo de 1976. Documento histórico.
+  Transcripción: https://www.educ.ar/recursos/129055
+
+## Longdon (assets/sonidos)
+Grabaciones CC0 1.0 de freesound.org:
+- tiro_en_roca_1 a 4: sonido 858891, xtra1. https://freesound.org/s/858891/
+- espoleta: sonido 876008, loganzsound. https://freesound.org/s/876008/
+
+## Sonidos del combate (assets/audio)
+- Combate y Ambiente (19 archivos): los mandó el autor el 25/12/2026 en Sonidos_Malvinas.zip. Según su LEEME, están sintetizados desde cero para este proyecto y no salen de películas ni de bancos de sonido.
+- Archivo_Rotondo (5 archivos): recortes del video de Eduardo Rotondo, mandados por el autor, que dijo tener los derechos. El LEEME pide usarlos solo si el permiso escrito cubre también el audio. "columna_en_el_pueblo" suena en el capítulo 7, parte 1; los otros cuatro todavía no se usan.
+  Crédito: Audio de archivo: Eduardo Rotondo. Usado con autorización.
+
+## Hecho para este proyecto
+- Casa, calle, muebles, radio, sonidos, código.
+- Camión militar: modelado con herramientas/generar_camion.py a partir de una imagen que mandó el autor (docs/referencias/objetivo_visual_camion.png). Sin marca ni insignias.
+- Auto de la noche: modelado con herramientas/generar_auto.py, estilo sedán argentino de los setenta. Sin marca, insignia ni patente.
+- Los sonidos del capítulo uno, incluidos los pasos dentro de la casa, están sintetizados con herramientas/generar_sonidos.py.
+
+- Bandera, bombo, papelitos y letra de los cánticos del festejo: originales.
+- Cuartel, peluquería y personajes del capítulo cuatro: hechos con herramientas/generar_cuartel.py y generar_conscriptos.py, sobre los mismos modelos de personas de arriba. Lugar y personas inventados, sin insignias.
+- La cuadra, los que duermen, Ramón, Beto y las manos de Martín en la etapa de la noche: hechos con herramientas/generar_cuadra.py y generar_gente_cuadra.py, sobre los mismos modelos de personas. Las posturas y animaciones son originales. La carta se dibuja con herramientas/generar_carta.py.
+- Pista de entrenamiento y conscriptos de uniforme: hechos con herramientas/generar_pista.py y generar_reclutas.py, sobre los mismos modelos de personas. El trote y la caminata parten de la "Universal Animation Library"; las demás animaciones son originales.
+- El pueblo, los cerros, los vehículos, los soldados que marchan, la calle mojada y el cielo del capítulo siete: hechos con herramientas/generar_pueblo.py, generar_marcha.py y generar_texturas_pueblo.py. El video de Eduardo Rotondo se usó de guía para el lugar; las caras son de los mismos modelos de personas, no de quienes aparecen en él. Sin marcas, letras ni patentes.
+- Soldado británico (assets/modelos/britanico.glb): hecho con herramientas/generar_britanico.py sobre los mismos personajes CC0 y movimientos que el soldado argentino. El dibujo del camuflado es propio y no lleva insignias. El fusil es el L1A1 de Sketchfab ya acreditado (CC BY-SA), que mantiene esa licencia.
+- Monte Longdon: terreno, rocas, pozo, alambre, latas, tambores y cajas, hechos con herramientas/generar_monte.py. No copia un lugar exacto.
+- Soldado, FAL, pistola 9 mm y campo de tiro: hechos con herramientas/generar_soldado.py, generar_armas.py y generar_campo.py. El uniforme y la mochila siguen las imágenes que mandó el autor (docs/referencias/uniforme_malvinas.jpg y soldado_argentino_1 a 7.jpg), sin insignias. Son un modelo propio: de esas imágenes no se copió ninguna malla. Los modelos de Sketchfab que se miraron como referencia no se usaron. Caminar y trotar parten de la "Universal Animation Library"; las demás posturas y las recargas son originales.
+
+## Escaneos de Poly Haven (0.19.0)
+
+Todos CC0, https://polyhaven.com. Preparados con herramientas/preparar_escaneados.py.
+
+- Rocas (assets/escaneados/rocas.glb): "Rock Moss Set 01" y "Rock Moss Set 02".
+- Matas (assets/escaneados/matas.glb): "Grass Medium 02" y "Wild Rooibos Bush".
+- Cajones (assets/escaneados/cajones.glb, todavía sin usar): "Old Military Crate" y "Ammo Box".
+- Suelo (assets/texturas): "Brown Mud 03", "Brown Mud Rocks 01" y "Burned Ground 01".
+- Cielo de tormenta (assets/texturas/cielo_tormenta.jpg): "Mud Road (Pure Sky)".
+
+El fuego y el humo de las explosiones (assets/texturas/explosion_fuego.png y explosion_humo.png) salen de una simulación propia: herramientas/simular_explosion.py. Las bocanadas del humo que queda (bocanadas.png) son ruido generado por herramientas/generar_bocanadas.py.
+
+## El frío y los gritos lejanos de Longdon (0.19.0, assets/audio/Frio)
+
+Grabaciones reales de freesound.org, CC0, con el volumen parejo y recortadas.
+
+- respira_temblando_loop: "Male_Breath_Scared_Frozen_Loop_Stereo.wav". https://freesound.org/s/554906/
+- se_frota_las_manos: "Person Rub Hands Together 1", FunWithSound. https://freesound.org/s/361673/
+- gritos_lejos: "R15-73-Small Group of Men Shouting", craigsmith. Suena lejos y no se entiende. https://freesound.org/s/480805/
+
+## Voces de la película (0.20.0, assets/voces_pelicula)
+
+- Película "Iluminados por el fuego" (2005), dirigida por Tristán Bauer. El audio sale del video La_Guerra_De_Malvina_Representacion.mp4 que mandó el autor del juego, cortado con herramientas/cortar_pelicula.py. Los subtítulos están en datos/voces_pelicula.csv.
+- **Permiso:** el autor del juego declaró el 25/12/2026 que tiene el permiso escrito. **Falta guardar la copia acá: hasta que esté, el juego no se publica ni se reparte con estas voces.**
+- Las voces van en su propia carpeta para poder sacarlas sin tocar lo demás. No se clonó ni se modificó ninguna.
+- Los personajes del juego tienen nombre, cara y uniforme propios: no reproducen a los actores.
+
+## Soldados: caras, cuerpos y movimientos (0.21.0)
+
+- "Microsoft Rocketbox Avatar Library", © 2020 Microsoft, licencia MIT. https://github.com/microsoft/Microsoft-Rocketbox. Referencia: M. Gonzalez-Franco y otros, "The Rocketbox Library and the Utility of Freely Available Rigged Avatars", Frontiers in Virtual Reality, 2020.
+- De ahí salen los cuerpos, las caras y los movimientos de actores del teniente, el sargento, Beto, Ramón, Sosa, los conscriptos y los británicos de la primera parte, Longdon, el pozo, el repliegue y el pueblo (assets/modelos: teniente, sargento, beto_pozo, ramon_pozo, monte_1 a 5, beto_longdon, ramon_longdon, sosa_longdon y britanico).
+- Cambios (herramientas/ropa_real.py, movimientos_reales.py y gente_real.py): el uniforme pasa a verde oliva o a un camuflado propio, sin insignias ni nombres; las caras tienen tierra y frío; el cuerpo y los movimientos se adaptan al esqueleto del juego. El equipo, los fusiles y las posturas de combate son los de antes.
+- Son personajes de una biblioteca: no representan a ningún soldado ni a ningún actor de la película.
+
+Texto de la licencia:
+
+> MIT License
+>
+> Copyright (c) 2020 Microsoft
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.
+
+## Ambiente de la primera parte (0.21.0)
+
+Poly Haven, CC0, https://polyhaven.com:
+
+- Cielo (assets/texturas/cielo_nublado.jpg): "Overcast Soil (Pure Sky)", Jarod Guest y Sergej Majboroda.
+- Campamento (assets/modelos/campamento.glb): "Barrel 01", Jorge Camacho; "Metal Jerrycan Green", Ulan Cabanilla; "Wooden Military Crate", Prabhjinder Singh; "Barrel Stove", MP. El tambor y el cajón están repintados de verde, sin carteles.
+
+Las carpas y las lomas del horizonte (lomas.glb) son propias: herramientas/generar_campamento.py. La garúa y la bruma (scripts/clima.gd) también.
+
+## Fusil L1A1 (assets/modelos: brazos_l1a1.glb, el L1A1 de soldado.glb y sus texturas)
+
+- "L1A1 SLR - Animated", de user77, licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). https://sketchfab.com/3d-models/l1a1-slr-animated-a7bf6558c54443e7ab9a75e07eb0a1cd
+- Ese modelo parte de otros dos: los brazos y las animaciones de "battle rifle animated", de DJMaesen (bumstrum), CC BY-SA 4.0, https://sketchfab.com/3d-models/battle-rifle-animated-83307e082fe14162960712d22d25b5e4; y el fusil de "[FREE - Modular] L1A1 SLR", de Apeture_Aerospace, CC BY 4.0, https://sketchfab.com/3d-models/free-modular-l1a1-slr-d63c3e0d97464bc5b2a58cadf35e52f5
+- Cambios (herramientas/preparar_l1a1.py): tamaño real, texturas más chicas, manga del color de la campera del soldado, una pose para correr y las animaciones separadas por movimiento. Los archivos modificados siguen con la licencia CC BY-SA 4.0.
+- Los tiros del L1A1 salen de las mismas grabaciones del FAL, porque usa el mismo cartucho.
+
+- Living y televisor del capítulo tres: modelados con herramientas/generar_living.py. La tele es inventada, sin marca. El relato del partido es original.
+
+## Motor
+- Godot Engine 4.8, © Juan Linietsky, Ariel Manzur y colaboradores. Licencia MIT - https://godotengine.org/license

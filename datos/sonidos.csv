@@ -1,0 +1,24 @@
+id,archivos,canal,volumen_db,tono,alcance,bucle,nota
+fal_cerca,Combate/fal_cerca_01|Combate/fal_cerca_02|Combate/fal_cerca_03,Armas,0,0.04,8,no,"Al azar, sin repetir el último. Hasta 150 m"
+fal_lejos,Combate/fal_lejos,Armas,-2,0.04,150,no,A más de 150 m
+eco_monte,Combate/fal_lejos,Armas,-9,0.08,150,no,El monte devuelve los tiros propios
+mag_rafaga,Combate/mag_rafaga,Armas,-2,0,12,no,"12 tiros, uno cada 0,085 s"
+bala_silba,Combate/bala_silba_01|Combate/bala_silba_02|Combate/bala_silba_03,Armas,0,0.06,4,no,Un tiro ajeno que pasa a menos de 2 m
+explosion_cerca,Combate/explosion_cerca_01|Combate/explosion_cerca_02,Explosiones,0,0.04,40,no,"Con temblor, zumbido y el resto bajo por 3 s"
+explosion_lejos,Combate/explosion_lejos,Explosiones,0,0.05,400,no,Llega a 340 m por segundo
+tierra_cayendo,Combate/tierra_cayendo,Explosiones,6,0.06,20,no,Después de una explosión cercana
+zumbido_oido,Combate/zumbido_oido,Oido,-6,0,1,no,"Adentro de la cabeza, sin lugar"
+bengala,Combate/bengala,Explosiones,-2,0,200,no,"La luz se prende a los 2,2 s"
+viento_suave,Ambiente/viento_suave_loop,Ambiente,-10,0,1,si,Siempre
+viento_fuerte,Ambiente/viento_fuerte_loop,Ambiente,-10,0,1,si,En lo alto y en la tormenta
+batalla_lejana,Ambiente/batalla_lejana_loop,Ambiente,-6,0,1,si,Antes de cada ataque
+llovizna,Ambiente/llovizna_loop,Ambiente,-4,0,1,si,
+radio_estatica,Ambiente/radio_estatica_loop,Ambiente,-10,0,1,si,
+campo_abierto,Archivo_Rotondo/campo_abierto,Ambiente,0,0,1,no,Capítulo 7. No usar antes
+campo_con_helicoptero,Archivo_Rotondo/campo_con_helicoptero,Ambiente,0,0,1,no,Capítulo 7. No usar antes
+campo_con_motor,Archivo_Rotondo/campo_con_motor,Ambiente,0,0,1,no,Capítulo 7. No usar antes
+columna_en_el_pueblo,Archivo_Rotondo/columna_en_el_pueblo,Ambiente,0,0,1,no,Capítulo 7. No usar antes
+grupo_mirando_planos,Archivo_Rotondo/grupo_mirando_planos,Ambiente,0,0,1,no,Capítulo 7. No usar antes
+respira_temblando,Frio/respira_temblando_loop,Voces,-9,0,1,si,La espera en el pozo. Grabación real
+se_frota_las_manos,Frio/se_frota_las_manos,Voces,-12,0.05,2,no,La espera en el pozo. Grabación real
+gritos_lejos,Frio/gritos_lejos,Voces,-7,0.08,45,no,Los que pelean en las otras posiciones. No se entiende lo que dicen

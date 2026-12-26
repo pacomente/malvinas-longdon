@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/capitulo_5_plaza.gd" id="capitulo_5_plaza_gd"]
+[ext_resource type="PackedScene" path="res://escenas/plaza.tscn" id="plaza_tscn"]
+[ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="jugador_tscn"]
+[ext_resource type="Script" path="res://scripts/dialogo.gd" id="dialogo_gd"]
+[ext_resource type="PackedScene" path="res://escenas/pantalla.tscn" id="pantalla_tscn"]
+
+[node name="Capitulo5Plaza" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("capitulo_5_plaza_gd")
+
+[node name="Plaza" parent="." instance=ExtResource("plaza_tscn")]
+
+
+[node name="Jugador" parent="." instance=ExtResource("jugador_tscn")]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0, 0.05, 3)
+altura_ojos = 1.66
+
+[node name="Camara" parent="Jugador/Ojos"]
+far = 400.0
+fov = 66.0
+
+[node name="Dialogo" type="Node" parent="."]
+script = ExtResource("dialogo_gd")
+archivo = "res://datos/dialogos_4.csv"
+
+[node name="Reloj" type="Timer" parent="Dialogo"]
+one_shot = true
+
+[node name="CamaraGuion" type="Camera3D" parent="."]
+fov = 66.0
+near = 0.03
+far = 400.0
+
+[node name="Pantalla" parent="." instance=ExtResource("pantalla_tscn")]
+
+
+[editable path="Jugador"]

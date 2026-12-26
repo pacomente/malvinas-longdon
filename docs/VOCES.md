@@ -1,0 +1,393 @@
+# Voces para grabar
+
+La primera parte, el discurso final y algunas líneas de Longdon y del repliegue usan las voces de la película (assets/voces_pelicula, ver CREDITOS.md). Las de esta lista todavía no están grabadas. Mientras falta una, el subtítulo dura lo que tarda en leerse.
+
+**Cómo entregarlas:** un archivo por línea, con el nombre exacto de la tabla y terminado en `.wav`, `.ogg` o `.mp3`. Para escucharlas en el juego, creá una carpeta `voces` al lado de `Malvinas.exe` y ponelas ahí.
+
+**Cómo grabarlas:** en un cuarto silencioso, a un palmo del micrófono, sin música ni efectos. Hablado rioplatense, como en una casa, sin actuar de más. Dejá medio segundo de silencio antes y después. Dos o tres tomas de cada una.
+
+**Regla:** voces de actores o conocidos que estén de acuerdo. Nada de voces clonadas de personas reales.
+
+## Longdon: los gritos del combate (ya funciona en el juego)
+Grabar los gritos lejos del micrófono, a un metro o más, para que no saturen.
+
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `lg_40_ramon_dormis` | Ramón | Martín... ¿Dormís? | Susurro, le tiembla la mandíbula |
+| `lg_41_martin_con_este_frio` | Martín | No. Con este frío no puedo. | Susurro |
+| `lg_42_ramon_los_dedos` | Ramón | Se me pegan los dedos al fusil. | Susurro, temblando |
+| `lg_43_beto_acercalas_a_la_lata` | Beto | Acercalas a la lata, que algo de brasa queda. | Susurro, de hermano mayor |
+| `lg_44_martin_que_hora_es` | Martín | ¿Qué hora es? | Susurro |
+| `lg_45_beto_estan_cenando` | Beto | Las nueve y pico. En casa están cenando. | Susurro, con nostalgia |
+| `lg_46_sosa_escuchen` | Sosa | Cállense. Escuchen. | Susurro seco |
+| `lg_47_ramon_no_se_oye_nada` | Ramón | No se oye nada. | Susurro |
+| `lg_48_sosa_una_mina` | Sosa | ¡Una mina! ¡Están en la ladera! | Gritado |
+| `lg_01_beto_arriba` | Beto | ¡Martín, arriba! ¡Están acá nomás! | Gritado, urgente |
+| `lg_02_sosa_fuego` | Sosa | ¡Fuego! ¡Que no lleguen a la cresta! | Gritado, urgente |
+| `lg_03_ramon_suben` | Ramón | ¡Suben otra vez! ¡Allá abajo! | Gritado hacia todos |
+| `lg_04_sosa_vuelven` | Sosa | ¡Arriba todos! ¡Vuelven! | Gritado hacia todos |
+| `lg_05_beto_izquierda` | Beto | ¡Izquierda, Martín! ¡Atrás de la piedra! | Gritado, aviso corto |
+| `lg_06_beto_te_rodean` | Beto | ¡Por la izquierda, Martín! ¡Te rodean! | Gritado, aviso corto |
+| `lg_07_sosa_izquierda` | Sosa | ¡Cuidado a la izquierda! | Gritado, aviso corto |
+| `lg_08_ramon_derecha` | Ramón | ¡Ahí vienen, a la derecha! | Gritado, aviso corto |
+| `lg_09_ramon_piedras` | Ramón | ¡A la derecha! ¡Entre las piedras! | Gritado, aviso corto |
+| `lg_10_sosa_derecha` | Sosa | ¡Ojo, a la derecha! | Gritado, aviso corto |
+| `lg_11_beto_cargando` | Beto | ¡Cubrime, estoy cargando! | Gritado, apurado |
+| `lg_12_ramon_cargo` | Ramón | ¡Cargo! ¡Cubrime, Martín! | Gritado, apurado |
+| `lg_13_sosa_cargador` | Sosa | ¡Cambio cargador! | Gritado, apurado |
+| `lg_14_martin_cargando` | Martín | ¡Cubrime, Beto, estoy cargando! | Gritado, apurado |
+| `lg_15_ramon_me_dieron` | Ramón | ¡Me dieron! ¡No me dejen! | Dolor y miedo, sin exagerar |
+| `lg_16_beto_me_dieron` | Beto | ¡Me dieron! ¡Estoy bien, estoy bien! | Dolor y miedo, sin exagerar |
+| `lg_17_sosa_me_rozo` | Sosa | ¡Me rozó! ¡Sigan tirando! | Dolor y miedo, sin exagerar |
+| `lg_18_ramon_agachate` | Ramón | ¡Martín! ¡Agachate! | Gritado, asustado por él |
+| `lg_19_beto_abajo` | Beto | ¡Abajo, Martín! ¡Bajá la cabeza! | Gritado, asustado por él |
+| `lg_20_martin_granada` | Martín | ¡Granada! ¡Al piso! | Orden gritada |
+| `lg_21_martin_nada` | Martín | ¡No me queda nada! | Desesperado |
+| `lg_22_sosa_recarguen` | Sosa | ¡Alto el fuego! Recarguen, que van a volver. | Bajo, sin aire, después del tiroteo |
+| `lg_23_beto_entero` | Beto | ¿Estás entero, Martín? | Bajo, sin aire, después del tiroteo |
+| `lg_24_martin_creo_que_si` | Martín | Sí. Creo que sí. | Bajo, sin aire, después del tiroteo |
+| `lg_25_ramon_manos` | Ramón | No siento las manos. | Bajo, sin aire, después del tiroteo |
+| `lg_26_beto_piernas` | Beto | Yo no siento las piernas, y acá me ves. | Bajo, sin aire, después del tiroteo |
+| `lg_27_sosa_municion` | Sosa | Agarren munición. Esto no terminó. | Bajo, sin aire, después del tiroteo |
+| `lg_28_sosa_nadie` | Sosa | ¡Nadie se queda atrás! ¡Nadie! | Cansado, sosteniéndose |
+| `lg_29_beto_los_cuatro` | Beto | Acá estamos. Los cuatro. | Cansado, sosteniéndose |
+
+### Cuando hieren a Ramón
+Con el combate encima: los de Ramón, sin aire; los demás, gritados.
+
+| Archivo | Quién | Línea |
+|---|---|---|
+| `lg_28_beto_dos_cargadores` | Beto | ¡Me quedan dos cargadores! |
+| `lg_29_ramon_voy_yo` | Ramón | Hay un cajón ahí abajo. Voy yo. |
+| `lg_30_beto_es_ramon` | Beto | ¡Es Ramón! ¡Le dieron a Ramón! |
+| `lg_31_ramon_aca` | Ramón | ¡Martín! ¡Acá! |
+| `lg_32_sosa_anda` | Sosa | ¡Andá, Martín! ¡Nosotros te cubrimos! |
+| `lg_33_martin_agarrate` | Martín | Agarrate de mí. Vamos. |
+| `lg_34_ramon_no_me_sueltes` | Ramón | No me sueltes, Martín. |
+| `lg_35_martin_no_te_suelto` | Martín | No te suelto. |
+| `lg_36_sosa_nadie` | Sosa | ¡Nadie se queda atrás! ¡Nadie! |
+| `lg_37_beto_los_cuatro` | Beto | Acá estamos. Los cuatro. |
+
+## El pozo (ya funciona en el juego)
+Hablado bajo, con frío y cansancio. La carta la lee Mamá.
+
+| Archivo | Quién | Línea |
+|---|---|---|
+| `fin_097_oficial_esto_ya_esta_ganado` | Oficial | Esto ya está ganado, muchachos. |
+| `fin_098_oficial_aguanten_aca_en_dos` | Oficial | Aguanten acá. En dos semanas los relevan. |
+| `fin_099_beto_pregunta_y_cuando_se` | Beto | Pregunta. ¿Y cuándo se come? |
+| `fin_100_oficial_cuando_llegue_la_cocina` | Oficial | Cuando llegue la cocina. |
+| `fin_101_beto_y_la_cocina_sabe` | Beto | ¿Y la cocina sabe dónde estamos? |
+| `fin_102_ramon_cuantos_grados_hara` | Ramón | ¿Cuántos grados hará? |
+| `fin_103_martin_no_quiero_saber` | Martín | No quiero saber. |
+| `fin_104_beto_anda_a_dormir_la` | Beto | Andá a dormir, La Plata. Me toca a mí. |
+| `fin_105_ramon_otra_vez_se_lleno` | Ramón | Otra vez se llenó. |
+| `fin_106_martin_dame_el_jarro` | Martín | Dame el jarro. |
+| `fin_107_beto_consegui_una_lata` | Beto | Conseguí una lata. |
+| `fin_108_ramon_una_para_cada_uno` | Ramón | ¿Una para cada uno? |
+| `fin_109_beto_una` | Beto | Una. |
+| `fin_110_martin_en_tres_partes_iguales` | Martín | En tres partes. Iguales. |
+| `fin_111_martin_que_coma_ramon_primero` | Martín | Que coma Ramón primero. |
+| `fin_112_martin_guardemosla_para_manana` | Martín | Guardémosla para mañana. |
+| `fin_113_beto_la_tuya_es_mas` | Beto | La tuya es más grande. |
+| `fin_114_martin_es_una_cucharada_beto` | Martín | Es una cucharada, Beto. |
+| `fin_115_ramon_no_o_comemos_todos` | Ramón | No. O comemos todos o no come nadie. |
+| `fin_116_beto_entonces_comemos_todos_rapido` | Beto | Entonces comemos todos. Rápido. |
+| `fin_117_beto_manana_puede_no_haber` | Beto | Mañana puede no haber mañana. Dame. |
+| `fin_118_ramon_no_digas_eso` | Ramón | No digas eso. |
+| `fin_119_mama_martin_aca_tambien_hace` | Mamá | Martín: acá también hace frío, y yo pienso en el que hace allá. |
+| `fin_120_mama_te_teji_un_par` | Mamá | Te tejí un par de medias. No sé si llegan. |
+| `fin_121_mama_tu_papa_escucha_la` | Mamá | Tu papá escucha la radio todo el día. Dicen que vamos ganando. |
+| `fin_122_mama_yo_la_apago_cuando` | Mamá | Yo la apago cuando se duerme. |
+| `fin_123_mama_contame_si_comes` | Mamá | Contame si comés. |
+| `fin_124_ramon_que_dice` | Ramón | ¿Qué dice? |
+| `fin_125_martin_que_me_mando_medias` | Martín | Que me mandó medias. |
+| `fin_126_beto_llegaron` | Beto | ¿Llegaron? |
+| `fin_127_martin_llego_la_carta` | Martín | Llegó la carta. |
+| `fin_128_sosa_esta_noche_duerme_uno` | Sosa | Esta noche duerme uno solo por vez. |
+| `fin_129_beto_por_que_si_no` | Beto | ¿Por qué? Si no se escucha nada. |
+| `fin_130_sosa_por_eso` | Sosa | Por eso. |
+| `fin_131_ramon_vos_crees_que_vienen` | Ramón | ¿Vos creés que vienen? |
+| `fin_132_martin_no_se` | Martín | No sé. |
+| `fin_133_ramon_si_pasa_algo` | Ramón | Si pasa algo... |
+| `fin_134_martin_no_pasa_nada_dormi` | Martín | No pasa nada. Dormí. |
+| `fin_135_ramon_si_pasa_algo_no` | Ramón | Si pasa algo, no me dejes acá. |
+| `fin_136_martin_no_te_voy_a` | Martín | No te voy a dejar. |
+
+## El repliegue (ya funciona en el juego)
+Caminando, con la respiración cortada. Los avisos de artillería, gritados.
+
+| Archivo | Quién | Línea |
+|---|---|---|
+| `fin_001_sosa_martin` | Sosa | Martín. |
+| `fin_002_sosa_martin_me_escuchas` | Sosa | Martín. ¿Me escuchás? |
+| `fin_003_sosa_dieron_la_orden_nos` | Sosa | Dieron la orden. Nos replegamos al pueblo. |
+| `fin_004_beto_a_pie` | Beto | ¿A pie? |
+| `fin_005_sosa_a_pie_y_antes` | Sosa | A pie. Y antes de que aclare del todo. |
+| `fin_006_beto_yo_habia_pedido_un` | Beto | Yo había pedido un taxi. Dicen que hoy no trabajan. |
+| `fin_007_ramon_vayan_yo_los_alcanzo` | Ramón | Vayan. Yo los alcanzo. |
+| `fin_008_martin_callate_y_dame_el` | Martín | Callate y dame el brazo. |
+| `fin_009_sosa_con_todo_eso_encima` | Sosa | Con todo eso encima no llegás. Algo tenés que dejar. |
+| `fin_010_martin_dejo_el_fusil` | Martín | Dejo el fusil. |
+| `fin_011_martin_dejo_la_mochila_con` | Martín | Dejo la mochila, con la manta y la comida. |
+| `fin_012_martin_no_dejo_nada` | Martín | No dejo nada. |
+| `fin_013_sosa_yo_no_vi_nada` | Sosa | Yo no vi nada. |
+| `fin_014_beto_ahi_iba_el_chocolate` | Beto | Ahí iba el chocolate. |
+| `fin_015_sosa_despues_no_me_digas` | Sosa | Después no me digas que no te avisé. |
+| `fin_016_martin_a_la_de_tres` | Martín | A la de tres. |
+| `fin_017_ramon_a_la_de_tres` | Ramón | ¿A la de tres o después de tres? |
+| `fin_018_martin_tres` | Martín | Tres. |
+| `fin_019_beto_alguien_sabe_cuanto_falta` | Beto | ¿Alguien sabe cuánto falta? |
+| `fin_020_sosa_menos_que_ayer` | Sosa | Menos que ayer. |
+| `fin_021_ramon_no_siento_el_pie` | Ramón | No siento el pie. |
+| `fin_022_martin_mejor_asi_no_te` | Martín | Mejor. Así no te quejás. |
+| `fin_023_ramon_pesas_mas_vos_que` | Ramón | Pesás más vos que yo. |
+| `fin_024_martin_segui_hablando_no_te` | Martín | Seguí hablando. No te duermas. |
+| `fin_025_beto_cuando_llegue_me_como` | Beto | Cuando llegue me como un puchero entero, con olla y todo. |
+| `fin_026_ramon_dejame_el_caracu` | Ramón | Dejame el caracú. |
+| `fin_027_sosa_artilleria_a_las_piedras` | Sosa | ¡Artillería! ¡A las piedras! |
+| `fin_028_beto_martin_por_aca` | Beto | ¡Martín! ¡Por acá! |
+| `fin_029_sosa_ahi_viene_otra_a` | Sosa | ¡Ahí viene otra! ¡A las piedras! |
+| `fin_030_ramon_dejame_aca_martin` | Ramón | Dejame acá, Martín. |
+| `fin_031_martin_ni_loco` | Martín | ¡Ni loco! |
+| `fin_032_beto_otra_vez_corran` | Beto | ¡Otra vez! ¡Corran! |
+| `fin_033_sosa_corrigen_el_tiro_ahora` | Sosa | Corrigen el tiro. ¡Ahora! ¡Vamos! |
+| `fin_034_sosa_ya_esta_ya_no` | Sosa | Ya está. Ya no nos ven. Sigan. |
+| `fin_035_ramon_para_para_un_minuto` | Ramón | Pará. Pará un minuto. |
+| `fin_036_sosa_un_minuto_ni_uno` | Sosa | Un minuto. Ni uno más. |
+| `fin_037_martin_dejo_el_fusil_no` | Martín | Dejo el fusil. No doy más. |
+| `fin_038_martin_dejo_la_mochila_no` | Martín | Dejo la mochila. No doy más. |
+| `fin_039_martin_toma_la_manta_y` | Martín | Tomá. La manta, y medio chocolate. |
+| `fin_040_ramon_y_tu_mitad` | Ramón | ¿Y tu mitad? |
+| `fin_041_martin_ya_la_comi` | Martín | Ya la comí. |
+| `fin_042_ramon_tengo_frio` | Ramón | Tengo frío. |
+| `fin_043_martin_toma_mi_campera` | Martín | Tomá mi campera. |
+| `fin_044_ramon_y_vos` | Ramón | ¿Y vos? |
+| `fin_045_martin_yo_tengo_calor_peso` | Martín | Yo tengo calor. Peso el doble. |
+| `fin_046_ramon_contame_algo_de_tu` | Ramón | Contame algo. De tu casa. |
+| `fin_047_martin_en_mi_cuadra_hay` | Martín | En mi cuadra hay tilos. En noviembre no se puede respirar del olor. |
+| `fin_048_ramon_en_mi_pueblo_hay` | Ramón | En mi pueblo hay un algarrobo. Uno solo. |
+| `fin_049_martin_me_lo_tenes_que` | Martín | Me lo tenés que mostrar. |
+| `fin_050_sosa_arriba_se_acabo_el` | Sosa | Arriba. Se acabó el minuto. |
+| `fin_051_beto_miren` | Beto | Miren. |
+| `fin_052_ramon_eso_es_el_pueblo` | Ramón | ¿Eso es el pueblo? |
+| `fin_053_martin_es_el_pueblo` | Martín | Es el pueblo. |
+| `fin_054_ramon_tenia_otro_color` | Ramón | Tenía otro color. |
+
+## El pueblo otra vez (ya funciona en el juego)
+Casi sin voz.
+
+| Archivo | Quién | Línea |
+|---|---|---|
+| `fin_055_beto_es_la_misma_calle` | Beto | Es la misma calle. |
+| `fin_056_martin_en_abril_entramos_por` | Martín | En abril entramos por acá. |
+| `fin_057_beto_con_la_mochila_llena` | Beto | Con la mochila llena y sin saber para qué lado quedaba el mar. |
+| `fin_058_ramon_que_miran` | Ramón | ¿Qué miran? |
+| `fin_059_martin_nada_descansan` | Martín | Nada. Descansan. |
+| `fin_060_soldado_de_donde_vienen` | Soldado | ¿De dónde vienen? |
+| `fin_061_sosa_de_longdon` | Sosa | De Longdon. |
+| `fin_062_soldado_sanidad_es_la_casa` | Soldado | Sanidad es la casa del trapo blanco. Hay lugar en el piso. |
+| `fin_063_enfermero_apoyalo_ahi_despacio` | Enfermero | Apoyalo ahí. Despacio. |
+| `fin_064_ramon_te_vas` | Ramón | ¿Te vas? |
+| `fin_065_martin_voy_a_estar_aca` | Martín | Voy a estar acá afuera. |
+| `fin_066_ramon_medio_chocolate_no_es` | Ramón | Medio chocolate no es nada. Era entero, ¿no? |
+| `fin_067_martin_era_medio` | Martín | Era medio. |
+| `fin_068_ramon_llevate_la_campera` | Ramón | Llevate la campera. |
+| `fin_069_martin_despues_me_la_devolves` | Martín | Después me la devolvés. |
+| `fin_070_ramon_martin` | Ramón | Martín. |
+| `fin_071_ramon_el_algarrobo_es_facil` | Ramón | El algarrobo. Es fácil: hay uno solo. |
+| `fin_072_martin_voy_a_ir` | Martín | Voy a ir. |
+
+## La mañana del 14 de junio (ya funciona en el juego)
+Bajo y despacio. Nadie llora ni declama.
+
+| Archivo | Quién | Línea |
+|---|---|---|
+| `fin_073_beto_escuchas` | Beto | ¿Escuchás? |
+| `fin_074_martin_que_cosa` | Martín | ¿Qué cosa? |
+| `fin_075_beto_nada_no_tiran_mas` | Beto | Nada. No tiran más. |
+| `fin_076_sosa_se_termino_hay_que` | Sosa | Se terminó. Hay que formar y entregar todo. |
+| `fin_077_sosa_el_fusil_ahi_el` | Sosa | El fusil ahí. El casco al lado. |
+| `fin_078_sosa_y_el_tuyo` | Sosa | ¿Y el tuyo? |
+| `fin_079_martin_quedo_en_longdon` | Martín | Quedó en Longdon. |
+| `fin_080_sosa_deja_el_casco_entonces` | Sosa | Dejá el casco, entonces. |
+| `fin_081_oficial_muchachos_esto_se_termino` | Oficial | Muchachos. Esto se terminó. |
+| `fin_082_oficial_en_unos_dias_los` | Oficial | En unos días los van a llevar a sus casas. |
+| `fin_083_beto_y_que_decimos_cuando` | Beto | ¿Y qué decimos cuando nos pregunten? |
+| `fin_084_oficial_que_cumplieron` | Oficial | Que cumplieron. |
+| `fin_085_oficial_abriguense_pueden_romper_filas` | Oficial | Abríguense. Pueden romper filas. |
+| `fin_086_sosa_de_mi_grupo_subieron` | Sosa | De mi grupo subieron doce al monte. |
+| `fin_087_martin_y_cuantos_somos` | Martín | ¿Y cuántos somos? |
+| `fin_088_sosa_siete_con_ramon` | Sosa | Siete, con Ramón. |
+| `fin_089_beto_a_ramon_lo_subieron` | Beto | A Ramón lo subieron al buque hospital. Preguntó por vos. |
+| `fin_090_martin_que_dijo` | Martín | ¿Qué dijo? |
+| `fin_091_beto_que_le_debes_medio` | Beto | Que le debés medio chocolate. |
+| `fin_092_beto_que_la_campera_te` | Beto | Que la campera te la devuelve allá. |
+| `fin_093_beto_que_es_lo_primero` | Beto | ¿Qué es lo primero que vas a hacer? |
+| `fin_094_martin_caminar_por_mi_cuadra` | Martín | Caminar por mi cuadra. |
+| `fin_095_beto_y_despues` | Beto | ¿Y después? |
+| `fin_096_martin_no_se` | Martín | No sé. |
+| `fin_097_oficial_esto_ya_esta_ganado` | Oficial | Esto ya está ganado, muchachos. |
+| `fin_098_oficial_aguanten_aca_en_dos` | Oficial | Aguanten acá. En dos semanas los relevan. |
+| `fin_099_beto_pregunta_y_cuando_se` | Beto | Pregunta. ¿Y cuándo se come? |
+| `fin_100_oficial_cuando_llegue_la_cocina` | Oficial | Cuando llegue la cocina. |
+| `fin_101_beto_y_la_cocina_sabe` | Beto | ¿Y la cocina sabe dónde estamos? |
+| `fin_102_ramon_cuantos_grados_hara` | Ramón | ¿Cuántos grados hará? |
+| `fin_103_martin_no_quiero_saber` | Martín | No quiero saber. |
+| `fin_104_beto_anda_a_dormir_la` | Beto | Andá a dormir, La Plata. Me toca a mí. |
+| `fin_105_ramon_otra_vez_se_lleno` | Ramón | Otra vez se llenó. |
+| `fin_106_martin_dame_el_jarro` | Martín | Dame el jarro. |
+| `fin_107_beto_consegui_una_lata` | Beto | Conseguí una lata. |
+| `fin_108_ramon_una_para_cada_uno` | Ramón | ¿Una para cada uno? |
+| `fin_109_beto_una` | Beto | Una. |
+| `fin_110_martin_en_tres_partes_iguales` | Martín | En tres partes. Iguales. |
+| `fin_111_martin_que_coma_ramon_primero` | Martín | Que coma Ramón primero. |
+| `fin_112_martin_guardemosla_para_manana` | Martín | Guardémosla para mañana. |
+| `fin_113_beto_la_tuya_es_mas` | Beto | La tuya es más grande. |
+| `fin_114_martin_es_una_cucharada_beto` | Martín | Es una cucharada, Beto. |
+| `fin_115_ramon_no_o_comemos_todos` | Ramón | No. O comemos todos o no come nadie. |
+| `fin_116_beto_entonces_comemos_todos_rapido` | Beto | Entonces comemos todos. Rápido. |
+| `fin_117_beto_manana_puede_no_haber` | Beto | Mañana puede no haber mañana. Dame. |
+| `fin_118_ramon_no_digas_eso` | Ramón | No digas eso. |
+| `fin_119_mama_martin_aca_tambien_hace` | Mamá | Martín: acá también hace frío, y yo pienso en el que hace allá. |
+| `fin_120_mama_te_teji_un_par` | Mamá | Te tejí un par de medias. No sé si llegan. |
+| `fin_121_mama_tu_papa_escucha_la` | Mamá | Tu papá escucha la radio todo el día. Dicen que vamos ganando. |
+| `fin_122_mama_yo_la_apago_cuando` | Mamá | Yo la apago cuando se duerme. |
+| `fin_123_mama_contame_si_comes` | Mamá | Contame si comés. |
+| `fin_124_ramon_que_dice` | Ramón | ¿Qué dice? |
+| `fin_125_martin_que_me_mando_medias` | Martín | Que me mandó medias. |
+| `fin_126_beto_llegaron` | Beto | ¿Llegaron? |
+| `fin_127_martin_llego_la_carta` | Martín | Llegó la carta. |
+| `fin_128_sosa_esta_noche_duerme_uno` | Sosa | Esta noche duerme uno solo por vez. |
+| `fin_129_beto_por_que_si_no` | Beto | ¿Por qué? Si no se escucha nada. |
+| `fin_130_sosa_por_eso` | Sosa | Por eso. |
+| `fin_131_ramon_vos_crees_que_vienen` | Ramón | ¿Vos creés que vienen? |
+| `fin_132_martin_no_se` | Martín | No sé. |
+| `fin_133_ramon_si_pasa_algo` | Ramón | Si pasa algo... |
+| `fin_134_martin_no_pasa_nada_dormi` | Martín | No pasa nada. Dormí. |
+| `fin_135_ramon_si_pasa_algo_no` | Ramón | Si pasa algo, no me dejes acá. |
+| `fin_136_martin_no_te_voy_a` | Martín | No te voy a dejar. |
+
+## Capítulo 4
+
+### Etapa 1: la llegada (ya funciona en el juego)
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c4_01_beto_dan_de_comer` | Beto | ¿Acá dan de comer o hay que ganárselo? | Chistoso, por lo bajo, para romper el hielo |
+| `c4_02_ramon_no_haga_frio` | Ramón | Yo con que no haga frío, me arreglo. | Tranquilo, tímido, con una sonrisa en la voz |
+| `c4_03_sosa_silencio` | Sosa | ¡Silencio! Acá se habla cuando yo digo. | Orden seca. Grita la primera palabra; el resto, firme y sin apuro. Sin burla |
+
+### Etapa 2: el entrenamiento (ya funciona en el juego)
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c4_04_sosa_nadie_para` | Sosa | ¡Nadie para! ¡Sigan! | Grita desde el costado, al aire libre. Dos órdenes cortas, sin enojo y sin burla |
+
+### Etapa 4: la noche (ya funciona en el juego)
+Todo en voz baja: hay gente durmiendo. La carta se lee dos veces, y conviene grabar las dos lecturas por separado.
+
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c4_05_martin_carta_1` | Martín | Hijo, acá todos bien. | Lee parejo, casi en secreto, como quien lee algo ajeno |
+| `c4_06_martin_carta_2` | Martín | La perra tuvo cría y te guardamos uno. | Igual, con una sonrisa chica al final |
+| `c4_07_martin_carta_3` | Martín | Volvé pronto. | Más despacio |
+| `c4_08_ramon_leela_otra_vez` | Ramón | Leela otra vez. | Bajito, sin mirarlo. No es una orden: le da pudor pedirlo |
+| `c4_09_martin_carta_1_otra_vez` | Martín | Hijo, acá todos bien. | Segunda lectura: más lenta, ya no lee, se lo dice a Ramón |
+| `c4_10_martin_carta_2_otra_vez` | Martín | La perra tuvo cría y te guardamos uno. | Igual, con pausa después de "cría" |
+| `c4_11_martin_carta_3_otra_vez` | Martín | Volvé pronto. | Casi sin voz |
+| `c4_12_beto_tu_novia` | Beto | ¿Tu novia? | Susurro divertido, con ganas de cargarlo |
+| `c4_13_martin_mi_vecina` | Martín | Mi vecina | Corto, cerrando el tema |
+| `c4_14_martin_se_la_llevaron` | Martín | Se la llevaron | Seco, sin explicar. Después viene un silencio |
+
+"(guardar la foto)" no se graba.
+
+## Capítulo 3
+
+### Etapa 1: el living (ya funciona en el juego)
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c3_01_relator_cortado_1` | Relator | …la recupera en el medio, levanta la ca… | Rápido y parejo, arranca y se corta a mitad de palabra |
+| `c3_02_relator_cortado_2` | Relator | …se juega el supl… nadie se mueve de su… | Igual, con un hueco de un segundo en el medio |
+| `c3_03_relator_cortado_3` | Relator | …abre a la izquierda… otra vez al… | Igual |
+| `c3_04_papa_no_la_toques` | Papá | ¡No la toques! Así, así. Quedate ahí parado. | Grita la primera frase; después baja la voz, como si la imagen se fuera a asustar |
+| `c3_05a_martin_todo_el_partido` | Martín | ¿Todo el partido? | Resignado, con humor |
+| `c3_05b_martin_se_me_duerme_el_brazo` | Martín | Se me duerme el brazo | Quejoso, bajito |
+| `c3_06_relator_alargue` | Relator | Alargue. Las piernas ya no dan más, pero nadie quiere perderla. | Tenso, contenido |
+| `c3_07_relator_arranca` | Relator | La recupera en la mitad de la cancha. Levanta la cabeza. Arranca. | Empieza a acelerar |
+| `c3_08_relator_entra_al_area` | Relator | Deja a uno. Deja a otro. Entra al área, sigue, ¡sigue! | Cada vez más alto, casi sin aire |
+| `c3_09_relator_le_queda` | Relator | ¡Le queda! ¡Le queda otra vez…! | A los gritos, deja la frase en el aire |
+| `c3_10_relator_gol` | Relator | ¡Gol! ¡Gooool! ¡Gol de Argentina! | Grito largo, con la voz quebrada |
+| `c3_11_barrio_gol` | Muchas personas | ¡Gol! Gritos y aplausos, 10 segundos | De alegría. Sirve un grupo de amigos grabado dos o tres veces. El juego todavía usa otra grabación: cuando la tengas, mandámela y la mezclo |
+| `c3_12_papa_vamos_a_la_calle` | Papá | ¡Vamos a la calle! ¡Dale, Martín! | Eufórico, riéndose |
+
+El relato es original: no imites a un relator conocido ni uses grabaciones del partido.
+
+### Etapas 2 a 4: la calle, Elvira y la vuelta (ya funcionan en el juego)
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c3_13a1_calle_cantico` | Mucha gente | ¡Dale, dale, barrio querido, | Cantado a los gritos, con palmas |
+| `c3_13a2_calle_cantico` | Mucha gente | esta noche no se duerme nadie! | Cantado a los gritos, con palmas |
+| `c3_13a3_calle_cantico` | Mucha gente | ¡Que se enteren en la luna | Cantado a los gritos, con palmas |
+| `c3_13a4_calle_cantico` | Mucha gente | que hay fiesta en toda la calle! | Cantado a los gritos, con palmas |
+| `c3_13b1_calle_cantico` | Mucha gente | ¡Que salten los balcones, | Cantado a los gritos, con palmas |
+| `c3_13b2_calle_cantico` | Mucha gente | que salte la vereda, | Cantado a los gritos, con palmas |
+| `c3_13b3_calle_cantico` | Mucha gente | y el que no trajo bombo | Cantado a los gritos, con palmas |
+| `c3_13b4_calle_cantico` | Mucha gente | que pegue en lo que pueda! | Cantado a los gritos, con palmas |
+| `c3_14a_elvira_el_unico` | Elvira | Vos fuiste el único que me dijo algo. | Serena, agradecida, muy cansada |
+| `c3_14b_elvira_vos_dormias` | Elvira | Vos dormías esa noche, ¿no? | Sin reproche en la voz, y por eso duele |
+| `c3_14c_elvira_yo_te_vi` | Elvira | Aquella mañana miraste para abajo. Yo te vi. | Firme, bajito |
+| `c3_15_elvira_mas_de_un_ano` | Elvira | Ya hace más de un año. En la comisaría me dicen que se habrá ido con un novio. | Lo repite como algo que ya dijo muchas veces |
+| `c3_16a_martin_tengo_una_foto` | Martín | Tengo una foto de ella | Se anima |
+| `c3_16b_martin_lo_siento` | Martín | Lo siento, Elvira | No le alcanza la voz |
+| `c3_17_elvira_guardala` | Elvira | Guardala. Que alguien más la tenga. | Se le quiebra apenas al final |
+| `c3_18_papa_vamos_martin` | Papá | Vamos, Martín. Ahora. | Bajo, con miedo |
+| `c3_19_papa_te_tengo_a_vos` | Papá | No es que no me importe. Es que te tengo a vos. | Cansado, desde la puerta, casi un susurro |
+| `c3_20_respiracion` | Martín | Sin texto: respiración, 20 segundos | Agitada al principio, después lenta |
+
+## Capítulo 2
+
+### Etapa 1: la tarde (ya funciona en el juego)
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c2_01_laura_terminaste_el_libro` | Laura | ¿Terminaste el libro o lo usás para trabar la puerta? | Lo carga con cariño, sonriendo |
+| `c2_02a_martin_me_falta_el_final` | Martín | Me falta el final | Excusa, un poco avergonzado |
+| `c2_02b_martin_es_medio_aburrido` | Martín | Es medio aburrido | Se hace el canchero |
+| `c2_02c_martin_me_prestas_otro` | Martín | ¿Me prestás otro? | Con ganas, tímido |
+| `c2_03_laura_cuando_lo_termines` | Laura | Cuando lo termines, me contás. Vení, que nos sacan una foto. | Cálida; la segunda frase, entusiasmada |
+| `c2_04_laura_guardala_vos` | Laura | Guardala vos. Yo pierdo todo. | Liviana, riéndose de sí misma. Nada de presagio |
+
+### Etapas 2 a 4: la noche, la persiana y la mañana (ya funcionan en el juego)
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c2_05_papa_alejate_de_la_ventana` | Papá | Alejate de la ventana. | Susurro firme, con miedo contenido |
+| `c2_06_hombres_voces_tapadas` | Tres hombres | Sin texto: órdenes cortas que no se entienden, 20 segundos | Secos, sin gritar. Va a sonar detrás de una pared |
+| `c2_07_laura_avisenle_a_mi_mama` | Laura | ¡Avisenle a mi mamá! | Grito urgente, una sola vez. Desesperada, no teatral |
+| `c2_08_elvira_escucharon_algo` | Elvira | ¿Escucharon algo anoche? Lo que sea. | Agotada, sin dormir, aguantando el llanto |
+| `c2_09_mama_no_elvira` | Mamá | No, Elvira. Dormíamos. | Demasiado rápido, culpa, sin mirarla |
+| `c2_10_elvira_y_vos_martin` | Elvira | ¿Y vos, Martín? | Bajito, última esperanza |
+| `c2_11a_martin_vi_un_auto` | Martín | Vi un auto | Le cuesta, pero lo dice |
+| `c2_11b_martin_no_vi_nada` | Martín | No vi nada | Miente, casi sin voz |
+
+"(bajar la mirada)" no se graba.
+
+## Capítulo 1
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `c1_01_mama_volve_a_la_cama` | Mamá | Volvé a la cama, Martín. Hoy no hay escuela. | Quiere sonar tranquila y no le sale |
+| `c1_02a_martin_que_paso` | Martín | ¿Qué pasó? | Dormido, extrañado |
+| `c1_02b_martin_quien_habla` | Martín | ¿Quién habla en la radio? | Curioso, en voz baja |
+| `c1_03_papa_los_militares` | Papá | Los militares. Tomaron el gobierno. | Seco, mirando la radio |
+| `c1_04_mama_baja_la_voz` | Mamá | Bajá la voz, que se escucha todo. | Susurro nervioso |
+| `c1_05_papa_escuchame_bien` | Papá | Escuchame bien: de lo que se habla en esta casa, afuera ni una palabra. | Serio, lento, sin retar |
+
+Martín tiene 13 años en el capítulo 1 y 14 en el 2: conviene que sea la misma persona.
+
+## La primera parte: camino al frente
+
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `pp_01_ramon_truenos` | Ramón | ¿Eso son truenos? | Bajito, cansado |
+| `pp_02_beto_truenos` | Beto | Si son truenos, están tirando con todo. | Seco |
+| `pp_03_martin_caminen` | Martín | Caminen. No miren. | Bajito |
+| `pp_04_ramon_sabes_usar` | Ramón | ¿Vos sabés usar bien el fusil? | Preocupado |
+| `pp_05_martin_cinco_tiros` | Martín | Tiré cinco tiros en la instrucción. | Sin orgullo |
+| `pp_06_beto_cinco_mas` | Beto | Cinco más que yo, entonces. | Chiste sin ganas |

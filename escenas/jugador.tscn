@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/jugador.gd" id="1"]
+
+[sub_resource type="CapsuleShape3D" id="capsula"]
+radius = 0.2
+height = 1.55
+
+[node name="Jugador" type="CharacterBody3D"]
+script = ExtResource("1")
+physics_interpolation_mode = 1
+
+[node name="Forma" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.775, 0)
+shape = SubResource("capsula")
+
+[node name="Suelo" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+target_position = Vector3(0, -0.8, 0)
+collision_mask = 4
+
+[node name="Ojos" type="Node3D" parent="."]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.43, 0)
+top_level = true
+
+[node name="Camara" type="Camera3D" parent="Ojos"]
+current = true
+fov = 58.0
+near = 0.03
+far = 60.0
+
+[node name="Rayo" type="RayCast3D" parent="Ojos/Camara"]
+target_position = Vector3(0, 0, -1.9)
+collision_mask = 3
+
+[node name="Paso" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+unit_size = 1.4
+max_polyphony = 2
