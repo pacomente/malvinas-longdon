@@ -10,7 +10,11 @@ signal recarga
 enum Vista { PROPIA, ATRAS, COSTADO, FRENTE }
 
 ## Metros por segundo a los que cada animación pisa sin patinar.
-const TINTES := {"L1A1_SLR_Furniture": Color(0.13, 0.13, 0.14), "material": Color(0.62, 0.54, 0.42)}
+const TINTES := {"L1A1_SLR_Furniture": Color(0.13, 0.13, 0.14)}
+## Guantes de lana tejida (herramientas/tejer_guantes.py) para el material de los brazos.
+const BRAZOS := "material"
+const LANA: Texture2D = preload("res://assets/texturas/guante_lana_color.jpg")
+const LANA_NORMAL: Texture2D = preload("res://assets/texturas/guante_lana_normal.jpg")
 const PASO := {"Caminar": 1.1, "CaminarAtras": 1.1, "Trotar": 2.9, "Esprintar": 4.6, "Lateral": 0.7, "LateralDerecha": 0.7, "AgachadoCaminar": 0.93, "AgachadoAtras": 0.93, "Arrastrarse": 0.5, "ArrastrarseAtras": 0.5}
 const CAMPO := 62.0
 ## Corriendo se abre el campo de visión y la cabeza se mueve con cada zancada: grados, metros y radianes.
@@ -103,10 +107,17 @@ func _preparar_brazos(a: Arma) -> void:
 func _teñir(malla: MeshInstance3D) -> void:
 	for i in malla.mesh.get_surface_count():
 		var de := malla.mesh.surface_get_material(i) as BaseMaterial3D
-		if de == null or de.resource_name not in TINTES:
+		if de == null or (de.resource_name != BRAZOS and de.resource_name not in TINTES):
 			continue
 		var teñido := de.duplicate() as BaseMaterial3D
-		teñido.albedo_color = TINTES[de.resource_name]
+		if de.resource_name == BRAZOS:
+			teñido.albedo_texture = LANA
+			teñido.normal_texture = LANA_NORMAL
+			teñido.roughness_texture = null
+			teñido.roughness = 0.95
+			teñido.metallic_specular = 0.2
+		else:
+			teñido.albedo_color = TINTES[de.resource_name]
 		malla.set_surface_override_material(i, teñido)
 
 
