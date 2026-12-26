@@ -173,7 +173,10 @@ func _caer(desde: Vector3) -> void:
 	# Queda acostado siguiendo la pendiente
 	var normal := ataque.pendiente_en(global_position)
 	var hacia := desde - global_position if not corria else -global_basis.z
-	hacia = (hacia - normal * hacia.dot(normal)).normalized()
+	hacia = hacia - normal * hacia.dot(normal)
+	if hacia.length() < 0.05:  # La explosión fue justo encima: cae para donde miraba
+		hacia = -global_basis.z - normal * -global_basis.z.dot(normal)
+	hacia = hacia.normalized()
 	var tirado := Basis.looking_at(hacia, normal)
 	var t := create_tween().set_parallel()
 	t.tween_property(self, "quaternion", tirado.get_rotation_quaternion(), 0.8).set_ease(Tween.EASE_IN)
