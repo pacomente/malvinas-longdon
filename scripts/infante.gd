@@ -57,7 +57,7 @@ func _ciclo_aliento() -> void:
 			return
 		if estado == Estado.CAIDO:
 			continue
-		var boca := _soldado.punto_del_arma("head", Vector3(0, 1.53, 0.13))
+		var boca := global_position + Vector3.UP * 1.5 - global_basis.z * 0.16
 		Aliento.soplar(self, boca, -global_basis.z, randf_range(0.045, 0.075))
 
 
