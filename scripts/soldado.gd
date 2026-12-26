@@ -118,7 +118,13 @@ func _armar_arbol() -> void:
 
 ## Qué hacen las piernas y a qué ritmo.
 func mover(nombre: String, ritmo: float) -> void:
-	_arbol.set("parameters/ritmo/scale", ritmo)
+	if _arbol == null:
+		return
+	var clip := str(AL_REVES.get(nombre, nombre))
+	if not nombre in PIERNAS or not _reproductor.has_animation(clip):
+		push_warning("Soldado: no se puede usar la animación de piernas '%s'." % nombre)
+		return
+	_arbol.set("parameters/ritmo/scale", maxf(ritmo, 0.0))
 	if nombre != _piernas:
 		_piernas = nombre
 		_arbol.set("parameters/piernas/transition_request", nombre)
@@ -126,6 +132,11 @@ func mover(nombre: String, ritmo: float) -> void:
 
 ## Qué hacen los brazos: arma y pose, por ejemplo "fal_Apuntar".
 func posar(nombre: String) -> void:
+	if _arbol == null:
+		return
+	if not _reproductor.has_animation(nombre):
+		push_warning("Soldado: no existe la animación de torso '%s'." % nombre)
+		return
 	if nombre != _torso:
 		_torso = nombre
 		_arbol.set("parameters/torso/transition_request", nombre)
