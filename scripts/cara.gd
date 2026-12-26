@@ -132,7 +132,7 @@ func _process(delta: float) -> void:
 			if forma != "":
 				quiere[forma] = clampf(0.45 + fuerza * 0.7, 0.0, 1.0)
 			if forma in ["A", "E", "O"]:
-				quiere["Abierta"] = clampf((fuerza - 0.25) * 0.7, 0.0, 0.5)
+				quiere["Abierta"] = clampf((fuerza - 0.2) * 1.1, 0.0, 0.8)
 			quiere["Boca"] = fuerza
 	var cual := gesto_al_hablar if habla and gesto_al_hablar != "" else gesto
 	if cual != "":

@@ -4,7 +4,7 @@ extends Node
 
 ## Parte, desde y hasta en segundos del video.
 const TOMAS := {
-	"saludo": ["arenga", 0.0, 9.0], "viva": ["arenga", 93.0, 110.0], "alerta": ["arenga", 124.6, 141.6], "pistola": ["noche", 161.6, 175.0],
+	"saludo": ["arenga", 0.0, 9.0], "viva": ["arenga", 93.0, 110.0], "vivan": ["arenga", 101.3, 110.0], "alerta": ["arenga", 124.6, 141.6], "pistola": ["noche", 161.6, 175.0],
 	"gatear": ["noche", 203.6, 212.5], "frente": ["al_frente", 281.6, 292.3], "camino": ["camino", 0.0, 7.0],
 }
 
@@ -46,7 +46,9 @@ func _acomodar(toma: Array) -> void:
 		"arenga":
 			if toma[1] < 1.0:
 				_p._mirar(_p._teniente)
-			elif toma[1] < 100.0:
+			elif toma[1] < 110.0:
+				if toma[1] > 100.0:
+					_p._poner(_p._teniente, Vector2(PrimeraParte.FORMACION + 1.3, 0.0), Vector2(PrimeraParte.FORMACION, 0.0))
 				_p._pasea = true
 				_p._mirar(_p._teniente)
 				_p._a_la_cara()

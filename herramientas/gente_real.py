@@ -263,7 +263,7 @@ elif 'Marcha' in bpy.data.actions:
     if 'Formado' in FIJOS:
         F = FIJOS['Formado']; bpy.data.actions.remove(bpy.data.actions['Formado']); bpy.data.actions.remove(bpy.data.actions['Viva'])
         for i, c in enumerate((quieto, 'idle_nervous_01', 'idle_look_around_01')): actuar(f'Formado_{i + 1}', c, {'r': F}, 'espalda', 3)
-        actuar('Viva', ('cheer_01', 'cheer_02', 'cheer_03')[POR_CUAL], {'r': F}, 'espalda', hasta=150)
+        desde = (4, 158, 8)[POR_CUAL]; actuar('Viva', 'cheer_02', {'r': F}, 'espalda', desde=desde, hasta=desde + 104)
 elif 'Caminar' in bpy.data.actions:      # los de Longdon: del pecho para arriba mandan las posturas con el fusil, así que solo cambian las piernas y la cintura
     B = {n: vieja(n) for n in ('l1a1_Bajo',)}['l1a1_Bajo']
     actuar('Quieto', ('idle_neutral_03', 'idle_neutral_05', 'idle_breathe_02')[POR_CUAL], {'r': B, 'l': B}); actuar('Caminar', 'walk_neutral_01', {'r': B, 'l': B}, paso=1.15); actuar('Trotar', 'run_neutral_01', {'r': B, 'l': B}, paso=2.9)

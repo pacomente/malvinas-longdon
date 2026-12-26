@@ -257,7 +257,7 @@ func _en_vivan() -> void:
 func _vivar(quien: Caminante, espera: float) -> void:
 	await _esperar(espera)
 	quien.hacer("Viva", 0.2)
-	await _esperar(4.0)
+	await _esperar(3.1)
 	if is_instance_valid(quien):
 		quien.hacer("Formado", 0.6)
 
