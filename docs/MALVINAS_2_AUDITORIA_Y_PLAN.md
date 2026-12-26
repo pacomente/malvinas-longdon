@@ -118,3 +118,36 @@ Sistemas centrales identificados:
 ## 8. Próximo paso necesario
 
 Para continuar con la auditoría de ejecución se necesita abrir el proyecto con Godot 4.8 en Windows y compartir el registro de importación/ejecución, más capturas o un video breve de las escenas donde se perciben los problemas. Esta etapa documental no sustituye esa validación.
+
+## Auditoría visual y de rendimiento: Monte Longdon
+
+### Configuración observada
+
+La escena `escenas/longdon.tscn` usa un `WorldEnvironment` con cielo panorámico y estos efectos activos:
+
+- SSAO: radio 0.7 e intensidad 2.6.
+- Glow: intensidad 0.55 y bloom 0.04.
+- Niebla convencional: densidad 0.004.
+- Niebla volumétrica: densidad 0.022, longitud 90 y detalle 1.6.
+- Tonemapping con exposición 1.3 y saturación 0.58.
+
+La escena también genera geometría de colisión para superficies del terreno, usa navegación para los personajes y crea cuerpos físicos para objetos sueltos. Son áreas a perfilar; su coste real depende del hardware, la resolución y la cantidad de objetos visibles.
+
+### Evaluación del escalado dinámico
+
+`scripts/rendimiento.gd` ya intenta sostener 57 FPS: después de la carga inicial mide ventanas de dos segundos y reduce la escala 3D en pasos de 0.1, hasta 0.5, usando FSR. La interfaz 2D permanece en la resolución de ventana.
+
+No se debe presentar esto como una medición de rendimiento ni como garantía de 60 FPS. Tampoco se debe bajar la calidad visual de forma global sin comparar capturas y rendimiento.
+
+### Plan de pruebas visuales
+
+1. Capturar la misma vista de Longdon con la configuración actual y con escalas 3D de 1.0, 0.8, 0.6 y 0.5.
+2. Comparar lectura del terreno, siluetas, humo, bengalas, visibilidad a distancia y legibilidad de la interfaz.
+3. Medir FPS y tiempos de cuadro en una escena quieta y durante la secuencia con más actividad.
+4. Probar por separado SSAO, glow y niebla volumétrica; no desactivar varios efectos a la vez porque impediría identificar qué mejora el rendimiento.
+5. Mantener los valores actuales como referencia hasta disponer de mediciones reproducibles.
+
+### Estado
+
+Auditoría estática de configuración completada. No se ejecutó Godot 4.8 ni se midieron FPS, tiempos de cuadro o calidad en hardware real. No se cambió la iluminación ni la niebla de la escena para evitar degradar la dirección artística sin evidencia.
+
