@@ -410,3 +410,11 @@ Pedido del 26 de diciembre: "hay que mejorar las animaciones, los personajes, qu
 - **Ambiente:** cielo nublado real, lomas, bruma, garúa (`scripts/clima.gd`), campamento (`scripts/campamento.gd`) y farol.
 - **Para rehacer un soldado:** su generador de siempre, y después `ropa_real.py`, `movimientos_reales.py` y `gente_real.py`.
 - **Pendiente:** los capítulos de La Plata y del cuartel siguen con los personajes anteriores.
+
+### Errores corregidos (0.21.1)
+- El pasto y los arbustos habían perdido la transparencia y cada hoja se dibujaba con un cuadrado negro (`herramientas/recortar_matas.py`).
+- Los de la columna llevan el mismo fusil que en Longdon (`herramientas/sacar_fusil.py`) y no les salta de la espalda a la mano. Cuerpo a tierra queda acostado al lado.
+- El fuego contra el avión sale de un puesto detrás de las carpas y solo una bala de cada tres deja estela.
+- Al hablarle a la cara, el teniente mira a Martín. El sargento respira mientras apunta, y el farol está sobre un cajón para que el brazo no le tape el pecho con su sombra.
+- Los cascos bajan en la nuca y los pies no se clavan en el suelo.
+- El camino: lajas grises en mogotes desparejos, cajones escaneados y mochilas en lugar de cajas lisas. En el repliegue la bruma ya no se ve como manchas blancas.

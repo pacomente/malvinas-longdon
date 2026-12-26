@@ -3,8 +3,8 @@ extends Node
 
 ## Parte, segundo del video y espera hasta la foto.
 const VISTAS := {
-	"formacion": ["arenga", 40.0, 1.5], "viva": ["arenga", 105.3, 0.9], "cara": ["arenga", 97.0, 2.6], "suelo": ["arenga", 126.0, 6.2], "avion": ["arenga", 126.0, 12.2], "bomba": ["arenga", 126.0, 12.7], "humo": ["arenga", 126.0, 15.6],
-	"pistola": ["noche", 165.2, 2.5], "patas": ["noche", 159.0, 2.2], "gatear": ["noche", 203.9, 4.0], "llora": ["al_frente", 226.0, 1.5], "salen": ["al_frente", 247.9, 14.0], "cajon": ["cajon", 0.0, 2.0], "camino": ["camino", 0.0, 3.0],
+	"formacion": ["arenga", 40.0, 1.5], "viva": ["arenga", 105.3, 0.9], "descanso": ["arenga", 40.0, 2.0], "echados": ["arenga", 126.0, 8.0], "cara": ["arenga", 97.0, 2.6], "suelo": ["arenga", 126.0, 6.2], "avion": ["arenga", 126.0, 12.2], "bomba": ["arenga", 126.0, 12.7], "humo": ["arenga", 126.0, 15.6],
+	"pistola": ["noche", 165.2, 5.0], "patas": ["noche", 159.0, 2.2], "gatear": ["noche", 203.9, 4.0], "llora": ["al_frente", 226.0, 1.5], "salen": ["al_frente", 247.9, 14.0], "cajon": ["cajon", 0.0, 2.0], "camino": ["camino", 0.0, 3.0],
 }
 
 
@@ -50,6 +50,12 @@ func _ready() -> void:
 				p._marchar()
 				p._recluta.libre = true
 		await get_tree().create_timer(v[2]).timeout
+		if nombre == "descanso":
+			p._en_descanso()
+			await get_tree().create_timer(1.5).timeout
+		if nombre == "echados":
+			p._recluta.camara().global_position += Vector3(-0.6, 1.5, 3.2)
+			p._recluta.camara().look_at(p._ramon.global_position + Vector3(0.3, 0.1, 0.3))
 		get_viewport().disable_3d = false
 		for i in 3:
 			await get_tree().process_frame

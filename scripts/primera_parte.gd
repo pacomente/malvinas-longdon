@@ -15,8 +15,10 @@ const FILAS: Array[Vector2] = [
 	Vector2(130.8, -2.6), Vector2(130.8, -1.3), Vector2(130.8, 0.0), Vector2(130.8, 1.3), Vector2(130.8, 2.6),
 ]
 const ADELANTE := 136.4
-## El que hace fuego contra el avión es el último de la primera fila.
-const EL_DE_LA_MAG := 5
+## De dónde sale el fuego contra el avión: un puesto que queda detrás de las carpas.
+const LA_MAG := Vector2(152.0, 15.0)
+## Una de cada tantas balas deja estela.
+const TRAZAN := 3
 ## El que se burla por lo bajo del frío, a la derecha de Martín.
 const EL_DE_CORRIENTES := 7
 ## Segundo del video en que el teniente se le acerca a Martín.
@@ -27,6 +29,8 @@ const CAEN: Array[Vector2] = [Vector2(153, 9), Vector2(164, -3), Vector2(150, -2
 
 ## El cajón que se lleva es más chico que los del campamento.
 const CAJON := 0.6
+## El farol está apoyado en un cajón de este alto.
+const ALTO_CAJON := 0.29
 const NOCHE := 49.2
 const EL_POZO := Vector2(50.5, -5.2)
 const ADENTRO := 1.5
@@ -76,6 +80,11 @@ func _ready() -> void:
 	cajon.scale = Vector3.ONE * CAJON
 	cajon.position.y = -0.14
 	$Cajon.add_child(cajon)
+	var apoyo := Campamento.pieza("CajonMilitar")
+	apoyo.scale = Vector3.ONE * 0.62
+	apoyo.position.y = -ALTO_CAJON - 0.1
+	apoyo.rotation.y = 0.4
+	$Farol.add_child(apoyo)
 	if not has_meta("quieto"):
 		_empezar()
 
@@ -161,10 +170,10 @@ func preparar_arenga() -> void:
 	_poner_martin(Vector2(FORMACION, 0.0), Vector2(ADELANTE, 0.0))
 	for i in _tropa.size():
 		_poner(_tropa[i], FILAS[i], FILAS[i] + Vector2(6, 0))
-		(_tropa[i] as Caminante).hacer("Formado")
 	_poner(_beto, Vector2(FORMACION, -1.4), Vector2(FORMACION + 6, -1.0))
 	_poner(_ramon, Vector2(FORMACION, 1.4), Vector2(FORMACION + 6, 1.0))
-	for c: Caminante in [_beto, _ramon]:
+	for c: Caminante in _tropa + [_beto, _ramon]:
+		c.al_hombro = true
 		c.hacer("Formado")
 	_teniente.sin_fusil = true
 	_teniente.show()
@@ -225,6 +234,7 @@ func _a_la_cara() -> void:
 	await _teniente.llego
 	_teniente.hacer("Arenga", 0.7)
 	_teniente.mirar_a(_recluta.global_position)
+	_teniente.mirar_con_la_cabeza(_recluta.camara(), 1.0)
 	_mirar(_teniente, 1.6)
 
 
@@ -253,6 +263,7 @@ func _en_vivan() -> void:
 	for c: Caminante in _tropa + [_beto, _ramon]:
 		_vivar(c, randf_range(0.0, 0.35))
 	await _esperar(4.3)
+	_teniente.mirar_con_la_cabeza(_recluta.camara(), 0.6)
 	# Vuelve adelante de todos
 	_teniente.ir_a(Repliegue.en_la_huella(ADELANTE, 0.4), 1.2)
 	await _teniente.llego
@@ -280,8 +291,7 @@ func _en_corren() -> void:
 	_recluta.libre = true
 	_recluta.puede_correr = false
 	for c: Caminante in _tropa + [_beto, _ramon]:
-		if c != _tropa[EL_DE_LA_MAG]:
-			_al_suelo(c, randf_range(0.5, 4.0))
+		_al_suelo(c, randf_range(0.5, 4.0))
 	_al_suelo(_teniente, 5.0)
 	_al_suelo(_sargento, 4.0)
 	while _pista.sonando() and _pista.segundo() < SE_TIRA:
@@ -298,13 +308,17 @@ func _al_suelo(quien: Caminante, espera: float) -> void:
 
 ## La ráfaga de abajo hacia el avión que viene.
 func _en_tiran() -> void:
-	var el: Caminante = _tropa[EL_DE_LA_MAG]
+	var boca := Repliegue.en_la_huella(LA_MAG.x, LA_MAG.y)
+	boca.y = _beto.suelo_en(boca) + 1.3
+	var tiros := 0
 	while _pista.sonando() and _pista.segundo() < 137.5:
-		var boca := el.global_position + Vector3(0, 1.45, -0.7)
 		var blanco := ($Avion as Node3D).global_position if $Avion.visible else Repliegue.en_la_huella(420.0, 20.0) + Vector3.UP * 60.0
 		blanco += Vector3(randf_range(-9, 9), randf_range(-6, 9), randf_range(-9, 9))
 		_efectos.fogonazo_ajeno(boca, boca.direction_to(blanco))
-		_efectos.trazadora(boca, blanco, Color(1.0, 2.0, 0.9, 0.8))
+		if tiros % TRAZAN == 0:
+			# Salida del caño ya encendida: si no, todas se ven quietas en el mismo lugar
+			_efectos.trazadora(boca + boca.direction_to(blanco) * randf_range(3.0, 22.0), blanco, Color(1.0, 1.6, 0.8, 0.5))
+		tiros += 1
 		await _esperar(0.11)
 
 
@@ -358,8 +372,8 @@ func preparar_noche() -> void:
 		c.sin_fusil = true
 		c.quieto()
 	var farol := $Farol as Node3D
-	farol.position = Repliegue.en_la_huella(NOCHE + 0.75, -0.95)
-	farol.position.y = _beto.suelo_en(farol.position) + 0.11
+	farol.position = Repliegue.en_la_huella(NOCHE + 0.55, -1.0)
+	farol.position.y = _beto.suelo_en(farol.position) + 0.11 + ALTO_CAJON
 	farol.show()
 
 
@@ -436,6 +450,7 @@ func preparar_al_frente() -> void:
 	_sargento.hacer("Grita")
 	for c: Caminante in [_beto, _ramon]:
 		c.gateando = false
+		c.al_hombro = false
 		_poner(c, Vector2(EL_POZO.x + (0.75 if c == _beto else -0.75), EL_POZO.y - 0.35), Vector2(EL_POZO.x, 0.0))
 		c.sentarse()
 	_bulto = _mochila_suelta()

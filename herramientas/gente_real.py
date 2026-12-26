@@ -205,6 +205,9 @@ def aplastar():
         for h, g in (('spine_01', 13 + .3 * tiembla), ('spine_03', 13 + .3 * tiembla), ('neck_01', -9)):
             c, x = T[h][:3, 3].copy(), math.radians(g); R = np.eye(4); R[:3, :3] = ((1, 0, 0), (0, math.cos(x), -math.sin(x)), (0, math.sin(x), math.cos(x))); R[:3, 3] = c - R[:3, :3] @ c
             for r in ramas(h): T[r] = R @ T[r]
+        for h in ('foot_l', 'foot_r'):      # los pies estirados para atrás: de punta se clavaban en el suelo
+            c, x = T[h][:3, 3].copy(), math.radians(58); R = np.eye(4); R[:3, :3] = ((1, 0, 0), (0, math.cos(x), -math.sin(x)), (0, math.sin(x), math.cos(x))); R[:3, 3] = c - R[:3, :3] @ c
+            for r in ramas(h): T[r] = R @ T[r]
         poses.append(T)
     grabar('CuerpoATierra', poses)
 
@@ -247,13 +250,14 @@ def actuar(nombre, clip, brazos={}, fal=None, inclina=0., desde=0, hasta=None, p
 
 
 
-FIJOS = {n: vieja(n) for n in ('Parado', 'ParadoCorrea', 'Formado') if n in bpy.data.actions}
+FIJOS = {n: vieja(n) for n in ('Parado', 'ParadoCorrea', 'Formado', 'Pistola') if n in bpy.data.actions}
 for b in arm.pose.bones: b.rotation_mode = 'QUATERNION'; b.matrix_basis = Matrix()
 if MANDO:
     for n in ('MarchaCorrea', 'MarchaSin', 'ParadoCorrea', 'ParadoSin', 'Arenga', 'Grita'): bpy.data.actions.remove(bpy.data.actions[n])
     for i, c in enumerate(('gestic_talk_angry_01', 'gestic_talk_self_assured_01', 'gestic_talk_excited_01', 'gestic_talk_self_assured_02')): actuar(f'Arenga_{i + 1}', c)
     for i, c in enumerate(('gestic_talk_angry_02', 'gestic_talk_excited_02', 'gestic_talk_angry_01')): actuar(f'Grita_{i + 1}', c)
     actuar('Parado', 'idle_angry_01'); actuar('Escucha', 'gestic_listen_angry_01'); actuar('Marcha', 'walk_neutral_01', paso=1.1); actuar('Correr', 'run_neutral_01', paso=2.9)
+    if 'Pistola' in FIJOS: bpy.data.actions.remove(bpy.data.actions['Pistola']); actuar('Pistola', 'idle_angry_01', {'r': FIJOS['Pistola']})
     cuantas = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=ENTRA.rsplit('/', 1)[0] + '/monte_1.glb')      # tirarse al suelo: la misma postura que la tropa
     [bpy.data.objects.remove(o) for o in set(bpy.data.objects) - cuantas]; [bpy.data.actions.remove(a) for a in list(bpy.data.actions) if a.name.endswith('.001') or a.name in ('CuatroPatas', 'Formado', 'Viva', 'MarchaCorrea', 'MarchaSin', 'ParadoCorrea', 'ParadoSin', 'Gatear')]
 elif 'Marcha' in bpy.data.actions:
@@ -268,6 +272,18 @@ elif 'Caminar' in bpy.data.actions:      # los de Longdon: del pecho para arriba
     B = {n: vieja(n) for n in ('l1a1_Bajo',)}['l1a1_Bajo']
     actuar('Quieto', ('idle_neutral_03', 'idle_neutral_05', 'idle_breathe_02')[POR_CUAL], {'r': B, 'l': B}); actuar('Caminar', 'walk_neutral_01', {'r': B, 'l': B}, paso=1.15); actuar('Trotar', 'run_neutral_01', {'r': B, 'l': B}, paso=2.9)
 if 'CuerpoATierra' in bpy.data.actions: aplastar()
+# El casco baja un poco en la nuca: derecho como estaba, desde atrás se le veía el hueco
+for o in bpy.data.objects:
+    if o.type != 'MESH': continue
+    v = {i for p in o.data.polygons if o.data.materials and o.data.materials[p.material_index] and nombre_mat(o.data.materials[p.material_index]).startswith('casco') for i in p.vertices}
+    if not v: continue
+    P = np.array([o.data.vertices[i].co[:] for i in v]); eje = Vector((0, P[:, 1].min() + .03, P[:, 2].min())); G = Matrix.Translation(eje) @ Matrix.Rotation(math.radians(-10), 4, 'X') @ Matrix.Diagonal((1, .95, 1, 1)) @ Matrix.Translation(-eje)
+    for i in v:
+        o.data.vertices[i].co = G @ o.data.vertices[i].co
+    if o.data.shape_keys:
+        for k in o.data.shape_keys.key_blocks:
+            for i in v: k.data[i].co = G @ k.data[i].co
+    print('casco', o.name, len(v))
 # Las otras copias de mallas y huesos no van
 bpy.ops.export_scene.gltf(filepath=SALE, export_format='GLB', export_animation_mode='ACTIONS', export_yup=True, export_morph=True, export_morph_normal=False, export_image_format='AUTO', export_force_sampling=True)
 print('hecho', QUIEN)

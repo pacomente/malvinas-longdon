@@ -82,11 +82,20 @@ n = 0
 # Donde cubrirse: tres pares de piedras grandes, un poco después de cada tramo descubierto
 for y in (40, 80, 114):
     for lado, a, b, c in ((-2.9, 1.5, .8, 1.15), (3.1, 1.3, .8, 1.05)): n += 1; poner_roca(medio(y) + lado, y, (a, b, c), n + 300, giro=random.uniform(-.3, .3), hundida=.24, inclina=.1)
-# El final del afloramiento de Longdon, atrás y a los costados de la salida
+# El final del afloramiento de Longdon, atrás y a los costados de la salida: lajas grandes, volcadas todas para el mismo lado, más altas en el medio de cada mogote, con piedra caída al pie
+az = random.Random(77)
 for cx, cy, largo, rumbo, alto in ((-16, -6, 22, .35, 3.0), (17, -4, 22, 2.8, 3.4), (0, -20, 34, .05, 4.2), (-24, 22, 20, 1.3, 2.4), (26, 34, 22, 1.8, 2.6), (-27, 74, 18, 1.5, 2.0)):
-    for k in range(int(largo / 1.5)):
-        t = (k / (largo / 1.5) - .5) * largo; n += 1; h = alto * random.uniform(.5, 1.15)
-        poner_roca(cx + math.cos(rumbo) * t + random.uniform(-.8, .8), cy + math.sin(rumbo) * t + random.uniform(-.8, .8), (random.uniform(.9, 1.7), random.uniform(.45, .9), h), n, giro=rumbo + random.uniform(-.25, .25), hundida=.27, inclina=.24)
+    mogotes = [(az.uniform(-.5, .5) * largo, az.uniform(.55, 1.15)) for _ in range(int(largo / 7) + 1)]; vuelco = az.uniform(.28, .5) * az.choice((-1, 1))
+    for m, fuerza in mogotes:
+        for k in range(7):
+            t = m + az.gauss(0, 1.9); f = math.exp(-((t - m) / 2.6) ** 2); lado = az.gauss(0, 1.3); n += 1
+            medida = (az.uniform(1.5, 2.9), az.uniform(.8, 1.6), alto * fuerza * (.28 + .5 * f) * az.uniform(.7, 1.15))
+            x, y = cx + math.cos(rumbo) * t - math.sin(rumbo) * lado, cy + math.sin(rumbo) * t + math.cos(rumbo) * lado
+            M = Matrix.Translation((x, y, base(x, y) + medida[2] * .22)) @ Matrix.Rotation(rumbo + az.gauss(0, .3), 4, 'Z') @ Matrix.Rotation(vuelco + az.gauss(0, .12), 4, 'X') @ Matrix.Rotation(az.gauss(0, .12), 4, 'Y')
+            objeto('Roca', roca(medida, n, M), 'roca')
+        for k in range(9):
+            t = m + az.gauss(0, 3.4); lado = az.gauss(0, 2.8); s = az.uniform(.18, .62); n += 1
+            poner_roca(cx + math.cos(rumbo) * t - math.sin(rumbo) * lado, cy + math.sin(rumbo) * t + math.cos(rumbo) * lado, (s * 1.4, s, s * .8), n, hundida=.32, inclina=.4, nombre='Roca' if s > .4 else 'Piedra')
 for k in range(110):
     y = random.uniform(-10, 165) ; x = medio(y) + random.choice((-1, 1)) * random.uniform(5.5, 45); s = random.uniform(.3, 1.1) * (1.2 - y / 220)
     n += 1; poner_roca(x, y, (s * random.uniform(.8, 1.4), s * random.uniform(.6, 1), s * random.uniform(.5, .9)), n, inclina=.3)
@@ -118,17 +127,14 @@ for cx, cy, r in POZOS:
         z = altura(x0 - math.cos(afuera) * .7, cy + v); o = caja('Palo', (x0 - math.cos(afuera) * .68, cy + v, z + .3), (.05, .05, .75), 'tabla', .006)
 
 
-# Lo que fueron dejando los que pasaron antes
+# Lo que fueron dejando los que pasaron antes. De los cajones va solo el choque: los cajones y las mochilas que se ven los pone paisaje_huella.gd
 def casco(x, y, giro):
     perfil = [(0, .155), (.05, .151), (.09, .132), (.118, .10), (.132, .055), (.138, .0), (.142, -.012), (.134, -.01), (.126, .05), (.10, .108), (.05, .142), (0, .146)]
     o = torno('Casco', perfil, (x, y, altura(x, y) + .06), 'verde', 24); o.rotation_euler = (random.uniform(2.3, 3.6), random.uniform(-.4, .4), giro)
 def cajon(x, y, g, echado=0.):
     o = caja('Cajon', (x, y, altura(x, y) + (.16 if not echado else .2)), (.72, .36, .30), 'verde', .008); o.rotation_euler = (echado, 0, g)
-def bulto(x, y, g):
-    o = caja('Bulto', (x, y, altura(x, y) + .13), (.42, .60, .28), 'lona', .11, seg=4); o.rotation_euler = (random.uniform(-.15, .15), random.uniform(-.2, .2), g)
 for lado, y in ((1.5, 9), (-1.8, 27), (1.9, 47), (-1.4, 63), (2.2, 87), (-2.0, 107), (1.6, 126), (-1.7, 138)): casco(medio(y) + lado, y, random.uniform(0, 6))
 for lado, y, g, e in ((-2.4, 18, .4, 0), (-2.9, 19, 1.3, 1.5), (2.6, 53, .9, 0), (-2.6, 90, .2, 1.4), (3.2, 121, 1.1, 0)): cajon(medio(y) + lado, y, g, e)
-for lado, y in ((1.9, 21), (-2.1, 36), (2.4, 66), (-1.9, 76), (-2.8, 103), (2.1, 131), (2.7, 131.6)): bulto(medio(y) + lado, y, random.uniform(0, 3))
 # El alambrado que acompaña el último tramo
 for k in range(13):
     y = 100 + k * 4.2; x = medio(y) + 6.5; o = caja('Poste', (x, y, altura(x, y) + .5), (.09, .09, 1.2), 'tabla', .008); o.rotation_euler = (random.uniform(-.12, .12), random.uniform(-.12, .12), 0)
@@ -159,7 +165,7 @@ for a, b in zip(f, f[1:]): bm.faces.new((a[0], a[1], b[1], b[0]))
 objeto('Lejos', bm, 'lejos', True)
 
 nombre = lambda o: o.name.split('.')[0]
-juntar(('Suelo-col', 'SueloLejos', 'Lejos'), lambda o: {'Roca': 'Rocas-colonly', 'Pared': 'Pueblo', 'Techo': 'Pueblo', 'Cajon': 'Dejado-col'}.get(nombre(o), 'Resto'))
+juntar(('Suelo-col', 'SueloLejos', 'Lejos'), lambda o: {'Roca': 'Rocas-colonly', 'Pared': 'Pueblo', 'Techo': 'Pueblo', 'Cajon': 'Dejado-colonly'}.get(nombre(o), 'Resto'))
 print('alturas', [round(altura(medio(y), y), 2) for y in (0, 40, 80, 114, 146, 170)], 'agua', base(0, 480))
 exportar(str(SALIDA))
 rocas_escaneadas.escribir(SALIDA.with_name('huella_rocas.json'), [[medio(y) + x, -y, r] for x, y, r in CRATERES])

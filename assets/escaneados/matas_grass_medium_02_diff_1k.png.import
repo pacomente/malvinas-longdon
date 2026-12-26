@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3ei8ld2t50f6"
-path="res://.godot/imported/matas_grass_medium_02_diff_1k.png-08140970f75aac05a034be9be33fff7e.ctex"
+path.s3tc="res://.godot/imported/matas_grass_medium_02_diff_1k.png-08140970f75aac05a034be9be33fff7e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "143c0f1637278405307fca08d895cb8a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/escaneados/matas_grass_medium_02_diff_1k.png"
-dest_files=["res://.godot/imported/matas_grass_medium_02_diff_1k.png-08140970f75aac05a034be9be33fff7e.ctex"]
+dest_files=["res://.godot/imported/matas_grass_medium_02_diff_1k.png-08140970f75aac05a034be9be33fff7e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -29,8 +30,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-mipmaps/preserve_alpha_test_coverage=false
-mipmaps/alpha_test_threshold=0.5
+mipmaps/preserve_alpha_test_coverage=true
+mipmaps/alpha_test_threshold=0.4
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

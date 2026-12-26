@@ -28,6 +28,11 @@ const CAMBIA := Vector2(5.0, 9.0)
 ## Metros por segundo a los que Gatear apoya sin patinar.
 const PASO_GATEANDO := 0.42
 
+## El fusil que se les ve a los de la columna: el mismo de Longdon.
+const FUSIL: PackedScene = preload("res://assets/modelos/fusil.glb")
+## Con estos lo lleva cruzado en la espalda; con los demás, donde diga el movimiento.
+const A_LA_ESPALDA: Array[String] = ["Formado", "Viva"]
+
 @export var nombre := ""
 @export var modelo: PackedScene
 ## Con el fusil colgado de la correa, para los de la columna.
@@ -43,6 +48,8 @@ const PASO_GATEANDO := 0.42
 var modo := Modo.QUIETO
 ## Ya entregó el arma. Solo para los de la columna.
 var sin_fusil := false
+## No suelta la correa: el fusil queda en la espalda también cuando descansa.
+var al_hombro := false
 ## Va en cuatro patas.
 var gateando := false
 
@@ -57,6 +64,11 @@ var _cabeza: LookAtModifier3D
 var _movimiento := ""
 var _cambia := 0.0
 var _respira := randf_range(0.0, 3.0)
+var _huesos: Skeleton3D
+var _fusil: Node3D
+var _en_la_mano: BoneAttachment3D
+var _en_la_espalda: BoneAttachment3D
+var _suelto := false
 
 ## La cara, o null si el modelo no la puede mover.
 var cara: Cara
@@ -76,11 +88,40 @@ func _ready() -> void:
 			_animador.get_animation(a).loop_mode = Animation.LOOP_NONE if a in UNA_VEZ else Animation.LOOP_LINEAR
 	(cuerpo as Node3D).rotation.y = PI
 	add_child(cuerpo)
+	if _animador and _animador.has_animation("Formado_1"):
+		_colgar_el_fusil()
 	cara = Cara.en(cuerpo)
 	con_frio = con_frio
 	if cara:
 		cara.gesto = CARAS.pick_random()
 	quieto()
+
+
+## Cambia el fusil que trae el modelo por el de Longdon, y averigua cómo va cruzado en la espalda.
+func _colgar_el_fusil() -> void:
+	_huesos = find_children("*", "Skeleton3D", true, false)[0]
+	for m in find_children("Fal*", "MeshInstance3D", true, false):
+		(m as MeshInstance3D).hide()
+	_animador.play("Formado_1")
+	_animador.advance(0.0)
+	var hueso := _huesos.find_bone("fal")
+	var espalda := _huesos.find_bone("spine_03")
+	var agarre := _huesos.get_bone_global_rest(hueso).affine_inverse()
+	_en_la_mano = _agarre("fal", agarre)
+	_en_la_espalda = _agarre("spine_03", _huesos.get_bone_global_pose(espalda).affine_inverse() * _huesos.get_bone_global_pose(hueso) * agarre)
+	_fusil = FUSIL.instantiate()
+	_en_la_mano.get_child(0).add_child(_fusil)
+
+
+func _agarre(hueso: String, lugar: Transform3D) -> BoneAttachment3D:
+	var a := BoneAttachment3D.new()
+	a.bone_name = hueso
+	a.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	_huesos.add_child(a)
+	var n := Node3D.new()
+	n.transform = lugar
+	a.add_child(n)
+	return a
 
 
 # --- Lo que se le pide
@@ -161,6 +202,9 @@ func mirar_con_la_cabeza(a_quien: Node3D, cuanto := 0.7) -> void:
 
 ## Esconde o muestra una parte del modelo: "Mochila", "Fal".
 func mostrar_parte(cual: String, si: bool) -> void:
+	if cual == "Fal" and _fusil:
+		_fusil.visible = si
+		return
 	for m in find_children(cual + "*", "MeshInstance3D", true, false):
 		(m as MeshInstance3D).visible = si
 
@@ -193,6 +237,7 @@ func apoyarse_en(quien: Jugador) -> void:
 func poner_en(punto: Vector3, giro := 0.0) -> void:
 	global_position = Vector3(punto.x, suelo_en(punto), punto.z)
 	rotation = Vector3(0.0, giro, 0.0)
+	_suelto = false
 	_mira = Vector3.ZERO
 	reset_physics_interpolation()
 
@@ -251,11 +296,45 @@ func _mostrar(que: String, rapidez: float) -> void:
 		else:
 			var corre := que == "Trotar" and _animador.has_animation("Correr")
 			var base := "Correr" if corre else "Marcha" if anda else "Parado"
-			var variante := base + ("Sin" if sin_fusil else "Correa" if con_correa else "")
+			var variante := base + ("Sin" if sin_fusil or al_hombro else "Correa" if con_correa else "")
 			_animar(base if _parecidos(variante).is_empty() else variante, 0.35, rapidez / PASO["Correr" if corre else "Marcha"] if anda else 1.0)
 		_ver_el_arma()
 
 
-## La pistola del sargento se ve solo cuando la tiene en la mano.
+## La pistola del sargento se ve solo cuando la tiene en la mano. El fusil va en la mano, en la espalda o, cuerpo a tierra, al lado.
 func _ver_el_arma() -> void:
 	mostrar_parte("Pistola", _animador.assigned_animation == "Pistola")
+	var que := String(_animador.assigned_animation).get_slice("_", 0)
+	if que == "CuerpoATierra":
+		_echarse()
+		return
+	if _suelto:
+		_suelto = false
+		rotation.x = 0.0
+	if _fusil:
+		var va := _en_la_espalda if que in A_LA_ESPALDA or al_hombro else _en_la_mano
+		_fusil.top_level = false
+		_fusil.reparent(va.get_child(0), false)
+		_fusil.transform = Transform3D.IDENTITY
+
+
+## Acompaña la pendiente del suelo y deja el fusil acostado a la derecha.
+func _echarse() -> void:
+	_suelto = true
+	var adelante := -Basis(Vector3.UP, rotation.y).z
+	var cuesta := atan2(suelo_en(global_position + adelante * 0.9) - suelo_en(global_position - adelante * 0.9), 1.8)
+	create_tween().tween_property(self, "rotation:x", cuesta, 0.5)
+	if _fusil == null or sin_fusil:
+		return
+	await get_tree().create_timer(0.35).timeout
+	if not _suelto:
+		return
+	var derecha := adelante.cross(Vector3.UP)
+	var p := global_position + derecha * 0.52 + adelante * 0.35
+	p.y = suelo_en(p)
+	var punta := p + adelante * 0.5
+	punta.y = suelo_en(punta)
+	_fusil.reparent(self, false)
+	# El caño del modelo apunta a +Z: queda para adelante, y el fusil de costado
+	_fusil.top_level = true
+	_fusil.global_transform = Transform3D(Basis.looking_at(p - punta) * Basis(Vector3.BACK, PI / 2), p + Vector3.UP * 0.04)
