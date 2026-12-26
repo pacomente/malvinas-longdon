@@ -7,7 +7,7 @@ enum Paso { DESPERTAR, OLEADA, RESPIRO, RESCATE, FIN }
 
 const TITULO := "Monte Longdon, noche del 11 de junio de 1982"
 ## Por qué lado va cada pareja: -1 izquierda, 0 de frente, 1 derecha. Una lista por oleada.
-const OLEADAS: Array = [[0, 0, 1, -1], [0, -1, 1, 0, 1, 0], [-1, 0, 1, 0, -1, 1, 0]]
+const OLEADAS: Array = [[0, 0, 1, -1, 0, 1, 0], [0, -1, 1, 0, 1, 0, -1, 0], [-1, 0, 1, 0, -1, 1, 0]]
 ## Los que suben detrás cuando de la oleada quedan pocos.
 const SUBEN_SIN_MAG: Array[int] = [0, -1, 1]
 const REFUERZOS: Array = [[], [[0, 1, -1], [0, 0, 1, -1, 0], [0, 1, -1, 0]], [[0, -1, 1, 0], [1, 0, -1]]]
@@ -16,14 +16,18 @@ const DESCANSO := 13.0
 const LA_MINA := Vector3(5.5, 0, -30.0)
 ## Las bengalas salen cada tantos segundos: más seguido mientras atacan.
 const BENGALAS := Vector2(16, 24)
-const BENGALAS_ATACANDO := Vector2(9, 14)
+const BENGALAS_ATACANDO := Vector2(7, 10)
 ## Se pelea en todo el monte: cada cuánto se cruzan ráfagas en las posiciones de al lado.
 const VECINOS := Vector2(1.6, 4.5)
 const ARTILLERIA := Vector2(5, 13)
 ## Lo que queda ardiendo: x, z y tamaño.
 const FUEGOS: Array[Vector3] = [Vector3(-12.5, -39.0, 0.8), Vector3(16.0, -47.0, 1.1), Vector3(-31.0, -33.0, 1.3), Vector3(3.0, -66.0, 1.6), Vector3(37.0, -30.0, 1.2), Vector3(-9.9, -8.1, 0.42)]
 const NOCHE_PELEANDO := 0.16
-const LUNA_PELEANDO := 0.6
+const LUNA_PELEANDO := 0.16
+const BRUMA := Color(0.17, 0.20, 0.25)
+## La loma de atrás: dónde empieza y cuánto mide (x, z), y en cuántos pedazos se parte.
+const LOMA := Rect2(-190, -215, 250, 140)
+const LOMA_PASOS := Vector2i(100, 56)
 const RELAMPAGOS := Vector2(1.2, 5.5)
 ## Hasta dónde baja Ramón a buscar munición, atrás de una roca, y los que suben mientras Martín lo trae.
 const DONDE_CAE := Vector3(8.3, 0, -18.0)
@@ -75,8 +79,7 @@ func _ready() -> void:
 	_pozo = _martin.global_position
 	_preparar_monte()
 	_humear()
-	# Garúa fría y bruma baja. No más clara que esto: los ingleses se tienen que seguir viendo
-	($Clima as Clima).iluminar(Color(0.50, 0.59, 0.66), 0.24)
+	_anochecer()
 	_ataque.bajas.connect(_contar)
 	_ataque.oleada_vencida.connect(_al_vencer)
 	preparar_combate()
@@ -179,6 +182,51 @@ func _volver_con_la_cinta() -> void:
 
 
 # --- El monte
+
+## Noche cerrada: lo que se ve lo alumbran la bengala, los fuegos y las explosiones. El boceto es docs/referencias/objetivo_visual_monte_longdon.png.
+func _anochecer() -> void:
+	($Clima as Clima).iluminar(BRUMA, 0.9)
+	for roca: ShaderMaterial in ($Pedregal as Pedregal)._vestidas.values():
+		roca.set_shader_parameter("tinte", Vector3(0.42, 0.41, 0.42))
+		roca.set_shader_parameter("mojada", 1.0)
+	var turba := suelo as ShaderMaterial
+	turba.set_shader_parameter("tinte", Vector3(0.23, 0.225, 0.19))
+	turba.set_shader_parameter("mojado", 1.0)
+	_levantar_loma(turba)
+
+
+## La falda del monte, a la izquierda y más allá de donde se pelea: contra la bengala se ve la silueta.
+func _levantar_loma(turba: ShaderMaterial) -> void:
+	var ruido := FastNoiseLite.new()
+	ruido.seed = 11
+	ruido.frequency = 0.02
+	ruido.fractal_octaves = 5
+	var arma := SurfaceTool.new()
+	arma.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for iz in LOMA_PASOS.y + 1:
+		for ix in LOMA_PASOS.x + 1:
+			var k := Vector2(ix, iz) / Vector2(LOMA_PASOS)
+			var p := LOMA.position + LOMA.size * k
+			var falda := smoothstep(0.0, 1.0, 1.0 - k.x)
+			var lomo := smoothstep(0.0, 0.62, 1.0 - k.y) * (1.0 - 0.35 * smoothstep(0.7, 1.0, 1.0 - k.y))
+			arma.add_vertex(Vector3(p.x, -13.0 + falda * lomo * 52.0 + ruido.get_noise_2dv(p) * (2.0 + 10.0 * falda * lomo) - absf(ruido.get_noise_2dv(p * 4.0)) * 3.0, p.y))
+	var ancho := LOMA_PASOS.x + 1
+	for iz in LOMA_PASOS.y:
+		for ix in LOMA_PASOS.x:
+			var a := iz * ancho + ix
+			for n: int in [a, a + 1, a + ancho, a + 1, a + ancho + 1, a + ancho]:
+				arma.add_index(n)
+	arma.generate_normals()
+	var loma := MeshInstance3D.new()
+	loma.name = "Loma"
+	loma.mesh = arma.commit()
+	var tierra := turba.duplicate() as ShaderMaterial
+	tierra.set_shader_parameter("pisado", PackedVector3Array())
+	tierra.set_shader_parameter("crateres", PackedVector3Array())
+	loma.material_override = tierra
+	loma.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(loma)
+
 
 func _preparar_monte() -> void:
 	var hoyos := PackedVector3Array()
@@ -325,8 +373,8 @@ func _mandar_oleada() -> void:
 	flancos.assign(OLEADAS[oleada])
 	_refuerzos = (REFUERZOS[oleada] as Array).duplicate()
 	_ataque.mandar(flancos)
+	_alumbrar()
 	if oleada > 0:
-		_alumbrar()
 		_pantalla.mostrar_mensaje("Suben de nuevo", 3.0)
 		_gritos.charlar("oleada_%d" % oleada)
 
@@ -568,7 +616,7 @@ func _bengalas() -> void:
 
 ## Una bengala sobre la ladera, detrás de los que suben: los deja a contraluz.
 func _alumbrar() -> void:
-	Bengala.lanzar(self, Vector3(randf_range(-22, 22), -6.0, randf_range(-85, -60)))
+	Bengala.lanzar(self, Vector3(randf_range(-45, 25), -6.0, randf_range(-135, -110)))
 
 
 ## Las ametralladoras de los costados y lo que les contestan, siempre lejos de Martín.

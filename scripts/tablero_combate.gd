@@ -4,14 +4,14 @@ extends Tablero
 
 const SEGUNDOS_AVISO := 1.6
 const RADIO_AVISO := 150.0
-## La lista de teclas se va sola a estos segundos de poder moverse. Con H vuelve un rato.
+## La lista de teclas aparece solo al apretar H, y se va sola.
 const SEGUNDOS_AYUDA := 11.0
 
 var _borde := TextureRect.new()
 ## Desde dónde le pegaron y cuánto falta para que se borre el aviso.
 var _golpes: Array[Dictionary] = []
 var _pulso := 0.0
-var _ayuda := SEGUNDOS_AYUDA
+var _ayuda := 0.0
 
 
 func _ready() -> void:

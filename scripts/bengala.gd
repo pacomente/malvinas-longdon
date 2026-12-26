@@ -6,7 +6,7 @@ const ALTURA := 72.0
 const ARDE := 16.0
 const SE_APAGA := 4.0
 const BAJA := 2.2
-const DESTELLO := 20.0
+const DESTELLO := 15.0
 const ENERGIA := 9.0
 
 var prendida := false
@@ -34,7 +34,8 @@ func _ready() -> void:
 	_luz.shadow_blur = 0.6
 	# Dos pasadas en lugar de seis: la bengala alcanza a todo el monte
 	_luz.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
-	_luz.light_volumetric_fog_energy = 0.45
+	_luz.light_volumetric_fog_energy = 0.3
+	_luz.light_specular = 1.1
 	# El cuerpo de Martín no se ve, y su sombra ensuciaba las mangas
 	_luz.shadow_caster_mask &= ~(1 << 10)
 	_luz.hide()

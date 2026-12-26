@@ -11,7 +11,7 @@ const SONIDO := 340.0
 const AJENOS := 10
 const TRAZADORAS := 28
 const RAPIDEZ_TRAZADORA := 260.0
-const LARGO_TRAZADORA := 5.0
+const LARGO_TRAZADORA := 6.5
 
 @export var golpe_tierra: AudioStream
 @export var golpe_chapa: AudioStream
@@ -372,11 +372,11 @@ func _preparar_fogonazo() -> void:
 	add_child(_luz)
 	_humo = _particulas(9, 1.1, true)
 	var h := _humo.process_material as ParticleProcessMaterial
-	h.color = Color(0.62, 0.62, 0.62, 0.16)
+	h.color = Color(0.42, 0.42, 0.42, 0.09)
 	h.gravity = Vector3(0.25, 0.35, 0)
 	h.spread = 14.0
 	h.scale_min = 1.2
-	h.scale_max = 3.2
+	h.scale_max = 2.2
 
 
 func _preparar_ajenos() -> void:
@@ -387,14 +387,14 @@ func _preparar_ajenos() -> void:
 		f.add_child(estrella)
 		var luz := OmniLight3D.new()
 		luz.light_color = _luz.light_color
-		luz.light_energy = 3.5
-		luz.omni_range = 9.0
+		luz.light_energy = 7.0
+		luz.omni_range = 13.0
 		f.add_child(luz)
 		f.hide()
 		add_child(f)
 		_ajenos.append(f)
 	var raya := BoxMesh.new()
-	raya.size = Vector3(0.05, 0.05, 1.0)
+	raya.size = Vector3(0.034, 0.034, 1.0)
 	for i in TRAZADORAS:
 		var t := MeshInstance3D.new()
 		t.mesh = raya

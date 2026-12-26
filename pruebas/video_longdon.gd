@@ -17,7 +17,7 @@ func _ready() -> void:
 	add_child(_m)
 	_t = _m._martin
 	get_tree().create_timer(float(args[1])).timeout.connect(get_tree().quit)
-	if args.size() > 2:
+	if args.size() == 3:
 		get_viewport().disable_3d = true
 		get_tree().create_timer(float(args[2])).timeout.connect(func() -> void:
 			get_viewport().disable_3d = false

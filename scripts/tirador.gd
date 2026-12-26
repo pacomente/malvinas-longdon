@@ -10,6 +10,7 @@ signal recarga
 enum Vista { PROPIA, ATRAS, COSTADO, FRENTE }
 
 ## Metros por segundo a los que cada animación pisa sin patinar.
+const TINTES := {"L1A1_SLR_Furniture": Color(0.13, 0.13, 0.14), "material": Color(0.62, 0.54, 0.42)}
 const PASO := {"Caminar": 1.1, "CaminarAtras": 1.1, "Trotar": 2.9, "Esprintar": 4.6, "Lateral": 0.7, "LateralDerecha": 0.7, "AgachadoCaminar": 0.93, "AgachadoAtras": 0.93, "Arrastrarse": 0.5, "ArrastrarseAtras": 0.5}
 const CAMPO := 62.0
 ## Corriendo se abre el campo de visión y la cabeza se mueve con cada zancada: grados, metros y radianes.
@@ -80,6 +81,7 @@ func _preparar_brazos(a: Arma) -> void:
 	for malla: MeshInstance3D in modelo.find_children("*", "MeshInstance3D", true, false):
 		malla.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		malla.layers = CAPA_MANOS
+		_teñir(malla)
 	reproductor.playback_default_blend_time = 0.12
 	reproductor.get_animation("Quieto").loop_mode = Animation.LOOP_LINEAR
 	reproductor.play("Apuntar" if reproductor.has_animation("Apuntar") else "Quieto")
@@ -93,6 +95,17 @@ func _preparar_brazos(a: Arma) -> void:
 	var meta := Transform3D(apuntada, Vector3(0, 0, -a.distancia_ojo) - apuntada * a.alza)
 	_brazos[a.id] = {"modelo": modelo, "esqueleto": esqueleto, "reproductor": reproductor}
 	_mirando[a.id] = meta * en_mano.affine_inverse()
+
+
+## El FAL argentino tenía los plásticos negros, no de madera; y las manos llevan guantes de lana.
+func _teñir(malla: MeshInstance3D) -> void:
+	for i in malla.mesh.get_surface_count():
+		var de := malla.mesh.surface_get_material(i) as BaseMaterial3D
+		if de == null or de.resource_name not in TINTES:
+			continue
+		var teñido := de.duplicate() as BaseMaterial3D
+		teñido.albedo_color = TINTES[de.resource_name]
+		malla.set_surface_override_material(i, teñido)
 
 
 func _preparar_sol() -> void:

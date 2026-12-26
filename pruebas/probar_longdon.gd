@@ -233,7 +233,7 @@ func _oleadas() -> void:
 	_revisar("2. a los británicos se les tira y se les pega", tiros_mios > 10)
 	_revisar("2. ellos también tiran, y silban", visto["tiros"] >= 3 and visto.get("silba", 0) > 5)
 	_revisar("2. y le aciertan alguna vez (%d)" % visto.get("aciertos", 0), visto.get("aciertos", 0) > 0)
-	_revisar("2. nunca tiran más de 5 a la vez", visto["tiran"] <= Ataque.TIRAN_A_LA_VEZ)
+	_revisar("2. nunca tiran más de %d a la vez" % _m._ataque.tiran_a_la_vez, visto["tiran"] <= _m._ataque.tiran_a_la_vez)
 	_revisar("2. avanzan de a uno por pareja", visto["corren_juntos"] == 0)
 	_revisar("2. rodean por los dos lados", visto["izquierda"] and visto["derecha"])
 	_revisar("2. se acercan sin meterse en el pozo (%.1f m)" % visto["cerca"], visto["cerca"] > 6.0 and visto["cerca"] < 22.0)

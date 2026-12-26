@@ -5,16 +5,11 @@ extends Node3D
 signal oleada_vencida
 signal bajas(quedan: int)
 
-## Cuántos pueden tirar a la vez. El resto espera agachado o corre.
-const TIRAN_A_LA_VEZ := 5
 ## Metros entre un punto y otro al buscar rocas donde esconderse.
 const GRILLA := 1.3
 ## Con Ramón del hombro no se puede cubrir: los demás los tapan a tiros y les cuesta más.
 const LLEVANDO := 1.5
-## Lo más cerca que llegan del pozo.
-const CERCA := 10.0
 const AVANZA := Vector2(7, 15)
-const CADA_AVANCE := Vector2(2.0, 4.5)
 const MUNDO := 1
 const SUELO := 4
 const SUSTO := 1.3
@@ -28,7 +23,7 @@ const A_MARTIN_LLEVANDO := 0.3
 ## Los caídos dejan de animarse a estos segundos, y se ven a lo sumo los últimos tantos: así no pesan.
 const SE_AQUIETA := 4.0
 const CAIDOS_A_LA_VISTA := 26
-const COLOR_TRAZADORA := Color(2.6, 0.9, 0.45, 0.85)
+const COLOR_TRAZADORA := Color(4.2, 1.9, 0.6, 0.9)
 
 @export var martin: Combatiente
 @export var efectos: EfectosTiro
@@ -38,6 +33,13 @@ const COLOR_TRAZADORA := Color(2.6, 0.9, 0.45, 0.85)
 @export var frente := Vector3(0, 0, -1)
 ## Cuánto más le erran a Martín. En el pozo es 1; corriendo por el campo hace falta más.
 @export var erran := 1.0
+## Cuántos pueden tirar a la vez. El resto espera agachado o corre.
+@export var tiran_a_la_vez := 5
+## Desde qué distancia salen, y cada cuántos segundos avanza cada uno.
+## Lo más cerca que llegan de Martín.
+@export var cerca := 10.0
+@export var salen := Vector2(32, 37)
+@export var cada_avance := Vector2(2.0, 4.5)
 
 var vivos: Array[Britanico] = []
 var todos: Array[Britanico] = []
@@ -101,7 +103,7 @@ func camino(desde: Vector3, hasta: Vector3) -> PackedVector3Array:
 ## Una oleada de parejas. flancos: por qué lado va cada una (-1 izquierda, 0 de frente, 1 derecha).
 func mandar(flancos: Array[int]) -> void:
 	for i in flancos.size():
-		var medio := Vector3(flancos[i] * 13.0 + randf_range(-4, 4), 0, randf_range(-37, -32) - i * 1.5)
+		var medio := Vector3(flancos[i] * 13.0 + randf_range(-4, 4), 0, -randf_range(salen.x, salen.y) - i * 1.2)
 		_pareja(medio, flancos[i])
 	bajas.emit(vivos.size())
 
@@ -200,7 +202,7 @@ func _physics_process(delta: float) -> void:
 		if b.estado != Britanico.Estado.CUBIERTO or (b.companero.vivo() and b.companero.corriendo()):
 			_avance[b] = 0.4
 			continue
-		_avance[b] = randf_range(CADA_AVANCE.x, CADA_AVANCE.y)
+		_avance[b] = randf_range(cada_avance.x, cada_avance.y)
 		var meta := _elegir_roca(b)
 		if meta != Vector3.INF:
 			_ocupadas[b] = meta
@@ -211,14 +213,14 @@ func _physics_process(delta: float) -> void:
 func _elegir_roca(b: Britanico) -> Vector3:
 	var pozo := martin.global_position
 	var ahora := _plano(b.global_position).distance_to(_plano(pozo))
-	if ahora < CERCA + 2.0:
+	if ahora < cerca + 2.0:
 		return Vector3.INF
 	var mejor := Vector3.INF
 	var puntaje := -INF
 	for roca in _rocas:
 		var falta := _plano(roca).distance_to(_plano(pozo))
 		var viaje := _plano(roca).distance_to(_plano(b.global_position))
-		if falta < CERCA or falta > ahora - 2.0 or viaje < 3.0 or viaje > AVANZA.y + 4.0 or _ocupada(roca, b):
+		if falta < cerca or falta > ahora - 2.0 or viaje < 3.0 or viaje > AVANZA.y + 4.0 or _ocupada(roca, b):
 			continue
 		var costado := clampf(falta * 0.5, 0.0, 15.0) * b.flanco
 		var al_lado := (roca - pozo).dot(frente.cross(Vector3.UP))
@@ -250,7 +252,7 @@ func _plano(p: Vector3) -> Vector2:
 
 ## Si le toca, además le dice a quién tirarle.
 func pedir_turno(b: Britanico) -> bool:
-	if _tirando.size() >= TIRAN_A_LA_VEZ or not martin.en_pie():
+	if _tirando.size() >= tiran_a_la_vez or not martin.en_pie():
 		return false
 	var a_la_vista: Array[CharacterBody3D] = []
 	a_la_vista.assign(companeros.filter(func(c: Companero) -> bool: return not c.herido() and _lo_ve(b, c.pecho())))

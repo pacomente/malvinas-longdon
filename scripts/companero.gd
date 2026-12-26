@@ -60,6 +60,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	_vestir(modelo)
+	_poner_red()
 	if cara:
 		cara.gesto = "Miedo"
 		cara.tirita = true
@@ -125,6 +126,15 @@ func acurrucarse(donde: Vector3, mira_a: Vector3) -> void:
 	reset_physics_interpolation()
 	_soldado.mover("Agachado", 0.6)
 	_soldado.posar("l1a1_Bajo")
+
+
+func _poner_red() -> void:
+	for malla: MeshInstance3D in _soldado.find_children("Casco*", "MeshInstance3D", true, false):
+		var liso := malla.mesh.surface_get_material(0) as BaseMaterial3D
+		var red := ShaderMaterial.new()
+		red.shader = preload("res://shaders/casco_red.gdshader")
+		red.set_shader_parameter("color", liso.albedo_texture)
+		malla.set_surface_override_material(0, red)
 
 
 ## Corre el cuerpo apenas, desde su lugar: así tiembla de frío.
