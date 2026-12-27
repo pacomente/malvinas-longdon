@@ -27,9 +27,11 @@ def cargar(cual, desde, hasta, tono):
 def al_aire(x):
     x = sosfilt(butter(2, 170, 'highpass', fs=HZ, output='sos'), x); x = sosfilt(butter(1, 7500, 'lowpass', fs=HZ, output='sos'), x)
     n = int(.012 * HZ); x[:n] *= np.linspace(0, 1, n); n = min(int(.12 * HZ), len(x) // 3); x[-n:] *= np.linspace(1, 0, n) ** 1.5
-    x = np.tanh(x / np.abs(x).max() * 1.6); y = np.concatenate([x, np.zeros(int(.75 * HZ))]); sordo = sosfilt(butter(2, 1700, 'lowpass', fs=HZ, output='sos'), y)
+    x = np.tanh(x / np.abs(x).max() * 2.4); y = np.concatenate([x, np.zeros(int(.75 * HZ))]); sordo = sosfilt(butter(2, 1700, 'lowpass', fs=HZ, output='sos'), y)
     for tarda, cuanto in ((.11, .11), (.19, .08), (.31, .06), (.47, .035)): k = int(tarda * HZ); y[k:] += sordo[:-k] * cuanto
-    n = int(.2 * HZ); y[-n:] *= np.linspace(1, 0, n); return y / np.abs(y).max() * .8
+    n = int(.2 * HZ); y[-n:] *= np.linspace(1, 0, n); y /= np.abs(y).max()
+    # Todos igual de fuertes al oído, y no a la vista: manda lo que suena mientras dura el grito
+    fuerte = np.abs(y) > .05; return y * min(.95, 10 ** (-11 / 20) / np.sqrt((y[fuerte] ** 2).mean()))
 
 
 os.makedirs(A, exist_ok=True)

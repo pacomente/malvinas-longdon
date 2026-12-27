@@ -8,6 +8,8 @@ signal temblo(fuerza: float)
 
 ## Metros por segundo.
 const VELOCIDAD := 340.0
+## Hasta acá un tiro se siente en el pecho; más allá, los ajenos ya vienen con el eco de la ladera.
+const FAL_CERCA := 7.0
 const FAL_LEJOS := 150.0
 const EXPLOSION_CERCA := 40.0
 const EXPLOSION_MEDIA := 220.0
@@ -111,7 +113,8 @@ func oyente() -> Vector3:
 # --- El combate
 
 func disparo_fal(desde: Vector3) -> void:
-	tocar_en(&"fal_lejos" if oyente().distance_to(desde) > FAL_LEJOS else &"fal_cerca", desde)
+	var lejos := oyente().distance_to(desde)
+	tocar_en(&"fal_cerca" if lejos < FAL_CERCA else &"fal_ajeno" if lejos < FAL_LEJOS else &"fal_lejos", desde)
 
 
 ## Una ráfaga de doce. Llama a cada_tiro con cada estampido, para el fogonazo.

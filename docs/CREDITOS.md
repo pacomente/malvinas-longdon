@@ -139,6 +139,16 @@ Grabaciones reales de freesound.org, CC0, con el volumen parejo y recortadas.
 - gritos_lejos: "R15-73-Small Group of Men Shouting", craigsmith. Suena lejos y no se entiende. https://freesound.org/s/480805/
 - latas_alambre: "rattling of cans.wav", jpjurilla. Las latas del alambre, en "El ataque" (recortada, sin graves y con un poco de eco). La versión de partida está en herramientas/sonidos_base. https://freesound.org/s/562407/
 
+## Los disparos del combate (0.29.1, assets/audio/Combate y assets/sonidos)
+
+Grabaciones reales de freesound.org, CC0, mezcladas con herramientas/mezclar_disparos.py. Las versiones de partida están en herramientas/sonidos_base/tiros. Reemplazan a los tiros del paquete de 24 sonidos, que estaban hechos por computadora.
+
+- fusil_afuera: "shooting_2.ogg", mchrpt. Un fusil tirando al aire libre: el chasquido de todos los tiros. https://freesound.org/s/660977/
+- g3: "Heckler & Koch G3", areniporgen. El mismo cartucho del FAL. https://freesound.org/s/712577/
+- barrett: "50CaliberOnePigRoast2012.mp3", kvgarlic. Solo los graves. https://freesound.org/s/169170/
+- bosque: "Rifle kaliber 6.5-55 compressed the spike by 12 dB.wav", straget. La cola y el eco. https://freesound.org/s/410552/
+- campo_lejos: "G35-14-Booming Rifle Blasts.wav", craigsmith. Los tiros de lejos. https://freesound.org/s/438579/
+
 ## Los gritos del combate (0.29.0, assets/audio/Gritos)
 
 Grabaciones reales de freesound.org, CC0, recortadas y emparejadas con herramientas/mezclar_gritos.py. Las versiones de partida están en herramientas/sonidos_base/gritos. Son actores, archivos de sonido y gente que se grabó gritando: ninguna es de la guerra.

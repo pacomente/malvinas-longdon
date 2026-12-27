@@ -613,6 +613,13 @@ Después de probar la 0.28.0, el autor dijo que los enemigos estaban "re cerca",
 - **Los gritos:** `scripts/voceria.gd` reparte 35 gritos reales (`herramientas/mezclar_gritos.py`): los que se llaman, los que suben gritando, los que reciben un tiro, los que caen y los nuestros. Más seguido cuantos más suben, y con cada oleada grande gritan muchos a la vez. Mientras vienen en silencio, y mientras Martín le habla a Ramón, no grita nadie. Vale también para la misión Longdon.
 - Para mirarlos de cerca: `pruebas/fotos_enemigos`.
 
+### Los disparos (0.29.1)
+Después de probar la 0.29.0, el autor dijo que los disparos "parecen plástico" y que a los gritos les falta fuerza.
+- **De dónde venía:** el FAL y la MAG del combate eran los del paquete de 24 sonidos, hechos por computadora: casi todo un zumbido grave, sin chasquido ni eco. Ahora salen de grabaciones reales (`herramientas/mezclar_disparos.py`).
+- **Por distancia:** `fal_cerca` hasta 7 metros, con el golpe en el pecho; `fal_ajeno` hasta 150, sin ese empujón y con el rebote de la ladera; `fal_lejos` más allá. Seis tomas distintas de los dos primeros, cuatro de la MAG suelta y una ráfaga armada con doce.
+- **La bala que pasa** es un chasquido seco: va más rápido que el sonido.
+- **Los gritos** van todos emparejados al mismo volumen, se oyen de más lejos y, mientras alguien grita, los tiros bajan apenas (el canal Armas tiene un compresor que escucha a Voces).
+
 ## Tráiler
 
 - Un minuto, todo filmado dentro del juego. Primera mitad tranquila (1976, 1981, la llegada, el pozo) y segunda en la batalla de Longdon; la música es una milonga propia y cada corte cae en un compás.

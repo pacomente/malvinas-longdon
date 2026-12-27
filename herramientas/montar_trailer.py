@@ -116,7 +116,7 @@ for a, b, n, d in PLANO:
     if n not in ('sosa', 'beto', 'pelea_1', 'pelea_2', 'mag'): continue
     ultimo = -9
     for i in range(cuadro(a), cuadro(b)):
-        if brillo[i] > brillo.get(i - 1, 99) * 1.10 + 1 and i - ultimo >= 2: suena(U + ('Combate/mag_tiro.wav' if n == 'mag' else f'Combate/fal_cerca_0{i % 3 + 1}.wav'), i / FPS / C, -12 if n == 'mag' else -9); ultimo = i; tiros = tiros + 1
+        if brillo[i] > brillo.get(i - 1, 99) * 1.10 + 1 and i - ultimo >= 2: suena(U + ('Combate/mag_tiro_01.wav' if n == 'mag' else f'Combate/fal_cerca_0{i % 3 + 1}.wav'), i / FPS / C, -12 if n == 'mag' else -9); ultimo = i; tiros = tiros + 1
 suena(U + 'Combate/zumbido_oido.wav', 19, -27, 1.4 * C, .02, 1.5); suena(U + 'Ambiente/viento_suave_loop.wav', 19, -21, 4.4 * C, .6, 2.); suena(ruido + 'golpe.wav', 20, -7, sale=1.5)
 musica = leer(MUSICA)[:N]; musica = np.pad(musica, ((0, N - len(musica)), (0, 0)))
 nivel = lambda x, a, b: 20 * np.log10(np.sqrt(np.mean(x[int(a * C * FS):int(b * C * FS)] ** 2)) + 1e-6)

@@ -1,9 +1,10 @@
 id,archivos,canal,volumen_db,tono,alcance,bucle,nota
-fal_cerca,Combate/fal_cerca_01|Combate/fal_cerca_02|Combate/fal_cerca_03,Armas,0,0.04,8,no,"Al azar, sin repetir el último. Hasta 150 m"
-fal_lejos,Combate/fal_lejos,Armas,-2,0.04,150,no,A más de 150 m
-eco_monte,Combate/fal_lejos,Armas,-9,0.08,150,no,El monte devuelve los tiros propios
+fal_cerca,Combate/fal_cerca_01|Combate/fal_cerca_02|Combate/fal_cerca_03|Combate/fal_cerca_04|Combate/fal_cerca_05|Combate/fal_cerca_06,Armas,0,0.04,8,no,"El de Martín y los que tiran al lado, hasta 7 m. Al azar, sin repetir el último"
+fal_ajeno,Combate/fal_ajeno_01|Combate/fal_ajeno_02|Combate/fal_ajeno_03|Combate/fal_ajeno_04|Combate/fal_ajeno_05|Combate/fal_ajeno_06,Armas,-1,0.05,13,no,"De 7 a 150 m: sin el empujón y con el eco de la ladera"
+fal_lejos,Combate/fal_lejos_01|Combate/fal_lejos_02|Combate/fal_lejos_03,Armas,-2,0.04,150,no,A más de 150 m
+eco_monte,Combate/fal_lejos_01|Combate/fal_lejos_02|Combate/fal_lejos_03,Armas,-9,0.08,150,no,El monte devuelve los tiros propios
 mag_rafaga,Combate/mag_rafaga,Armas,-2,0,12,no,"12 tiros, uno cada 0,085 s"
-mag_tiro,Combate/mag_tiro,Armas,-5,0.03,14,no,"El último tiro de mag_rafaga, suelto: para que Martín corte la ráfaga cuando quiera"
+mag_tiro,Combate/mag_tiro_01|Combate/mag_tiro_02|Combate/mag_tiro_03|Combate/mag_tiro_04,Armas,-3,0.03,14,no,"Un tiro suelto: para que Martín corte la ráfaga cuando quiera"
 mag_cerrojo,Combate/mag_cerrojo,Armas,0,0.03,3,no,Beto cierra la tapa y tira de la palanca
 bala_silba,Combate/bala_silba_01|Combate/bala_silba_02|Combate/bala_silba_03,Armas,0,0.06,4,no,Un tiro ajeno que pasa a menos de 2 m
 explosion_cerca,Combate/explosion_cerca_01|Combate/explosion_cerca_02|Combate/explosion_cerca_03,Explosiones,0,0.06,40,no,"Con temblor, zumbido y el resto bajo por 3 s"
@@ -26,10 +27,10 @@ grupo_mirando_planos,Archivo_Rotondo/grupo_mirando_planos,Ambiente,0,0,1,no,Cap�
 respira_temblando,Frio/respira_temblando_loop,Voces,-9,0,1,si,La espera en el pozo. Grabación real
 se_frota_las_manos,Frio/se_frota_las_manos,Voces,-12,0.05,2,no,La espera en el pozo. Grabación real
 gritos_lejos,Frio/gritos_lejos,Voces,-7,0.08,45,no,Los que pelean en las otras posiciones. No se entiende lo que dicen
-grito_orden,Gritos/orden_01|Gritos/orden_02|Gritos/orden_03|Gritos/orden_04|Gritos/orden_05,Voces,-3,0.05,13,no,Los británicos se llaman entre ellos. Grabación real
-grito_asalto,Gritos/asalto_01|Gritos/asalto_02|Gritos/asalto_03|Gritos/asalto_04,Voces,-5,0.06,16,no,Un británico que sube gritando. Grabación real
-grito_asalto_coro,Gritos/asalto_coro_01,Voces,-4,0.04,34,no,Muchos que se largan ladera arriba. Grabación real
-grito_dolor,Gritos/dolor_01|Gritos/dolor_02|Gritos/dolor_03|Gritos/dolor_04|Gritos/dolor_05|Gritos/dolor_06|Gritos/dolor_07|Gritos/dolor_08,Voces,-4,0.06,9,no,Al que le pegan. Grabación real
-grito_caida,Gritos/caida_01|Gritos/caida_02|Gritos/caida_03|Gritos/caida_04|Gritos/caida_05|Gritos/caida_06,Voces,-5,0.05,12,no,Al que cae. Grabación real
-grito_quejido,Gritos/quejido_01|Gritos/quejido_02|Gritos/quejido_03|Gritos/quejido_04,Voces,-9,0.05,7,no,Un herido entre las piedras. Grabación real
-grito_nuestro,Gritos/nuestro_01|Gritos/nuestro_02|Gritos/nuestro_03|Gritos/nuestro_04|Gritos/nuestro_05|Gritos/nuestro_06|Gritos/nuestro_07,Voces,-5,0.04,11,no,Los argentinos. No se entiende lo que dicen. Grabación real
+grito_orden,Gritos/orden_01|Gritos/orden_02|Gritos/orden_03|Gritos/orden_04|Gritos/orden_05,Voces,2,0.05,18,no,Los británicos se llaman entre ellos. Grabación real
+grito_asalto,Gritos/asalto_01|Gritos/asalto_02|Gritos/asalto_03|Gritos/asalto_04,Voces,1,0.06,20,no,Un británico que sube gritando. Grabación real
+grito_asalto_coro,Gritos/asalto_coro_01,Voces,0,0.04,42,no,Muchos que se largan ladera arriba. Grabación real
+grito_dolor,Gritos/dolor_01|Gritos/dolor_02|Gritos/dolor_03|Gritos/dolor_04|Gritos/dolor_05|Gritos/dolor_06|Gritos/dolor_07|Gritos/dolor_08,Voces,4,0.06,15,no,Al que le pegan. Grabación real
+grito_caida,Gritos/caida_01|Gritos/caida_02|Gritos/caida_03|Gritos/caida_04|Gritos/caida_05|Gritos/caida_06,Voces,4,0.05,18,no,Al que cae. Grabación real
+grito_quejido,Gritos/quejido_01|Gritos/quejido_02|Gritos/quejido_03|Gritos/quejido_04,Voces,-2,0.05,10,no,Un herido entre las piedras. Grabación real
+grito_nuestro,Gritos/nuestro_01|Gritos/nuestro_02|Gritos/nuestro_03|Gritos/nuestro_04|Gritos/nuestro_05|Gritos/nuestro_06|Gritos/nuestro_07,Voces,2,0.04,15,no,Los argentinos. No se entiende lo que dicen. Grabación real
