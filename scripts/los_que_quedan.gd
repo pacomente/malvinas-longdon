@@ -446,7 +446,7 @@ func _primer_plano(quien: String, a_quien: Variant, lejos: float, lado: float, a
 	var mira := (_gente[a_quien].ojos() if a_quien is String else a_quien as Vector3) - ojos
 	var hacia := Basis(Vector3.UP, atan2(mira.x, mira.z) + lado) * Vector3.BACK
 	var desde := ojos + hacia * lejos + Vector3.UP * alto
-	var centro := ojos + Vector3.DOWN * 0.025
+	var centro := ojos + Vector3.DOWN * 0.04
 	_cine.plano(desde, centro, campo, i, segundos, desde - hacia * se_acerca, centro)
 	_cine.seguir(i)
 

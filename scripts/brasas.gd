@@ -21,7 +21,7 @@ func _ready() -> void:
 	_luz.omni_range = 4.6
 	_luz.omni_attenuation = 1.15
 	_luz.light_size = 0.09
-	_luz.light_specular = 0.25
+	_luz.light_specular = 0.07
 	_luz.light_cull_mask = ~2
 	_luz.shadow_enabled = true
 	_luz.shadow_bias = 0.03
