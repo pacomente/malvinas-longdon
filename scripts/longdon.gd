@@ -55,6 +55,8 @@ const A_SALVO := 3.2
 
 @export var suelo: Material
 @export var pisadas: AudioStream
+## Las paredes de la trinchera, en los terrenos que tienen.
+@export var paredes: Material
 
 var paso := Paso.DESPERTAR
 var oleada := 0
@@ -192,6 +194,8 @@ func _anochecer() -> void:
 	var turba := suelo as ShaderMaterial
 	turba.set_shader_parameter("tinte", Vector3(0.23, 0.225, 0.19))
 	turba.set_shader_parameter("mojado", 1.0)
+	if paredes:
+		(paredes as ShaderMaterial).set_shader_parameter("tinte", Vector3(0.42, 0.40, 0.36))
 	_levantar_loma(turba)
 
 
@@ -249,9 +253,11 @@ func _preparar_monte() -> void:
 			_municion(malla)
 		elif nombre.begins_with("Cajon"):
 			_soltar(malla, 9.0, "madera")
+	if paredes:
+		Terreno.vestir_trinchera($Monte, paredes)
 	for cuerpo: StaticBody3D in $Monte.find_children("*", "StaticBody3D", true, false):
 		var de := String(cuerpo.get_parent().name) + String(cuerpo.name)
-		for grupo: String in ["roca", "madera"]:
+		for grupo: String in ["roca", "madera", "bolsa"]:
 			if de.to_lower().contains(grupo):
 				cuerpo.add_to_group(grupo)
 

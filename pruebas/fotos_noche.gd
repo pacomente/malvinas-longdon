@@ -16,7 +16,7 @@ func _ready() -> void:
 		await _los_lejos(n, a)
 		return
 	n._ser_martin(Vector2.ZERO, LaNocheCambia.MIRA_ABAJO)
-	n._jugador.altura_ojos = 1.25
+	n._jugador.altura_ojos = 1.42
 	n._jugador.camara().fov = 40.0
 	n._poner_abajo()
 	(n.get_node("Pantalla/Telon") as CanvasItem).hide()

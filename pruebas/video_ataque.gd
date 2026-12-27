@@ -4,6 +4,7 @@ extends Node
 ## Con --write-movie dibuja en 1920x1080 diga lo que diga --resolution: conviene ESCALA=0.4.
 ## Con --write-movie <archivo.avi> no guarda cuadros: todo va a ese video, con el sonido, y fuera de los tramos queda negro.
 ## En vez de tramos se le puede pedir "principio", "resto" o "final" (lo último de "resto"): filma las partes que cuentan la escena, caigan cuando caigan, y anota cuándo empezó cada una.
+## "llegada" y "corrida" muestran el lugar: cada uno a su puesto y la orden de tirar, y Martín que cruza toda la trinchera hasta lo de Ramón.
 ## Mientras no filma no dibuja el mundo, solo los carteles. Con el dibujo apagado del todo, en el combate cada cuadro tarda más de un segundo. PREVIOS: cuadros que dibuja antes de cada uno, para el humo.
 
 const CUADROS := 24
@@ -22,7 +23,7 @@ func _ready() -> void:
 	seed(int(OS.get_environment("SEMILLA")) if OS.has_environment("SEMILLA") else 5)
 	var args := OS.get_cmdline_user_args()
 	var tramos: Array[Vector2] = []
-	var sola := args[1] in ["principio", "resto", "final"]
+	var sola := args[1] in ["principio", "resto", "final", "llegada", "corrida"]
 	for t in ("0-%d" % (52 if args[1] == "principio" else 300) if sola else args[1]).split(","):
 		tramos.append(Vector2(float(t.get_slice("-", 0)), float(t.get_slice("-", 1))))
 	var hasta := tramos[-1].y
@@ -54,6 +55,18 @@ func _ready() -> void:
 		if sola:
 			if args[1] == "principio":
 				filma = (t > 6.2 and t < 14.6) or t < _filma_hasta
+			elif args[1] == "llegada":
+				if _a.momento == ElAtaque.Momento.ENCIMA and not _hechas.has("orden"):
+					_hechas["orden"] = true
+					_filma_hasta = t + 4.5
+					_fin = t + 4.7
+				filma = (t > 2.0 and t < 7.2) or (_hechas.has("orden") and t < _filma_hasta)
+			elif args[1] == "corrida":
+				if _a.momento == ElAtaque.Momento.RAMON and not _hechas.has("corre"):
+					_hechas["corre"] = true
+					_filma_hasta = t + 10.0
+					_fin = t + 10.2
+				filma = _hechas.has("corre") and t < _filma_hasta
 			else:
 				if _a._ramon._tirados > 0 and _a.momento == ElAtaque.Momento.ADENTRO and not _a._quebrado.visible and not _hechas.has("vuelve"):
 					_hechas["vuelve"] = true

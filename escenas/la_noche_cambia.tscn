@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/la_noche_cambia.gd" id="capitulo"]
-[ext_resource type="PackedScene" path="res://assets/modelos/monte.glb" id="monte"]
+[ext_resource type="PackedScene" path="res://assets/modelos/monte_trinchera.glb" id="monte"]
 [ext_resource type="Texture2D" path="res://assets/texturas/leafy_grass_diff.jpg" id="leafy_grass_diff"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/pasos_pasto.tres" id="pasos"]
 [ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="jugador"]
@@ -15,6 +15,11 @@
 [ext_resource type="Shader" path="res://shaders/mata_escaneada.gdshader" id="mata_esc"]
 [ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_rocks_01_diff.jpg" id="t_turba"]
 [ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_rocks_01_nor.jpg" id="t_turba_n"]
+[ext_resource type="Shader" path="res://shaders/pared_turba.gdshader" id="pared_turba"]
+[ext_resource type="Texture2D" path="res://assets/texturas/excavated_soil_wall_diff.jpg" id="t_pared"]
+[ext_resource type="Texture2D" path="res://assets/texturas/excavated_soil_wall_nor.jpg" id="t_pared_n"]
+[ext_resource type="Texture2D" path="res://assets/texturas/withered_grass_diff.jpg" id="t_seco"]
+[ext_resource type="Texture2D" path="res://assets/texturas/withered_grass_nor.jpg" id="t_seco_n"]
 [ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_03_diff.jpg" id="t_barro"]
 [ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_03_nor.jpg" id="t_barro_n"]
 [ext_resource type="Texture2D" path="res://assets/texturas/burned_ground_01_diff.jpg" id="t_quemado"]
@@ -82,7 +87,8 @@ shader_parameter/barro_normal = ExtResource("t_barro_n")
 shader_parameter/musgo = ExtResource("leafy_grass_diff")
 shader_parameter/quemado = ExtResource("t_quemado")
 shader_parameter/manchas = SubResource("manchas")
-shader_parameter/pisado = PackedVector3Array(0, 0, 3.4, -2.95, -3.1, 2.0, 4.5, -4.5, 2.0, -7.6, -2.6, 2.0, 7.7, -2.2, 2.0, 0, 3.5, 2.4, 0, 0, 0, 0, 0, 0)
+shader_parameter/trinchera = 1.0
+shader_parameter/pisado = PackedVector3Array(1.6, 4.1, 2.6)
 
 [sub_resource type="NoiseTexture2D" id="veta"]
 width = 512
@@ -114,6 +120,14 @@ uv1_scale = Vector3(0.45, 0.45, 0.45)
 uv1_triplanar = true
 uv1_world_triplanar = true
 
+[sub_resource type="ShaderMaterial" id="paredes"]
+shader = ExtResource("pared_turba")
+shader_parameter/tierra = ExtResource("t_pared")
+shader_parameter/tierra_normal = ExtResource("t_pared_n")
+shader_parameter/pasto = ExtResource("t_seco")
+shader_parameter/pasto_normal = ExtResource("t_seco_n")
+shader_parameter/barro = ExtResource("t_barro")
+
 [sub_resource type="ShaderMaterial" id="pasto_esc"]
 shader = ExtResource("mata_esc")
 shader_parameter/color = ExtResource("t_pasto")
@@ -130,6 +144,7 @@ shader_parameter/tinte = Vector3(1.2, 1.25, 0.95)
 [node name="LaNocheCambia" type="Node3D"]
 script = ExtResource("capitulo")
 suelo = SubResource("suelo")
+paredes = SubResource("paredes")
 roca = SubResource("roca")
 pisadas = ExtResource("pasos")
 
@@ -154,13 +169,20 @@ directional_shadow_max_distance = 55.0
 
 [node name="Pedregal" type="Node3D" parent="."]
 script = ExtResource("pedregal")
-lugares = "res://assets/modelos/monte_rocas.json"
+lugares = "res://assets/modelos/monte_trinchera_rocas.json"
+modelos = "res://assets/escaneados/rocas_longdon.glb"
+gris = 0.85
+minimo = 0.5
 
 [node name="Matorral" type="Node3D" parent="."]
 script = ExtResource("matorral")
 pasto = SubResource("pasto_esc")
 arbusto = SubResource("arbusto_esc")
 pisado = Vector3(1.75, 4.4, 1.55)
+terreno = "res://assets/modelos/monte_trinchera_rocas.json"
+del_borde = 6000
+cantidad = 16000
+zona = Rect2(-42, -74, 84, 92)
 
 [node name="Jugador" parent="." instance=ExtResource("jugador")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

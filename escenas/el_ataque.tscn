@@ -24,7 +24,7 @@
 [ext_resource type="Script" path="res://scripts/combatiente.gd" id="combatiente_gd"]
 [ext_resource type="Script" path="res://scripts/tablero_combate.gd" id="tablero_combate_gd"]
 [ext_resource type="Script" path="res://scripts/el_ataque.gd" id="longdon_gd"]
-[ext_resource type="PackedScene" path="res://assets/modelos/monte.glb" id="monte_glb"]
+[ext_resource type="PackedScene" path="res://assets/modelos/monte_trinchera.glb" id="monte_glb"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/espoleta.wav" id="espoleta_wav"]
 [ext_resource type="AudioStream" path="res://assets/sonidos/tiros_en_roca.tres" id="tiros_en_roca_tres"]
 [ext_resource type="Script" path="res://scripts/ataque.gd" id="ataque_gd"]
@@ -32,12 +32,17 @@
 [ext_resource type="PackedScene" path="res://assets/modelos/beto_longdon.glb" id="beto_glb"]
 [ext_resource type="PackedScene" path="res://assets/modelos/ramon_longdon.glb" id="ramon_glb"]
 [ext_resource type="PackedScene" path="res://assets/modelos/sosa_longdon.glb" id="sosa_glb"]
-[ext_resource type="NavigationMesh" path="res://assets/modelos/monte_caminos.res" id="monte_caminos_res"]
+[ext_resource type="NavigationMesh" path="res://assets/modelos/monte_trinchera_caminos.res" id="monte_caminos_res"]
 
 [ext_resource type="Script" path="res://scripts/pedregal.gd" id="pedregal"]
 [ext_resource type="Script" path="res://scripts/matorral.gd" id="matorral"]
 [ext_resource type="Script" path="res://scripts/clima.gd" id="clima_gd"]
 [ext_resource type="Shader" path="res://shaders/turba.gdshader" id="turba"]
+[ext_resource type="Shader" path="res://shaders/pared_turba.gdshader" id="pared_turba"]
+[ext_resource type="Texture2D" path="res://assets/texturas/excavated_soil_wall_diff.jpg" id="t_pared"]
+[ext_resource type="Texture2D" path="res://assets/texturas/excavated_soil_wall_nor.jpg" id="t_pared_n"]
+[ext_resource type="Texture2D" path="res://assets/texturas/withered_grass_diff.jpg" id="t_seco"]
+[ext_resource type="Texture2D" path="res://assets/texturas/withered_grass_nor.jpg" id="t_seco_n"]
 [ext_resource type="Shader" path="res://shaders/mata_escaneada.gdshader" id="mata_esc"]
 [ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_rocks_01_diff.jpg" id="t_turba"]
 [ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_rocks_01_nor.jpg" id="t_turba_n"]
@@ -63,7 +68,7 @@ sky = SubResource("cielo")
 sky_rotation = Vector3(0, 1.2, 0)
 ambient_light_source = 2
 ambient_light_color = Color(0.50, 0.58, 0.70, 1)
-ambient_light_energy = 0.16
+ambient_light_energy = 0.33
 tonemap_mode = 4
 tonemap_exposure = 1.7
 ssao_enabled = true
@@ -108,7 +113,16 @@ shader_parameter/barro_normal = ExtResource("t_barro_n")
 shader_parameter/musgo = ExtResource("leafy_grass_diff_jpg")
 shader_parameter/quemado = ExtResource("t_quemado")
 shader_parameter/manchas = SubResource("manchas")
-shader_parameter/pisado = PackedVector3Array(0, 0, 3.4, -2.95, -3.1, 2.0, 4.5, -4.5, 2.0, -7.6, -2.6, 2.0, 7.7, -2.2, 2.0, 0, 3.5, 2.4, 0, 0, 0, 0, 0, 0)
+shader_parameter/trinchera = 1.0
+shader_parameter/pisado = PackedVector3Array(1.6, 4.1, 2.6)
+
+[sub_resource type="ShaderMaterial" id="paredes"]
+shader = ExtResource("pared_turba")
+shader_parameter/tierra = ExtResource("t_pared")
+shader_parameter/tierra_normal = ExtResource("t_pared_n")
+shader_parameter/pasto = ExtResource("t_seco")
+shader_parameter/pasto_normal = ExtResource("t_seco_n")
+shader_parameter/barro = ExtResource("t_barro")
 
 [sub_resource type="ShaderMaterial" id="pasto_esc"]
 shader = ExtResource("mata_esc")
@@ -131,6 +145,7 @@ default_font_size = 30
 physics_interpolation_mode = 2
 script = ExtResource("longdon_gd")
 suelo = SubResource("suelo")
+paredes = SubResource("paredes")
 pisadas = ExtResource("pasos_pasto_tres")
 
 [node name="Ambiente" type="WorldEnvironment" parent="."]
@@ -160,19 +175,26 @@ sky_mode = 1
 
 [node name="Pedregal" type="Node3D" parent="."]
 script = ExtResource("pedregal")
-lugares = "res://assets/modelos/monte_rocas.json"
+lugares = "res://assets/modelos/monte_trinchera_rocas.json"
+modelos = "res://assets/escaneados/rocas_longdon.glb"
+gris = 0.85
+minimo = 0.5
 
 [node name="Matorral" type="Node3D" parent="."]
 script = ExtResource("matorral")
 pasto = SubResource("pasto_esc")
 arbusto = SubResource("arbusto_esc")
-cantidad = 24000
+cantidad = 30000
+zona = Rect2(-42, -74, 84, 92)
+terreno = "res://assets/modelos/monte_trinchera_rocas.json"
+del_borde = 9000
+pelado = 0.0
 
 [node name="Sueltos" type="Node3D" parent="."]
 physics_interpolation_mode = 1
 
 [node name="Jugador" parent="." node_paths=PackedStringArray("efectos", "sol") instance=ExtResource("jugador_tscn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0.1)
 script = ExtResource("combatiente_gd")
 efectos = NodePath("../Efectos")
 sol = NodePath("../Luna")
@@ -232,6 +254,7 @@ caminos = ExtResource("monte_caminos_res")
 erran = 1.45
 tiran_a_la_vez = 8
 cerca = 7.5
+terreno = Rect2(-32, -66, 64, 55.5)
 salen = Vector2(15, 23)
 rodean = true
 cada_avance = Vector2(1.3, 3.2)
@@ -243,19 +266,19 @@ physics_interpolation_mode = 1
 script = ExtResource("companero_gd")
 nombre = "Beto"
 modelo = ExtResource("beto_glb")
-puestos = Array[Vector3]([Vector3(-7.6, 0, -2.65)])
+puestos = Array[Vector3]([Vector3(-12, 0, -2.75)])
 
 [node name="Ramon" type="CharacterBody3D" parent="Companeros"]
 script = ExtResource("companero_gd")
 nombre = "Ramón"
 modelo = ExtResource("ramon_glb")
-puestos = Array[Vector3]([Vector3(4.5, 0, -4.55)])
+puestos = Array[Vector3]([Vector3(8.3, 0, -3.85)])
 
 [node name="Sosa" type="CharacterBody3D" parent="Companeros"]
 script = ExtResource("companero_gd")
 nombre = "Sosa"
 modelo = ExtResource("sosa_glb")
-puestos = Array[Vector3]([Vector3(-2.95, 0, -3.15)])
+puestos = Array[Vector3]([Vector3(-6, 0, -3.55)])
 
 [node name="Pantalla" parent="." instance=ExtResource("pantalla_tscn")]
 

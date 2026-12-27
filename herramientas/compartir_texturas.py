@@ -47,8 +47,9 @@ def compartir(ruta, comunes):
     return {os.path.basename(j['images'][k]['uri']) for k in normales(j)}
 
 
-carpeta = sys.argv[1]; comunes = f'{carpeta}/comunes'; os.makedirs(comunes, exist_ok=True); N = set()
-for ruta in sorted(glob.glob(f'{carpeta}/*.glb')): N |= compartir(ruta, comunes)
+# También se le puede dar un solo modelo
+uno = sys.argv[1].endswith('.glb'); carpeta = os.path.dirname(sys.argv[1]) if uno else sys.argv[1]; comunes = f'{carpeta}/comunes'; os.makedirs(comunes, exist_ok=True); N = set()
+for ruta in ([sys.argv[1]] if uno else sorted(glob.glob(f'{carpeta}/*.glb'))): N |= compartir(ruta, comunes)
 # Comprimidas para la placa de video, con mipmaps y las normales marcadas como tales
 for f in glob.glob(f'{comunes}/*.jpg') + glob.glob(f'{comunes}/*.png'):
     if os.path.exists(f + '.import'): continue

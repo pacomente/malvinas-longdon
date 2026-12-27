@@ -40,6 +40,7 @@ const LUNA := 0.30
 @export var suelo: Material
 @export var roca: Material
 @export var pisadas: AudioStream
+@export var paredes: Material
 
 var paso := Paso.APERTURA
 var terminado := false
@@ -66,6 +67,7 @@ var _gesto := Gesto.new()
 func _ready() -> void:
 	preparar(_choques())
 	Terreno.vestir($Monte, suelo, roca, pisadas)
+	Terreno.vestir_trinchera($Monte, paredes)
 	_anochecer()
 	for i in 3:
 		await get_tree().physics_frame
@@ -95,7 +97,7 @@ func _contar() -> void:
 
 ## Hasta dónde puede caminar Martín.
 func _choques() -> Array[Array]:
-	return [[Vector3(-2.2, 0, 3), Vector3(1, 40, 24)], [Vector3(5.2, 0, 3), Vector3(1, 40, 24)], [Vector3(0, 0, 7.6), Vector3(24, 40, 1)], [Vector3(0, 0, 1.4), Vector3(24, 40, 1)]] as Array[Array]
+	return [[Vector3(-2.2, 0, 3), Vector3(1, 40, 24)], [Vector3(4.1, 0, 3), Vector3(1, 40, 24)], [Vector3(0, 0, 7.6), Vector3(24, 40, 1)], [Vector3(0, 0, 1.4), Vector3(24, 40, 1)]] as Array[Array]
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -115,6 +117,7 @@ func _anochecer() -> void:
 	var turba := suelo as ShaderMaterial
 	turba.set_shader_parameter("tinte", Vector3(0.30, 0.29, 0.25))
 	turba.set_shader_parameter("mojado", 0.9)
+	(paredes as ShaderMaterial).set_shader_parameter("tinte", Vector3(0.46, 0.44, 0.40))
 	_aire.ambient_light_energy = NOCHE
 	_aire.background_energy_multiplier = 0.06
 	_aire.fog_light_color = Color(0.020, 0.026, 0.036)
@@ -132,6 +135,7 @@ func _atardecer() -> void:
 		piedra.set_shader_parameter("tinte", Vector3(0.80, 0.80, 0.80))
 	var turba := suelo as ShaderMaterial
 	turba.set_shader_parameter("tinte", Vector3(0.62, 0.60, 0.50))
+	(paredes as ShaderMaterial).set_shader_parameter("tinte", Vector3(0.72, 0.70, 0.62))
 	_aire.ambient_light_energy = 0.55
 	_aire.background_energy_multiplier = 0.72
 	_aire.fog_light_color = Color(0.26, 0.29, 0.34)

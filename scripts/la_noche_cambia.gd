@@ -15,7 +15,7 @@ const PASO_ABAJO := 0.93
 const CORRE_ABAJO := 4.6
 const MIRA_ABAJO := Vector3(-4.5, -1.6, -34)
 ## Del reparo al pozo, rodeando las piedras: por acá van las pruebas.
-const CAMINO: Array[Vector2] = [Vector2(-0.10, 4.45), Vector2(-1.20, 4.10), Vector2(-1.20, 2.40), Vector2(-0.10, 1.30), Vector2(0.0, 0.0)]
+const CAMINO: Array[Vector2] = [Vector2(-0.10, 4.45), Vector2(-1.20, 4.10), Vector2(-1.20, 2.60), Vector2(-0.28, 2.30), Vector2(0.0, 1.20), Vector2(0.0, 0.0)]
 ## Los que se ven abajo cuando la bengala los agarra en el campo abierto: x, z y para dónde miran.
 const ABAJO: Array[Vector3] = [Vector3(-10.5, -33, 0.2), Vector3(-8.2, -37, -0.1), Vector3(-6.3, -31, 0.3), Vector3(-4.0, -36, 0.0), Vector3(-1.9, -33, -0.2), Vector3(0.6, -38, 0.1), Vector3(-12.8, -39, 0.3), Vector3(2.8, -34, -0.3)]
 
@@ -35,7 +35,7 @@ var _hay_fuego := false
 
 func _choques() -> Array[Array]:
 	# Se abre el paso hasta el pozo, que está adelante de las piedras
-	return [[Vector3(-2.2, 0, 3), Vector3(1, 40, 24)], [Vector3(5.2, 0, 3), Vector3(1, 40, 24)], [Vector3(0, 0, 7.6), Vector3(24, 40, 1)], [Vector3(0, 0, -1.75), Vector3(24, 40, 1)], [Vector3(2.4, 0, -0.2), Vector3(1, 40, 4.4)]] as Array[Array]
+	return [[Vector3(-2.2, 0, 3), Vector3(1, 40, 24)], [Vector3(4.1, 0, 3), Vector3(1, 40, 24)], [Vector3(0, 0, 7.6), Vector3(24, 40, 1)], [Vector3(0, 0, -1.75), Vector3(24, 40, 1)], [Vector3(2.4, 0, -0.2), Vector3(1, 40, 4.4)]] as Array[Array]
 
 
 func _contar() -> void:
@@ -381,7 +381,7 @@ func _mirar_el_valle() -> void:
 	var campo := ojos.fov
 	# Aguza la vista
 	create_tween().tween_property(ojos, "fov", 35.0, 2.4).set_trans(Tween.TRANS_SINE).set_delay(0.8)
-	create_tween().tween_property(_jugador, "altura_ojos", 1.25, 0.8).set_trans(Tween.TRANS_SINE)
+	create_tween().tween_property(_jugador, "altura_ojos", 1.42, 0.8).set_trans(Tween.TRANS_SINE)
 	await _pausa(1.4)
 	# La luz los agarra caminando en el campo abierto, y se tiran al piso
 	_tirar_bengala(Vector3(-12, -8, -112))

@@ -114,11 +114,18 @@ Todos CC0, https://polyhaven.com. Preparados con herramientas/preparar_escaneado
 
 - Rocas (assets/escaneados/rocas.glb): "Rock Moss Set 01" y "Rock Moss Set 02".
 - Matas (assets/escaneados/matas.glb): "Grass Medium 02" y "Wild Rooibos Bush".
-- Cajones (assets/escaneados/cajones.glb, todavía sin usar): "Old Military Crate" y "Ammo Box".
+- Cajones (assets/escaneados/cajones.glb): "Old Military Crate" y "Ammo Box".
 - Suelo (assets/texturas): "Brown Mud 03", "Brown Mud Rocks 01" y "Burned Ground 01".
 - Cielo de tormenta (assets/texturas/cielo_tormenta.jpg): "Mud Road (Pure Sky)".
 - Grano de las piedras (0.23.0, assets/texturas/rock_boulder_dry_*.jpg): "Rock Boulder Dry", Dimitrios Savva y Rico Cilliers. https://polyhaven.com/a/rock_boulder_dry
 - Cielo del amanecer (0.23.0, assets/texturas/cielo_amanecer.jpg): "Belfast Sunset (Pure Sky)", Dimitrios Savva, Greg Zaal y Jarod Guest, achicado y con menos color. https://polyhaven.com/a/belfast_sunset_puresky
+
+La trinchera de "Los que quedan" (0.28.0), también de Poly Haven y CC0 (https://polyhaven.com/a/ y el nombre en minúsculas con guiones bajos):
+
+- Rocas (assets/escaneados/rocas_longdon.glb, preparadas con herramientas/preparar_rocas_longdon.py): "Namaqualand Cliff 01" (Jenelle van Heerden, Rico Cilliers), "Namaqualand Cliff 02" (Dario Barresi, Rico Cilliers), "Rock Face 01" (Dario Barresi), "Rock Face 02" (Dario Barresi, Rico Cilliers), "Namaqualand Boulder 02" (Greg Zaal, Rico Cilliers), "03" y "05" (Jenelle van Heerden, Dario Barresi), "04" (Jenelle van Heerden), "06" y "Namaqualand Rocks 01" (Greg Zaal, Jenelle van Heerden), "Boulder 01" (Rico Cilliers).
+- Pala y bidón: "Rusted Spade 01" (Blemonade) y "Metal Jerrycan Green" (Ulan Cabanilla).
+- Paredes, pasto, chapas y bolsas: "Excavated Soil Wall" (Amal Kumar), "Withered Grass" (Charlotte Baglioni), "Corrugated Iron 02" (Jenelle van Heerden, Sergej Majboroda) y "Hessian 230" (colormass, Rico Cilliers).
+- El terreno, la trinchera, el refugio y lo demás: hechos con herramientas/generar_trinchera.py.
 
 El fuego y el humo de las explosiones (assets/texturas/explosion_fuego.png y explosion_humo.png) salen de una simulación propia: herramientas/simular_explosion.py. Las bocanadas del humo que queda (bocanadas.png) son ruido generado por herramientas/generar_bocanadas.py.
 

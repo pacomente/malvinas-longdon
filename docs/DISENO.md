@@ -588,13 +588,22 @@ El autor: "mejora los sonidos de las bombas", los personajes quedan "re duros" y
 "Comienza el ataque británico. El combate se intensifica."
 - `escenas/el_ataque.tscn` y `scripts/el_ataque.gd`, que hereda de Longdon (`scripts/longdon.gd`): el mismo monte, los mismos británicos y la misma batalla alrededor, pero sin MAG, sin oleadas contadas y sin herido. La escena 2 pasa a esta, y esta al repliegue hasta que esté la 4.
 - **A oscuras:** los tres corren a su puesto y Sosa prohíbe tirar. Doce británicos suben agachados sin que se los vea: se oyen los pasos en la turba y las latas del alambre. La bengala los muestra a trece metros. Si Martín tira antes, los descubre y empieza igual, con otra línea.
-- **Beto se queda sin nada:** hay que sacar cargadores del cajón y llevárselos bajo fuego. Del pozo se sale por atrás. Después se meten por la izquierda.
+- **Beto se queda sin nada:** hay que sacar cargadores del cajón y llevárselos bajo fuego. Se va por adentro de la trinchera. Después se meten por la izquierda.
 - **Ramón deja de tirar:** está sentado contra su piedra, con las manos en el casco y el fusil a un costado. Martín se le agacha enfrente. Ese Ramón es un `Interprete`, como en las escenas 1 y 2; el que pelea es un `Companero`, y se cambian cuando Martín mira para otro lado.
 - **Lo peor:** 62 segundos con británicos por todos lados. A la mitad Ramón vuelve a tirar solo, sin que nadie se lo pida.
 - **El final:** una explosión cae sobre el puesto de Beto. Martín lo llama y no contesta. "Siguen viniendo." La escena no dice si está vivo: eso queda para la 5.
 - Si Martín cae, vuelve a empezar la parte en la que estaba, no toda la escena.
 - **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas (`lq_54` a `lq_76`), que Beto se quede sin municiones, que Ramón se quiebre y vuelva, y el final con Beto sin contestar.
 - Pruebas: `probar_ataque` (la juega entera `pruebas/jugar_ataque.gd`, con teclas simuladas) y `video_ataque`.
+
+### El lugar rehecho: la trinchera (0.28.0)
+Después de probar la 0.27.0, el autor dijo que el lugar, los pozos de los compañeros y las rocas se veían mal, y pidió un lugar más grande, más detallado y con trincheras como las de Malvinas. Las animaciones quedaron como estaban.
+- **La trinchera:** 27 metros en zigzag que unen los cuatro puestos, separados más del doble que antes: Beto en la punta izquierda (x -12), Sosa (-6), Martín (0) y Ramón en la punta derecha (8,3). Tiene 0,86 m de hondo más el parapeto: parado se tira por arriba, agachado no se ve a nadie. Atrás sale un ramal hasta el refugio, techado con palos, chapas, panes de turba y piedras. Martín ya no sale al descubierto: va por adentro hasta Beto y hasta Ramón.
+- **De dónde sale:** crónicas de las posiciones de Longdon (pozos rodeados de piedras apiladas en U, turba que se llena de agua). No copia una posición exacta.
+- `herramientas/generar_trinchera.py` cava la trinchera a partir de una lista de puntos (`FRENTE`, `ATRAS`, `REFUGIO`, `SUBIDA`): de ahí salen el suelo, las paredes, el parapeto y dónde no crece pasto. Las rocas están en `monte_trinchera_rocas.json`.
+- Orden para rehacerlo: `preparar_rocas_longdon.py` (solo si cambian las rocas), `generar_trinchera.py`, `compartir_texturas.py assets/modelos`, importar, `hornear_caminos.gd -- monte_trinchera`. Las texturas que pide son las de `assets/modelos/comunes` y las de Poly Haven, con el nombre que usa el programa.
+- Lo usan las escenas 1, 2 y 3 del capítulo. La misión Longdon y El pozo siguen con el monte anterior.
+- Para mirarlo: `pruebas/fotos_trinchera` (con luz de día o de noche) y `video_ataque` con "llegada" y "corrida".
 
 ## Tráiler
 

@@ -3,9 +3,9 @@ extends Node
 ## Juega "El ataque" con teclas y mouse simulados, como lo haría alguien: tira, recarga, va a buscar los cargadores, a Beto y a Ramón.
 ## Lo usan probar_ataque y video_ataque.
 
-const SALIDA_IZQUIERDA: Array[Vector3] = [Vector3(0.0, 0, 1.3), Vector3(-0.3, 0, 2.0), Vector3(-1.7, 0, 1.8), Vector3(-2.9, 0, 0.9), Vector3(-7.5, 0, -1.0)]
-## Por delante del pozo: es el camino corto, y el que se ve de abajo.
-const A_LO_DE_RAMON: Array[Vector3] = [Vector3(-6.4, 0, -1.3), Vector3(-4.6, 0, -2.0), Vector3(-1.4, 0, -2.6), Vector3(1.8, 0, -3.1), Vector3(3.6, 0, -3.2), Vector3(4.3, 0, -3.0)]
+## Por la trinchera, pasando por atrás de Sosa.
+const SALIDA_IZQUIERDA: Array[Vector3] = [Vector3(-1.4, 0, 0.0), Vector3(-2.9, 0, -0.5), Vector3(-4.2, 0, -2.1), Vector3(-6.0, 0, -2.6), Vector3(-8.1, 0, -3.6), Vector3(-9.8, 0, -2.35), Vector3(-10.9, 0, -2.3)]
+const A_LO_DE_RAMON: Array[Vector3] = [Vector3(-9.8, 0, -2.35), Vector3(-8.1, 0, -3.6), Vector3(-6.0, 0, -2.6), Vector3(-4.2, 0, -2.1), Vector3(-2.9, 0, -0.5), Vector3(-1.4, 0, 0.0), Vector3(0.0, 0, 0.2), Vector3(1.7, 0, 0.2), Vector3(3.2, 0, -1.25), Vector3(5.2, 0, -1.3), Vector3(6.5, 0, -2.7), Vector3(7.3, 0, -3.1)]
 
 var m: ElAtaque
 var t: Combatiente

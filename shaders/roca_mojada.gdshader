@@ -9,6 +9,9 @@ uniform sampler2D grano_relieve : hint_normal, filter_linear_mipmap_anisotropic,
 uniform vec3 tinte = vec3(1.0);
 uniform float mojada : hint_range(0.0, 1.0) = 0.7;
 // Repeticiones del grano por metro, y desde qué distancia deja de verse.
+// Las de Longdon son grises: cuánto color se les saca, y qué tan ásperas quedan aun mojadas.
+uniform float gris : hint_range(0.0, 1.0) = 0.0;
+uniform float minimo : hint_range(0.0, 1.0) = 0.24;
 uniform float fino = 1.1;
 uniform float lejos = 26.0;
 varying vec3 mundo;
@@ -25,6 +28,7 @@ vec2 lado(vec3 p, vec3 n) {
 
 void fragment() {
 	vec3 base = texture(color, UV).rgb;
+	base = mix(base, vec3(dot(base, vec3(0.35, 0.40, 0.25))), gris);
 	vec3 n = texture(relieve, UV).rgb;
 	float cerca = 1.0 - smoothstep(lejos * 0.5, lejos, length(VERTEX));
 	vec3 peso = pow(abs(cara), vec3(6.0));
@@ -39,6 +43,6 @@ void fragment() {
 	ALBEDO = base * tinte * mix(1.0, 0.55, agua);
 	NORMAL_MAP = n + vec3(gn.xy - 0.5, 0.0) * 1.15 * cerca;
 	NORMAL_MAP_DEPTH = 1.35;
-	ROUGHNESS = mix(texture(aspereza, UV).g, 0.24 + claro * 0.35, agua);
-	SPECULAR = mix(0.4, 0.62, agua);
+	ROUGHNESS = mix(texture(aspereza, UV).g, minimo + claro * 0.35, agua);
+	SPECULAR = mix(0.4, 0.62, agua) * (1.0 - gris * 0.45);
 }

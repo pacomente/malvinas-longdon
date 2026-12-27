@@ -56,6 +56,7 @@ func _ready() -> void:
 	camino.reverse()
 	for donde: Vector2 in camino:
 		await _caminar_hasta(Vector3(donde.x, 0, donde.y))
+		print("  vuelve por %.1f, %.1f" % [_jugador.global_position.x, _jugador.global_position.z])
 	_revisar("Ramón y Beto se cubren la cabeza", _se_cubre("Ramón") and _se_cubre("Beto"))
 	await _mirar_a(_n._agarrar.global_position)
 	_revisar("aparece el cartel del fusil", await _hasta(func() -> bool: return _cartel.visible and _cartel.text.contains("Agarrar el fusil"), 4.0))

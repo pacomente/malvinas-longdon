@@ -8,10 +8,11 @@ enum Momento { SILENCIO, ENCIMA, BETO, RAMON, ADENTRO, FIN }
 
 const DESPUES := "res://escenas/repliegue.tscn"
 ## De dónde sale corriendo cada uno hacia su puesto.
-const SALEN_DE := {"Beto": Vector3(-2.3, 0, 1.6), "Ramón": Vector3(2.5, 0, 1.3), "Sosa": Vector3(-1.2, 0, 2.6)}
+const SALEN_DE := {"Beto": Vector3(-3.6, 0, 1.5), "Ramón": Vector3(2.2, 0, -0.3), "Sosa": Vector3(-5.1, 0, 3.4)}
 ## Los que vienen en silencio: por qué lado va cada pareja, y a cuántos metros por segundo caminan agachados.
 const CALLADOS: Array[int] = [0, -1, 1, 0, -1, 1]
 const PASO_CALLADO := 0.93
+## A cuántos metros de la línea de los pozos se quedan.
 const NO_PASAN_DE := 12.5
 ## El alambre con latas está ladera abajo.
 const ALAMBRE := Vector3(-1.2, 0, -23.9)
@@ -24,13 +25,15 @@ const INSISTEN := 14.0
 ## Cuántos segundos hay que aguantar al final, y en cuál Ramón vuelve a tirar.
 const AGUANTAR := 62.0
 const RAMON_VUELVE := 30.0
-const PUESTO_DE_BETO := Vector3(-7.6, 0, -2.65)
-const PUESTO_DE_RAMON := Vector3(4.5, 0, -4.55)
+const PUESTO_DE_BETO := Vector3(-12.0, 0, -2.75)
+const PUESTO_DE_RAMON := Vector3(8.3, 0, -3.85)
 ## Dónde se sienta, respecto de su puesto. Y con qué coseno Martín ya no lo tiene a la vista.
-const SE_SIENTA := Vector3(0, 0, 0.35)
+const SE_SIENTA := Vector3(0, 0, -0.30)
 const FUERA_DE_VISTA := 0.35
 ## Mientras hablan, a cuántos metros quedan los de enfrente.
 const NO_SE_ACERCAN := 17.0
+## La luz que rebota de noche. Más que en la misión: adentro de la trinchera hay cosas para ver.
+const CLARIDAD := 0.33
 
 var momento := Momento.SILENCIO
 var terminado := false
@@ -98,6 +101,14 @@ func _poner_gesto(g: Gesto, cartel: String, donde: Vector3) -> void:
 	g.add_child(forma)
 	add_child(g)
 	g.global_position = _en_el_suelo(donde)
+
+
+## Acá las rocas son otras, más claras y menos lustrosas que en la misión.
+func _anochecer() -> void:
+	super()
+	for roca: ShaderMaterial in ($Pedregal as Pedregal)._vestidas.values():
+		roca.set_shader_parameter("tinte", Vector3(0.40, 0.42, 0.44))
+		roca.set_shader_parameter("mojada", 0.75)
 
 
 ## Las piedras del reparo donde estuvieron sentados siguen atrás del pozo.
@@ -214,7 +225,7 @@ func _cara_de(c: Companero, lejos: float, lado: float, alto: float, campo: float
 
 
 func _a_los_puestos() -> void:
-	var atras := _en_el_suelo(Vector3(1.0, 0, 5.4))
+	var atras := _en_el_suelo(Vector3(2.4, 0, 5.8))
 	_cine.cerrar_franjas(true, true)
 	($Pantalla/Punto as Control).hide()
 	_ver_a_martin(true)
@@ -223,7 +234,7 @@ func _a_los_puestos() -> void:
 		c.reset_physics_interpolation()
 		c.cara.tirita = true
 		c._cartel.hide()
-	_cine.plano(atras + Vector3(0, 1.95, 0), _en_el_suelo(Vector3(-1.4, 0, -8)) + Vector3.UP * 1.1, 52.0, _pozo + Vector3.UP, 6.0, atras + Vector3(-0.2, 1.80, -0.6))
+	_cine.plano(atras + Vector3(0, 3.0, 0), _en_el_suelo(Vector3(-2.8, 0, -6)) + Vector3.UP * 0.6, 56.0, _pozo + Vector3.UP, 9.0, atras + Vector3(-0.5, 2.75, -0.7))
 	Bengala.lanzar(self, FUERZA_DE_BENGALA)
 	_callan.assign(_companeros)
 	await _pausa(Sonidos.BENGALA_PRENDE - 0.4)
@@ -233,7 +244,7 @@ func _a_los_puestos() -> void:
 	for c: Companero in [_sosa, _beto, _ramon]:
 		c.a_su_puesto()
 		await _pausa(0.35)
-	await _pausa(2.0)
+	await _pausa(2.8)
 	# Llegaron todos. Ahora se escuchan respirar
 	await _llego(_beto)
 	_beto.cara.gesto = "Miedo"
@@ -346,7 +357,7 @@ func _physics_process(delta: float) -> void:
 		c._espera = ESPERAN_SIN_TIRAR
 	for b in _callados:
 		var va := b.global_position - b.global_basis.z * PASO_CALLADO * delta
-		if Vector2(va.x, va.z).length() < NO_PASAN_DE:
+		if va.z > -NO_PASAN_DE:
 			b._soldado.mover("Agachado", 0.6)
 			continue
 		b.global_position = Vector3(va.x, _ataque.suelo_en(va), va.z)
@@ -380,7 +391,7 @@ func _descubrir() -> void:
 	Sonidos.bucle(&"viento_fuerte", 3.0)
 	if not has_node(^"Lejanos"):
 		var aire := ($Ambiente as WorldEnvironment).environment
-		create_tween().tween_property(aire, "ambient_light_energy", NOCHE_PELEANDO, 1.0)
+		create_tween().tween_property(aire, "ambient_light_energy", CLARIDAD, 1.0)
 		_prender_la_batalla()
 		_bengalas()
 		_artilleria()
@@ -437,7 +448,7 @@ func _con_beto(yo: int) -> void:
 	if yo != _intento:
 		return
 	_dar.habilitado = true
-	_pantalla.mostrar_objetivo("Llevaselos a Beto. Del pozo se sale por atrás, a la izquierda")
+	_pantalla.mostrar_objetivo("Llevaselos a Beto. Andá por la trinchera, a la izquierda")
 	_ataque.mandar([-1, -1] as Array[int])
 	var dados := {"ya": false}
 	_dar.hecho.connect(func() -> void: dados.ya = true, CONNECT_ONE_SHOT)
@@ -538,7 +549,7 @@ func _con_ramon(yo: int) -> void:
 		return
 	_quebrarse(true)
 	_gritos.charlar("at_ramon_1", true)
-	_pantalla.mostrar_objetivo("Ramón dejó de tirar. Andá a verlo, a la derecha")
+	_pantalla.mostrar_objetivo("Ramón dejó de tirar. Andá a verlo, al otro extremo de la trinchera")
 	_ataque.mandar([1, 0] as Array[int])
 	_hablarle.habilitado = true
 	var fue := {"ya": false}
@@ -758,7 +769,7 @@ func _al_caer_martin() -> void:
 	_dar.habilitado = false
 	_hablarle.habilitado = false
 	_martin.ponerse(Recluta.Postura.TIERRA)
-	_pantalla.mostrar_titulo("Te dieron. Andá de piedra en piedra, y agachate cuando te tiren.")
+	_pantalla.mostrar_titulo("Te dieron. No salgas de la trinchera, y agachate cuando te tiren.")
 	await _pantalla.cerrar_telon(1.6)
 	await _esperar(2.2)
 	_ataque.limpiar()
@@ -770,9 +781,9 @@ func _al_caer_martin() -> void:
 		_mirar_a(c, null)
 	var donde := _pozo
 	if momento == Momento.RAMON:
-		donde = _en_el_suelo(PUESTO_DE_BETO + Vector3(0.5, 0, 1.5)) + Vector3.UP * 0.05
+		donde = _en_el_suelo(PUESTO_DE_BETO + Vector3(0.95, 0, 0.35)) + Vector3.UP * 0.05
 	elif momento == Momento.ADENTRO:
-		donde = _en_el_suelo(PUESTO_DE_RAMON + Vector3(-0.3, 0, 1.5)) + Vector3.UP * 0.05
+		donde = _en_el_suelo(PUESTO_DE_RAMON + Vector3(-0.95, 0, 0.55)) + Vector3.UP * 0.05
 	_martin.global_position = donde
 	_martin.velocity = Vector3.ZERO
 	_martin.orientar(Basis.looking_at(Vector3(0, -0.08, -1)))
