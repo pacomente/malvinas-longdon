@@ -605,6 +605,14 @@ Después de probar la 0.27.0, el autor dijo que el lugar, los pozos de los compa
 - Lo usan las escenas 1, 2 y 3 del capítulo. La misión Longdon y El pozo siguen con el monte anterior.
 - Para mirarlo: `pruebas/fotos_trinchera` (con luz de día o de noche) y `video_ataque` con "llegada" y "corrida".
 
+### Los que atacan y los gritos (0.29.0)
+Después de probar la 0.28.0, el autor dijo que los enemigos estaban "re cerca", que se veían duros y que en esa guerra hubo muchos gritos. Aclaró que los quiere un poco más lejos, "porque estaban en una montaña", y que "cada vez subían más".
+- **La distancia:** la bengala los muestra a unos 18 metros (antes 13), cruzando el alambre y subiendo. Salen de más abajo, a 30 o 38 metros. En cada parte de la escena hay más y llegan más arriba: hasta 16 metros de los pozos al principio, 13 con Beto, 11 con Ramón y 8 al final (`LLEGAN_A` y `SIEMPRE_HAY` en `scripts/el_ataque.gd`).
+- **El cuerpo:** `scripts/punteria.gd` suma respiración, vaivén, la cabeza que busca y un resorte en la espalda que siente cada tiro, cada frenada y cada golpe. Nadie arranca ni frena de golpe, cada uno corre a su ritmo y más o menos agachado, y alguno tropieza. Se cubren encogidos, cambian el cargador y a veces tiran cuerpo a tierra.
+- **Las caídas:** ya no son dos animaciones. `scripts/caida.gd` simula el cuerpo: afloja las rodillas, sigue con la velocidad que traía y se apoya en el suelo y en las piedras. Sin sangre. Cuando queda quieto se congela y no gasta más.
+- **Los gritos:** `scripts/voceria.gd` reparte 35 gritos reales (`herramientas/mezclar_gritos.py`): los que se llaman, los que suben gritando, los que reciben un tiro, los que caen y los nuestros. Más seguido cuantos más suben, y con cada oleada grande gritan muchos a la vez. Mientras vienen en silencio, y mientras Martín le habla a Ramón, no grita nadie. Vale también para la misión Longdon.
+- Para mirarlos de cerca: `pruebas/fotos_enemigos`.
+
 ## Tráiler
 
 - Un minuto, todo filmado dentro del juego. Primera mitad tranquila (1976, 1981, la llegada, el pozo) y segunda en la batalla de Longdon; la música es una milonga propia y cada corte cae en un compás.

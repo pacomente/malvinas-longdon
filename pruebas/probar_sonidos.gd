@@ -45,7 +45,7 @@ func _tabla() -> void:
 		archivos.append_array(tabla.filas[id].archivos)
 		for a in tabla.filas[id].archivos:
 			en_bucle = en_bucle and a.ends_with("_loop") == tabla.filas[id].bucle and ((tabla.grabacion(a) as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD) == tabla.filas[id].bucle
-	_revisar("están los 37 archivos, y el eco que repite uno: %d" % archivos.size(), archivos.size() == 38)
+	_revisar("están los 72 archivos, y el eco que repite uno: %d" % archivos.size(), archivos.size() == 73)
 	_revisar("los _loop se repiten y los demás no", en_bucle)
 	for mala: Array in [["un número mal escrito", "x,Combate/fal_lejos,Armas,fuerte,0,1,no,"], ["un canal que no existe", "x,Combate/fal_lejos,Otro,0,0,1,no,"], ["un archivo que falta", "x,Combate/nada,Armas,0,0,1,no,"], ["columnas de menos", "x,Combate/fal_lejos,Armas"]]:
 		var f := FileAccess.open("user://mala.csv", FileAccess.WRITE)

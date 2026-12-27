@@ -70,7 +70,7 @@ static func _prestada(de: String, cual: String) -> Animation:
 func _armar_arbol() -> void:
 	var raiz := AnimationNodeBlendTree.new()
 	var piernas := AnimationNodeTransition.new()
-	piernas.xfade_time = 0.22
+	piernas.xfade_time = 0.3
 	raiz.add_node("piernas", piernas)
 	for i in PIERNAS.size():
 		var nombre := PIERNAS[i]
@@ -189,6 +189,31 @@ func apuntar_a(altura: float) -> void:
 
 func sacudir() -> void:
 	_punteria.sacudon = 1.0
+	_punteria.golpear(Vector3(randf_range(-2.0, -1.1), randf_range(-0.9, 0.3), randf_range(-0.4, 0.4)))
+
+
+## Un empujón a la espalda: adelante, giro y costado. Solo lo sienten los que tienen soltura.
+func golpear(empuje: Vector3) -> void:
+	_punteria.golpear(empuje)
+
+
+func punteria() -> Punteria:
+	return _punteria
+
+
+func esqueleto() -> Skeleton3D:
+	return _esqueleto
+
+
+## Deja de animarlo y lo deja en la postura que tiene puesta.
+func congelar(huesos: Array[Transform3D]) -> void:
+	_arbol.active = false
+	for m in _esqueleto.get_children():
+		if m is SkeletonModifier3D:
+			(m as SkeletonModifier3D).active = false
+	for i in _esqueleto.get_bone_count():
+		var padre := _esqueleto.get_bone_parent(i)
+		_esqueleto.set_bone_pose(i, huesos[padre].affine_inverse() * huesos[i] if padre >= 0 else huesos[i])
 
 
 ## Muestra el arma que lleva en las manos. El FAL, si no lo usa, va cruzado en la espalda.

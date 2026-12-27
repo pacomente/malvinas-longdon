@@ -356,8 +356,5 @@ func herir(cuanto: float) -> void:
 
 ## No se levanta más.
 func _caer() -> void:
-	var corria := corriendo()
+	_desplomar(Vector3(randf_range(-0.6, 0.6), 0, randf_range(0.8, 1.6)))
 	_pasar_a(Estado.CAIDO)
-	_soldado.caer("CaerAdelante" if corria else "CaerAtras")
-	var normal := ataque.pendiente_en(global_position)
-	create_tween().tween_property(self, "quaternion", Basis.looking_at((-global_basis.z).slide(normal), normal).get_rotation_quaternion(), 0.7)

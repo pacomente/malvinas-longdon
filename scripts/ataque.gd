@@ -20,8 +20,7 @@ const SE_AGACHA_CON_OTROS := 0.2
 const A_MARTIN := 0.62
 ## Con Ramón del hombro, los otros tiran para que les apunten a ellos.
 const A_MARTIN_LLEVANDO := 0.3
-## Los caídos dejan de animarse a estos segundos, y se ven a lo sumo los últimos tantos: así no pesan.
-const SE_AQUIETA := 4.0
+## Los caídos que se ven son a lo sumo los últimos tantos: así no pesan.
 const CAIDOS_A_LA_VISTA := 26
 const COLOR_TRAZADORA := Color(4.2, 1.9, 0.6, 0.9)
 
@@ -47,6 +46,7 @@ var vivos: Array[Britanico] = []
 var todos: Array[Britanico] = []
 ## Los que pelean al lado de Martín.
 var companeros: Array[Companero] = []
+var voces := Voceria.new()
 
 var _region := NavigationRegion3D.new()
 ## Lugares con una roca al lado.
@@ -59,6 +59,8 @@ var _avance := {}
 func _ready() -> void:
 	_region.navigation_mesh = caminos
 	add_child(_region)
+	voces.ataque = self
+	add_child(voces)
 
 
 ## Busca dónde se pueden esconder. Hay que llamarla cuando el monte ya tiene sus choques.
@@ -107,6 +109,8 @@ func mandar(flancos: Array[int]) -> void:
 	for i in flancos.size():
 		var medio := Vector3(flancos[i] * 13.0 + randf_range(-4, 4), 0, -randf_range(salen.x, salen.y) - i * 1.2)
 		_pareja(medio, flancos[i])
+	if flancos.size() >= 3:
+		voces.se_largan(Vector3(0, suelo_en(Vector3(0, 0, -salen.x)), -salen.x))
 	bajas.emit(vivos.size())
 
 
@@ -162,6 +166,8 @@ func _aparecer(donde: Vector3, flanco: int) -> Britanico:
 	nuevo.rotation.y = atan2(frente.x, frente.z)
 	nuevo.reset_physics_interpolation()
 	nuevo.cayo.connect(_al_caer)
+	nuevo.cayo.connect(voces.cayo)
+	nuevo.herido.connect(voces.le_dieron)
 	vivos.append(nuevo)
 	todos.append(nuevo)
 	return nuevo
@@ -182,7 +188,6 @@ func limpiar() -> void:
 
 func _al_caer(quien: Britanico) -> void:
 	vivos.erase(quien)
-	get_tree().create_timer(SE_AQUIETA, false).timeout.connect(quien.aquietarse)
 	var caidos := todos.filter(func(b: Britanico) -> bool: return not b.vivo() and b.visible)
 	if caidos.size() > CAIDOS_A_LA_VISTA:
 		(caidos[0] as Britanico).hide()

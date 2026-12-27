@@ -6,6 +6,8 @@ extends Infante
 signal cayo(quien: Britanico)
 ## Una bala le pasó cerca.
 signal susto
+## Le dieron y sigue vivo.
+signal herido(quien: Britanico)
 
 const MODELO: PackedScene = preload("res://assets/modelos/britanico.glb")
 const SILUETA: Shader = preload("res://shaders/silueta.gdshader")
@@ -18,6 +20,14 @@ const CADENCIA := Vector2(0.24, 0.55)
 const TIRA_PARADO := 0.6
 const TIROS := Vector2i(3, 7)
 const ESCONDIDO := Vector2(0.5, 1.6)
+## Cuántos tiros antes de cambiar el cargador, y cuánto tarda.
+const CARGADOR := 20
+const SEGUNDOS_RECARGA := 3.3
+## Los que se tiran cuerpo a tierra, si desde el pasto igual ven a quién tirarle.
+const CUERPO_A_TIERRA := 0.4
+const OJOS_EN_TIERRA := 0.36
+## Con qué probabilidad, por segundo, tropieza subiendo.
+const TROPIEZA := 0.10
 ## Los primeros tiros de cada uno siempre pasan de largo: dan tiempo a reaccionar.
 const ERRADOS := 2
 ## Metros que puede errar a 30 m: al empezar a tirar y cuando ya afinó.
@@ -40,11 +50,19 @@ static var _contorno: ShaderMaterial
 
 var _tirados := 0
 var _parado_para_tirar := true
+var _en_tierra := false
+var _cartuchos := randi_range(8, CARGADOR)
+var _recargando := 0.0
+## Cuánto se agacha para correr, y para qué lado se asoma: cada uno lo suyo.
+var _agachado_al_correr := randf_range(0.05, 0.42)
+var _asoma := randf_range(0.08, 0.2) * (1.0 if randf() < 0.5 else -1.0)
+var _asustado := 0.0
 
 
 func _init() -> void:
 	super()
 	collision_layer = CAPA
+	brio = randf_range(0.8, 1.02)
 
 
 func _ready() -> void:
@@ -68,15 +86,39 @@ func _physics_process(delta: float) -> void:
 		_girar(_blanco() - global_position, delta, 5.0)
 		return
 	_espera -= delta
+	_asustado = move_toward(_asustado, 0.0, delta * 0.7)
+	_soldado.punteria().encogido = _encogido()
 	match estado:
-		Estado.CORRE: _correr(delta)
+		Estado.CORRE:
+			_correr(delta)
+			if corriendo() and _va > 3.0 and randf() < TROPIEZA * delta:
+				_va = 1.4
+				_soldado.golpear(Vector3(randf_range(5.0, 7.0), randf_range(-2.5, 2.5), randf_range(-2.5, 2.5)))
 		Estado.CUBIERTO: _esconderse(delta)
 		Estado.ASOMADO: _tirar(delta)
 	_pisar_el_suelo(delta)
 
 
+func _encogido() -> float:
+	match estado:
+		Estado.CORRE: return _agachado_al_correr + _asustado * 0.3
+		Estado.CUBIERTO: return 0.0 if _en_tierra else 0.32 + _asustado * 0.4
+	return 0.0
+
+
 func _esconderse(delta: float) -> void:
-	_girar(_blanco() - global_position, delta, 5.0)
+	_acomodar_pies(_blanco() - global_position, delta)
+	_buscar(delta)
+	if _recargando > 0.0:
+		_recargando -= delta
+		if _recargando <= 0.0:
+			_cartuchos = CARGADOR
+			_soldado.posar("l1a1_Tierra" if _en_tierra else "l1a1_Bajo")
+		return
+	if _cartuchos <= 0:
+		_recargando = SEGUNDOS_RECARGA
+		_soldado.posar("l1a1_TierraRecargar" if _en_tierra else "l1a1_Recargar")
+		return
 	if _espera <= 0.0:
 		if ataque.pedir_turno(self):
 			_pasar_a(Estado.ASOMADO)
@@ -84,8 +126,19 @@ func _esconderse(delta: float) -> void:
 			_espera = randf_range(0.3, 0.9)
 
 
+## Para girar en el lugar mueve los pies: no da vueltas como una estatua.
+func _acomodar_pies(hacia: Vector3, delta: float) -> void:
+	if _en_tierra:
+		_girar(hacia, delta, 2.0)
+		return
+	var falta := absf(angle_difference(rotation.y, atan2(-hacia.x, -hacia.z)))
+	_girar(hacia, delta, 3.5)
+	_soldado.mover("AgachadoCaminar" if falta > 0.2 else "Agachado", 0.9)
+
+
 func _tirar(delta: float) -> void:
-	_girar(_blanco() - global_position, delta, 8.0)
+	_girar(_blanco() - global_position, delta, 5.0)
+	_soldado.punteria().mirada = Vector2.ZERO
 	var ojos := global_position + Vector3.UP * _altura_ojos()
 	_apuntar(ojos, _blanco())
 	if _espera > 0.0:
@@ -95,6 +148,9 @@ func _tirar(delta: float) -> void:
 		return
 	_disparar()
 	_quedan -= 1
+	_cartuchos -= 1
+	if _cartuchos <= 0:
+		_quedan = 0
 	_espera = randf_range(CADENCIA.x, CADENCIA.y)
 
 
@@ -103,7 +159,7 @@ func _blanco() -> Vector3:
 
 
 func _altura_ojos() -> float:
-	return OJOS_PARADO if _parado_para_tirar else OJOS_AGACHADO
+	return OJOS_EN_TIERRA if _en_tierra else OJOS_PARADO if _parado_para_tirar else OJOS_AGACHADO
 
 
 func _pasar_a(nuevo: Estado) -> void:
@@ -111,22 +167,33 @@ func _pasar_a(nuevo: Estado) -> void:
 		ataque.soltar_turno(self)
 	super(nuevo)
 	_soldado.apuntar_a(0.0)
+	_soldado.punteria().ladeo = 0.0
 	match estado:
 		Estado.CORRE:
-			_soldado.mover("Esprintar", RAPIDEZ / PASO["Esprintar"])
+			_en_tierra = false
+			_recargando = 0.0
+			_soldado.punteria().mirada = Vector2.ZERO
+			_soldado.mover("Esprintar", 0.4)
 			_soldado.posar("l1a1_Correr")
 		Estado.CUBIERTO:
 			_espera = randf_range(ESCONDIDO.x, ESCONDIDO.y)
-			_soldado.mover("Agachado", 1.0)
-			_soldado.posar("l1a1_Bajo")
+			# Cuando frena, el cuerpo se le va para adelante
+			if _va > 2.0:
+				_soldado.golpear(Vector3(3.5, randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)))
+			_va = 0.0
+			_soldado.mover("Tierra" if _en_tierra else "Agachado", 1.0)
+			_soldado.posar("l1a1_Tierra" if _en_tierra else "l1a1_Bajo")
 		Estado.ASOMADO:
+			_en_tierra = (_en_tierra or randf() < CUERPO_A_TIERRA) and ataque.se_ve(global_position + Vector3.UP * OJOS_EN_TIERRA, _blanco())
 			# Si agachado ya lo ve, a veces igual se para: de pie se lo distingue contra la bengala
 			_parado_para_tirar = randf() < TIRA_PARADO or not ataque.se_ve(global_position + Vector3.UP * OJOS_AGACHADO, _blanco())
-			_soldado.mover("Quieto" if _parado_para_tirar else "Agachado", 1.0)
-			_soldado.posar("l1a1_Apuntar")
+			_soldado.mover("Tierra" if _en_tierra else "Quieto" if _parado_para_tirar else "Agachado", 1.0)
+			_soldado.posar("l1a1_Tierra" if _en_tierra else "l1a1_Apuntar")
+			if not _en_tierra:
+				_soldado.punteria().ladeo = _asoma
 			_quedan = randi_range(TIROS.x, TIROS.y)
 			_espera = randf_range(0.55, 0.9)
-	_poner_alto(1.05 if estado == Estado.ASOMADO and not _parado_para_tirar else ALTO[estado])
+	_poner_alto(0.55 if _en_tierra else 1.05 if estado == Estado.ASOMADO and not _parado_para_tirar else ALTO[estado])
 
 
 # --- Tirar
@@ -156,10 +223,14 @@ func lastimar(cuanto: float, desde: Vector3) -> void:
 	if not vivo():
 		return
 	vida -= cuanto
-	_soldado.sacudir()
+	var hacia := (global_position - desde) * Vector3(1, 0, 1)
 	if vida <= 0.0:
-		_caer(desde)
-	elif estado == Estado.ASOMADO and not fijo:
+		_caer(hacia.normalized() * clampf(cuanto / 60.0, 1.0, 2.6))
+		return
+	_sacudon(hacia, 11.0)
+	_asustado = 1.0
+	herido.emit(self)
+	if estado == Estado.ASOMADO and not fijo:
 		_pasar_a(Estado.CUBIERTO)
 
 
@@ -168,6 +239,8 @@ func asustar() -> void:
 	if fijo:
 		susto.emit()
 		return
+	_asustado = 1.0
+	_soldado.golpear(Vector3(randf_range(1.5, 3.5), randf_range(-1.5, 1.5), 0))
 	if estado == Estado.ASOMADO:
 		_pasar_a(Estado.CUBIERTO)
 
@@ -187,30 +260,13 @@ func cubrirse() -> void:
 	_poner_alto(0.8)
 
 
-## Ya cayó del todo: queda quieto y no gasta más.
-func aquietarse() -> void:
-	_soldado.process_mode = Node.PROCESS_MODE_DISABLED
-	set_physics_process(false)
-
-
-func _caer(desde: Vector3) -> void:
-	var corria := corriendo()
+## empuje: hacia dónde lo tira el golpe.
+func _caer(empuje: Vector3) -> void:
 	if estado == Estado.ASOMADO:
 		ataque.soltar_turno(self)
+	_desplomar(empuje)
 	estado = Estado.CAIDO
 	collision_layer = 0
 	for malla: MeshInstance3D in _soldado.find_children("*", "MeshInstance3D", true, false):
 		malla.material_overlay = null
-	_soldado.caer("CaerAdelante" if corria or randf() < 0.35 else "CaerAtras")
-	# Queda acostado siguiendo la pendiente
-	var normal := ataque.pendiente_en(global_position)
-	var hacia := desde - global_position if not corria else -global_basis.z
-	hacia = hacia - normal * hacia.dot(normal)
-	if hacia.length() < 0.05:  # La explosión fue justo encima: cae para donde miraba
-		hacia = -global_basis.z - normal * -global_basis.z.dot(normal)
-	hacia = hacia.normalized()
-	var tirado := Basis.looking_at(hacia, normal)
-	var t := create_tween().set_parallel()
-	t.tween_property(self, "quaternion", tirado.get_rotation_quaternion(), 0.8).set_ease(Tween.EASE_IN)
-	t.tween_property(self, "global_position:y", ataque.suelo_en(global_position), 0.3)
 	cayo.emit(self)

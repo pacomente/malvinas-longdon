@@ -371,8 +371,12 @@ func _prender_la_batalla() -> void:
 	contraluz.name = "Contraluz"
 	contraluz.aire = aire
 	add_child(contraluz)
-	for f in FUEGOS:
+	for f in _fuegos():
 		Fuego.en(self, _en_el_suelo(Vector3(f.x, 0, f.y)), f.z)
+
+
+func _fuegos() -> Array[Vector3]:
+	return FUEGOS
 
 
 ## Venían en silencio. Uno pisa una mina ladera abajo y empieza todo.

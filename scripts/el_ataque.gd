@@ -1,6 +1,7 @@
 class_name ElAtaque
 extends Longdon
-## "Los que quedan", escena 3: "El ataque enemigo". Los cuatro esperan a oscuras, y cuando la bengala prende ya los tienen encima.
+## "Los que quedan", escena 3: "El ataque enemigo". Los cuatro esperan a oscuras, y cuando la bengala prende los tienen en el alambre, subiendo.
+## Cada vez suben más, y cada vez llegan más arriba.
 ## No es la misión Longdon otra vez: acá Martín corre de un compañero al otro. Le lleva cargadores a Beto y va a buscar a Ramón, que se quedó sin poder tirar.
 ## El monte, los británicos y la batalla de alrededor son los de esa misión. Los diálogos los escribió Claude.
 
@@ -13,7 +14,10 @@ const SALEN_DE := {"Beto": Vector3(-3.6, 0, 1.5), "Ramón": Vector3(2.2, 0, -0.3
 const CALLADOS: Array[int] = [0, -1, 1, 0, -1, 1]
 const PASO_CALLADO := 0.93
 ## A cuántos metros de la línea de los pozos se quedan.
-const NO_PASAN_DE := 12.5
+const NO_PASAN_DE := 18.5
+## En cada parte: hasta cuántos metros de los pozos llegan, y cuántos hay siempre subiendo por lo menos.
+const LLEGAN_A := {Momento.ENCIMA: 16.0, Momento.BETO: 13.5, Momento.RAMON: 11.5, Momento.ADENTRO: 8.0}
+const SIEMPRE_HAY := {Momento.BETO: 5, Momento.RAMON: 6, Momento.ADENTRO: 9}
 ## El alambre con latas está ladera abajo.
 const ALAMBRE := Vector3(-1.2, 0, -23.9)
 const LATAS: AudioStream = preload("res://assets/sonidos/latas_alambre.wav")
@@ -109,6 +113,13 @@ func _anochecer() -> void:
 	for roca: ShaderMaterial in ($Pedregal as Pedregal)._vestidas.values():
 		roca.set_shader_parameter("tinte", Vector3(0.40, 0.42, 0.44))
 		roca.set_shader_parameter("mojada", 0.75)
+
+
+## El fuego chico que en la misión arde al lado del pozo, acá queda ladera abajo: tan cerca, su humo era una bola negra que tapaba a los que suben.
+func _fuegos() -> Array[Vector3]:
+	var hay := FUEGOS.duplicate()
+	hay[-1] = Vector3(-17.0, -27.0, 0.7)
+	return hay
 
 
 ## Las piedras del reparo donde estuvieron sentados siguen atrás del pozo.
@@ -347,19 +358,27 @@ func _mandar_callados() -> void:
 	_callados.assign(_ataque.vivos)
 	for b in _callados:
 		b.set_physics_process(false)
-		b._soldado.mover("AgachadoCaminar", 1.0)
 		b._soldado.posar("l1a1_Correr")
 		b.set_meta("pie", randf())
+		b.set_meta("paso", randf_range(0.85, 1.14))
+		b.set_meta("para", randf_range(1.0, 7.0))
 
 
 func _physics_process(delta: float) -> void:
 	for c in _callan:
 		c._espera = ESPERAN_SIN_TIRAR
 	for b in _callados:
-		var va := b.global_position - b.global_basis.z * PASO_CALLADO * delta
-		if va.z > -NO_PASAN_DE:
+		# Van a tientas: cada tanto uno se queda quieto, escucha y sigue
+		var para: float = b.get_meta("para") - delta
+		b.set_meta("para", para if para > -1.1 else randf_range(3.0, 8.0))
+		var ritmo: float = b.get_meta("paso")
+		var va := b.global_position - b.global_basis.z * PASO_CALLADO * ritmo * delta
+		b._buscar(delta, 0.7)
+		b._soldado.punteria().encogido = 0.12 if para > 0.0 else 0.3
+		if va.z > -NO_PASAN_DE or para < 0.0:
 			b._soldado.mover("Agachado", 0.6)
 			continue
+		b._soldado.mover("AgachadoCaminar", ritmo)
 		b.global_position = Vector3(va.x, _ataque.suelo_en(va), va.z)
 		# Se los escucha pisar la turba, muy bajito
 		var pie: float = b.get_meta("pie") + delta * 1.35
@@ -369,7 +388,7 @@ func _physics_process(delta: float) -> void:
 		b.set_meta("pie", pie)
 
 
-## La luz los agarra a doce metros. O tiró alguien antes de tiempo.
+## La luz los agarra cruzando el alambre. O tiró alguien antes de tiempo.
 func _descubrir() -> void:
 	if _descubiertos:
 		return
@@ -408,25 +427,26 @@ func _pelear_desde(cual: Momento) -> void:
 		if m < cual:
 			continue
 		momento = m
+		_ataque.cerca = LLEGAN_A[m]
 		await partes[m].call(yo)
 		if yo != _intento:
 			return
 	_quedarse_solo()
 
 
-## Que nunca falten: si quedan menos que esos, suben más. Por qué lado, lo dice cada parte.
-func _que_no_falten(piso: int, flancos: Array) -> void:
-	if _ataque.vivos.size() < piso:
+## Que nunca falten: si quedan pocos, suben más. Por qué lado, lo dice cada parte.
+func _que_no_falten(flancos: Array, aflojan := 0) -> void:
+	if _ataque.vivos.size() < SIEMPRE_HAY[momento] - aflojan:
 		var van: Array[int] = []
 		van.assign(flancos)
 		_ataque.mandar(van)
 
 
 func _encima(yo: int) -> void:
-	_pantalla.mostrar_objetivo("¡Tirá! Los tenés encima")
+	_pantalla.mostrar_objetivo("¡Tirá! Suben por la ladera")
 	if not await _hasta(func() -> bool: return _ataque.vivos.size() <= 5, yo, 75.0):
 		return
-	_ataque.mandar([1, 0] as Array[int])
+	_ataque.mandar([1, 0, -1] as Array[int])
 	await _hasta(func() -> bool: return _ataque.vivos.size() <= 4, yo, 45.0)
 
 
@@ -441,7 +461,7 @@ func _con_beto(yo: int) -> void:
 	while yo == _intento and not _lleva_cargadores:
 		await _esperar(0.25)
 		otra -= 0.25
-		_que_no_falten(4, [0, 1])
+		_que_no_falten([0, 1])
 		if otra <= 0.0:
 			otra = INSISTEN
 			_gritos.charlar("at_beto_1", true)
@@ -455,7 +475,7 @@ func _con_beto(yo: int) -> void:
 	_mortero(randf_range(9.0, 12.0))
 	while yo == _intento and not dados.ya:
 		await _esperar(0.1)
-		_que_no_falten(4, [-1])
+		_que_no_falten([-1])
 	_dar.habilitado = false
 	if yo != _intento:
 		return
@@ -470,7 +490,7 @@ func _con_beto(yo: int) -> void:
 	_callar(_beto, false)
 	_gritos.charlar("at_izquierda", true)
 	_pantalla.mostrar_objetivo("Se meten por la izquierda. Frenalos con Beto")
-	_ataque.mandar([-1, -1, -1] as Array[int])
+	_ataque.mandar([-1, -1, 0, -1] as Array[int])
 	_otra_bengala()
 	await _hasta(func() -> bool: return _ataque.vivos.size() <= 3, yo, 70.0)
 
@@ -550,7 +570,7 @@ func _con_ramon(yo: int) -> void:
 	_quebrarse(true)
 	_gritos.charlar("at_ramon_1", true)
 	_pantalla.mostrar_objetivo("Ramón dejó de tirar. Andá a verlo, al otro extremo de la trinchera")
-	_ataque.mandar([1, 0] as Array[int])
+	_ataque.mandar([1, 0, 1, -1] as Array[int])
 	_hablarle.habilitado = true
 	var fue := {"ya": false}
 	_hablarle.hecho.connect(func() -> void: fue.ya = true, CONNECT_ONE_SHOT)
@@ -558,7 +578,7 @@ func _con_ramon(yo: int) -> void:
 	while yo == _intento and not fue.ya:
 		await _esperar(0.1)
 		otra -= 0.1
-		_que_no_falten(4, [1])
+		_que_no_falten([1])
 		if otra <= 0.0:
 			otra = INSISTEN
 			_gritos.charlar("at_ramon_1", true)
@@ -665,7 +685,7 @@ func _adentro(yo: int) -> void:
 	Sonidos.bucle(&"batalla_lejana", 3.0)
 	_gritos.charlar("at_todos_1", true)
 	_pantalla.mostrar_objetivo("Aguantá al lado de Ramón")
-	_ataque.mandar([0, 1, -1, 1, 0, -1] as Array[int])
+	_ataque.mandar([0, 1, -1, 1, 0, -1, 1] as Array[int])
 	_otra_bengala()
 	var va := 0.0
 	var ramon_tira := false
@@ -673,7 +693,7 @@ func _adentro(yo: int) -> void:
 	while yo == _intento and va < AGUANTAR:
 		await _esperar(0.5)
 		va += 0.5
-		_que_no_falten(7 if va < AGUANTAR - 14.0 else 4, [1, 0] if fmod(va, 2.0) < 1.0 else [0, -1])
+		_que_no_falten([1, 0] if fmod(va, 2.0) < 1.0 else [0, -1], 0 if va < AGUANTAR - 14.0 else 4)
 		if not ramon_tira and va >= RAMON_VUELVE:
 			# Nadie se lo pide: se levanta solo y tira al lado de Martín
 			ramon_tira = true

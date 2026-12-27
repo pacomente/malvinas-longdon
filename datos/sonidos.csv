@@ -26,3 +26,10 @@ grupo_mirando_planos,Archivo_Rotondo/grupo_mirando_planos,Ambiente,0,0,1,no,Cap�
 respira_temblando,Frio/respira_temblando_loop,Voces,-9,0,1,si,La espera en el pozo. Grabación real
 se_frota_las_manos,Frio/se_frota_las_manos,Voces,-12,0.05,2,no,La espera en el pozo. Grabación real
 gritos_lejos,Frio/gritos_lejos,Voces,-7,0.08,45,no,Los que pelean en las otras posiciones. No se entiende lo que dicen
+grito_orden,Gritos/orden_01|Gritos/orden_02|Gritos/orden_03|Gritos/orden_04|Gritos/orden_05,Voces,-3,0.05,13,no,Los británicos se llaman entre ellos. Grabación real
+grito_asalto,Gritos/asalto_01|Gritos/asalto_02|Gritos/asalto_03|Gritos/asalto_04,Voces,-5,0.06,16,no,Un británico que sube gritando. Grabación real
+grito_asalto_coro,Gritos/asalto_coro_01,Voces,-4,0.04,34,no,Muchos que se largan ladera arriba. Grabación real
+grito_dolor,Gritos/dolor_01|Gritos/dolor_02|Gritos/dolor_03|Gritos/dolor_04|Gritos/dolor_05|Gritos/dolor_06|Gritos/dolor_07|Gritos/dolor_08,Voces,-4,0.06,9,no,Al que le pegan. Grabación real
+grito_caida,Gritos/caida_01|Gritos/caida_02|Gritos/caida_03|Gritos/caida_04|Gritos/caida_05|Gritos/caida_06,Voces,-5,0.05,12,no,Al que cae. Grabación real
+grito_quejido,Gritos/quejido_01|Gritos/quejido_02|Gritos/quejido_03|Gritos/quejido_04,Voces,-9,0.05,7,no,Un herido entre las piedras. Grabación real
+grito_nuestro,Gritos/nuestro_01|Gritos/nuestro_02|Gritos/nuestro_03|Gritos/nuestro_04|Gritos/nuestro_05|Gritos/nuestro_06|Gritos/nuestro_07,Voces,-5,0.04,11,no,Los argentinos. No se entiende lo que dicen. Grabación real

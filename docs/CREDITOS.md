@@ -139,6 +139,18 @@ Grabaciones reales de freesound.org, CC0, con el volumen parejo y recortadas.
 - gritos_lejos: "R15-73-Small Group of Men Shouting", craigsmith. Suena lejos y no se entiende. https://freesound.org/s/480805/
 - latas_alambre: "rattling of cans.wav", jpjurilla. Las latas del alambre, en "El ataque" (recortada, sin graves y con un poco de eco). La versión de partida está en herramientas/sonidos_base. https://freesound.org/s/562407/
 
+## Los gritos del combate (0.29.0, assets/audio/Gritos)
+
+Grabaciones reales de freesound.org, CC0, recortadas y emparejadas con herramientas/mezclar_gritos.py. Las versiones de partida están en herramientas/sonidos_base/gritos. Son actores, archivos de sonido y gente que se grabó gritando: ninguna es de la guerra.
+
+- orden: "R21-25-Man Yells Hold Up", craigsmith. https://freesound.org/s/481758/
+- asalto: "Scream 2", ihitokage (https://freesound.org/s/656065/); "Man Screaming - Again", esmayorga (https://freesound.org/s/569083/); "R28-33-Man Long and Short Yells", craigsmith (https://freesound.org/s/482801/)
+- asalto_coro: "CRWDBatl_Crowd Yells Charge", ShangusBurger. https://freesound.org/s/763823/
+- dolor: "Soft Male Vocal, Short Pained/Exhertion Groans", salemaudio (https://freesound.org/s/803168/); "WoundedMaleShort", AncientWarrior (https://freesound.org/s/567989/); "Male Screams [1]", marc3122 (https://freesound.org/s/556976/)
+- caida: "Wounded man scream", joseppujol (https://freesound.org/s/221544/); "Male Death 4", scorpion67890 (https://freesound.org/s/396801/); "Man Screams", Capt_Bligh1 (Sam Qualiana) (https://freesound.org/s/690702/); "Grito-hombre", esmayorga (https://freesound.org/s/356313/); "Medium Male Pain Grunts", unfa (https://freesound.org/s/610998/)
+- quejido: "Medium Male Pain Grunts", unfa; "Wounded man", Ranner (https://freesound.org/s/488424/)
+- nuestro: "15-GritoCuidado", ureuchiha (https://freesound.org/s/471720/); "GRITOS_LEJANOS", SAUL92 (https://freesound.org/s/365004/); "76-GritoPersona", Caap (https://freesound.org/s/427124/); "39-gritos hombre", Tomycatts (https://freesound.org/s/429336/)
+
 ## Voces de la película (0.20.0, assets/voces_pelicula)
 
 - Película "Iluminados por el fuego" (2005), dirigida por Tristán Bauer. El audio sale del video La_Guerra_De_Malvina_Representacion.mp4 que mandó el autor del juego, cortado con herramientas/cortar_pelicula.py. Los subtítulos están en datos/voces_pelicula.csv.

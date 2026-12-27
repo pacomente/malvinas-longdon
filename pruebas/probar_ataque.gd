@@ -67,11 +67,11 @@ func _entera() -> void:
 	_revisar("2. caminan %.1f m en 3 s" % camino, camino > 2.0 and camino < 3.5)
 	_revisar("2. suena el alambre", await _hasta(func() -> bool: return _dijo("Tocaron el alambre"), 12.0))
 	_revisar("2. ningún compañero tiró", _a._companeros.all(func(c: Companero) -> bool: return c._tirados == 0))
-	_revisar("2. la bengala los muestra encima, y recién ahí la orden", await _hasta(func() -> bool: return _dijo("¡Ahora! ¡Fuego!"), 25.0) and Bengala.alumbrando() > 0.6)
+	_revisar("2. la bengala los muestra en el alambre, y recién ahí la orden", await _hasta(func() -> bool: return _dijo("¡Ahora! ¡Fuego!"), 25.0) and Bengala.alumbrando() > 0.6)
 	var cerca := INF
 	for b in _a._ataque.vivos:
 		cerca = minf(cerca, b.global_position.distance_to(_jugador.global_position))
-	_revisar("2. el más cercano está a %.1f m" % cerca, cerca < 16.0 and cerca > 9.0)
+	_revisar("2. el más cercano está a %.1f m" % cerca, cerca < 23.0 and cerca > 16.0)
 	print("   empieza a los %.0f s" % (_tiempo - desde))
 	_revisar("3. tiran los tres", await _hasta(func() -> bool: return _a._companeros.all(func(c: Companero) -> bool: return c._tirados > 2), 25.0))
 	_revisar("4. Beto se queda sin nada", await _hasta(func() -> bool: return _a.momento == ElAtaque.Momento.BETO, 130.0) and _dijo("¡Cargadores!"))

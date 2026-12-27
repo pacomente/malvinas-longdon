@@ -253,9 +253,9 @@ efectos = NodePath("../Efectos")
 caminos = ExtResource("monte_caminos_res")
 erran = 1.45
 tiran_a_la_vez = 8
-cerca = 7.5
+cerca = 16.0
 terreno = Rect2(-32, -66, 64, 55.5)
-salen = Vector2(15, 23)
+salen = Vector2(30, 38)
 rodean = true
 cada_avance = Vector2(1.3, 3.2)
 

@@ -35,11 +35,15 @@ func preparar_combate() -> void:
 	_martin.paso_un_tiro.connect(_ataque.paso_un_tiro)
 	_martin.cayo.connect(_al_caer_martin)
 	_gritos.dialogo = _dialogo
+	_ataque.voces.dialogo = _dialogo
 	_gritos.puede_hablar = _puede_hablar
 	add_child(_gritos)
 	for c: Companero in $Companeros.get_children():
 		c.ataque = _ataque
 		c.grita.connect(_al_gritar)
+		c.grita.connect(func(quien: Companero, que: String) -> void:
+			if que == "herido":
+				_ataque.voces.le_dieron(quien))
 		_companeros.append(c)
 		if c.nombre != "":
 			_dialogo.lugares[c.nombre] = c

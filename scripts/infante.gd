@@ -6,6 +6,9 @@ extends CharacterBody3D
 enum Estado { CORRE, CUBIERTO, ASOMADO, CAIDO }
 
 const RAPIDEZ := 4.6
+## Metros por segundo que gana y pierde: nadie arranca ni frena de golpe.
+const ARRANCA := 8.0
+const FRENA := 9.0
 ## Metros por segundo a los que cada animación pisa sin patinar.
 const PASO := {"Esprintar": 4.6, "AgachadoCaminar": 0.93}
 const ALTO := {Estado.CORRE: 1.7, Estado.CUBIERTO: 1.05, Estado.ASOMADO: 1.7}
@@ -28,6 +31,11 @@ var _tramo := 0
 var _espera := 0.0
 var _quedan := 0
 var _boca := Arma.l1a1().boca
+## Cada uno tiene su voz, y corre a su manera.
+var tono := randf_range(0.9, 1.1)
+var brio := 1.0
+var _va := 0.0
+var _busca := 0.0
 
 
 func _init() -> void:
@@ -45,6 +53,7 @@ func _vestir(modelo: PackedScene) -> void:
 	_soldado.rotation.y = PI
 	add_child(_soldado)
 	cara = Cara.en(_soldado)
+	_soldado.punteria().soltura = 1.0
 	_poner_alto(ALTO[Estado.CUBIERTO])
 	_soldado.mover("Agachado", 1.0)
 	_respirar()
@@ -77,6 +86,7 @@ func corriendo() -> bool:
 func correr_por(camino: PackedVector3Array) -> void:
 	_camino = camino
 	_tramo = 0
+	_va = 0.0
 	_pasar_a(Estado.CORRE)
 
 
@@ -86,6 +96,7 @@ func _pasar_a(nuevo: Estado) -> void:
 
 func _correr(delta: float) -> void:
 	if _tramo >= _camino.size():
+		_soldado.punteria().ladeo = 0.0
 		_pasar_a(Estado.CUBIERTO)
 		return
 	var va := _camino[_tramo] - global_position
@@ -94,8 +105,38 @@ func _correr(delta: float) -> void:
 		_tramo += 1
 		return
 	var rumbo := va.normalized()
-	global_position += rumbo * minf(RAPIDEZ * delta, va.length())
-	_girar(rumbo, delta, 9.0)
+	var falta := va.length()
+	for i in range(_tramo + 1, _camino.size()):
+		falta += _camino[i].distance_to(_camino[i - 1])
+	_va = move_toward(_va, minf(RAPIDEZ * brio, sqrt(2.0 * FRENA * falta) + 0.6), delta * (ARRANCA if _va < RAPIDEZ * brio else FRENA))
+	global_position += rumbo * minf(_va * delta, va.length())
+	var antes := rotation.y
+	_girar(rumbo, delta, 7.0)
+	_soldado.mover("Esprintar", maxf(_va, 1.6) / PASO["Esprintar"])
+	_soldado.punteria().ladeo = clampf(-angle_difference(antes, rotation.y) / maxf(delta, 0.001) * 0.07, -0.22, 0.22)
+
+
+## Mientras espera, busca con la cabeza para un lado y para el otro.
+func _buscar(delta: float, cuanto := 0.55) -> void:
+	_busca -= delta
+	if _busca <= 0.0:
+		_busca = randf_range(0.5, 1.9)
+		_soldado.punteria().mirada = Vector2(randf_range(-cuanto, cuanto), randf_range(-0.12, 0.16))
+
+
+## Un golpe de atrás para adelante, visto desde el cuerpo: lo dobla para donde lo empujan.
+func _sacudon(hacia: Vector3, fuerza: float) -> void:
+	var d := _soldado.global_basis.orthonormalized().inverse() * hacia.normalized()
+	_soldado.golpear(Vector3(d.z, randf_range(-0.6, 0.6), -d.x) * fuerza)
+
+
+## Se desploma donde está, con la velocidad que traía. empuje: hacia dónde lo tira el golpe.
+func _desplomar(empuje: Vector3) -> void:
+	var caida := Caida.en(_soldado, -global_basis.z * _va if corriendo() else Vector3.ZERO, empuje, _boca)
+	caida.quieto.connect(func() -> void:
+		_soldado.congelar(caida.postura)
+		_soldado.process_mode = Node.PROCESS_MODE_DISABLED
+		set_physics_process(false))
 
 
 func _poner_alto(alto: float) -> void:
