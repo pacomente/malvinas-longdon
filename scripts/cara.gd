@@ -39,6 +39,10 @@ var _desde := 0.0
 var _segundo := -1.0
 ## Va por su cuenta, sin que nadie le marque el tiempo: hasta qué segundo.
 var _solo := 0.0
+## Los movimientos chicos: cejas que se levantan un momento y un gesto que sube y baja.
+var _reloj := randf() * 100.0
+var _cejas := 0.0
+var _ruido := FastNoiseLite.new()
 var _parpadea := randf_range(1.0, 4.0)
 
 
@@ -62,6 +66,8 @@ static func en(cuerpo: Node) -> Cara:
 				piel.subsurf_scatter_enabled = true
 				piel.subsurf_scatter_skin_mode = true
 				piel.subsurf_scatter_strength = 0.18
+	c._ruido.seed = randi()
+	c._ruido.frequency = 1.0
 	cuerpo.add_child(c)
 	return c
 
@@ -101,6 +107,11 @@ func callar() -> void:
 	_letras.clear()
 
 
+## Un parpadeo ahora, por el susto.
+func parpadear() -> void:
+	_parpadea = 0.0
+
+
 func hablando() -> bool:
 	return not _letras.is_empty()
 
@@ -126,6 +137,10 @@ func _forma() -> String:
 
 func _process(delta: float) -> void:
 	var quiere := {}
+	_reloj += delta
+	_cejas -= delta
+	if _cejas < -3.0 and randf() < delta * 0.35:
+		_cejas = 0.9
 	if _solo > 0.0:
 		_segundo += delta
 		if _segundo > _solo:
@@ -143,12 +158,18 @@ func _process(delta: float) -> void:
 			quiere["Boca"] = suena
 	var cual := gesto_al_hablar if habla and gesto_al_hablar != "" else gesto
 	if cual != "":
-		quiere[cual] = fuerza
+		# El gesto no queda pegado: sube y baja, y al hablar marca lo que dice
+		quiere[cual] = clampf(fuerza * (1.0 + _ruido.get_noise_1d(_reloj * 0.55) * 0.9) + (maxf(0.0, _ruido.get_noise_1d(_reloj * 2.4 + 300.0)) * 0.30 if habla else 0.0), 0.0, 1.0)
+	if _cejas > 0.0 and not cerrados:
+		quiere["Miedo"] = maxf(quiere.get("Miedo", 0.0), 0.28 * sin(PI * minf(_cejas / 0.9, 1.0)))
+	if not habla:
+		# Los labios se despegan al respirar
+		quiere["Abierta"] = maxf(0.0, _ruido.get_noise_1d(_reloj * 0.8 + 600.0)) * 0.12
 	for f in ademas:
 		quiere[f] = quiere.get(f, 0.0) + ademas[f]
 	if tirita and not habla:
 		var ahora := Time.get_ticks_msec() / 1000.0
-		quiere["Abierta"] = maxf(0.0, sin(ahora * 47.0)) * 0.10 * maxf(0.0, sin(ahora * 0.9 + _mallas[0].get_instance_id() % 7))
+		quiere["Abierta"] += maxf(0.0, sin(ahora * 47.0)) * 0.10 * maxf(0.0, sin(ahora * 0.9 + _mallas[0].get_instance_id() % 7))
 	_parpadea -= delta
 	if _parpadea < 0.0:
 		quiere["Parpadeo"] = 1.0

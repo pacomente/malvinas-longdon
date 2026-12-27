@@ -154,7 +154,7 @@ Todo hablado bajo, de noche y con frío, a un palmo del micrófono. Las de Beto 
 | `lq_43_sosa_fijate` | Sosa | Andá hasta el pozo y fijate. Agachado. | Bajo, rápido |
 | `lq_44_martin_gente` | Martín | ¡Hay gente abajo! | Sin gritar, con el aire justo |
 | `lq_45_sosa_cuantos` | Sosa | ¿Cuántos? | De lejos, bajo |
-| `lq_46_martin_no_se_mueven` | Martín | No sé... No se mueven. | Susurro |
+| `lq_46_martin_al_piso` | Martín | No sé... Se tiraron al piso. | Susurro |
 | `lq_47_martin_no_estan` | Martín | No están. Ya no están. | Se le va la voz |
 | `lq_48_sosa_volve` | Sosa | ¡Martín! ¡Volvé! ¡Volvé para acá! | Grito |
 | `lq_49_beto_mirame` | Beto | Ramón. Ramón, mirame. | Despacio, con cariño |

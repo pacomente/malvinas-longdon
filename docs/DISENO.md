@@ -570,10 +570,18 @@ Con actuación facial, pausas, respiración y animaciones corporales. "Nada de p
 - **La música desaparece:** en la calma entra bajita `musica_calma` (original, `herramientas/componer_quedan.py calma`) y se corta en seco con el primer resplandor. Quedan más de dos segundos de silencio hasta que llega el estampido, y no vuelve a haber música.
 - **Las explosiones a la distancia:** `scripts/fuego_lejano.gd` prende el resplandor atrás de las lomas, alumbra las caras y hace llegar el sonido con el retraso de la distancia. Las de cerca son las de siempre (`explosion.gd`); ahora también sacuden las cámaras de `cine.gd`.
 - **Las comunicaciones confusas:** frases cortadas que se contradicen, voces encimadas que no se entienden (`radio_voces`, hecha con `herramientas/pasar_por_radio.py`) y, cuando Sosa contesta, solo ruido.
-- **Lo que se juega:** tapar la lata para que no los vean, ir agachado hasta el pozo y mirar el valle, volver y agarrar el fusil. Con una bengala se ven siluetas quietas en el campo abierto; con la siguiente ya no están.
+- **Lo que se juega:** tapar la lata para que no los vean, ir agachado hasta el pozo y mirar el valle, volver y agarrar el fusil. Una bengala agarra a los británicos caminando en el campo abierto: unos se tiran, otros se agachan, uno corre. Con la siguiente ya no están.
 - La primera explosión es la mina que pisó un soldado británico y que cortó el avance en silencio sobre Longdon. En la escena nadie lo sabe.
 - **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas de la escena (`lq_30` a `lq_53`), porque su texto cuenta la situación y no trae diálogos, y las tres acciones.
 - Pruebas: `probar_noche` y `video_quedan` con `ESCENA=noche`.
+
+### Arreglos de las escenas 1 y 2 (0.26.2)
+El autor: "mejora los sonidos de las bombas", los personajes quedan "re duros" y "Beto, está muy duro las manos".
+- **Manos:** los dedos se doblaban para atrás en los cuatro. Ahora se cierran hacia la palma, cada dedo distinto, con el pulgar cruzado (`_dedos` en `scripts/actuacion.gd`). Para revisarlas: `pruebas/fotos_manos`.
+- **Cuerpo:** el torso sigue a la cabeza con retraso, cambian el peso de lado, mueven los pies, y cuando no hacen nada se soplan las manos, se tocan el cuello, la nariz o el casco. La cara no repite el gesto con la misma fuerza.
+- **Susto:** cada explosión los encoge y les hace parpadear, más cuanto más cerca (`_oir` en `scripts/interprete.gd`).
+- **Bombas:** grabaciones reales en tres distancias: menos de 40 m, de 40 a 220 m y más lejos (`EXPLOSION_MEDIA` en `scripts/sonidos.gd`). Se mezclan con `herramientas/mezclar_bombas.py`. Cambian en todo el juego, también en Longdon.
+- **Valle:** los británicos avanzan agachados y se tiran al piso cuando prende la bengala. La línea `valle_3` pasó a "No sé... Se tiraron al piso."
 
 ## Tráiler
 

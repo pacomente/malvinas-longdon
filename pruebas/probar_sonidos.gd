@@ -45,7 +45,7 @@ func _tabla() -> void:
 		archivos.append_array(tabla.filas[id].archivos)
 		for a in tabla.filas[id].archivos:
 			en_bucle = en_bucle and a.ends_with("_loop") == tabla.filas[id].bucle and ((tabla.grabacion(a) as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD) == tabla.filas[id].bucle
-	_revisar("están los 30 archivos, y el eco que repite uno: %d" % archivos.size(), archivos.size() == 31)
+	_revisar("están los 37 archivos, y el eco que repite uno: %d" % archivos.size(), archivos.size() == 38)
 	_revisar("los _loop se repiten y los demás no", en_bucle)
 	for mala: Array in [["un número mal escrito", "x,Combate/fal_lejos,Armas,fuerte,0,1,no,"], ["un canal que no existe", "x,Combate/fal_lejos,Otro,0,0,1,no,"], ["un archivo que falta", "x,Combate/nada,Armas,0,0,1,no,"], ["columnas de menos", "x,Combate/fal_lejos,Armas"]]:
 		var f := FileAccess.open("user://mala.csv", FileAccess.WRITE)
@@ -57,7 +57,7 @@ func _tabla() -> void:
 
 func _archivos() -> void:
 	var botones := _sala._archivos.get_children()
-	_revisar("hay un botón por archivo y uno para comparar: %d" % botones.size(), botones.size() == 32)
+	_revisar("hay un botón por archivo y uno para comparar: %d" % botones.size(), botones.size() == 39)
 	var todos := true
 	for boton: Button in botones:
 		await _clic(boton)
@@ -147,8 +147,12 @@ func _explosion_lejos() -> void:
 	await _pasar(1.8)
 	_revisar("explosión lejos: a 1,8 s todavía no se oye", _oidos.is_empty())
 	await _pasar(0.5)
-	_revisar("explosión lejos: %s a los %.2f s" % [_oidos[0].archivo, _oidos[0].cuando - salio], _oidos.size() == 1 and _oidos[0].archivo == "explosion_lejos" and absf(_oidos[0].cuando - salio - 2.0) < 0.06)
+	_revisar("explosión lejos: %s a los %.2f s" % [_oidos[0].archivo, _oidos[0].cuando - salio], _oidos.size() == 1 and _oidos[0].archivo.begins_with("explosion_lejos") and absf(_oidos[0].cuando - salio - 2.0) < 0.06)
 	_revisar("explosión lejos: ni tiembla ni aturde", _temblo == 0.0 and _volumen() > -0.1)
+	_oidos.clear()
+	Sonidos.explosion(Sonidos.oyente() + Vector3(0, 0, -100))
+	await _pasar(0.5)
+	_revisar("explosión a 100 m: %s, tiembla %.2f y no aturde" % [_oidos[0].archivo, _temblo], _oidos.size() == 1 and _oidos[0].archivo.begins_with("explosion_media") and _temblo > 0.05 and _temblo < 0.3 and _volumen() > -0.1)
 
 
 func _bala() -> void:

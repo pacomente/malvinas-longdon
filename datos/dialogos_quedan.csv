@@ -34,7 +34,7 @@ luz_1,Sosa,"¡Bengala! ¡La lata, Martín! ¡Tapá la lata!",3.4,,lq_42_sosa_tap
 luz_2,Sosa,Andá hasta el pozo y fijate. Agachado.,3.4,,lq_43_sosa_fijate
 valle_1,Martín,¡Hay gente abajo!,2.4,valle_2,lq_44_martin_gente
 valle_2,Sosa,¿Cuántos?,1.6,valle_3,lq_45_sosa_cuantos
-valle_3,Martín,No sé... No se mueven.,3.4,,lq_46_martin_no_se_mueven
+valle_3,Martín,No sé... Se tiraron al piso.,3.4,,lq_46_martin_al_piso
 valle_4,Martín,No están. Ya no están.,3.2,,lq_47_martin_no_estan
 valle_5,Sosa,¡Martín! ¡Volvé! ¡Volvé para acá!,3.2,,lq_48_sosa_volve
 fin_1,Beto,"Ramón. Ramón, mirame.",3.2,,lq_49_beto_mirame

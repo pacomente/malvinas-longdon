@@ -10,6 +10,7 @@ signal temblo(fuerza: float)
 const VELOCIDAD := 340.0
 const FAL_LEJOS := 150.0
 const EXPLOSION_CERCA := 40.0
+const EXPLOSION_MEDIA := 220.0
 ## Segundos que tarda cada eco en volver y hacia qué lado, en radianes.
 const ECOS: Array[Vector2] = [Vector2(0.42, 0.7), Vector2(0.85, -1.1)]
 const TIROS_MAG := 12
@@ -143,7 +144,10 @@ func _eco(donde: Vector3) -> void:
 func explosion(donde: Vector3, a_cuanto := EXPLOSION_CERCA) -> void:
 	var lejos := oyente().distance_to(donde)
 	if lejos > EXPLOSION_CERCA:
-		_en(lejos / VELOCIDAD, tocar_en.bind(&"explosion_lejos", donde))
+		_en(lejos / VELOCIDAD, tocar_en.bind(&"explosion_media" if lejos < EXPLOSION_MEDIA else &"explosion_lejos", donde))
+		# A media distancia el suelo avisa: un temblor chico, junto con el estampido
+		if lejos < EXPLOSION_MEDIA:
+			_en(lejos / VELOCIDAD, temblo.emit.bind(0.30 * (1.0 - lejos / EXPLOSION_MEDIA)))
 		return
 	tocar_en(&"explosion_cerca", donde)
 	_en(0.6, tocar_en.bind(&"tierra_cayendo", donde))

@@ -48,6 +48,7 @@ func _ready() -> void:
 	cuerpo.actor = animador
 	cuerpo.cara = cara
 	_esqueleto.add_child(cuerpo)
+	Sonidos.sono.connect(_oir)
 
 
 ## Cambia la cara del modelo por la suya. Las mallas de todos comparten los nombres de los huesos.
@@ -271,6 +272,14 @@ func _process(delta: float) -> void:
 	var camara := get_viewport().get_camera_3d()
 	if camara and camara.global_position.distance_to(boca().origin) < VAPOR_HASTA:
 		Aliento.soplar(get_parent(), boca().origin, boca().basis.z.normalized(), vapor * (1.3 if habla else 1.0))
+
+
+## Una explosión lo encoge: mucho si fue cerca, apenas si fue del otro lado del valle.
+func _oir(archivo: String, lejos: float, _tono: float) -> void:
+	if not archivo.begins_with("explosion") or not is_visible_in_tree():
+		return
+	var fuerza := clampf(remap(lejos, 40.0, 700.0, 1.0, 0.28), 0.28, 1.0)
+	get_tree().create_timer(randf_range(0.06, 0.20), false).timeout.connect(cuerpo.sobresaltar.bind(fuerza))
 
 
 func boca() -> Transform3D:

@@ -78,9 +78,20 @@ Grabaciones CC0 1.0 de freesound.org:
 - espoleta: sonido 876008, loganzsound. https://freesound.org/s/876008/
 
 ## Sonidos del combate (assets/audio)
-- Combate y Ambiente (19 archivos): los mandó el autor el 25/12/2026 en Sonidos_Malvinas.zip. Según su LEEME, están sintetizados desde cero para este proyecto y no salen de películas ni de bancos de sonido.
+- Combate y Ambiente (19 archivos): (las bombas se cambiaron en la 0.26.2, ver "Bombas") los mandó el autor el 25/12/2026 en Sonidos_Malvinas.zip. Según su LEEME, están sintetizados desde cero para este proyecto y no salen de películas ni de bancos de sonido.
 - Archivo_Rotondo (5 archivos): recortes del video de Eduardo Rotondo, mandados por el autor, que dijo tener los derechos. El LEEME pide usarlos solo si el permiso escrito cubre también el audio. "columna_en_el_pueblo" suena en el capítulo 7, parte 1; los otros cuatro todavía no se usan.
   Crédito: Audio de archivo: Eduardo Rotondo. Usado con autorización.
+
+## Bombas (0.26.2)
+
+Grabaciones reales de freesound.org, todas CC0, guardadas en herramientas/sonidos_base y mezcladas con herramientas/mezclar_bombas.py. De ahí salen explosion_cerca, explosion_media, explosion_lejos y tierra_cayendo (assets/audio/Combate) y batalla_lejana_loop (assets/audio/Ambiente). Reemplazan a las sintetizadas de Sonidos_Malvinas.zip.
+
+- canon_k55: "K-55 Artillery", qubodup, de un video del gobierno de Estados Unidos. https://freesound.org/s/184365/
+- canon_ejercito: "Artillery Gunfire", qubodup. https://freesound.org/s/239137/
+- canon_tiros: "Artillery Shots", qubodup. https://freesound.org/s/182822/
+- explosion_tierra: "S17-25 Land explosion", craigsmith. https://freesound.org/s/674898/
+- bombardeo: "S16-31 Bombardment with distant explosions", craigsmith. https://freesound.org/s/675609/
+- derrumbe: "S09-15 Falling rock & dirt debris", craigsmith. https://freesound.org/s/675728/
 
 ## Hecho para este proyecto
 - Casa, calle, muebles, radio, sonidos, código.

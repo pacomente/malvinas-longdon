@@ -11,6 +11,8 @@ const MUSICA: AudioStream = preload("res://assets/sonidos/musica_calma.ogg")
 ## La primera, la de la mina: a casi 800 metros, el estampido tarda más de dos segundos.
 const LA_PRIMERA := Vector3(-190, 6, -760)
 const BENGALA_DESDE := Vector3(-26, -6, -92)
+const PASO_ABAJO := 0.93
+const CORRE_ABAJO := 4.6
 const MIRA_ABAJO := Vector3(-4.5, -1.6, -34)
 ## Del reparo al pozo, rodeando las piedras: por acá van las pruebas.
 const CAMINO: Array[Vector2] = [Vector2(-0.10, 4.45), Vector2(-1.20, 4.10), Vector2(-1.20, 2.40), Vector2(-0.10, 1.30), Vector2(0.0, 0.0)]
@@ -24,6 +26,8 @@ var _tapar := Gesto.new()
 var _mirar := Gesto.new()
 var _agarrar := Gesto.new()
 var _abajo: Array[Soldado] = []
+## A cuánto avanza cada uno, en metros por segundo. 0 está quieto.
+var _avanzan: Array[float] = []
 var _contorno := ShaderMaterial.new()
 ## Mientras está prendido, a lo lejos no para.
 var _hay_fuego := false
@@ -366,6 +370,9 @@ func _mirar_el_valle() -> void:
 			_tirar_bengala(BENGALA_DESDE + Vector3(-40, 0, -30)))
 	await _hacer(_mirar)
 	_mirar.set_meta("hecho", true)
+	for i in _abajo.size():
+		_abajo[i].mover("AgachadoCaminar", 1.0)
+		_avanzan[i] = PASO_ABAJO
 	_jugador.libre = false
 	_pantalla.mostrar_objetivo("")
 	($Pantalla/Punto as Control).hide()
@@ -373,12 +380,15 @@ func _mirar_el_valle() -> void:
 	var ojos := _jugador.camara()
 	var campo := ojos.fov
 	# Aguza la vista
-	create_tween().tween_property(ojos, "fov", 40.0, 2.4).set_trans(Tween.TRANS_SINE).set_delay(0.8)
+	create_tween().tween_property(ojos, "fov", 35.0, 2.4).set_trans(Tween.TRANS_SINE).set_delay(0.8)
 	create_tween().tween_property(_jugador, "altura_ojos", 1.25, 0.8).set_trans(Tween.TRANS_SINE)
 	await _pausa(1.4)
-	# La luz los agarra parados en el campo abierto. Quietos
+	# La luz los agarra caminando en el campo abierto, y se tiran al piso
 	_tirar_bengala(Vector3(-12, -8, -112))
-	await _pausa(Sonidos.BENGALA_PRENDE + 2.2)
+	await _pausa(Sonidos.BENGALA_PRENDE + 1.6)
+	for i in _abajo.size():
+		_tirarse(i)
+	await _pausa(1.1)
 	await _decir("valle_1")
 	await _pausa(1.0)
 	_hay_fuego = false
@@ -419,13 +429,38 @@ func _poner_abajo() -> void:
 		cuerpo.set("arma_inicial", "l1a1")
 		var s := cuerpo as Soldado
 		add_child(s)
-		s.global_position = _piso(a.x, a.y, -0.15)
+		s.global_position = _piso(a.x, a.y - 4.0, -0.10)
 		s.rotation.y = a.z
-		s.mover("Quieto" if absf(a.z) < 0.25 else "Agachado", 0.0)
+		s.mover("Agachado", 1.0)
 		s.posar("l1a1_Correr")
 		for malla: MeshInstance3D in s.find_children("*", "MeshInstance3D", true, false):
 			malla.material_overlay = _contorno
 		_abajo.append(s)
+		_avanzan.append(0.0)
+
+
+func _process(delta: float) -> void:
+	for i in _abajo.size():
+		if _avanzan[i] > 0.0:
+			var va := _abajo[i].global_position + _abajo[i].global_basis.z * _avanzan[i] * delta
+			_abajo[i].global_position = _piso(va.x, va.z, -0.10)
+
+
+## Cada uno a su manera: unos se tiran donde están, otros se agachan duros y uno corre hasta las piedras.
+func _tirarse(i: int) -> void:
+	var s := _abajo[i]
+	await _esperar(randf_range(0.05, 1.1))
+	if i == 4:
+		s.rotation.y += 1.3
+		s.mover("Esprintar", 1.0)
+		_avanzan[i] = CORRE_ABAJO
+		await _esperar(1.3)
+	_avanzan[i] = 0.0
+	if i % 3 == 1:
+		s.mover("Agachado", 0.4)
+		return
+	s.mover("Tierra", 0.5)
+	s.posar("l1a1_Tierra")
 
 
 # --- 6. Volver con los otros

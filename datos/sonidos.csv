@@ -6,14 +6,15 @@ mag_rafaga,Combate/mag_rafaga,Armas,-2,0,12,no,"12 tiros, uno cada 0,085 s"
 mag_tiro,Combate/mag_tiro,Armas,-5,0.03,14,no,"El último tiro de mag_rafaga, suelto: para que Martín corte la ráfaga cuando quiera"
 mag_cerrojo,Combate/mag_cerrojo,Armas,0,0.03,3,no,Beto cierra la tapa y tira de la palanca
 bala_silba,Combate/bala_silba_01|Combate/bala_silba_02|Combate/bala_silba_03,Armas,0,0.06,4,no,Un tiro ajeno que pasa a menos de 2 m
-explosion_cerca,Combate/explosion_cerca_01|Combate/explosion_cerca_02,Explosiones,0,0.04,40,no,"Con temblor, zumbido y el resto bajo por 3 s"
-explosion_lejos,Combate/explosion_lejos,Explosiones,0,0.05,400,no,Llega a 340 m por segundo
+explosion_cerca,Combate/explosion_cerca_01|Combate/explosion_cerca_02|Combate/explosion_cerca_03,Explosiones,0,0.06,40,no,"Con temblor, zumbido y el resto bajo por 3 s"
+explosion_media,Combate/explosion_media_01|Combate/explosion_media_02|Combate/explosion_media_03,Explosiones,-1,0.07,110,no,"De 40 a 220 m: sin golpe seco, con el eco del monte"
+explosion_lejos,Combate/explosion_lejos_01|Combate/explosion_lejos_02|Combate/explosion_lejos_03|Combate/explosion_lejos_04,Explosiones,4,0.08,400,no,Más de 220 m. Llega a 340 m por segundo
 tierra_cayendo,Combate/tierra_cayendo,Explosiones,6,0.06,20,no,Después de una explosión cercana
 zumbido_oido,Combate/zumbido_oido,Oido,-6,0,1,no,"Adentro de la cabeza, sin lugar"
 bengala,Combate/bengala,Explosiones,-2,0,200,no,"La luz se prende a los 2,2 s"
 viento_suave,Ambiente/viento_suave_loop,Ambiente,-10,0,1,si,Siempre
 viento_fuerte,Ambiente/viento_fuerte_loop,Ambiente,-10,0,1,si,En lo alto y en la tormenta
-batalla_lejana,Ambiente/batalla_lejana_loop,Ambiente,-6,0,1,si,Antes de cada ataque
+batalla_lejana,Ambiente/batalla_lejana_loop,Ambiente,-11,0,1,si,Antes de cada ataque
 llovizna,Ambiente/llovizna_loop,Ambiente,-4,0,1,si,
 radio_estatica,Ambiente/radio_estatica_loop,Ambiente,-10,0,1,si,
 radio_voces,Ambiente/radio_voces_loop,Ambiente,-9,0,1,si,Varios que se pisan en la radio. No se entiende lo que dicen

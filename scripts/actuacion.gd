@@ -9,8 +9,8 @@ extends SkeletonModifier3D
 const POSTURAS := {
 	"brasas": [Vector3(0.085, 0.50, 0.40), Vector3(-0.10, 0.10, 1.0), Vector3(-0.10, -0.85, 0.50), Vector3(1.0, -0.7, -0.2), 0.12],
 	"frotar": [Vector3(0.026, 0.50, 0.33), Vector3(-0.05, 0.45, 1.0), Vector3(-1.0, 0.0, 0.0), Vector3(1.0, -0.5, -0.1), 0.20],
-	"soplar": [Vector3(0.050, 0.60, 0.215), Vector3(-0.42, 1.0, 0.05), Vector3(-0.65, 0.1, -0.75), Vector3(1.0, -0.8, 0.2), 0.42],
-	"abrazo": [Vector3(-0.085, 0.425, 0.125), Vector3(-1.0, 0.15, -0.35), Vector3(-0.2, -0.1, -1.0), Vector3(0.8, -1.0, 0.25), 0.60],
+	"soplar": [Vector3(0.050, 0.568, 0.220), Vector3(-0.42, 1.0, 0.05), Vector3(-0.65, 0.1, -0.75), Vector3(1.0, -0.8, 0.2), 0.42],
+	"abrazo": [Vector3(-0.085, 0.425, 0.125), Vector3(-1.0, 0.15, -0.35), Vector3(-0.2, -0.1, -1.0), Vector3(0.8, -1.0, 0.25), 0.36],
 	"rodillas": [Vector3(0.115, 0.455, 0.27), Vector3(-0.25, -0.85, 0.55), Vector3(-0.55, -0.35, -0.75), Vector3(1.0, -0.1, -0.2), 0.40],
 	"juntas": [Vector3(0.040, 0.455, 0.30), Vector3(-0.55, -0.30, 0.75), Vector3(-0.65, -0.55, -0.35), Vector3(1.0, -0.4, -0.2), 0.55],
 	"abierta": [Vector3(0.190, 0.475, 0.31), Vector3(0.20, 0.15, 1.0), Vector3(-0.45, 0.85, 0.10), Vector3(1.0, -0.9, -0.3), 0.28],
@@ -21,11 +21,23 @@ const POSTURAS := {
 ## La muñeca se pide respecto de la cabeza, porque la cabeza se mueve: el tubo de la radio en la oreja.
 const EN_LA_OREJA := [Vector3(0.135, -0.025, 0.105), Vector3(-0.15, 0.55, -0.85), Vector3(-1.0, -0.05, 0.10), Vector3(0.5, -1.0, 0.45), 0.72]
 ## Las manos sobre el casco, encogido: también va con la cabeza.
-const EN_EL_CASCO := [Vector3(0.163, 0.085, 0.052), Vector3(-0.80, 0.54, -0.12), Vector3(-0.58, -0.80, -0.10), Vector3(0.7, -1.0, 0.75), 0.42]
+const EN_EL_CASCO := [Vector3(0.176, 0.088, 0.055), Vector3(-0.62, 0.74, -0.14), Vector3(-0.76, -0.62, -0.10), Vector3(0.7, -1.0, 0.75), 0.06]
+## Una mano que se cierra el cuello de la campera, y otra que se pasa por la nariz. Van con la cabeza.
+const EN_EL_CUELLO := [Vector3(0.075, -0.115, 0.150), Vector3(-0.85, 0.45, -0.25), Vector3(-0.25, 0.05, -1.0), Vector3(0.8, -1.0, 0.25), 0.62]
+const EN_LA_NARIZ := [Vector3(0.095, 0.010, 0.160), Vector3(-0.90, 0.42, 0.10), Vector3(-0.10, -0.25, 1.0), Vector3(0.9, -0.9, 0.35), 0.60]
+const CON_LA_CABEZA := {"oreja": EN_LA_OREJA, "casco": EN_EL_CASCO, "cuello": EN_EL_CUELLO, "nariz": EN_LA_NARIZ}
+## Lo que hacen las manos cuando nadie les pide nada: [postura, si van las dos, segundos en llegar, segundos que se queda].
+const MANIAS: Array[Array] = [["frotar", true, 0.7, 2.6], ["soplar", true, 0.8, 1.9], ["cuello", false, 0.7, 1.3], ["nariz", false, 0.6, 0.7], ["juntas", true, 1.0, 3.0]]
+const MANOS_LIBRES: Array[String] = ["rodillas", "juntas", "brasas", "abrazo"]
+## Cuánto del giro de la cabeza se lleva al torso.
+const TORSO_SIGUE := 0.34
 const LADOS := {"l": 1.0, "r": -1.0}
 const DEDOS: Array[String] = ["thumb", "index", "middle", "ring", "pinky"]
 ## Cuánto dobla cada falange con la mano cerrada, en radianes.
-const CIERRA := [1.05, 1.35, 0.95]
+const CIERRA := [1.10, 1.50, 0.85]
+const CIERRA_PULGAR := [0.10, 0.65, 0.85]
+## Una mano floja no tiene los dedos iguales: el meñique va más cerrado que el índice. Por dedo: cuánto sigue a la mano y cuánto dobla solo.
+const AFLOJA := [[1.0, 0.18], [0.82, 0.13], [0.96, 0.18], [1.04, 0.23], [1.08, 0.28]]
 const COLUMNA: Array[String] = ["spine_01", "spine_02", "spine_03"]
 const SUMADOS: Array[String] = ["spine_01", "spine_02", "spine_03", "neck_01", "head", "clavicle_l", "clavicle_r"]
 const CUELLO_COSTADO := 1.15
@@ -53,6 +65,8 @@ var cara: Cara
 ## De qué animador y de qué movimiento salen los gestos chicos.
 var actor: AnimationPlayer
 var movimiento := "ParadoSin_1"
+## Si mueve las manos por su cuenta cuando nadie le pide nada.
+var manias := true
 ## Se queda quieto en ese momento del reloj; para las pruebas.
 var reloj := randf() * 40.0
 
@@ -79,6 +93,25 @@ var _ruido := FastNoiseLite.new()
 var _pistas := {}
 var _mirada_suelta := 0.0
 var _desvio := Vector2.ZERO
+## Cómo se acomoda en el asiento cada tanto: adónde va el torso, dónde está y a qué velocidad.
+var _acomodo := Vector3.ZERO
+var _peso := Vector3.ZERO
+var _peso_v := Vector3.ZERO
+var _para_acomodarse := randf_range(1.5, 5.0)
+var _giro := Vector2.ZERO
+## Los pies que se corren: cuánto falta, desde dónde y hasta dónde.
+var _patea := {"l": 1.0, "r": 1.0}
+var _corrido := {"l": Vector3.ZERO, "r": Vector3.ZERO}
+var _corre := {"l": Vector3.ZERO, "r": Vector3.ZERO}
+var _pedidas := {"l": "rodillas", "r": "rodillas"}
+var _para_mania := randf_range(3.0, 9.0)
+var _vuelve := -1.0
+## El sobresalto: cuánto, hace cuánto empezó y lo que se nota ahora, de 0 a 1. Después queda agitado.
+var _susto := 0.0
+var _susto_hace := 100.0
+var _encoge := 0.0
+var _agitado := 0.0
+var _aire := randf() * TAU
 
 
 ## Una mano que va de una postura a otra: guarda la de antes, la de ahora y cuánto falta.
@@ -116,15 +149,24 @@ func manos(cual: String, segundos := 1.1) -> void:
 
 ## Una mano a esa postura: "l" es la izquierda del personaje. "oreja" lleva el tubo de la radio y "casco" tapa la cabeza.
 func mano(lado: String, cual: String, segundos := 1.1) -> void:
-	_mandar(lado, _de_ese_lado(EN_LA_OREJA if cual == "oreja" else EN_EL_CASCO if cual == "casco" else POSTURAS[cual], lado), segundos)
+	_pedidas[lado] = cual
+	_vuelve = -1.0
+	_para_mania = maxf(_para_mania, segundos + 2.5)
+	_llevar(lado, cual, segundos)
+
+
+func _llevar(lado: String, cual: String, segundos: float) -> void:
+	_mandar(lado, _de_ese_lado(CON_LA_CABEZA[cual] if cual in CON_LA_CABEZA else POSTURAS[cual], lado), segundos)
 	var m: Mano = _manos[lado]
-	m.en_la_cabeza = cual in ["oreja", "casco"]
+	m.en_la_cabeza = cual in CON_LA_CABEZA
 	m.frota = cual == "frotar"
 
 
 ## Una mano a ese lugar del mundo, con los dedos y la palma hacia esos lados (también del mundo).
 func tocar(lado: String, donde: Vector3, dedos: Vector3, palma: Vector3, segundos := 1.2, cierra := 0.2) -> void:
 	var al_modelo := _e.global_transform.affine_inverse()
+	_pedidas[lado] = ""
+	_vuelve = -1.0
 	_mandar(lado, [al_modelo * donde, al_modelo.basis * dedos, al_modelo.basis * palma, Vector3(LADOS[lado], -0.6, -0.3), cierra], segundos)
 
 
@@ -144,10 +186,26 @@ func mirar(a_quien: Variant, apuro := 2.6) -> void:
 	_apuro = apuro
 
 
+## Se encoge de golpe, como con una explosión, y le queda la respiración agitada. fuerza va de 0 a 1.
+func sobresaltar(fuerza: float) -> void:
+	# Al que se acaba de asustar, el siguiente le pega menos
+	if _susto_hace < 5.0:
+		fuerza *= 0.55
+	if fuerza < _encoge:
+		return
+	_susto = fuerza
+	_susto_hace = 0.0
+	_agitado = maxf(_agitado, fuerza)
+	if cara:
+		cara.parpadear()
+
+
 ## Todo en su lugar ya, sin transición: al empezar un plano.
 func asentar() -> void:
 	for m: Mano in _manos.values():
 		m.paso = 1.0
+	_peso = _acomodo
+	_peso_v = Vector3.ZERO
 	_recostado = recostado
 	_torso = torso
 	_ladeo = ladeo
@@ -155,6 +213,7 @@ func asentar() -> void:
 	_apuntar(0.0)
 	_vista = _va
 	_vista_v = Vector2.ZERO
+	_giro = _vista
 
 
 ## Dónde quedó la muñeca de ese lado, en el mundo.
@@ -181,16 +240,70 @@ func _process_modification_with_delta(delta: float) -> void:
 	_hablando = move_toward(_hablando, 1.0 if habla else 0.0, delta * 2.5)
 	# El énfasis sube y baja con lo que dice, no a un ritmo fijo
 	_golpe = maxf(0.0, _ruido.get_noise_2d(reloj * 5.5, 90.0)) * 2.2 * _hablando * enfasis
+	_asustado(delta)
+	_acomodarse(delta)
+	_manias_de_las_manos(delta)
+	_aire += delta * TAU * (respira + 9.0 * _agitado) / 60.0
+	# El torso va atrás de la cabeza, más lento
+	_giro = _giro.lerp(_vista, 1.0 - exp(-1.5 * delta))
 	_cadera()
 	_espalda()
-	_pierna("l", _pies[0])
-	_pierna("r", _pies[1])
+	for lado: String in LADOS:
+		_patea[lado] = minf(_patea[lado] + delta / 0.45, 1.0)
+		var va: Vector3 = (_corrido[lado] as Vector3).lerp(_corre[lado], smoothstep(0.0, 1.0, _patea[lado]))
+		_pierna(lado, _pies[0 if lado == "l" else 1] + va + Vector3.UP * 0.035 * sin(PI * _patea[lado]))
 	_cabeza(delta)
 	for lado: String in LADOS:
 		_brazo(lado, delta)
 	for cual: String in ["head", "hand_l", "hand_r"]:
 		_quedo[cual] = _e.get_bone_global_pose(_h[cual])
 	acomodado.emit()
+
+
+func _asustado(delta: float) -> void:
+	_susto_hace += delta
+	_agitado = move_toward(_agitado, 0.0, delta / 9.0)
+	_encoge = _susto * smoothstep(0.0, 0.11, _susto_hace) * exp(-maxf(_susto_hace - 0.30, 0.0) * 1.5)
+
+
+## Nadie se queda clavado: cada tanto cambia el peso, gira un poco o corre un pie.
+func _acomodarse(delta: float) -> void:
+	_para_acomodarse -= delta * (1.0 + _agitado)
+	if _para_acomodarse < 0.0:
+		_para_acomodarse = randf_range(3.0, 7.5)
+		_acomodo = Vector3(randf_range(-0.05, 0.08), randf_range(-0.09, 0.09), randf_range(-0.075, 0.075)) * vida
+		if randf() < 0.5 and vida > 0.4:
+			var lado: String = ["l", "r"].pick_random()
+			_corrido[lado] = _corre[lado]
+			_corre[lado] = Vector3(randf_range(-0.025, 0.035) * LADOS[lado], 0, randf_range(-0.05, 0.04))
+			_patea[lado] = 0.0
+	# Un resorte: llega, se pasa apenas y se queda
+	var d := minf(delta, 0.05)
+	_peso_v += ((_acomodo - _peso) * 14.0 - _peso_v * 5.2) * d
+	_peso += _peso_v * d
+
+
+func _manias_de_las_manos(delta: float) -> void:
+	if _vuelve > 0.0:
+		_vuelve -= delta
+		if _vuelve <= 0.0:
+			for lado: String in LADOS:
+				_llevar(lado, _pedidas[lado], randf_range(0.9, 1.3))
+		return
+	if not manias or vida < 0.4 or _hablando > 0.0 or _encoge > 0.1 or _pedidas["l"] not in MANOS_LIBRES or _pedidas["r"] not in MANOS_LIBRES:
+		return
+	_para_mania -= delta
+	if _para_mania > 0.0:
+		return
+	_para_mania = randf_range(5.0, 12.0)
+	var cual: Array = MANIAS.pick_random()
+	if cual[0] in _pedidas.values():
+		return
+	_vuelve = cual[2] + cual[3]
+	var con: String = ["l", "r"].pick_random()
+	for lado: String in LADOS:
+		if cual[1] or lado == con:
+			_llevar(lado, cual[0], cual[2] * randf_range(0.9, 1.15))
 
 
 func _girar(hueso: String, giro: Basis) -> void:
@@ -200,13 +313,13 @@ func _girar(hueso: String, giro: Basis) -> void:
 
 func _cadera() -> void:
 	var p := _e.get_bone_global_pose(_h["pelvis"])
-	var peso := _ruido.get_noise_2d(reloj * 0.35, 10.0) * 0.012 * vida
+	var peso := _ruido.get_noise_2d(reloj * 0.35, 10.0) * 0.016 * vida - _peso.z * 0.22
 	p.origin += Vector3(peso, 0, -0.02 * _recostado)
 	_e.set_bone_global_pose(_h["pelvis"], Transform3D(Basis(Vector3.RIGHT, -_recostado * 0.62) * p.basis, p.origin))
 
 
 func _espalda() -> void:
-	var u := reloj * TAU * respira / 60.0
+	var u := _aire
 	# Entra más rápido de lo que sale
 	var aire := sin(u + 0.45 * sin(u))
 	var escalofrio := pow(maxf(0.0, sin(reloj * TAU / 5.3 + sin(reloj * 0.7) * 2.0)), 3.0)
@@ -215,15 +328,16 @@ func _espalda() -> void:
 	for i in 3:
 		var hueso := COLUMNA[i]
 		var parte: float = [0.42, 0.33, 0.25][i]
-		var lento := Vector3(_ruido.get_noise_2d(reloj * 0.6, 20.0 + i), _ruido.get_noise_2d(reloj * 0.5, 30.0 + i), _ruido.get_noise_2d(reloj * 0.45, 40.0 + i)) * 0.045 * vida
-		var g := _torso * parte + lento + Vector3(_golpe * 0.030 * parte, 0, 0)
-		g.x += -aire * 0.016 * hondo * (0.4 + 0.6 * i / 2.0) + tiembla
+		var lento := Vector3(_ruido.get_noise_2d(reloj * 0.6, 20.0 + i), _ruido.get_noise_2d(reloj * 0.5, 30.0 + i), _ruido.get_noise_2d(reloj * 0.45, 40.0 + i)) * 0.055 * vida
+		var g := (_torso + _peso) * parte + lento + Vector3(_golpe * 0.075 * parte, _giro.x * TORSO_SIGUE * parte, 0)
+		g.x += (0.34 * _encoge - _giro.y * 0.10) * parte
+		g.x += -aire * 0.023 * hondo * (0.4 + 0.6 * i / 2.0) + tiembla
 		g.x -= _recostado * 0.16 * parte
 		_girar(hueso, Basis.from_euler(Vector3(g.x, g.y, g.z)))
 		_sumar(hueso, sumado)
 	for lado: String in LADOS:
 		# Los hombros suben al tomar aire y quedan encogidos por el frío
-		var sube: float = (0.020 * aire * hondo + 0.09 * tirita + 0.10 * escalofrio * tirita) * LADOS[lado]
+		var sube: float = (0.020 * aire * hondo + 0.09 * tirita + 0.10 * escalofrio * tirita + 0.26 * _encoge + 0.05 * _golpe) * LADOS[lado]
 		_girar("clavicle_" + lado, Basis(Vector3.BACK, sube + tiembla))
 		_sumar("clavicle_" + lado, sumado)
 
@@ -299,6 +413,10 @@ func _apuntar(delta: float) -> void:
 	if _mirada_suelta < 0.0:
 		_mirada_suelta = randf_range(1.4, 4.2)
 		_desvio = Vector2(randf_range(-0.10, 0.10), randf_range(-0.09, 0.03)) * vida if randf() < 0.6 else Vector2.ZERO
+		# De vez en cuando se fija en otra cosa: la oscuridad, las manos
+		if _hablando <= 0.0 and randf() < 0.22:
+			_desvio = Vector2(randf_range(0.25, 0.42) * [-1.0, 1.0].pick_random(), randf_range(-0.22, 0.04)) * vida
+			_mirada_suelta = randf_range(0.7, 1.5)
 	_va = Vector2(clampf(atan2(hacia.x, hacia.z), -CUELLO_COSTADO, CUELLO_COSTADO), clampf(atan2(hacia.y, Vector2(hacia.x, hacia.z).length()), CUELLO_ALTO.x, CUELLO_ALTO.y)) + _desvio
 
 
@@ -314,8 +432,8 @@ func _cabeza(delta: float) -> void:
 	# Del actor interesa el temblor, no para dónde miraba él: se le saca lo que dura
 	_costumbre = _costumbre.lerp(chico, 1.0 - exp(-0.9 * delta))
 	chico = (chico - _costumbre).limit_length(0.14)
-	var asiente := _golpe * 0.085 + tirita * 0.004 * sin(reloj * TAU * 9.7)
-	var niega := _ruido.get_noise_2d(reloj * 2.2, 70.0) * 0.10 * _hablando * enfasis
+	var asiente := _golpe * 0.13 + _encoge * 0.30 + tirita * 0.004 * sin(reloj * TAU * 9.7)
+	var niega := _ruido.get_noise_2d(reloj * 2.2, 70.0) * 0.16 * _hablando * enfasis
 	var reposo := _e.get_bone_global_rest(_h["head"]).basis
 	var meta := Basis(Vector3.UP, _vista.x + niega + chico.y) * Basis(Vector3.RIGHT, -_vista.y + asiente + chico.x) * Basis(Vector3.BACK, _ladeo + chico.z + _ruido.get_noise_2d(reloj * 0.8, 80.0) * 0.05 * vida) * reposo
 	var c := _e.get_bone_global_pose(_h["head"])
@@ -370,11 +488,14 @@ func _brazo(lado: String, delta: float) -> void:
 		var gira := Basis.from_euler(Vector3(va.y * 1.1, va.x * 0.9, va.z * 1.2))
 		p[1] = gira * (p[1] as Vector3)
 		p[2] = gira * (p[2] as Vector3)
+	if not m.en_la_cabeza:
+		# Con el susto las manos se van para el cuerpo
+		meta += Vector3(-s * 0.02, 0.075, -0.05) * _encoge
 	if m.frota:
 		meta.z += sin(reloj * TAU * 1.7) * 0.030 * s * smoothstep(0.3, 1.0, m.paso) * (0.55 + 0.45 * sin(reloj * 1.3))
 	_alcanzar("upperarm_" + lado, "lowerarm_" + lado, "hand_" + lado, meta, p[3])
 	_palma(lado, (p[1] as Vector3).normalized(), (p[2] as Vector3).normalized())
-	_dedos(lado, p[4])
+	_dedos(lado, p[4] + 0.35 * _encoge)
 
 
 ## Orienta la mano, y reparte parte del giro en el antebrazo para que la manga no se retuerza.
@@ -398,24 +519,30 @@ func _palma(lado: String, dedos: Vector3, palma: Vector3) -> void:
 
 func _dedos(lado: String, cierra: float) -> void:
 	var mano_ := _e.get_bone_global_pose(_h["hand_" + lado])
-	var de_reposo := mano_.basis * _e.get_bone_global_rest(_h["hand_" + lado]).basis.inverse()
-	var i_ := _e.get_bone_global_rest(_h["index_01_" + lado]).origin
-	var p_ := _e.get_bone_global_rest(_h["pinky_01_" + lado]).origin
-	var eje: Vector3 = de_reposo * ((i_ - p_).normalized()) * LADOS[lado]
+	var reposo := _e.get_bone_global_rest(_h["hand_" + lado])
+	var de_reposo := mano_.basis * reposo.basis.inverse()
+	var a_lo_largo := (_e.get_bone_global_rest(_h["middle_01_" + lado]).origin - reposo.origin).normalized()
+	var costado := _e.get_bone_global_rest(_h["index_01_" + lado]).origin - _e.get_bone_global_rest(_h["pinky_01_" + lado]).origin
+	var palma: Vector3 = (a_lo_largo.cross(costado) * LADOS[lado]).normalized()
 	for d in DEDOS.size():
-		var dobla := cierra + _ruido.get_noise_2d(reloj * 0.9, 130.0 + d * 7.0 + LADOS[lado]) * 0.16 * vida
+		# Cada dedo por su cuenta, y de vez en cuando uno solo que se mueve
+		var suelto := _ruido.get_noise_2d(reloj * 0.9, 130.0 + d * 7.0 + LADOS[lado]) * 0.22 + maxf(0.0, _ruido.get_noise_2d(reloj * 2.6, 160.0 + d * 11.0 + LADOS[lado]) - 0.22) * 0.8
+		var dobla := clampf(cierra * AFLOJA[d][0] + AFLOJA[d][1] * (1.0 - cierra) + suelto * vida * (1.0 - 0.6 * cierra), 0.0, 1.05)
+		var hacia := _hacia_donde(DEDOS[d], lado)
+		var va := a_lo_largo
+		var cuanto := 0.70
 		if d == 0:
-			dobla *= 0.45
-		# En reposo el modelo tiene los dedos en abanico: se arriman al del medio
-		var junta := Basis()
-		if d > 0:
-			junta = Basis(Quaternion.IDENTITY.slerp(Quaternion(_hacia_donde(DEDOS[d], lado), _hacia_donde("middle", lado)), 0.75))
+			# El pulgar no se dobla como los otros: se acuesta sobre la palma
+			va = (a_lo_largo * 0.86 + palma * (0.30 + 0.45 * cierra) + costado.normalized() * (0.42 - 0.50 * cierra)).normalized()
+			cuanto = 0.45 + 0.45 * dobla
+		var junta := Basis(Quaternion.IDENTITY.slerp(Quaternion(hacia, va), cuanto))
+		var eje := de_reposo * (junta * hacia).cross(palma).normalized()
 		var suma := 0.0
 		for k in 3:
-			suma += CIERRA[k] * clampf(dobla, 0.0, 1.0)
+			suma += (CIERRA_PULGAR if d == 0 else CIERRA)[k] * dobla
 			var nombre := "%s_0%d_%s" % [DEDOS[d], k + 1, lado]
 			var hueso := _e.get_bone_global_pose(_h[nombre])
-			_e.set_bone_global_pose(_h[nombre], Transform3D(Basis(eje.normalized(), suma) * de_reposo * junta * _e.get_bone_global_rest(_h[nombre]).basis, hueso.origin))
+			_e.set_bone_global_pose(_h[nombre], Transform3D(Basis(eje, suma) * de_reposo * junta * _e.get_bone_global_rest(_h[nombre]).basis, hueso.origin))
 
 
 func _hacia_donde(dedo: String, lado: String) -> Vector3:

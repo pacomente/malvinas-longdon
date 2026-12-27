@@ -51,6 +51,7 @@ func _ready() -> void:
 	var mas_cerca := minf(ramon.cuerpo.muneca("l").origin.distance_to(_q._mochila.global_position), ramon.cuerpo.muneca("r").origin.distance_to(_q._mochila.global_position))
 	_revisar("Ramón apoya la mano en la mochila (%.2f m)" % mas_cerca, mas_cerca < 0.36)
 	_q.sigue.connect(func(a_cual: String) -> void: _sigue = a_cual)
+	await _revisar_manos()
 	_revisar("termina y sigue en la escena 2", await _hasta(func() -> bool: return _sigue != "", 90.0) and _sigue == LosQueQuedan.SIGUE and ResourceLoader.exists(_sigue))
 	print("dura %.0f segundos" % _tiempo)
 	var faltan := DEL_AUTOR.filter(func(d: String) -> bool: return d not in _dichas)
@@ -131,3 +132,24 @@ func _hasta(que: Callable, segundos: float) -> bool:
 			return true
 		await _esperar(0.1)
 	return que.call()
+
+
+## Los dedos se cierran hacia la palma, no para atrás, y una explosión lo encoge.
+func _revisar_manos() -> void:
+	var c: Actuacion = _q._gente["Beto"].cuerpo
+	c.manos("juntas", 0.0)
+	var mide := {}
+	c.acomodado.connect(func() -> void:
+		var e := c.get_skeleton()
+		var de := func(n: String) -> Vector3: return e.get_bone_global_pose(e.find_bone(n)).origin
+		var largo: Vector3 = (de.call("middle_01_l") - de.call("hand_l")).normalized()
+		var palma: Vector3 = largo.cross(de.call("index_01_l") - de.call("pinky_01_l")).normalized()
+		for dedo in ["index", "middle", "ring", "pinky"]:
+			mide[dedo] = (de.call(dedo + "_03_l") - de.call(dedo + "_01_l") as Vector3).normalized().dot(palma), CONNECT_ONE_SHOT)
+	await _esperar(0.1)
+	_revisar("los dedos se cierran hacia la palma %s" % [mide], mide.size() == 4 and mide.values().all(func(v: float) -> bool: return v > 0.2))
+	c.sobresaltar(1.0)
+	await _esperar(0.25)
+	_revisar("una explosión lo encoge", c._encoge > 0.9)
+	await _esperar(3.0)
+	_revisar("y se le pasa", c._encoge < 0.05)
