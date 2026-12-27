@@ -178,6 +178,12 @@ Las carpas y las lomas del horizonte (lomas.glb) son propias: herramientas/gener
 
 - Living y televisor del capítulo tres: modelados con herramientas/generar_living.py. La tele es inventada, sin marca. El relato del partido es original.
 
+## Los que quedan (0.25.0)
+
+- Música del recuerdo (assets/sonidos/musica_recuerdo.ogg): original, compuesta con herramientas/componer_quedan.py. El piano y las cuerdas suenan con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.
+- Radio de campaña (assets/modelos/radio_campana.glb): modelo propio, sin marca ni inscripciones, hecho con herramientas/generar_radio_campana.py.
+- Los movimientos chicos del cuerpo salen de la biblioteca Microsoft Rocketbox (MIT) que ya usa el juego. Rocas, telas y sonidos: los mismos de Longdon y del pozo.
+
 ## Tráiler (el video, no el juego)
 
 - Música: original, compuesta con herramientas/componer_trailer.py. La guitarra y las cuerdas suenan con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.

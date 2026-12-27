@@ -125,7 +125,7 @@ El 25/12 a las 19:24 UTC el autor pidió hacer todo seguido ("hace todo y usando
 - **El repliegue** (escenas/repliegue.tscn): la huella al amanecer con Ramón del hombro y tres tandas de artillería, que hay que pasar atrás de las piedras. Martín elige dejar el fusil, la mochila o nada (`QueDejo`). Si no deja nada, camina más lento y tiene que elegir en el descanso.
 - **El pueblo otra vez y el 14 de junio** (escenas/final_pueblo.tscn): la misma calle con humo y heridos, la casa de sanidad donde queda Ramón, la nevada, la entrega de fusiles y cascos, y las palabras del oficial. Lo que Martín dejó en el camino vuelve en esas charlas. Al final, los muertos de la guerra: 649 argentinos, 255 británicos y 3 habitantes de las islas.
 - Ramón vive: se va en el buque hospital. Es una decisión de Claude, para que el autor la confirme.
-- En el menú, Longdon sigue primero, porque abre el juego. Al terminar "El pozo" se pasa a "El repliegue", para no repetir la batalla.
+- En el menú, Longdon sigue primero, porque abre el juego. Al terminar "El pozo" se pasaba a "El repliegue", para no repetir la batalla; desde la 0.25.0, en el medio está "Los que quedan".
 
 ## Mejoras del capítulo uno
 Pedidas el 24 de diciembre de 2026. Van en cinco etapas, una por vez; cada una se prueba antes de seguir. El capítulo dos no empieza hasta terminar estas. Objetivo general: 60 FPS.
@@ -297,7 +297,7 @@ Pedido del 26/12/2026: la primera parte del video con todo su guion y su audio, 
 2. **La noche del sargento.** De rodillas frente a la pistola. Después, gatear hasta el pozo.
 3. **Al frente.** El sargento manda a juntar las cosas y a llevar un cajón a las primeras líneas. El camino oscurece y termina en Longdon.
 
-Orden de la historia, sin volver al menú: primera parte, Longdon, 1976, 1977, 1978, 1981, la noche, el pueblo, el pozo, el repliegue, 14 de junio.
+Orden de la historia, sin volver al menú: primera parte, Longdon, 1976, 1977, 1978, 1981, la noche, el pueblo, el pozo, los que quedan (desde la 0.25.0), el repliegue, 14 de junio.
 
 ## Capítulos cinco y seis: "1982"
 **Cambio del 25 de diciembre de 2026, pedido por el autor ("saquemos eso y vamos directo abril"):** la plaza sale de la historia. No van las etapas 1 a 4 (la plaza, la marcha, la corrida y el festejo) y `AQuienAyudo` no se va a guardar nunca. La etapa 1 se llegó a construir; sus archivos quedan en el repositorio, fuera del menú y del juego exportado. Sigue en pie la etapa 5, la citación, que es la entrada a abril y guarda `Bolso`.
@@ -474,6 +474,84 @@ Pedido del 26 de diciembre: "se ve muy mal", "correr parece cualquiera", "tambi�
 - Los carteles "Impacto" y "Neutralizado" quedaron como color de la cruz de la mira: clara si le pega, roja si lo baja. El cartel no llegaba a verse, porque la cruz que ya existía lo borraba en el acto.
 - Hasta `bf03143`: garúa y bruma en Longdon, vapor al respirar, y un temblor apenas perceptible cuando pasa una bala cerca. La bruma va más baja y menos clara; el vapor sale de la boca real (agachado también), solo a menos de 14 metros, y el de Martín no aparece al apuntar.
 - `pruebas/probar_inicio` abre cada capítulo desde su botón.
+
+## Malvinas 2.0, capítulo III: "Los que quedan" (0.25.0)
+
+Texto del autor del 26 de diciembre de 2026. 1982, Monte Longdon, continuación directa. "No vamos a cambiar la historia original": siguen Martín, Beto, Ramón y Sosa. Es la numeración de Malvinas 2.0; no reemplaza al capítulo tres "1978".
+
+**Idea central:** que el jugador sienta que acompaña a cuatro personas que tienen miedo, recuerdos, familia y motivos para querer volver a casa.
+
+**Lugar en la historia** (propuesta de Claude): entre "El pozo" y "El repliegue". La escena 1 es la noche del 11 de junio, un rato antes del ataque; la batalla ya se jugó en Longdon, así que entre la 2 y la 3 hay un salto. "Esa noche subieron." pasó del final del pozo al final de la escena 1.
+
+### Las cinco escenas
+| Escena | Qué pasa (texto del autor) | Dura | Estado |
+|---|---|---|---|
+| 1. La calma antes de la tormenta | Martín y Beto conversan. Ramón intenta descansar. Sosa escucha la radio. El viento domina el paisaje. | 4 min | Hecha en la 0.25.0 |
+| 2. La noche cambia | Se corta la calma. Explosiones a la distancia y comunicaciones confusas. La música desaparece. | 5 min | Sin empezar |
+| 3. Los compañeros | El jugador vuelve a encontrarse con su escuadrón. Cada uno reacciona distinto. Ramón se bloquea emocionalmente y Sosa intenta mantener unido al grupo. | 8 min | Sin empezar |
+| 4. La decisión | Martín decide cómo acompañar a sus compañeros ante una situación crítica. Lo que elige cambia los diálogos y la relación entre ellos. | 6 min | Sin empezar |
+| 5. Los que quedan | El amanecer. El grupo contempla lo sucedido. Martín encuentra una fotografía familiar en su bolsillo. | 4 min | Sin empezar |
+
+### El final (texto del autor, va en la escena 5)
+El capítulo termina con Martín mirando la fotografía de su familia. La cámara se acerca lentamente. Se escucha la voz de su madre, recordando aquella mañana de 1976: «Martín, nunca dejes de aprender». La imagen se funde a negro. Aparece: CAPÍTULO IV / LA DISTANCIA DE CASA.
+
+Esa frase hoy **no se dice** en la cocina de 1976. Para que sea un recuerdo, hay que sumarla ahí; está para decidir con el autor. Del capítulo IV solo existe el título.
+
+### La lámina de guía (27 de diciembre de 2026)
+"Acá tenés algo para que te guíes": `docs/referencias/lamina_los_que_quedan.jpg`. El texto manda en la historia; la lámina guía la imagen, los personajes y el combate. El cuadro 1 (los compañeros de espaldas, cielo gris, bandera al fondo) es la apertura de la escena 1. Paleta: grises, verde oliva, marrones, ocre y celeste.
+
+Diferencias con el texto, para resolver con el autor al llegar a cada escena:
+| Lámina | Texto |
+|---|---|
+| 2. El ataque enemigo y 3. Defensa en la posición: combate, resistir y cubrir a los compañeros | 2. La noche cambia (explosiones lejos, radio confusa) y 3. Los compañeros. El combate ya está en la misión Longdon |
+| 4. La decisión: "puede salvar una vida... o costarla" | 4. La decisión cambia diálogos y relaciones |
+| 5. El precio de la guerra: Martín solo, una cruz | 5. Los que quedan: amanecer y la foto de la familia |
+| 6. El regreso, con un helicóptero al atardecer | No está. En la historia vuelven caminando (el repliegue) y Ramón se va en el buque hospital |
+| Minimapa, lista de objetivos, barra de vida y munición 30/120 | El juego muestra un solo objetivo y casi nada en pantalla. El FAL lleva 20 tiros |
+| "Acá no se rinde nadie...", Costa Atlántica, Campamento, Puerto Argentino | No están en el texto del capítulo |
+
+### Diálogos principales (del autor, palabra por palabra)
+Beto y Martín:
+> BETO: ¿Sabés qué es lo primero que voy a hacer cuando vuelva?
+> MARTÍN: ¿Qué?
+> BETO: Voy a dormir tres días seguidos.
+> MARTÍN: Sos un vago.
+> BETO: Y vos vas a visitar a tu vieja, ¿no?
+> MARTÍN: Sí. Hace mucho que no la veo.
+> BETO: Entonces tenemos que volver.
+>
+> *La cámara permanece unos segundos sobre Martín.*
+
+Sosa y Ramón:
+> RAMÓN: Sosa... ¿vos creés que vamos a salir de esta?
+> SOSA: No sé, Ramón. Pero mientras estemos juntos, nadie está solo.
+> RAMÓN: Tengo una carta en la mochila.
+> SOSA: ¿Para quién?
+> RAMÓN: Para mi familia.
+>
+> *Silencio. Se escucha el viento.*
+
+Con actuación facial, pausas, respiración y animaciones corporales. "Nada de personajes quietos hablando como muñecos."
+
+### Los personajes
+- **Martín:** protagonista, 19 años. Evolución emocional y recuerdos de su familia.
+- **Beto:** compañero cercano. Humor, amistad y lealtad.
+- **Ramón:** reservado. Tiene una historia familiar que se conoce más adelante.
+- **Sosa:** el más experimentado. Protector y figura de referencia.
+
+### Imagen y sonido (del autor)
+- Fríos: exterior, niebla, lluvia, noches y montañas. Cálidos: recuerdos, hogares, fotografías, fuego y amaneceres. El contraste es fundamental: 1976, cálido y familiar; 1982, frío, hostil y desolador.
+- Música ambiental original con cuerdas y piano, y emocional en los recuerdos de Martín. Nada de música permanente en el combate: el silencio también cuenta la historia.
+- Viento constante de intensidad variable, radio militar con interferencias, pasos sobre barro, piedras y agua, respiración, silencios en las cinemáticas.
+- Recursos pedidos: los cuatro en 3D con rostro y expresiones; el monte, pasto, rocas; viento, lluvia y niebla; noche, amanecer y fuego; cámaras y transiciones; voces, radio y ambiente; objetos, cartas y fotografías; comportamiento de los compañeros.
+
+### Cómo está hecha la escena 1
+- `escenas/los_que_quedan.tscn` y `scripts/los_que_quedan.gd`: el reparo entre las piedras, atrás del pozo, y los tiempos de la escena. Textos en `datos/dialogos_quedan.csv`.
+- `scripts/actuacion.gd` acomoda el cuerpo de alguien sentado: manos, espalda, piernas, respiración, frío y cabeza, con los movimientos chicos de un actor encima. `scripts/interprete.gd` junta ese cuerpo con su cara y el vapor. Una postura nueva es una línea en `POSTURAS`.
+- `scripts/cine.gd`: planos con foco, pulso de mano y franjas. `scripts/brasas.gd`: la lata, única luz cálida del monte. `scripts/recuerdo.gd`: la cocina de 1976; es la única parte con música (`herramientas/componer_quedan.py`).
+- Se juega un tramo: Martín se levanta y va a escuchar la radio. Espacio adelanta las cinemáticas y E, cada línea.
+- **Escrito por Claude, falta que el autor lo apruebe:** lo que se oye en la radio y la charla de Martín con Sosa (`radio_1` a `radio_7`), el recuerdo de la cocina, sin palabras, y el final en que para el viento.
+- Pruebas: `probar_quedan` (la escena entera, con los diálogos tal cual), `fotos_quedan` (cada plano) y `video_quedan` (la filma como se juega).
 
 ## Tráiler
 

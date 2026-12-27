@@ -114,6 +114,31 @@ Hablado bajo, con frío y cansancio. La carta la lee Mamá.
 | `fin_135_ramon_si_pasa_algo_no` | Ramón | Si pasa algo, no me dejes acá. |
 | `fin_136_martin_no_te_voy_a` | Martín | No te voy a dejar. |
 
+## Los que quedan, escena 1 (ya funciona en el juego)
+Todo hablado bajo, de noche y con frío, a un palmo del micrófono. Las de Beto con Martín y las de Sosa con Ramón son del autor; las `lq_2x` las escribió Claude y falta aprobarlas.
+
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `lq_01_beto_lo_primero` | Beto | ¿Sabés qué es lo primero que voy a hacer cuando vuelva? | Contento de tener algo para contar |
+| `lq_02_martin_que` | Martín | ¿Qué? | Distraído, vuelve de otra cosa |
+| `lq_03_beto_dormir` | Beto | Voy a dormir tres días seguidos. | Muy serio, como un plan |
+| `lq_04_martin_vago` | Martín | Sos un vago. | Casi riéndose |
+| `lq_05_beto_tu_vieja` | Beto | Y vos vas a visitar a tu vieja, ¿no? | Más bajo, con cuidado |
+| `lq_06_martin_hace_mucho` | Martín | Sí. Hace mucho que no la veo. | Tarda en contestar |
+| `lq_07_beto_volver` | Beto | Entonces tenemos que volver. | Tranquilo, sin chiste |
+| `lq_20_radio_sin_novedad` | Radio | ...sin novedad en el sector. Cambio. | Voz de radio, lejos |
+| `lq_21_sosa_arrimate` | Sosa | Arrimate. Se escucha mal. | Bajo, sin mirarlo |
+| `lq_22_radio_puesto_dos` | Radio | ...puesto dos... sin novedad... repita. No se copia. Repita. | Voz de radio, cortada |
+| `lq_23_martin_que_dicen` | Martín | ¿Qué dicen? | Susurro |
+| `lq_24_sosa_tranquilo` | Sosa | Que está tranquilo. | Bajo |
+| `lq_25_martin_y_esta` | Martín | ¿Y está tranquilo? | Bajo |
+| `lq_26_sosa_callado` | Sosa | Está callado. No es lo mismo. | Bajo, mirando el valle |
+| `lq_08_ramon_sosa` | Ramón | Sosa... ¿vos creés que vamos a salir de esta? | Le cuesta preguntarlo |
+| `lq_09_sosa_juntos` | Sosa | No sé, Ramón. Pero mientras estemos juntos, nadie está solo. | Se toma un tiempo. Sin discurso |
+| `lq_10_ramon_carta` | Ramón | Tengo una carta en la mochila. | Casi para él |
+| `lq_11_sosa_para_quien` | Sosa | ¿Para quién? | Suave |
+| `lq_12_ramon_familia` | Ramón | Para mi familia. | Apenas se oye |
+
 ## El repliegue (ya funciona en el juego)
 Caminando, con la respiración cortada. Los avisos de artillería, gritados.
 

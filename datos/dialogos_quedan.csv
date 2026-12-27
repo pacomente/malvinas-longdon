@@ -1,0 +1,20 @@
+id,personaje,texto,segundos,sigue,voz
+beto_1,Beto,¿Sabés qué es lo primero que voy a hacer cuando vuelva?,4.4,,lq_01_beto_lo_primero
+beto_2,Martín,¿Qué?,1.5,,lq_02_martin_que
+beto_3,Beto,Voy a dormir tres días seguidos.,3.2,,lq_03_beto_dormir
+beto_4,Martín,Sos un vago.,2.2,,lq_04_martin_vago
+beto_5,Beto,"Y vos vas a visitar a tu vieja, ¿no?",3.4,,lq_05_beto_tu_vieja
+beto_6,Martín,Sí. Hace mucho que no la veo.,3.8,,lq_06_martin_hace_mucho
+beto_7,Beto,Entonces tenemos que volver.,3.4,,lq_07_beto_volver
+radio_1,Radio,...sin novedad en el sector. Cambio.,3.6,,lq_20_radio_sin_novedad
+radio_2,Sosa,Arrimate. Se escucha mal.,2.8,radio_3,lq_21_sosa_arrimate
+radio_3,Radio,...puesto dos... sin novedad... repita. No se copia. Repita.,5.0,radio_4,lq_22_radio_puesto_dos
+radio_4,Martín,¿Qué dicen?,1.8,radio_5,lq_23_martin_que_dicen
+radio_5,Sosa,Que está tranquilo.,2.4,radio_6,lq_24_sosa_tranquilo
+radio_6,Martín,¿Y está tranquilo?,2.4,radio_7,lq_25_martin_y_esta
+radio_7,Sosa,Está callado. No es lo mismo.,3.6,,lq_26_sosa_callado
+ramon_1,Ramón,Sosa... ¿vos creés que vamos a salir de esta?,4.8,,lq_08_ramon_sosa
+ramon_2,Sosa,"No sé, Ramón. Pero mientras estemos juntos, nadie está solo.",5.6,,lq_09_sosa_juntos
+ramon_3,Ramón,Tengo una carta en la mochila.,3.2,,lq_10_ramon_carta
+ramon_4,Sosa,¿Para quién?,1.8,,lq_11_sosa_para_quien
+ramon_5,Ramón,Para mi familia.,3.0,,lq_12_ramon_familia

@@ -100,6 +100,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Capítulo 8: el pozo"
 
+[node name="Quedan" type="Button" parent="Botones"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Malvinas 2.0, capítulo III: los que quedan"
+
 [node name="Repliegue" type="Button" parent="Botones"]
 layout_mode = 2
 size_flags_horizontal = 3

@@ -12,6 +12,8 @@ const PARCHE := 9.0
 @export var arbusto: Material
 ## Sin matas a esta distancia del origen.
 @export var pelado := 2.4
+## Otro lugar pisado, sin matas: x, z y radio.
+@export var pisado := Vector3.ZERO
 @export var semilla := 12
 ## Con esto, las matas acompañan la huella del repliegue y dejan libre este medio ancho.
 @export var huella := 0.0
@@ -41,6 +43,8 @@ func _ready() -> void:
 				p.x += Repliegue.medio(-p.y)
 			else:
 				p *= cerca
+			if p.distance_to(Vector2(pisado.x, pisado.y)) < pisado.z:
+				continue
 			if p.length() < pelado or ruido.get_noise_2dv(p) + azar.randf_range(-0.25, 0.25) < -0.12:
 				continue
 			var toque := _tocar(p)
