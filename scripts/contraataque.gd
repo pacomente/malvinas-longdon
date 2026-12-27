@@ -199,7 +199,7 @@ func _chocar(donde: Vector3, medida: Vector3, giro: float, grupo: String) -> voi
 ## Un parapeto de piedras en media luna, con la ametralladora en el medio.
 func _armar_nido() -> void:
 	var centro := _en_el_suelo(en(EL_NIDO))
-	var modelos := (load(Pedregal.MODELOS) as PackedScene).instantiate()
+	var modelos := (load("res://assets/escaneados/rocas.glb") as PackedScene).instantiate()
 	var mallas := modelos.find_children("*", "MeshInstance3D")
 	var azar := RandomNumberGenerator.new()
 	azar.seed = 4

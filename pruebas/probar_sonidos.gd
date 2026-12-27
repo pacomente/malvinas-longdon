@@ -57,7 +57,7 @@ func _tabla() -> void:
 
 func _archivos() -> void:
 	var botones := _sala._archivos.get_children()
-	_revisar("hay un botón por archivo y uno para comparar: %d" % botones.size(), botones.size() == 39)
+	_revisar("hay un botón por archivo y uno para comparar: %d" % botones.size(), botones.size() == 74)
 	var todos := true
 	for boton: Button in botones:
 		await _clic(boton)
