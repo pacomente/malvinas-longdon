@@ -110,6 +110,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Los que quedan, escena 2: la noche cambia"
 
+[node name="ElAtaque" type="Button" parent="Botones"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Los que quedan, escena 3: el ataque"
+
 [node name="Repliegue" type="Button" parent="Botones"]
 layout_mode = 2
 size_flags_horizontal = 3

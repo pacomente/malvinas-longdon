@@ -35,7 +35,7 @@ func preparar_combate() -> void:
 	_martin.paso_un_tiro.connect(_ataque.paso_un_tiro)
 	_martin.cayo.connect(_al_caer_martin)
 	_gritos.dialogo = _dialogo
-	_gritos.puede_hablar = func(quien: String) -> bool: return _companeros.all(func(c: Companero) -> bool: return c.nombre != quien or not c.herido())
+	_gritos.puede_hablar = _puede_hablar
 	add_child(_gritos)
 	for c: Companero in $Companeros.get_children():
 		c.ataque = _ataque
@@ -66,7 +66,7 @@ func _al_gritar(quien: Companero, que: String) -> void:
 	# Al herido no lo tapa nadie: su grito es lo que avisa que dejó de tirar
 	_gritos.puede_hablar = func(_q: String) -> bool: return true
 	_gritos.gritar(que, quien.nombre, que == "herido")
-	_gritos.puede_hablar = func(q: String) -> bool: return _companeros.all(func(c: Companero) -> bool: return c.nombre != q or not c.herido())
+	_gritos.puede_hablar = _puede_hablar
 
 
 ## Una vez por segundo se fijan si alguno rodea por donde Martín no está mirando.
@@ -117,3 +117,7 @@ func _al_explotar(donde: Vector3) -> void:
 func _mortero(lejos: float) -> void:
 	var hacia := _ataque.frente.rotated(Vector3.UP, randf_range(-1.5, 1.5)) * lejos
 	Explosion.en(self, _en_el_suelo(_martin.global_position + hacia), false, MORTERO_ATURDE)
+
+
+func _puede_hablar(quien: String) -> bool:
+	return _companeros.all(func(c: Companero) -> bool: return c.nombre != quien or not c.herido())

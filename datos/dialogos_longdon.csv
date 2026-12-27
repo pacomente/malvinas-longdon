@@ -56,3 +56,26 @@ sin_cinta_1,Beto,"¡No hay más cinta! ¡Quedó un cajón ahí adelante, a la iz
 sin_cinta_1b,Martín,¡Voy yo! ¡Cubrime!,,,lg_56_martin_voy_yo
 agarra_1,Sosa,"¡Corré, Martín! ¡Corré!",,,lg_57_sosa_corre
 vuelve_1,Beto,"¡Traé, traé! ¡Ponela acá!",,,lg_58_beto_ponela_aca
+at_ves_1,Beto,"Sosa, ¿ves algo?",2.4,,lq_54_beto_ves_algo
+at_ves_2,Sosa,Nadie tira hasta que yo diga. Nadie.,3.6,,lq_55_sosa_nadie_tira
+at_alambre_1,Beto,El alambre. Tocaron el alambre.,2.8,,lq_56_beto_el_alambre
+at_alambre_2,Sosa,Quietos.,1.6,,lq_57_sosa_quietos
+at_ahora,Sosa,¡Ahora! ¡Fuego!,2.2,,lq_58_sosa_ahora
+at_antes,Sosa,"¡Ya nos vieron! ¡Tiren, tiren!",2.4,,lq_59_sosa_ya_nos_vieron
+at_beto_1,Beto,¡Me quedé sin nada! ¡Martín! ¡Cargadores!,3.0,at_beto_2,lq_60_beto_sin_nada
+at_beto_2,Sosa,"¡Andá, Martín! ¡Yo te cubro!",2.4,,lq_61_sosa_yo_te_cubro
+at_beto_3,Beto,¡Pensé que no llegabas!,2.2,at_beto_4,lq_62_beto_no_llegabas
+at_beto_4,Martín,¡Yo también!,1.8,,lq_63_martin_yo_tambien
+at_izquierda,Beto,"¡La izquierda, la izquierda! ¡Se meten por acá!",3.0,,lq_64_beto_se_meten
+at_ramon_1,Sosa,"¡Ramón! ¡Ramón, contestá!",2.8,at_ramon_2,lq_65_sosa_ramon_contesta
+at_ramon_2,Beto,"¡No está tirando, Martín! ¡Fijate!",2.8,,lq_66_beto_no_esta_tirando
+at_hombro_1,Martín,Ramón. Soy yo.,2.4,at_hombro_2,lq_67_martin_soy_yo
+at_hombro_2,Ramón,"No puedo, Martín. No puedo.",3.4,at_hombro_3,lq_68_ramon_no_puedo
+at_hombro_3,Martín,"No tires. Quedate acá conmigo, nada más.",3.6,at_hombro_4,lq_69_martin_quedate_conmigo
+at_hombro_4,Ramón,¿No te vas?,2.2,at_hombro_5,lq_70_ramon_no_te_vas
+at_hombro_5,Martín,No me voy.,2.0,,lq_71_martin_no_me_voy
+at_todos_1,Sosa,¡Vienen todos! ¡Aguanten!,2.4,,lq_72_sosa_aguanten
+at_adentro_1,Sosa,¡Están adentro! ¡Están entre las piedras!,2.8,,lq_73_sosa_entre_las_piedras
+at_fin_1,Martín,¿Beto?,2.0,,lq_74_martin_beto
+at_fin_2,Martín,¡Beto!,2.2,,lq_75_martin_beto_grita
+at_fin_3,Sosa,¡No paren! ¡Siguen viniendo!,2.6,,lq_76_sosa_siguen_viniendo

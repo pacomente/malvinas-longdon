@@ -6,7 +6,7 @@ extends LosQueQuedan
 
 enum Momento { CALMA, PRIMERA, RADIO, BENGALA, VALLE, VUELTA, FIN }
 
-const DESPUES := "res://escenas/repliegue.tscn"
+const DESPUES := "res://escenas/el_ataque.tscn"
 const MUSICA: AudioStream = preload("res://assets/sonidos/musica_calma.ogg")
 ## La primera, la de la mina: a casi 800 metros, el estampido tarda más de dos segundos.
 const LA_PRIMERA := Vector3(-190, 6, -760)
@@ -568,4 +568,4 @@ func _subieron() -> void:
 	await _esperar(1.4)
 	_pantalla.mostrar_titulo("Esa noche subieron.")
 	await _esperar(4.0)
-	_pantalla.mostrar_final("Seguir: el repliegue", DESPUES)
+	_pantalla.mostrar_final("Seguir: el ataque", DESPUES)

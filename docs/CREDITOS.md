@@ -130,6 +130,7 @@ Grabaciones reales de freesound.org, CC0, con el volumen parejo y recortadas.
 - se_frota_las_manos: "Person Rub Hands Together 1", FunWithSound. https://freesound.org/s/361673/
 - radio_voces: hecha con el mismo gritos_lejos, pasado por radio con herramientas/pasar_por_radio.py.
 - gritos_lejos: "R15-73-Small Group of Men Shouting", craigsmith. Suena lejos y no se entiende. https://freesound.org/s/480805/
+- latas_alambre: "rattling of cans.wav", jpjurilla. Las latas del alambre, en "El ataque" (recortada, sin graves y con un poco de eco). La versión de partida está en herramientas/sonidos_base. https://freesound.org/s/562407/
 
 ## Voces de la película (0.20.0, assets/voces_pelicula)
 

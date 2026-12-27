@@ -490,7 +490,7 @@ Las cinco del texto del autor, enteras, más tres de su lámina: el 27 de diciem
 |---|---|---|---|---|
 | 1. La calma antes de la tormenta | Texto 1, lámina 1 | Martín y Beto conversan. Ramón intenta descansar. Sosa escucha la radio. El viento domina el paisaje. | 4 min | Hecha en la 0.25.0 |
 | 2. La noche cambia | Texto 2 | Se corta la calma. Explosiones a la distancia y comunicaciones confusas. La música desaparece. | 5 min | Hecha en la 0.26.0 |
-| 3. El ataque enemigo | Lámina 2 | Empieza el ataque británico y el combate se intensifica. | a definir | Sin empezar |
+| 3. El ataque enemigo | Lámina 2 | Empieza el ataque británico y el combate se intensifica. | a definir | Hecha en la 0.27.0 |
 | 4. Defensa en la posición | Lámina 3 | Resistir y cubrir a los compañeros. | a definir | Sin empezar |
 | 5. Los compañeros | Texto 3 | El jugador vuelve a encontrarse con su escuadrón. Cada uno reacciona distinto. Ramón se bloquea emocionalmente y Sosa intenta mantener unido al grupo. | 8 min | Sin empezar |
 | 6. La decisión | Texto 4, lámina 4 | Martín decide cómo acompañar a sus compañeros ante una situación crítica. Lo que elige cambia los diálogos y la relación entre ellos. | 6 min | Sin empezar |
@@ -583,6 +583,18 @@ El autor: "mejora los sonidos de las bombas", los personajes quedan "re duros" y
 - **Bombas:** grabaciones reales en tres distancias: menos de 40 m, de 40 a 220 m y más lejos (`EXPLOSION_MEDIA` en `scripts/sonidos.gd`). Se mezclan con `herramientas/mezclar_bombas.py`. Cambian en todo el juego, también en Longdon.
 - **Valle:** los británicos avanzan agachados y se tiran al piso cuando prende la bengala. La línea `valle_3` pasó a "No sé... Se tiraron al piso."
 - **Pozo:** agachado adentro se veía el cielo por abajo de las piedras del borde, también en Longdon. `herramientas/asentar_parapeto.py` las entierra sin cambiar la altura.
+
+### Cómo está hecha la escena 3 (0.27.0)
+"Comienza el ataque británico. El combate se intensifica."
+- `escenas/el_ataque.tscn` y `scripts/el_ataque.gd`, que hereda de Longdon (`scripts/longdon.gd`): el mismo monte, los mismos británicos y la misma batalla alrededor, pero sin MAG, sin oleadas contadas y sin herido. La escena 2 pasa a esta, y esta al repliegue hasta que esté la 4.
+- **A oscuras:** los tres corren a su puesto y Sosa prohíbe tirar. Doce británicos suben agachados sin que se los vea: se oyen los pasos en la turba y las latas del alambre. La bengala los muestra a trece metros. Si Martín tira antes, los descubre y empieza igual, con otra línea.
+- **Beto se queda sin nada:** hay que sacar cargadores del cajón y llevárselos bajo fuego. Del pozo se sale por atrás. Después se meten por la izquierda.
+- **Ramón deja de tirar:** está sentado contra su piedra, con las manos en el casco y el fusil a un costado. Martín se le agacha enfrente. Ese Ramón es un `Interprete`, como en las escenas 1 y 2; el que pelea es un `Companero`, y se cambian cuando Martín mira para otro lado.
+- **Lo peor:** 62 segundos con británicos por todos lados. A la mitad Ramón vuelve a tirar solo, sin que nadie se lo pida.
+- **El final:** una explosión cae sobre el puesto de Beto. Martín lo llama y no contesta. "Siguen viniendo." La escena no dice si está vivo: eso queda para la 5.
+- Si Martín cae, vuelve a empezar la parte en la que estaba, no toda la escena.
+- **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas (`lq_54` a `lq_76`), que Beto se quede sin municiones, que Ramón se quiebre y vuelva, y el final con Beto sin contestar.
+- Pruebas: `probar_ataque` (la juega entera `pruebas/jugar_ataque.gd`, con teclas simuladas) y `video_ataque`.
 
 ## Tráiler
 

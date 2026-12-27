@@ -17,6 +17,7 @@ func _ready() -> void:
 	($Botones/Pozo as Button).pressed.connect(_abrir.bind("res://escenas/pozo.tscn"))
 	($Botones/Quedan as Button).pressed.connect(_abrir.bind("res://escenas/los_que_quedan.tscn"))
 	($Botones/NocheCambia as Button).pressed.connect(_abrir.bind("res://escenas/la_noche_cambia.tscn"))
+	($Botones/ElAtaque as Button).pressed.connect(_abrir.bind("res://escenas/el_ataque.tscn"))
 	($Botones/Repliegue as Button).pressed.connect(_abrir.bind("res://escenas/repliegue.tscn"))
 	($Botones/Final as Button).pressed.connect(_abrir.bind("res://escenas/final_pueblo.tscn"))
 	($Botones/Entrenamiento as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_4_pista.tscn"))

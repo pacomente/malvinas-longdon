@@ -14,6 +14,8 @@ var puede_hablar := func(_quien: String) -> bool: return true
 var _dicho := {}
 var _reloj := 0.0
 var _libre_desde := 0.0
+## La línea que se está diciendo es de la historia: ningún grito la corta.
+var _no_cortar := false
 
 
 func _process(delta: float) -> void:
@@ -25,6 +27,8 @@ func _process(delta: float) -> void:
 ## Dice una línea de esa situación. quien: solo las de ese personaje. ya: corta lo que se esté diciendo.
 ## Devuelve si alguien habló.
 func gritar(que: String, quien := "", ya := false) -> bool:
+	if _no_cortar and dialogo.activo():
+		return false
 	if not ya and (dialogo.activo() or _reloj < _libre_desde):
 		return false
 	var posibles: Array[String] = []
@@ -41,13 +45,15 @@ func gritar(que: String, quien := "", ya := false) -> bool:
 	return true
 
 
-## Una línea puntual, aunque ya se haya dicho.
-func charlar(id: String) -> void:
+## Una línea puntual, aunque ya se haya dicho. entera: los gritos no la pueden cortar.
+func charlar(id: String, entera := false) -> void:
 	_decir(id)
+	_no_cortar = entera
 
 
 func _decir(id: String) -> void:
 	if dialogo.activo():
 		dialogo.cortar()
+	_no_cortar = false
 	_dicho[id] = _reloj
 	dialogo.empezar(id)

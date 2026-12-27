@@ -463,3 +463,33 @@ Martín tiene 13 años en el capítulo 1 y 14 en el 2: conviene que sea la misma
 | `ca_16_sosa_nos_cierran` | Sosa | ¡Nos cierran por atrás! ¡Abajo! ¡Abajo todos! | A los gritos |
 | `ca_17_beto_la_teniamos` | Beto | La teníamos. La teníamos. | Sin aire, vencido |
 | `ca_18_sosa_respira` | Sosa | Respirá, pibe. Respirá. | Bajito, cuidándolo |
+
+## Los que quedan, escena 3: El ataque enemigo (0.27.0)
+
+Líneas escritas por Claude, sin aprobar todavía. Las que son a los gritos conviene grabarlas lejos del micrófono.
+
+| Archivo | Quién | Texto | Cómo |
+|---|---|---|---|
+| `lq_54_beto_ves_algo` | Beto | Sosa, ¿ves algo? | Bajito, sin mirarlo |
+| `lq_55_sosa_nadie_tira` | Sosa | Nadie tira hasta que yo diga. Nadie. | Seco, bajo, sin discusión |
+| `lq_56_beto_el_alambre` | Beto | El alambre. Tocaron el alambre. | Casi sin aire |
+| `lq_57_sosa_quietos` | Sosa | Quietos. | Apenas un soplo |
+| `lq_58_sosa_ahora` | Sosa | ¡Ahora! ¡Fuego! | A los gritos |
+| `lq_59_sosa_ya_nos_vieron` | Sosa | ¡Ya nos vieron! ¡Tiren, tiren! | A los gritos, con bronca |
+| `lq_60_beto_sin_nada` | Beto | ¡Me quedé sin nada! ¡Martín! ¡Cargadores! | A los gritos, desesperado |
+| `lq_61_sosa_yo_te_cubro` | Sosa | ¡Andá, Martín! ¡Yo te cubro! | A los gritos |
+| `lq_62_beto_no_llegabas` | Beto | ¡Pensé que no llegabas! | A los gritos, casi riéndose |
+| `lq_63_martin_yo_tambien` | Martín | ¡Yo también! | A los gritos |
+| `lq_64_beto_se_meten` | Beto | ¡La izquierda, la izquierda! ¡Se meten por acá! | A los gritos |
+| `lq_65_sosa_ramon_contesta` | Sosa | ¡Ramón! ¡Ramón, contestá! | A los gritos, lo llama |
+| `lq_66_beto_no_esta_tirando` | Beto | ¡No está tirando, Martín! ¡Fijate! | A los gritos |
+| `lq_67_martin_soy_yo` | Martín | Ramón. Soy yo. | Bajo, cerca |
+| `lq_68_ramon_no_puedo` | Ramón | No puedo, Martín. No puedo. | Quebrado, temblando |
+| `lq_69_martin_quedate_conmigo` | Martín | No tires. Quedate acá conmigo, nada más. | Bajo, calmo, aunque tiene miedo |
+| `lq_70_ramon_no_te_vas` | Ramón | ¿No te vas? | Como un chico |
+| `lq_71_martin_no_me_voy` | Martín | No me voy. | Bajo, para que sea verdad |
+| `lq_72_sosa_aguanten` | Sosa | ¡Vienen todos! ¡Aguanten! | A los gritos |
+| `lq_73_sosa_entre_las_piedras` | Sosa | ¡Están adentro! ¡Están entre las piedras! | A los gritos |
+| `lq_74_martin_beto` | Martín | ¿Beto? | Bajo, no quiere entender |
+| `lq_75_martin_beto_grita` | Martín | ¡Beto! | Un grito que se le rompe |
+| `lq_76_sosa_siguen_viniendo` | Sosa | ¡No paren! ¡Siguen viniendo! | A los gritos, lejos |

@@ -334,6 +334,22 @@ func _despertar() -> void:
 	vuelve.tween_property(_martin, "global_position:z", _pozo.z, 0.8)
 	_mandar_oleada()
 	await _esperar(0.8)
+	_prender_la_batalla()
+	await _esperar(1.0)
+	# La primera que les tiran a ellos cae al lado del pozo
+	Explosion.en(self, _en_el_suelo(Vector3(-4.5, 0, -14.0)))
+	_gritos.charlar("despierta_1")
+	await _esperar(1.0)
+	_martin.libre = true
+	_tablero.show()
+	_bengalas()
+	_artilleria()
+	_morteros()
+	_barrer()
+
+
+## Alrededor también se pelea: relámpagos, ráfagas a los costados, fuegos, y los que suben más abajo.
+func _prender_la_batalla() -> void:
 	_relampagos()
 	_pelea_al_lado()
 	# Los fuegos y el humo encendido aclaran la noche: se tiene que ver algo también entre bengala y bengala
@@ -351,17 +367,6 @@ func _despertar() -> void:
 	add_child(contraluz)
 	for f in FUEGOS:
 		Fuego.en(self, _en_el_suelo(Vector3(f.x, 0, f.y)), f.z)
-	await _esperar(1.0)
-	# La primera que les tiran a ellos cae al lado del pozo
-	Explosion.en(self, _en_el_suelo(Vector3(-4.5, 0, -14.0)))
-	_gritos.charlar("despierta_1")
-	await _esperar(1.0)
-	_martin.libre = true
-	_tablero.show()
-	_bengalas()
-	_artilleria()
-	_morteros()
-	_barrer()
 
 
 ## Venían en silencio. Uno pisa una mina ladera abajo y empieza todo.
