@@ -208,11 +208,11 @@ def pararla(nombre, x, y, escala, giro=0., hunde=.12, inclina=.05, choca=True, p
 
 
 G = math.radians
-# Las crestas que encierran la posición: nombre, x, y, escala, para dónde mira
+# Las crestas que encierran la posición: nombre, x, y, escala, para dónde mira. El Colmillo va de costado: de frente su escaneo parece un paredón de ladrillos
 for n, x, y, e, g in (('Cresta', -26, 9, .82, 82), ('Cresta', 25, 8, .85, -80), ('Cresta', 4, -19.5, .95, 178), ('Cresta', -21, -14, .7, 140), ('Cresta', 25, -13, .7, 218), ('Cresta', -28, 37, .95, 60), ('Cresta', 29, 41, 1.0, -65), ('Cresta', -14, 60, .6, 12), ('Cresta', 16, 64, .7, -18), ('Cresta', -34, 72, 1.1, 40), ('Cresta', 35, 76, 1.1, -45), ('Cresta', 1, 88, .7, 4),
                       ('Farallon', -18.6, 2.6, .55, 78), ('Farallon', 16.0, 3.4, .60, -76), ('Farallon', -11.5, -9.5, .62, 165), ('Farallon', 11, -8.6, .66, 200), ('Farallon', -20, 23, .8, 70), ('Farallon', 21, 24, .85, -62), ('Farallon', -21, 50, .8, 35), ('Farallon', 23, 55, .8, -40),
-                      ('Estratos', 4.95, -4.1, .52, -92), ('Estratos', 8.2, -5.6, .72, 172), ('Estratos', -9.2, -4.6, .60, 200), ('Estratos', 18.5, 14, 1.0, -58), ('Estratos', -17.5, 14.5, .95, 64), ('Estratos', -13, 34, .9, 30), ('Estratos', 12, 38, .9, -28),
-                      ('Colmillo', -14.8, -3.2, 1.0, 120), ('Colmillo', 11.2, -2.4, .9, -110), ('Colmillo', 2.2, -9.4, 1.1, 185), ('Colmillo', 15.5, 19.5, 1.2, -40), ('Colmillo', -14.5, 20, 1.2, 55)):
+                      ('Estratos', 4.95, -4.1, .52, -92), ('Estratos', 8.2, -5.6, .72, 172), ('Colmillo', -9.2, -4.6, 1.1, 200), ('Estratos', 18.5, 14, 1.0, -58), ('Estratos', -17.5, 14.5, .95, 64), ('Estratos', -13, 34, .9, 30), ('Estratos', 12, 38, .9, -28),
+                      ('Colmillo', -14.8, -3.2, 1.0, 200), ('Colmillo', 11.2, -2.4, .9, 165), ('Colmillo', 2.2, -9.4, 1.1, 110), ('Colmillo', 15.5, 19.5, 1.2, -120), ('Colmillo', -14.5, 20, 1.2, 140)):
     pararla(n, x, y, e, G(g), .10)
 # Detrás de esto se cubren los que suben
 for n, x, y, e, g in (('Bloque', -11.8, 11.5, .95, 20), ('Penasco', 9.6, 11.0, .85, 200), ('Grupo', .6, 13.0, 1.15, 175), ('Bloque', 11.8, 17, 1.05, 130), ('Penasco', -9.8, 18, .8, 70), ('Grupo', 7.6, 21, 1.1, 10), ('Canto', -6.2, 24.8, 1.1, 0), ('Penasco', 1.4, 30.5, .8, 100),
