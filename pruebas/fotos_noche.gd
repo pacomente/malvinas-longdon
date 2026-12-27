@@ -12,6 +12,9 @@ func _ready() -> void:
 	add_child(n)
 	for i in 10:
 		await get_tree().process_frame
+	if OS.get_cmdline_user_args().size() > 1:
+		await _los_lejos(n, a)
+		return
 	n._ser_martin(Vector2.ZERO, LaNocheCambia.MIRA_ABAJO)
 	n._jugador.altura_ojos = 1.25
 	n._jugador.camara().fov = 40.0
@@ -25,11 +28,6 @@ func _ready() -> void:
 	n._jugador.camara().fov = 70.0
 	await get_tree().physics_frame
 	await _foto(a + "/pozo.jpg")
-	n._gente["Martín"].show()
-	for k: int in [0, 1, 2]:
-		n._cine.plano([Vector3(1.9, 1.75, 6.9), Vector3(0.6, 1.5, 7.2), Vector3(3.6, 2.0, 6.2)][k] + n._piso(0, 4), n._piso(-1.4, -14, 2.2), 42.0, n._gente["Beto"], 9.0)
-		FuegoLejano.en(n, LaNocheCambia.LA_PRIMERA, n._brasas.global_position, 1.15)
-		await _foto(a + "/lejos_%d.jpg" % k)
 	OS.kill(OS.get_process_id())
 
 
@@ -39,3 +37,18 @@ func _foto(donde: String) -> void:
 		await RenderingServer.frame_post_draw
 	RenderingServer.render_loop_enabled = false
 	get_viewport().get_texture().get_image().save_jpg(donde, 0.93)
+
+
+## El resplandor de la primera explosión, desde atrás de los cuatro.
+func _los_lejos(n: LaNocheCambia, a: String) -> void:
+	(n.get_node("Pantalla/Telon") as CanvasItem).hide()
+	n._cine.plano(n._piso(0, 4) + Vector3(1.9, 1.75, 6.9), n._piso(-1.4, -14, 2.2), 42.0, n._gente["Beto"], 9.0)
+	FuegoLejano.en(n, LaNocheCambia.LA_PRIMERA, n._brasas.global_position, 1.3)
+	await _foto(a + "/lejos.jpg")
+	var ramon := n._gente["Ramón"]
+	ramon.cuerpo.torso = Vector3(0.34, 0, 0)
+	ramon.cuerpo.manos("casco", 0.0)
+	ramon.cuerpo.asentar()
+	n._primer_plano("Ramón", n._brasas.position, 0.84, 0.35, -0.08, 32.0, 12.0)
+	await _foto(a + "/ramon.jpg")
+	OS.kill(OS.get_process_id())

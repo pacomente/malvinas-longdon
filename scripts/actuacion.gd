@@ -21,7 +21,7 @@ const POSTURAS := {
 ## La muñeca se pide respecto de la cabeza, porque la cabeza se mueve: el tubo de la radio en la oreja.
 const EN_LA_OREJA := [Vector3(0.135, -0.025, 0.105), Vector3(-0.15, 0.55, -0.85), Vector3(-1.0, -0.05, 0.10), Vector3(0.5, -1.0, 0.45), 0.72]
 ## Las manos sobre el casco, encogido: también va con la cabeza.
-const EN_EL_CASCO := [Vector3(0.150, 0.075, 0.020), Vector3(-0.55, 0.85, 0.05), Vector3(-0.85, -0.50, 0.0), Vector3(0.7, -1.0, 0.75), 0.30]
+const EN_EL_CASCO := [Vector3(0.163, 0.085, 0.052), Vector3(-0.80, 0.54, -0.12), Vector3(-0.58, -0.80, -0.10), Vector3(0.7, -1.0, 0.75), 0.42]
 const LADOS := {"l": 1.0, "r": -1.0}
 const DEDOS: Array[String] = ["thumb", "index", "middle", "ring", "pinky"]
 ## Cuánto dobla cada falange con la mano cerrada, en radianes.

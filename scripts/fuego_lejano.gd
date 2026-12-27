@@ -38,6 +38,8 @@ func _encender() -> void:
 	mancha.mesh = cuadro
 	mancha.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mancha)
+	# Lo que se ve es el reflejo en la garúa, por encima de las lomas
+	mancha.position.y = 0.085 * lejos
 	var luz := OmniLight3D.new()
 	luz.light_color = Color(1.0, 0.80, 0.58)
 	luz.omni_range = 26.0

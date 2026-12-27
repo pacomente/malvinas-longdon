@@ -202,10 +202,11 @@ func _la_primera() -> void:
 	var beto := _gente["Beto"]
 	var ramon := _gente["Ramón"]
 	var sosa := _gente["Sosa"]
-	_primer_plano("Martín", _brasas.position, 0.80, -0.50, 0.02, 30.0, 12.0)
-	await _pausa(2.6)
+	# De atrás, con el valle entero adelante
+	_cine.plano(_piso(0, 4) + Vector3(1.9, 1.75, 6.9), _piso(-1.4, -14, 2.2), 42.0, beto, 12.0, _piso(0, 4) + Vector3(1.75, 1.70, 6.5))
+	await _pausa(3.4)
 	# Primero la luz, y con ella se corta la música. El estampido llega después
-	_lejos(LA_PRIMERA, 1.15)
+	_lejos(LA_PRIMERA, 1.3)
 	_musica.stop()
 	Sonidos.parar(&"viento_suave", 0.4)
 	Sonidos.parar(&"respira_temblando", 0.2)
@@ -216,9 +217,11 @@ func _la_primera() -> void:
 		i.cara.gesto_al_hablar = "Miedo"
 		i.cara.fuerza = 0.55
 	martin.cuerpo.manos("juntas", 0.6)
-	await _pausa(3.4)
+	await _pausa(0.75)
+	_primer_plano("Martín", _al_valle(), 0.86, 0.40, 0.0, 31.0, 6.0)
+	await _pausa(2.6)
 	_los_cuatro()
-	await _pausa(2.4)
+	await _pausa(2.2)
 	_primer_plano("Martín", _al_valle(), 0.78, 0.55, 0.02, 30.0)
 	await _pausa(0.8)
 	await _decir("mina_1")
