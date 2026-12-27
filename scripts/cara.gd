@@ -24,6 +24,8 @@ var gesto_al_hablar := ""
 var fuerza := 0.85
 ## Cuánto abre la boca al hablar: de noche y en voz baja, menos.
 var abre := 1.0
+## Formas que se suman siempre al gesto: por ejemplo, unas cejas menos duras.
+var ademas: Dictionary[String, float] = {}
 var cerrados := false
 
 var _mallas: Array[MeshInstance3D] = []
@@ -142,6 +144,8 @@ func _process(delta: float) -> void:
 	var cual := gesto_al_hablar if habla and gesto_al_hablar != "" else gesto
 	if cual != "":
 		quiere[cual] = fuerza
+	for f in ademas:
+		quiere[f] = quiere.get(f, 0.0) + ademas[f]
 	if tirita and not habla:
 		var ahora := Time.get_ticks_msec() / 1000.0
 		quiere["Abierta"] = maxf(0.0, sin(ahora * 47.0)) * 0.10 * maxf(0.0, sin(ahora * 0.9 + _mallas[0].get_instance_id() % 7))

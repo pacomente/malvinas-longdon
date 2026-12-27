@@ -359,7 +359,15 @@ func _brazo(lado: String, delta: float) -> void:
 		meta += (pecho.origin - quieto) * Vector3(1, 0.6, 0.7) * 0.8
 	var temblor := Vector3(sin(reloj * TAU * 9.1 + s), sin(reloj * TAU * 8.3), 0) * 0.0016 * tirita
 	meta += temblor + Vector3(_ruido.get_noise_2d(reloj * 0.8, 100.0 + s), _ruido.get_noise_2d(reloj * 0.7, 110.0 + s), _ruido.get_noise_2d(reloj * 0.6, 120.0 + s)) * 0.020 * vida
-	meta += Vector3(s * 0.010, 0.030, 0.022) * _golpe * (0.0 if m.en_la_oreja else 1.0)
+	if not m.en_la_oreja and not m.frota:
+		meta += Vector3(s * 0.010, 0.030, 0.022) * _golpe
+		# Al hablar, cada mano va por su lado, sin compás
+		var habla := _hablando * enfasis * (1.0 if p[4] < 0.4 else 0.35)
+		var va := Vector3(_ruido.get_noise_2d(reloj * 2.6, 200.0 + s * 9.0), _ruido.get_noise_2d(reloj * 3.1, 220.0 + s * 9.0), _ruido.get_noise_2d(reloj * 2.3, 240.0 + s * 9.0)) * habla
+		meta += va * Vector3(0.10, 0.12, 0.10)
+		var gira := Basis.from_euler(Vector3(va.y * 1.1, va.x * 0.9, va.z * 1.2))
+		p[1] = gira * (p[1] as Vector3)
+		p[2] = gira * (p[2] as Vector3)
 	if m.frota:
 		meta.z += sin(reloj * TAU * 1.7) * 0.030 * s * smoothstep(0.3, 1.0, m.paso) * (0.55 + 0.45 * sin(reloj * 1.3))
 	_alcanzar("upperarm_" + lado, "lowerarm_" + lado, "hand_" + lado, meta, p[3])

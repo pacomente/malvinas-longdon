@@ -29,6 +29,8 @@ func _ready() -> void:
 	_cara = Cara.en(madre)
 	_cara.fuerza = 0.0
 	_cara.gesto = "Sonrisa"
+	# La sonrisa sola le deja las cejas bajas y parece enojada
+	_cara.ademas = {"Enojo": -0.55, "Triste": 0.25}
 	add_child(_mira)
 	_mira.position = Vector3(0.05, 0.80, -0.55)
 	_cabeza = Cuello.en(madre.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D)

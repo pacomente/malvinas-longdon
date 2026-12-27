@@ -556,6 +556,14 @@ Con actuación facial, pausas, respiración y animaciones corporales. "Nada de p
 - **Escrito por Claude, falta que el autor lo apruebe:** lo que se oye en la radio y la charla de Martín con Sosa (`radio_1` a `radio_7`), el recuerdo de la cocina, sin palabras, y el final en que para el viento.
 - Pruebas: `probar_quedan` (la escena entera, con los diálogos tal cual), `fotos_quedan` (cada plano) y `video_quedan` (la filma como se juega).
 
+### Arreglos de la escena 1 (0.25.1)
+
+- **Casco:** la cinta del casco se metía en la mejilla y asomaba de a pedazos (lo vio la persona). Pasaba en los once modelos de soldados: `herramientas/ajustar_barbijo.py` la apoya sobre la piel y se corre después de `gente_real.py`. A los cuatro de esta escena, que cambian de cara al arrancar, se la vuelve a apoyar `scripts/interprete.gd`.
+- **Caras:** tierra y hollín distintos en cada uno; Martín ya no se ve tan pálido.
+- **Manos:** acompañan lo que dicen, cada una por su lado. Beto las baja al terminar y Sosa abre una al contestar.
+- **La mamá:** la sonrisa ya no le deja las cejas duras.
+- **La luz no se toca:** a la persona le gusta la oscuridad del plano de Ramón con la mochila.
+
 ## Tráiler
 
 - Un minuto, todo filmado dentro del juego. Primera mitad tranquila (1976, 1981, la llegada, el pozo) y segunda en la batalla de Longdon; la música es una milonga propia y cada corte cae en un compás.

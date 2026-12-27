@@ -302,6 +302,8 @@ func _sentar() -> void:
 		i.name = String(datos[0]).replace("í", "i").replace("ó", "o")
 		i.formas = load("res://assets/modelos/%s.glb" % datos[1])
 		i.piel = load("res://assets/modelos/%s.glb" % datos[2])
+		if datos[0] == "Martín":
+			i.tono = Color(0.74, 0.66, 0.60)
 		add_child(i)
 		i.cara.abre = 0.68
 		var lugar: Array = LUGARES[datos[0]]
@@ -569,6 +571,7 @@ func _con_beto() -> void:
 	beto.cuerpo.mano("r", "abierta", 1.0)
 	beto.cuerpo.torso = Vector3(0.12, 0.10, 0)
 	await _decir("beto_1")
+	beto.cuerpo.manos("juntas", 1.4)
 	# Martín tarda: estaba en otra cosa
 	_primer_plano("Martín", "Beto", 0.82, -0.62, 0.03, 30.0)
 	await _pausa(0.9)
@@ -772,7 +775,9 @@ func _con_ramon() -> void:
 	sosa.cara.gesto = "Triste"
 	sosa.cara.fuerza = 0.25
 	await _pausa(2.2)
+	sosa.cuerpo.mano("l", "abierta", 1.5)
 	await _decir("ramon_2")
+	sosa.cuerpo.mano("l", "rodillas", 1.6)
 	await _pausa(1.6)
 	_hombro_de_sosa()
 	# En este plano el palo del toldo queda justo al lado de Ramón
@@ -783,7 +788,8 @@ func _con_ramon() -> void:
 	await _pausa(1.4)
 	ramon.cuerpo.tocar("r" if _del_lado(ramon, _mochila.global_position) < 0.0 else "l", _mochila.global_position + Vector3(-0.10, 0.17, -0.10), Vector3(0.6, -0.35, 0.75), Vector3(0.2, -1.0, 0.1), 1.6)
 	await _pausa(1.2)
-	ramon.cuerpo.mirar(sosa, 1.8)
+	ramon.cuerpo.mirar(sosa, 3.0)
+	await _pausa(0.8)
 	await _decir("ramon_3")
 	await _pausa(0.9)
 	_poste.show()
