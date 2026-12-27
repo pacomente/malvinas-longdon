@@ -1,5 +1,5 @@
 """Modela la ladera de Longdon para la misión: terreno, afloramientos de roca, el pozo con su parapeto, el alambre con latas y lo que quedó tirado.
-Uso: python generar_monte.py <carpeta de texturas> <monte.glb>
+Uso: python generar_monte.py <carpeta de texturas> <monte.glb>. Después va asentar_parapeto.py.
 Las rocas son escaneadas (preparar_escaneados.py): acá se decide dónde va cada una y salen en monte_rocas.json; el modelo solo trae sus choques.
 Y = hacia abajo de la ladera, por donde vienen; Z = arriba. El pozo está en el origen. Lo que termina en -col choca."""
 import sys, math, random

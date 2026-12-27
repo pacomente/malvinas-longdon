@@ -582,6 +582,7 @@ El autor: "mejora los sonidos de las bombas", los personajes quedan "re duros" y
 - **Susto:** cada explosión los encoge y les hace parpadear, más cuanto más cerca (`_oir` en `scripts/interprete.gd`).
 - **Bombas:** grabaciones reales en tres distancias: menos de 40 m, de 40 a 220 m y más lejos (`EXPLOSION_MEDIA` en `scripts/sonidos.gd`). Se mezclan con `herramientas/mezclar_bombas.py`. Cambian en todo el juego, también en Longdon.
 - **Valle:** los británicos avanzan agachados y se tiran al piso cuando prende la bengala. La línea `valle_3` pasó a "No sé... Se tiraron al piso."
+- **Pozo:** agachado adentro se veía el cielo por abajo de las piedras del borde, también en Longdon. `herramientas/asentar_parapeto.py` las entierra sin cambiar la altura.
 
 ## Tráiler
 
