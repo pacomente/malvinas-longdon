@@ -7,7 +7,7 @@ extends Node
 
 const CUADROS := 24
 ## Qué línea prende la cámara, y cuántos segundos la deja prendida.
-const PARTES := {"Quietos": 8.0, "¡Ahora! ¡Fuego!": 9.0, "¡Pensé que no llegabas!": 6.0, "Ramón. Soy yo.": 18.5}
+const PARTES := {"Quietos": 8.0, "¡Ahora! ¡Fuego!": 9.0, "¡Pensé que no llegabas!": 3.8, "Ramón. Soy yo.": 13.5}
 
 var _a: ElAtaque
 var _va := 0.0
@@ -56,14 +56,14 @@ func _ready() -> void:
 			else:
 				if _a._ramon._tirados > 0 and _a.momento == ElAtaque.Momento.ADENTRO and not _a._quebrado.visible and not _hechas.has("vuelve"):
 					_hechas["vuelve"] = true
-					_filma_hasta = t + 6.0
+					_filma_hasta = t + 4.0
 				filma = t > 60.0 and (t < _filma_hasta or _a.momento == ElAtaque.Momento.FIN)
 			dibuja = filma
 			if filma != _filmando:
 				_filmando = filma
 				print("%.3f %s" % [t, "FILMA" if filma else "CORTA"])
 			if _a.terminado and _fin < 0.0:
-				_fin = t + 5.0
+				_fin = t + 3.5
 			if _fin > 0.0 and t > _fin:
 				break
 		if cada > 0.0:
