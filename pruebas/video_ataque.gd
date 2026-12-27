@@ -1,8 +1,9 @@
 extends Node
 ## Filma "El ataque" jugado por JugarAtaque: guarda los cuadros entre dos momentos.
 ## godot --path . --fixed-fps 24 res://pruebas/video_ataque.tscn -- <carpeta> <desde-hasta,desde-hasta...> [cada cuántos segundos un cuadro]
+## Con --write-movie dibuja en 1920x1080 diga lo que diga --resolution: conviene ESCALA=0.4.
 ## Con --write-movie <archivo.avi> no guarda cuadros: todo va a ese video, con el sonido, y fuera de los tramos queda negro.
-## En vez de tramos se le puede pedir "principio" o "resto": filma las partes que cuentan la escena, caigan cuando caigan, y anota cuándo empezó cada una.
+## En vez de tramos se le puede pedir "principio", "resto" o "final" (lo último de "resto"): filma las partes que cuentan la escena, caigan cuando caigan, y anota cuándo empezó cada una.
 ## Mientras no filma no dibuja el mundo, solo los carteles. Con el dibujo apagado del todo, en el combate cada cuadro tarda más de un segundo. PREVIOS: cuadros que dibuja antes de cada uno, para el humo.
 
 const CUADROS := 24
@@ -21,7 +22,7 @@ func _ready() -> void:
 	seed(int(OS.get_environment("SEMILLA")) if OS.has_environment("SEMILLA") else 5)
 	var args := OS.get_cmdline_user_args()
 	var tramos: Array[Vector2] = []
-	var sola := args[1] in ["principio", "resto"]
+	var sola := args[1] in ["principio", "resto", "final"]
 	for t in ("0-%d" % (52 if args[1] == "principio" else 300) if sola else args[1]).split(","):
 		tramos.append(Vector2(float(t.get_slice("-", 0)), float(t.get_slice("-", 1))))
 	var hasta := tramos[-1].y
@@ -57,7 +58,7 @@ func _ready() -> void:
 				if _a._ramon._tirados > 0 and _a.momento == ElAtaque.Momento.ADENTRO and not _a._quebrado.visible and not _hechas.has("vuelve"):
 					_hechas["vuelve"] = true
 					_filma_hasta = t + 4.0
-				filma = t > 60.0 and (t < _filma_hasta or _a.momento == ElAtaque.Momento.FIN)
+				filma = (t > 60.0 if args[1] == "resto" else _a.momento >= ElAtaque.Momento.ADENTRO) and (t < _filma_hasta or _a.momento == ElAtaque.Momento.FIN)
 			dibuja = filma
 			if filma != _filmando:
 				_filmando = filma
