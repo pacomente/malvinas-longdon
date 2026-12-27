@@ -222,6 +222,9 @@ func _la_primera() -> void:
 	await _pausa(2.6)
 	_los_cuatro()
 	await _pausa(2.2)
+	# El silencio no puede durar tanto que parezca una falla: vuelven el aire y el temblor
+	Sonidos.bucle(&"respira_temblando", 1.0)
+	Sonidos.bucle(&"viento_suave", 6.0)
 	_primer_plano("Martín", _al_valle(), 0.78, 0.55, 0.02, 30.0)
 	await _pausa(0.8)
 	await _decir("mina_1")
