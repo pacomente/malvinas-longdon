@@ -16,6 +16,7 @@ viento_fuerte,Ambiente/viento_fuerte_loop,Ambiente,-10,0,1,si,En lo alto y en la
 batalla_lejana,Ambiente/batalla_lejana_loop,Ambiente,-6,0,1,si,Antes de cada ataque
 llovizna,Ambiente/llovizna_loop,Ambiente,-4,0,1,si,
 radio_estatica,Ambiente/radio_estatica_loop,Ambiente,-10,0,1,si,
+radio_voces,Ambiente/radio_voces_loop,Ambiente,-9,0,1,si,Varios que se pisan en la radio. No se entiende lo que dicen
 campo_abierto,Archivo_Rotondo/campo_abierto,Ambiente,0,0,1,no,Capítulo 7. No usar antes
 campo_con_helicoptero,Archivo_Rotondo/campo_con_helicoptero,Ambiente,0,0,1,no,Capítulo 7. No usar antes
 campo_con_motor,Archivo_Rotondo/campo_con_motor,Ambiente,0,0,1,no,Capítulo 7. No usar antes

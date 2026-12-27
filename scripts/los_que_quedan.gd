@@ -8,7 +8,7 @@ enum Paso { APERTURA, BETO, RECUERDO, RADIO, RAMON, FIN }
 
 ## Nombre, modelo del que sale la cara y modelo del que sale la piel sucia.
 const GENTE: Array[Array] = [["Martín", "martin_81", "monte_1"], ["Beto", "beto_cuadra", "beto_pozo"], ["Ramón", "ramon_cuadra", "ramon_pozo"], ["Sosa", "sosa", "sosa_longdon"]]
-const SIGUE := "res://escenas/repliegue.tscn"
+const SIGUE := "res://escenas/la_noche_cambia.tscn"
 const CAPITULO := "Capítulo III\nLOS QUE QUEDAN"
 const FECHA := "Monte Longdon, 11 de junio de 1982"
 const VISTA := 900.0
@@ -56,6 +56,7 @@ var _cable := ShaderMaterial.new()
 var _mochila: Node3D
 var _bandera := Node3D.new()
 var _poste: MeshInstance3D
+var _fusiles: Array[Node3D] = []
 var _gesto := Gesto.new()
 
 @onready var _aire: Environment = ($Ambiente as WorldEnvironment).environment
@@ -63,7 +64,7 @@ var _gesto := Gesto.new()
 
 
 func _ready() -> void:
-	preparar([[Vector3(-2.2, 0, 3), Vector3(1, 40, 24)], [Vector3(5.2, 0, 3), Vector3(1, 40, 24)], [Vector3(0, 0, 7.6), Vector3(24, 40, 1)], [Vector3(0, 0, 1.4), Vector3(24, 40, 1)]] as Array[Array])
+	preparar(_choques())
 	Terreno.vestir($Monte, suelo, roca, pisadas)
 	_anochecer()
 	for i in 3:
@@ -79,12 +80,22 @@ func _ready() -> void:
 	_ocupar_lugares()
 	if has_meta("quieto"):
 		return
+	await _contar()
+
+
+## La escena, de punta a punta.
+func _contar() -> void:
 	await _apertura()
 	await _con_beto()
 	await _recordar()
 	await _ir_a_la_radio()
 	await _con_ramon()
 	await _se_calla()
+
+
+## Hasta dónde puede caminar Martín.
+func _choques() -> Array[Array]:
+	return [[Vector3(-2.2, 0, 3), Vector3(1, 40, 24)], [Vector3(5.2, 0, 3), Vector3(1, 40, 24)], [Vector3(0, 0, 7.6), Vector3(24, 40, 1)], [Vector3(0, 0, 1.4), Vector3(24, 40, 1)]] as Array[Array]
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -290,6 +301,7 @@ func _apoyar_fusiles() -> void:
 	for f: Array in [[Vector2(0.28, 3.42), Vector3(-0.35, 1, -0.32)], [Vector2(0.30, 5.38), Vector3(-0.45, 1, 0.10)], [Vector2(2.92, 3.32), Vector3(0.38, 1, -0.25)], [Vector2(3.36, 4.42), Vector3(0.34, 1, 0.05)]]:
 		var fusil := Caminante.FUSIL.instantiate() as Node3D
 		add_child(fusil)
+		_fusiles.append(fusil)
 		var arriba := (f[1] as Vector3).normalized()
 		# El caño del modelo apunta a +Z
 		fusil.global_transform = Transform3D(Basis(arriba.cross(Vector3.FORWARD).normalized(), arriba.cross(arriba.cross(Vector3.FORWARD).normalized()), arriba).orthonormalized(), _piso(f[0].x, f[0].y) + arriba * 0.42)
@@ -430,8 +442,9 @@ func _malla_del_cable() -> ArrayMesh:
 ## Espera esos segundos, salvo que se haya adelantado con Espacio.
 func _pausa(segundos: float) -> void:
 	var falta := segundos
+	var arbol := get_tree()
 	while falta > 0.0 and not _apurado:
-		await get_tree().process_frame
+		await arbol.process_frame
 		falta -= get_process_delta_time()
 
 
@@ -863,11 +876,8 @@ func _se_calla() -> void:
 	_brasas.vivas = 0.0
 	await _pantalla.cerrar_telon(0.25)
 	terminado = true
-	await _esperar(1.6)
-	Sonidos.tocar(&"explosion_lejos")
-	_pantalla.mostrar_titulo("Esa noche subieron.")
-	await _esperar(4.0)
-	_pantalla.mostrar_final("Seguir: el repliegue", SIGUE)
+	await _esperar(1.0)
+	_seguir_en(SIGUE)
 
 
 func _exit_tree() -> void:

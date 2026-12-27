@@ -20,6 +20,8 @@ const POSTURAS := {
 }
 ## La muñeca se pide respecto de la cabeza, porque la cabeza se mueve: el tubo de la radio en la oreja.
 const EN_LA_OREJA := [Vector3(0.135, -0.025, 0.105), Vector3(-0.15, 0.55, -0.85), Vector3(-1.0, -0.05, 0.10), Vector3(0.5, -1.0, 0.45), 0.72]
+## Las manos sobre el casco, encogido: también va con la cabeza.
+const EN_EL_CASCO := [Vector3(0.150, 0.075, 0.020), Vector3(-0.55, 0.85, 0.05), Vector3(-0.85, -0.50, 0.0), Vector3(0.7, -1.0, 0.75), 0.30]
 const LADOS := {"l": 1.0, "r": -1.0}
 const DEDOS: Array[String] = ["thumb", "index", "middle", "ring", "pinky"]
 ## Cuánto dobla cada falange con la mano cerrada, en radianes.
@@ -87,7 +89,7 @@ class Mano:
 	var tarda := 1.0
 	## Lugar del mundo que tiene que tocar, en vez del de la postura.
 	var lugar: Variant = null
-	var en_la_oreja := false
+	var en_la_cabeza := false
 	var frota := false
 
 
@@ -112,11 +114,11 @@ func manos(cual: String, segundos := 1.1) -> void:
 		mano(lado, cual, segundos)
 
 
-## Una mano a esa postura: "l" es la izquierda del personaje. "oreja" lleva el tubo de la radio.
+## Una mano a esa postura: "l" es la izquierda del personaje. "oreja" lleva el tubo de la radio y "casco" tapa la cabeza.
 func mano(lado: String, cual: String, segundos := 1.1) -> void:
-	_mandar(lado, _de_ese_lado(EN_LA_OREJA if cual == "oreja" else POSTURAS[cual], lado), segundos)
+	_mandar(lado, _de_ese_lado(EN_LA_OREJA if cual == "oreja" else EN_EL_CASCO if cual == "casco" else POSTURAS[cual], lado), segundos)
 	var m: Mano = _manos[lado]
-	m.en_la_oreja = cual == "oreja"
+	m.en_la_cabeza = cual in ["oreja", "casco"]
 	m.frota = cual == "frotar"
 
 
@@ -132,7 +134,7 @@ func _mandar(lado: String, a: Array, segundos: float) -> void:
 	m.ahora = a
 	m.paso = 0.0
 	m.tarda = maxf(segundos, 0.01)
-	m.en_la_oreja = false
+	m.en_la_cabeza = false
 	m.frota = false
 
 
@@ -345,7 +347,7 @@ func _brazo(lado: String, delta: float) -> void:
 	var p := _mezcla(m)
 	var s: float = LADOS[lado]
 	var meta: Vector3 = p[0]
-	if m.en_la_oreja:
+	if m.en_la_cabeza:
 		var cabeza := _e.get_bone_global_pose(_h["head"])
 		var de_pie := cabeza.basis * _e.get_bone_global_rest(_h["head"]).basis.inverse()
 		var t := smoothstep(0.0, 1.0, m.paso)
@@ -359,7 +361,7 @@ func _brazo(lado: String, delta: float) -> void:
 		meta += (pecho.origin - quieto) * Vector3(1, 0.6, 0.7) * 0.8
 	var temblor := Vector3(sin(reloj * TAU * 9.1 + s), sin(reloj * TAU * 8.3), 0) * 0.0016 * tirita
 	meta += temblor + Vector3(_ruido.get_noise_2d(reloj * 0.8, 100.0 + s), _ruido.get_noise_2d(reloj * 0.7, 110.0 + s), _ruido.get_noise_2d(reloj * 0.6, 120.0 + s)) * 0.020 * vida
-	if not m.en_la_oreja and not m.frota:
+	if not m.en_la_cabeza and not m.frota:
 		meta += Vector3(s * 0.010, 0.030, 0.022) * _golpe
 		# Al hablar, cada mano va por su lado, sin compás
 		var habla := _hablando * enfasis * (1.0 if p[4] < 0.4 else 0.35)

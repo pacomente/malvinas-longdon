@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/la_noche_cambia.gd" id="capitulo"]
+[ext_resource type="PackedScene" path="res://assets/modelos/monte.glb" id="monte"]
+[ext_resource type="Texture2D" path="res://assets/texturas/leafy_grass_diff.jpg" id="leafy_grass_diff"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/pasos_pasto.tres" id="pasos"]
+[ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="jugador"]
+[ext_resource type="PackedScene" path="res://escenas/pantalla.tscn" id="pantalla"]
+[ext_resource type="Script" path="res://scripts/dialogo.gd" id="dialogo"]
+
+[ext_resource type="Script" path="res://scripts/clima.gd" id="clima_gd"]
+[ext_resource type="Script" path="res://scripts/pedregal.gd" id="pedregal"]
+[ext_resource type="Script" path="res://scripts/matorral.gd" id="matorral"]
+[ext_resource type="Shader" path="res://shaders/turba.gdshader" id="turba"]
+[ext_resource type="Shader" path="res://shaders/mata_escaneada.gdshader" id="mata_esc"]
+[ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_rocks_01_diff.jpg" id="t_turba"]
+[ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_rocks_01_nor.jpg" id="t_turba_n"]
+[ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_03_diff.jpg" id="t_barro"]
+[ext_resource type="Texture2D" path="res://assets/texturas/brown_mud_03_nor.jpg" id="t_barro_n"]
+[ext_resource type="Texture2D" path="res://assets/texturas/burned_ground_01_diff.jpg" id="t_quemado"]
+[ext_resource type="Texture2D" path="res://assets/texturas/cielo_tormenta.jpg" id="t_cielo"]
+[ext_resource type="Texture2D" path="res://assets/escaneados/matas_grass_medium_02_diff_1k.png" id="t_pasto"]
+[ext_resource type="Texture2D" path="res://assets/escaneados/matas_wild_rooibos_bush_diff_1k.png" id="t_arbusto"]
+
+[sub_resource type="PanoramaSkyMaterial" id="cielo_m"]
+panorama = ExtResource("t_cielo")
+energy_multiplier = 1.0
+
+[sub_resource type="Sky" id="cielo"]
+sky_material = SubResource("cielo_m")
+radiance_size = 2
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 2
+background_energy_multiplier = 0.035
+sky = SubResource("cielo")
+sky_rotation = Vector3(0, 1.2, 0)
+ambient_light_source = 2
+ambient_light_color = Color(0.50, 0.58, 0.70, 1)
+ambient_light_energy = 0.16
+tonemap_mode = 4
+tonemap_exposure = 1.7
+ssao_enabled = true
+ssao_radius = 0.7
+ssao_intensity = 2.6
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.04
+glow_hdr_threshold = 1.0
+fog_enabled = true
+fog_light_color = Color(0.014, 0.017, 0.023, 1)
+fog_density = 0.006
+fog_sky_affect = 0.6
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.008
+volumetric_fog_albedo = Color(0.68, 0.74, 0.84, 1)
+volumetric_fog_anisotropy = 0.72
+volumetric_fog_length = 90.0
+volumetric_fog_detail_spread = 1.6
+volumetric_fog_ambient_inject = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 0.8
+
+[sub_resource type="FastNoiseLite" id="ruido"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="manchas"]
+width = 512
+height = 512
+seamless = true
+generate_mipmaps = true
+noise = SubResource("ruido")
+
+[sub_resource type="ShaderMaterial" id="suelo"]
+shader = ExtResource("turba")
+shader_parameter/turba = ExtResource("t_turba")
+shader_parameter/turba_normal = ExtResource("t_turba_n")
+shader_parameter/barro = ExtResource("t_barro")
+shader_parameter/barro_normal = ExtResource("t_barro_n")
+shader_parameter/musgo = ExtResource("leafy_grass_diff")
+shader_parameter/quemado = ExtResource("t_quemado")
+shader_parameter/manchas = SubResource("manchas")
+shader_parameter/pisado = PackedVector3Array(0, 0, 3.4, -2.95, -3.1, 2.0, 4.5, -4.5, 2.0, -7.6, -2.6, 2.0, 7.7, -2.2, 2.0, 0, 3.5, 2.4, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="NoiseTexture2D" id="veta"]
+width = 512
+height = 512
+seamless = true
+generate_mipmaps = true
+as_normal_map = true
+bump_strength = 10.0
+noise = SubResource("ruido")
+
+[sub_resource type="Gradient" id="grises"]
+colors = PackedColorArray(0.16, 0.16, 0.15, 1, 0.42, 0.42, 0.4, 1)
+
+[sub_resource type="NoiseTexture2D" id="liquen"]
+width = 512
+height = 512
+seamless = true
+generate_mipmaps = true
+color_ramp = SubResource("grises")
+noise = SubResource("ruido")
+
+[sub_resource type="StandardMaterial3D" id="roca"]
+albedo_texture = SubResource("liquen")
+roughness = 0.9
+normal_enabled = true
+normal_scale = 1.4
+normal_texture = SubResource("veta")
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="ShaderMaterial" id="pasto_esc"]
+shader = ExtResource("mata_esc")
+shader_parameter/color = ExtResource("t_pasto")
+shader_parameter/seco = 0.75
+shader_parameter/tinte = Vector3(0.42, 0.43, 0.32)
+
+[sub_resource type="ShaderMaterial" id="arbusto_esc"]
+shader = ExtResource("mata_esc")
+shader_parameter/color = ExtResource("t_arbusto")
+shader_parameter/viento = 0.03
+shader_parameter/seco = 0.35
+shader_parameter/tinte = Vector3(1.2, 1.25, 0.95)
+
+[node name="LaNocheCambia" type="Node3D"]
+script = ExtResource("capitulo")
+suelo = SubResource("suelo")
+roca = SubResource("roca")
+pisadas = ExtResource("pasos")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Clima" type="Node3D" parent="."]
+position = Vector3(0, -1.5, 0)
+script = ExtResource("clima_gd")
+
+[node name="Luna" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.76604, 0.32139, -0.55667, 0, 0.86603, 0.5, 0.64279, 0.38302, -0.66341, 0, 20, 0)
+light_color = Color(0.68, 0.8, 0.95, 1)
+light_energy = 0.14
+light_volumetric_fog_energy = 0.3
+shadow_enabled = true
+shadow_blur = 1.2
+directional_shadow_mode = 1
+directional_shadow_max_distance = 55.0
+
+[node name="Monte" parent="." instance=ExtResource("monte")]
+
+[node name="Pedregal" type="Node3D" parent="."]
+script = ExtResource("pedregal")
+lugares = "res://assets/modelos/monte_rocas.json"
+
+[node name="Matorral" type="Node3D" parent="."]
+script = ExtResource("matorral")
+pasto = SubResource("pasto_esc")
+arbusto = SubResource("arbusto_esc")
+pisado = Vector3(1.75, 4.4, 1.55)
+
+[node name="Jugador" parent="." instance=ExtResource("jugador")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+altura_ojos = 1.5
+
+[node name="Dialogo" type="Node" parent="."]
+script = ExtResource("dialogo")
+archivo = "res://datos/dialogos_quedan.csv"
+
+[node name="Reloj" type="Timer" parent="Dialogo"]
+one_shot = true
+
+[node name="CamaraGuion" type="Camera3D" parent="."]
+fov = 58.0
+near = 0.03
+far = 2500.0
+
+[node name="Pantalla" parent="." instance=ExtResource("pantalla")]

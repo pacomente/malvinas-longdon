@@ -1,5 +1,5 @@
 extends Node
-## Filma "Los que quedan", escena 1, tal como se juega: guarda los cuadros entre dos momentos.
+## Filma "Los que quedan" tal como se juega (la escena 1, o la 2 con ESCENA=noche): guarda los cuadros entre dos momentos.
 ## godot --path . --fixed-fps 24 res://pruebas/video_quedan.tscn -- <carpeta> <desde> <hasta> [cada cuántos segundos un cuadro]
 ## Con "cada", deja un cuadro suelto cada tantos segundos: sirve para repasar la escena entera.
 ## Mientras no filma, el dibujo está apagado; necesita --fixed-fps.
@@ -21,9 +21,13 @@ func _ready() -> void:
 	get_viewport().disable_3d = sonido
 	RenderingServer.render_loop_enabled = sonido
 	get_viewport().scaling_3d_scale = float(OS.get_environment("ESCALA")) if OS.has_environment("ESCALA") else 0.8
-	_q = (load("res://escenas/los_que_quedan.tscn") as PackedScene).instantiate()
+	var noche := OS.get_environment("ESCENA") == "noche"
+	_q = (load("res://escenas/la_noche_cambia.tscn" if noche else "res://escenas/los_que_quedan.tscn") as PackedScene).instantiate()
 	add_child(_q)
-	_jugar()
+	if noche:
+		_jugar_la_noche()
+	else:
+		_jugar()
 	var paso := -1
 	for i in int(hasta * CUADROS):
 		if sonido:
@@ -43,8 +47,9 @@ func _ready() -> void:
 			await get_tree().process_frame
 		if filma:
 			get_viewport().get_texture().get_image().save_jpg("%s/%05d.jpg" % [args[0], i], 0.95)
-		if _q.paso != paso:
-			paso = _q.paso
+		var va: int = (_q as LaNocheCambia).momento if noche else _q.paso
+		if va != paso:
+			paso = va
 			print("%.1f paso %d" % [t, paso])
 	print("listo")
 	if sonido:
@@ -75,3 +80,53 @@ func _jugar() -> void:
 	_q._jugador.girar_hacia(_q._gesto.global_position)
 	await get_tree().create_timer(1.8).timeout
 	_q._gesto.usar()
+
+
+## Tapa la lata, va hasta el pozo, mira, vuelve y agarra el fusil.
+func _jugar_la_noche() -> void:
+	var n := _q as LaNocheCambia
+	await _que_pueda(n._tapar)
+	await get_tree().create_timer(1.6).timeout
+	n._tapar.usar()
+	await _que_pueda(n._mirar)
+	await _mirar_a(Vector3(-1.6, 1.0, -3.0))
+	for donde: Vector2 in LaNocheCambia.CAMINO:
+		await _ir(donde)
+	await _mirar_a(n._mirar.global_position + Vector3(-1.0, 0, -4))
+	n._mirar.usar()
+	await _que_pueda(n._agarrar)
+	var vuelta := LaNocheCambia.CAMINO.duplicate()
+	vuelta.reverse()
+	await _mirar_a(Vector3(-1.2, 0.8, 4.0))
+	for donde: Vector2 in vuelta:
+		await _ir(donde)
+	await _mirar_a(n._agarrar.global_position)
+	n._agarrar.usar()
+
+
+func _que_pueda(g: Gesto) -> void:
+	while not g.habilitado or not _q._jugador.libre:
+		await get_tree().process_frame
+
+
+func _ir(donde: Vector2) -> void:
+	_apretar_w(true)
+	for i in 240:
+		var d := donde - Vector2(_q._jugador.global_position.x, _q._jugador.global_position.z)
+		if d.length() < 0.2:
+			break
+		_q._jugador.mirar(Vector2(angle_difference(atan2(-d.x, -d.y), _q._jugador.rotation.y) * 0.16, 0.0))
+		await get_tree().process_frame
+	_apretar_w(false)
+
+
+func _mirar_a(punto: Vector3) -> void:
+	_q._jugador.girar_hacia(punto)
+	await get_tree().create_timer(1.0).timeout
+
+
+func _apretar_w(si: bool) -> void:
+	var tecla := InputEventKey.new()
+	tecla.physical_keycode = KEY_W
+	tecla.pressed = si
+	Input.parse_input_event(tecla)

@@ -138,6 +138,30 @@ Todo hablado bajo, de noche y con frío, a un palmo del micrófono. Las de Beto 
 | `lq_10_ramon_carta` | Ramón | Tengo una carta en la mochila. | Casi para él |
 | `lq_11_sosa_para_quien` | Sosa | ¿Para quién? | Suave |
 | `lq_12_ramon_familia` | Ramón | Para mi familia. | Apenas se oye |
+| `lq_30_beto_paro_el_viento` | Beto | Paró el viento, nomás. | Aliviado, quiere charla |
+| `lq_31_sosa_no_para` | Sosa | Acá no para nunca. | Seco |
+| `lq_32_beto_envidia` | Beto | Se habrá ido a dormir. Qué envidia. | Chiste bajito |
+| `lq_33_ramon_tormenta` | Ramón | En mi casa, cuando para así, es que viene la tormenta. | Pensando en su casa |
+| `lq_34_martin_que_fue` | Martín | ¿Qué fue eso? | Susurro, asustado |
+| `lq_35_beto_oveja` | Beto | Una oveja. Habrá pisado una mina. | Chiste que no le sale |
+| `lq_36_sosa_escucha` | Sosa | Callate. Escuchá. | Cortante, bajo |
+| `lq_37_radio_puesto_uno` | Radio | ...puesto uno, puesto uno... ¿qué fue esa explosión? Cambio. | Voz de radio, apurada |
+| `lq_38_radio_gente` | Radio | ...acá no fuimos... hay gente adelante... repito... gente adelante... | Voz de radio, cortada |
+| `lq_39_radio_no_tiren` | Radio | ...no tiren, que son nuestros... no... no son... | Voz de radio, a los gritos |
+| `lq_40_sosa_puesto_tres` | Sosa | Acá puesto tres. ¿De qué lado vienen? Cambio. | Firme, para la radio |
+| `lq_41_ramon_no_contestan` | Ramón | ¿Por qué no contestan? | Finito, asustado |
+| `lq_42_sosa_tapa_la_lata` | Sosa | ¡Bengala! ¡La lata, Martín! ¡Tapá la lata! | Grito ahogado |
+| `lq_43_sosa_fijate` | Sosa | Andá hasta el pozo y fijate. Agachado. | Bajo, rápido |
+| `lq_44_martin_gente` | Martín | ¡Hay gente abajo! | Sin gritar, con el aire justo |
+| `lq_45_sosa_cuantos` | Sosa | ¿Cuántos? | De lejos, bajo |
+| `lq_46_martin_no_se_mueven` | Martín | No sé... No se mueven. | Susurro |
+| `lq_47_martin_no_estan` | Martín | No están. Ya no están. | Se le va la voz |
+| `lq_48_sosa_volve` | Sosa | ¡Martín! ¡Volvé! ¡Volvé para acá! | Grito |
+| `lq_49_beto_mirame` | Beto | Ramón. Ramón, mirame. | Despacio, con cariño |
+| `lq_50_radio_adentro` | Radio | ...están adentro... están adentro del monte... | Voz de radio, se corta |
+| `lq_51_sosa_nadie_se_separa` | Sosa | El casco y el fusil. Y nadie se separa. | Bajo y claro, los cuida |
+| `lq_52_beto_tenemos_que_volver` | Beto | Tenemos que volver, ¿eh? | Sin chiste, casi pregunta |
+| `lq_53_martin_los_cuatro` | Martín | Los cuatro. | Bajo, para que sea verdad |
 
 ## El repliegue (ya funciona en el juego)
 Caminando, con la respiración cortada. Los avisos de artillería, gritados.

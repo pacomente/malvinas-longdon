@@ -481,7 +481,7 @@ Texto del autor del 26 de diciembre de 2026. 1982, Monte Longdon, continuación 
 
 **Idea central:** que el jugador sienta que acompaña a cuatro personas que tienen miedo, recuerdos, familia y motivos para querer volver a casa.
 
-**Lugar en la historia** (propuesta de Claude): entre "El pozo" y "El repliegue". La escena 1 es la noche del 11 de junio, un rato antes del ataque; la batalla ya se jugó en Longdon, "Esa noche subieron." pasó del final del pozo al final de la escena 1.
+**Lugar en la historia** (propuesta de Claude): entre "El pozo" y "El repliegue". La escena 1 es la noche del 11 de junio, un rato antes del ataque; la batalla ya se jugó en Longdon, "Esa noche subieron." pasó del final del pozo al final de la última escena hecha (hoy, la 2).
 
 ### Las escenas
 Las cinco del texto del autor, enteras, más tres de su lámina: el 27 de diciembre pidió agregarlas ("agregalo"). El orden es propuesta de Claude.
@@ -489,7 +489,7 @@ Las cinco del texto del autor, enteras, más tres de su lámina: el 27 de diciem
 | Escena | De dónde sale | Qué pasa | Dura | Estado |
 |---|---|---|---|---|
 | 1. La calma antes de la tormenta | Texto 1, lámina 1 | Martín y Beto conversan. Ramón intenta descansar. Sosa escucha la radio. El viento domina el paisaje. | 4 min | Hecha en la 0.25.0 |
-| 2. La noche cambia | Texto 2 | Se corta la calma. Explosiones a la distancia y comunicaciones confusas. La música desaparece. | 5 min | Sin empezar |
+| 2. La noche cambia | Texto 2 | Se corta la calma. Explosiones a la distancia y comunicaciones confusas. La música desaparece. | 5 min | Hecha en la 0.26.0 |
 | 3. El ataque enemigo | Lámina 2 | Empieza el ataque británico y el combate se intensifica. | a definir | Sin empezar |
 | 4. Defensa en la posición | Lámina 3 | Resistir y cubrir a los compañeros. | a definir | Sin empezar |
 | 5. Los compañeros | Texto 3 | El jugador vuelve a encontrarse con su escuadrón. Cada uno reacciona distinto. Ramón se bloquea emocionalmente y Sosa intenta mantener unido al grupo. | 8 min | Sin empezar |
@@ -564,6 +564,16 @@ Con actuación facial, pausas, respiración y animaciones corporales. "Nada de p
 - **La mamá:** la sonrisa ya no le deja las cejas duras.
 - **La luz no se toca:** a la persona le gusta la oscuridad del plano de Ramón con la mochila.
 - **Altura del casco (0.25.2):** quedaba muy alto, porque la cara que usan los cuatro está 4,5 cm más abajo que la del modelo con casco. Ahora `scripts/interprete.gd` lo baja hasta las cejas de cada uno. En otros soldados el pelo atravesaba el casco y al británico le flotaban las tiras de arpillera: lo corrige `herramientas/ajustar_casco.py`. Para revisarlo: `pruebas/fotos_cascos`.
+
+### Cómo está hecha la escena 2 (0.26.0)
+- `escenas/la_noche_cambia.tscn` y `scripts/la_noche_cambia.gd`, que hereda de la escena 1: mismo reparo, misma gente, mismos planos. La escena 1 pasa a esta sin menú en el medio.
+- **La música desaparece:** en la calma entra bajita `musica_calma` (original, `herramientas/componer_quedan.py calma`) y se corta en seco con el primer resplandor. Quedan más de dos segundos de silencio hasta que llega el estampido, y no vuelve a haber música.
+- **Las explosiones a la distancia:** `scripts/fuego_lejano.gd` prende el resplandor atrás de las lomas, alumbra las caras y hace llegar el sonido con el retraso de la distancia. Las de cerca son las de siempre (`explosion.gd`); ahora también sacuden las cámaras de `cine.gd`.
+- **Las comunicaciones confusas:** frases cortadas que se contradicen, voces encimadas que no se entienden (`radio_voces`, hecha con `herramientas/pasar_por_radio.py`) y, cuando Sosa contesta, solo ruido.
+- **Lo que se juega:** tapar la lata para que no los vean, ir agachado hasta el pozo y mirar el valle, volver y agarrar el fusil. Con una bengala se ven siluetas quietas en el campo abierto; con la siguiente ya no están.
+- La primera explosión es la mina que pisó un soldado británico y que cortó el avance en silencio sobre Longdon. En la escena nadie lo sabe.
+- **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas de la escena (`lq_30` a `lq_53`), porque su texto cuenta la situación y no trae diálogos, y las tres acciones.
+- Pruebas: `probar_noche` y `video_quedan` con `ESCENA=noche`.
 
 ## Tráiler
 

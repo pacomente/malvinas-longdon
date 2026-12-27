@@ -11,6 +11,7 @@ const DEL_AUTOR: Array[String] = [
 var _q: LosQueQuedan
 var _dichas: Array[String] = []
 var _tiempo := 0.0
+var _sigue := ""
 
 
 func _ready() -> void:
@@ -49,7 +50,8 @@ func _ready() -> void:
 	var ramon := _q._gente["Ramón"]
 	var mas_cerca := minf(ramon.cuerpo.muneca("l").origin.distance_to(_q._mochila.global_position), ramon.cuerpo.muneca("r").origin.distance_to(_q._mochila.global_position))
 	_revisar("Ramón apoya la mano en la mochila (%.2f m)" % mas_cerca, mas_cerca < 0.36)
-	_revisar("termina y sigue en el repliegue", await _hasta(func() -> bool: return (_q.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 90.0) and _q._pantalla._siguiente == LosQueQuedan.SIGUE)
+	_q.sigue.connect(func(a_cual: String) -> void: _sigue = a_cual)
+	_revisar("termina y sigue en la escena 2", await _hasta(func() -> bool: return _sigue != "", 90.0) and _sigue == LosQueQuedan.SIGUE and ResourceLoader.exists(_sigue))
 	print("dura %.0f segundos" % _tiempo)
 	var faltan := DEL_AUTOR.filter(func(d: String) -> bool: return d not in _dichas)
 	_revisar("se dicen todas las líneas del autor, tal cual %s" % [faltan], faltan.is_empty())

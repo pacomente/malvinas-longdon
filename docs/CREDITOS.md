@@ -117,6 +117,7 @@ Grabaciones reales de freesound.org, CC0, con el volumen parejo y recortadas.
 
 - respira_temblando_loop: "Male_Breath_Scared_Frozen_Loop_Stereo.wav". https://freesound.org/s/554906/
 - se_frota_las_manos: "Person Rub Hands Together 1", FunWithSound. https://freesound.org/s/361673/
+- radio_voces: hecha con el mismo gritos_lejos, pasado por radio con herramientas/pasar_por_radio.py.
 - gritos_lejos: "R15-73-Small Group of Men Shouting", craigsmith. Suena lejos y no se entiende. https://freesound.org/s/480805/
 
 ## Voces de la película (0.20.0, assets/voces_pelicula)
@@ -180,7 +181,7 @@ Las carpas y las lomas del horizonte (lomas.glb) son propias: herramientas/gener
 
 ## Los que quedan (0.25.0)
 
-- Música del recuerdo (assets/sonidos/musica_recuerdo.ogg): original, compuesta con herramientas/componer_quedan.py. El piano y las cuerdas suenan con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.
+- Música del recuerdo y de la calma (assets/sonidos/musica_recuerdo.ogg y musica_calma.ogg): originales, compuestas con herramientas/componer_quedan.py. El piano y las cuerdas suenan con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.
 - Radio de campaña (assets/modelos/radio_campana.glb): modelo propio, sin marca ni inscripciones, hecho con herramientas/generar_radio_campana.py.
 - Los movimientos chicos del cuerpo salen de la biblioteca Microsoft Rocketbox (MIT) que ya usa el juego. Rocas, telas y sonidos: los mismos de Longdon y del pozo.
 

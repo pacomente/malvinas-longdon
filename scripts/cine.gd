@@ -20,6 +20,8 @@ var _estaba := Vector3.ZERO
 var _corre := Vector3.ZERO
 var _ruido := FastNoiseLite.new()
 var _tiempo := 0.0
+## Lo que sacude una explosión, de 0 a 1.
+var _sacude := 0.0
 var _franjas := CanvasLayer.new()
 var _abiertas := 0.0
 var _quiere := 0.0
@@ -30,6 +32,7 @@ func _ready() -> void:
 	far = 900.0
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_ruido.frequency = 0.5
+	Sonidos.temblo.connect(func(fuerza: float) -> void: _sacude = maxf(_sacude, fuerza * (1.0 if Opciones.balanceo else 0.2)))
 	var lente := CameraAttributesPractical.new()
 	lente.dof_blur_far_enabled = true
 	lente.dof_blur_near_enabled = true
@@ -110,6 +113,9 @@ func _acomodar(delta: float) -> void:
 	var mano := pulso * (0.35 if not Opciones.balanceo else 1.0) * fov / 40.0
 	lugar.basis = lugar.basis * Basis.from_euler(Vector3(_ruido.get_noise_2d(_tiempo, 0.0), _ruido.get_noise_2d(_tiempo, 50.0), _ruido.get_noise_2d(_tiempo * 0.7, 90.0) * 0.6) * 0.017 * mano)
 	lugar.origin += lugar.basis * Vector3(_ruido.get_noise_2d(_tiempo * 0.7, 130.0), _ruido.get_noise_2d(_tiempo * 0.8, 170.0), 0.0) * 0.010 * mano
+	_sacude = maxf(0.0, _sacude - delta / Temblor.SEGUNDOS)
+	if _sacude > 0.0:
+		lugar.basis = lugar.basis * Basis.from_euler(Vector3(sin(_tiempo * 71.0), sin(_tiempo * 53.0 + 1.0), sin(_tiempo * 61.0 + 2.0)) * 0.022 * _sacude * _sacude)
 	global_transform = lugar
 	_enfoca = lerpf(_enfoca, _a_cuanto(), 1.0 - exp(-3.2 * delta))
 	var lente := attributes as CameraAttributesPractical

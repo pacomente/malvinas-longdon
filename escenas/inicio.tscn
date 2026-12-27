@@ -105,6 +105,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Malvinas 2.0, capítulo III: los que quedan"
 
+[node name="NocheCambia" type="Button" parent="Botones"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Los que quedan, escena 2: la noche cambia"
+
 [node name="Repliegue" type="Button" parent="Botones"]
 layout_mode = 2
 size_flags_horizontal = 3
