@@ -481,18 +481,25 @@ Texto del autor del 26 de diciembre de 2026. 1982, Monte Longdon, continuación 
 
 **Idea central:** que el jugador sienta que acompaña a cuatro personas que tienen miedo, recuerdos, familia y motivos para querer volver a casa.
 
-**Lugar en la historia** (propuesta de Claude): entre "El pozo" y "El repliegue". La escena 1 es la noche del 11 de junio, un rato antes del ataque; la batalla ya se jugó en Longdon, así que entre la 2 y la 3 hay un salto. "Esa noche subieron." pasó del final del pozo al final de la escena 1.
+**Lugar en la historia** (propuesta de Claude): entre "El pozo" y "El repliegue". La escena 1 es la noche del 11 de junio, un rato antes del ataque; la batalla ya se jugó en Longdon, "Esa noche subieron." pasó del final del pozo al final de la escena 1.
 
-### Las cinco escenas
-| Escena | Qué pasa (texto del autor) | Dura | Estado |
-|---|---|---|---|
-| 1. La calma antes de la tormenta | Martín y Beto conversan. Ramón intenta descansar. Sosa escucha la radio. El viento domina el paisaje. | 4 min | Hecha en la 0.25.0 |
-| 2. La noche cambia | Se corta la calma. Explosiones a la distancia y comunicaciones confusas. La música desaparece. | 5 min | Sin empezar |
-| 3. Los compañeros | El jugador vuelve a encontrarse con su escuadrón. Cada uno reacciona distinto. Ramón se bloquea emocionalmente y Sosa intenta mantener unido al grupo. | 8 min | Sin empezar |
-| 4. La decisión | Martín decide cómo acompañar a sus compañeros ante una situación crítica. Lo que elige cambia los diálogos y la relación entre ellos. | 6 min | Sin empezar |
-| 5. Los que quedan | El amanecer. El grupo contempla lo sucedido. Martín encuentra una fotografía familiar en su bolsillo. | 4 min | Sin empezar |
+### Las escenas
+Las cinco del texto del autor, enteras, más tres de su lámina: el 27 de diciembre pidió agregarlas ("agregalo"). El orden es propuesta de Claude.
 
-### El final (texto del autor, va en la escena 5)
+| Escena | De dónde sale | Qué pasa | Dura | Estado |
+|---|---|---|---|---|
+| 1. La calma antes de la tormenta | Texto 1, lámina 1 | Martín y Beto conversan. Ramón intenta descansar. Sosa escucha la radio. El viento domina el paisaje. | 4 min | Hecha en la 0.25.0 |
+| 2. La noche cambia | Texto 2 | Se corta la calma. Explosiones a la distancia y comunicaciones confusas. La música desaparece. | 5 min | Sin empezar |
+| 3. El ataque enemigo | Lámina 2 | Empieza el ataque británico y el combate se intensifica. | a definir | Sin empezar |
+| 4. Defensa en la posición | Lámina 3 | Resistir y cubrir a los compañeros. | a definir | Sin empezar |
+| 5. Los compañeros | Texto 3 | El jugador vuelve a encontrarse con su escuadrón. Cada uno reacciona distinto. Ramón se bloquea emocionalmente y Sosa intenta mantener unido al grupo. | 8 min | Sin empezar |
+| 6. La decisión | Texto 4, lámina 4 | Martín decide cómo acompañar a sus compañeros ante una situación crítica. Lo que elige cambia los diálogos y la relación entre ellos. | 6 min | Sin empezar |
+| 7. Los que quedan | Texto 5, lámina 5 | El amanecer. El grupo contempla lo sucedido. Martín encuentra una fotografía familiar en su bolsillo. | 4 min | Sin empezar |
+| 8. El regreso | Lámina 6 | La vuelta, con el helicóptero. Cierra con Martín mirando la foto. | a definir | Sin empezar |
+
+Para no repetir la misión Longdon, las escenas 3 y 4 muestran otro rato de esa misma noche, con su combate como base.
+
+### El final (texto del autor, cierra la escena 8)
 El capítulo termina con Martín mirando la fotografía de su familia. La cámara se acerca lentamente. Se escucha la voz de su madre, recordando aquella mañana de 1976: «Martín, nunca dejes de aprender». La imagen se funde a negro. Aparece: CAPÍTULO IV / LA DISTANCIA DE CASA.
 
 Esa frase hoy **no se dice** en la cocina de 1976. Para que sea un recuerdo, hay que sumarla ahí; está para decidir con el autor. Del capítulo IV solo existe el título.
@@ -500,15 +507,11 @@ Esa frase hoy **no se dice** en la cocina de 1976. Para que sea un recuerdo, hay
 ### La lámina de guía (27 de diciembre de 2026)
 "Acá tenés algo para que te guíes": `docs/referencias/lamina_los_que_quedan.jpg`. El texto manda en la historia; la lámina guía la imagen, los personajes y el combate. El cuadro 1 (los compañeros de espaldas, cielo gris, bandera al fondo) es la apertura de la escena 1. Paleta: grises, verde oliva, marrones, ocre y celeste.
 
-Diferencias con el texto, para resolver con el autor al llegar a cada escena:
-| Lámina | Texto |
-|---|---|
-| 2. El ataque enemigo y 3. Defensa en la posición: combate, resistir y cubrir a los compañeros | 2. La noche cambia (explosiones lejos, radio confusa) y 3. Los compañeros. El combate ya está en la misión Longdon |
-| 4. La decisión: "puede salvar una vida... o costarla" | 4. La decisión cambia diálogos y relaciones |
-| 5. El precio de la guerra: Martín solo, una cruz | 5. Los que quedan: amanecer y la foto de la familia |
-| 6. El regreso, con un helicóptero al atardecer | No está. En la historia vuelven caminando (el repliegue) y Ramón se va en el buque hospital |
-| Minimapa, lista de objetivos, barra de vida y munición 30/120 | El juego muestra un solo objetivo y casi nada en pantalla. El FAL lleva 20 tiros |
-| "Acá no se rinde nadie...", Costa Atlántica, Campamento, Puerto Argentino | No están en el texto del capítulo |
+Quedan por definir al llegar a cada escena:
+- El helicóptero de la 8: de quién es y a quién se lleva. En "14 de junio" Ramón se va en el buque hospital, y las dos cosas tienen que cerrar.
+- "Cada decisión puede salvar una vida... o costarla": si un compañero puede morir.
+- El minimapa, la lista de objetivos, la barra de vida y la munición 30/120: hoy el juego muestra un solo objetivo y casi nada en pantalla, y el FAL lleva 20 tiros.
+- "Acá no se rinde nadie..." y los escenarios Campamento, Puerto Argentino y Costa Atlántica: no tienen escena todavía.
 
 ### Diálogos principales (del autor, palabra por palabra)
 Beto y Martín:
