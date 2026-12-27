@@ -3,6 +3,9 @@ extends Node3D
 ## Uno de los cuatro, sentado y actuando: el cuerpo de soldado, su cara, la actuación y el vapor de la boca.
 ## El nodo mira hacia +Z y su origen es el suelo donde está sentado.
 
+## Dónde tiene los ojos, respecto del hueso de la cabeza, la cara para la que se hizo el casco.
+## Unos milímetros menos que los suyos, para que al bajar la cabeza el borde no le tape las cejas.
+const OJOS_DEL_CASCO := Vector3(0, 0.0837, 0.0894)
 const CUERPO: PackedScene = preload("res://assets/modelos/beto_pozo.glb")
 const VAPOR_HASTA := 9.0
 
@@ -34,7 +37,7 @@ func _ready() -> void:
 	for parte: String in ["Fal", "Mochila"]:
 		(_modelo.find_child(parte, true, false) as Node3D).hide()
 	_poner_cara()
-	_ajustar_barbijo()
+	_calzar_casco()
 	add_child(_modelo)
 	_esqueleto = _modelo.find_children("*", "Skeleton3D", true, false)[0]
 	var animador: AnimationPlayer = _modelo.find_children("*", "AnimationPlayer", true, false)[0]
@@ -90,23 +93,32 @@ func _ensuciar(malla: Mesh) -> void:
 	malla.surface_set_material(0, piel_)
 
 
-## La cinta del casco viene hecha para otra cara y se mete en la mejilla: se apoya sobre la piel de este.
-func _ajustar_barbijo() -> void:
+## El casco viene hecho para otra cara: baja hasta los ojos de este, el pelo entra y la cinta se apoya sobre la piel.
+func _calzar_casco() -> void:
 	var equipo := _modelo.find_child("Equipo", true, false) as MeshInstance3D
 	if _sin_barbijo == null:
 		_separar_barbijo(equipo.mesh, equipo.skin)
-	equipo.mesh = _sin_barbijo
 	var rostro := _modelo.find_child("Cara", true, false) as MeshInstance3D
-	var arreglo := rostro.mesh.surface_get_arrays(0)
-	# Cada malla viene en su propia medida: las dos se llevan a la de la cinta
+	var ojos_ := AABB()
+	var globos: PackedVector3Array = rostro.mesh.surface_get_arrays(1)[Mesh.ARRAY_VERTEX]
+	ojos_.position = globos[0]
+	for g in globos:
+		ojos_ = ojos_.expand(g)
+	var baja := _en_la_malla(rostro.skin) * ojos_.get_center() - OJOS_DEL_CASCO
+	baja.x = 0.0
+	equipo.mesh = _con_el_casco_corrido(baja)
+	# Cada malla viene en su propia medida: las dos se llevan a la del equipo
 	var pasa := _en_la_malla(equipo.skin).affine_inverse() * _en_la_malla(rostro.skin)
+	rostro.mesh = _pelo_adentro(rostro.mesh, equipo.mesh, pasa, baja)
+	var arreglo := rostro.mesh.surface_get_arrays(0)
 	var piel_: PackedVector3Array = pasa * (arreglo[Mesh.ARRAY_VERTEX] as PackedVector3Array)
 	var caras: PackedInt32Array = arreglo[Mesh.ARRAY_INDEX]
-	var centro := Vector3(0, 1.50, 0.055)
+	var centro := Vector3(0, 1.50, 0.055) + baja
 	var cinta := _barbijo.duplicate()
 	var puntos: PackedVector3Array = (cinta[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
 	var hacia: PackedVector3Array = cinta[Mesh.ARRAY_NORMAL]
 	for i in puntos.size():
+		puntos[i] += baja
 		var d := (puntos[i] - centro).normalized()
 		var lejos := 0.0
 		for k in range(0, caras.size(), 3):
@@ -125,6 +137,58 @@ func _ajustar_barbijo() -> void:
 	m.skin = equipo.skin
 	equipo.add_sibling(m)
 	m.skeleton = equipo.skeleton
+
+
+static func _con_el_casco_corrido(cuanto: Vector3) -> ArrayMesh:
+	var malla := ArrayMesh.new()
+	for s in _sin_barbijo.get_surface_count():
+		var a := _sin_barbijo.surface_get_arrays(s)
+		var material := _sin_barbijo.surface_get_material(s)
+		if material.resource_name == "casco":
+			a[Mesh.ARRAY_VERTEX] = Transform3D(Basis.IDENTITY, cuanto) * (a[Mesh.ARRAY_VERTEX] as PackedVector3Array)
+		malla.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, _formato(a))
+		malla.surface_set_material(s, material)
+	return malla
+
+
+## Aplasta el pelo que atravesaría el casco. pasa: de la medida de la cara a la del equipo.
+static func _pelo_adentro(rostro: Mesh, equipo: Mesh, pasa: Transform3D, baja: Vector3) -> ArrayMesh:
+	var casco := ArrayMesh.new()
+	for s in equipo.get_surface_count():
+		if equipo.surface_get_material(s).resource_name == "casco":
+			casco.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, equipo.surface_get_arrays(s))
+	var choque := casco.generate_triangle_mesh()
+	var centro := Vector3(0, 1.58, 0.010) + baja
+	var de := rostro as ArrayMesh
+	var malla := ArrayMesh.new()
+	malla.blend_shape_mode = de.blend_shape_mode
+	for f in de.get_blend_shape_count():
+		malla.add_blend_shape(de.get_blend_shape_name(f))
+	for s in de.get_surface_count():
+		var a := de.surface_get_arrays(s)
+		var puntos: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var formas_ := de.surface_get_blend_shape_arrays(s)
+		if s == 0:
+			var corre := PackedVector3Array()
+			corre.resize(puntos.size())
+			for i in puntos.size():
+				var p := pasa * puntos[i]
+				var d := (p - centro).normalized()
+				var toca := choque.intersect_ray(centro, d)
+				if not toca.is_empty() and centro.distance_to(p) > centro.distance_to(toca["position"]) - 0.004:
+					corre[i] = pasa.basis.inverse() * ((toca["position"] as Vector3) - d * 0.004 - p)
+					puntos[i] += corre[i]
+			a[Mesh.ARRAY_VERTEX] = puntos
+			# Con las formas normalizadas cada una guarda posiciones, no diferencias
+			if de.blend_shape_mode == Mesh.BLEND_SHAPE_MODE_NORMALIZED:
+				for forma: Array in formas_:
+					var suyos: PackedVector3Array = forma[Mesh.ARRAY_VERTEX]
+					for i in suyos.size():
+						suyos[i] += corre[i]
+					forma[Mesh.ARRAY_VERTEX] = suyos
+		malla.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, formas_, {}, _formato(a))
+		malla.surface_set_material(s, de.surface_get_material(s))
+	return malla
 
 
 static func _en_la_malla(atado: Skin) -> Transform3D:

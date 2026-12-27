@@ -558,11 +558,12 @@ Con actuación facial, pausas, respiración y animaciones corporales. "Nada de p
 
 ### Arreglos de la escena 1 (0.25.1)
 
-- **Casco:** la cinta del casco se metía en la mejilla y asomaba de a pedazos (lo vio la persona). Pasaba en los once modelos de soldados: `herramientas/ajustar_barbijo.py` la apoya sobre la piel y se corre después de `gente_real.py`. A los cuatro de esta escena, que cambian de cara al arrancar, se la vuelve a apoyar `scripts/interprete.gd`.
+- **Casco:** la cinta del casco se metía en la mejilla y asomaba de a pedazos (lo vio la persona). Pasaba en los once modelos de soldados: `herramientas/ajustar_casco.py` la apoya sobre la piel y se corre después de `gente_real.py`. A los cuatro de esta escena, que cambian de cara al arrancar, se la vuelve a apoyar `scripts/interprete.gd`.
 - **Caras:** tierra y hollín distintos en cada uno; Martín ya no se ve tan pálido.
 - **Manos:** acompañan lo que dicen, cada una por su lado. Beto las baja al terminar y Sosa abre una al contestar.
 - **La mamá:** la sonrisa ya no le deja las cejas duras.
 - **La luz no se toca:** a la persona le gusta la oscuridad del plano de Ramón con la mochila.
+- **Altura del casco (0.25.2):** quedaba muy alto, porque la cara que usan los cuatro está 4,5 cm más abajo que la del modelo con casco. Ahora `scripts/interprete.gd` lo baja hasta las cejas de cada uno. En otros soldados el pelo atravesaba el casco y al británico le flotaban las tiras de arpillera: lo corrige `herramientas/ajustar_casco.py`. Para revisarlo: `pruebas/fotos_cascos`.
 
 ## Tráiler
 

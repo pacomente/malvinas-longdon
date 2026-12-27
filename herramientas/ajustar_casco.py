@@ -1,9 +1,10 @@
-"""Apoya la cinta del casco sobre la cara en los modelos de soldados.
+"""Acomoda el casco sobre la cabeza en los modelos de soldados. Va después de gente_real.py.
 
-La cinta venía hecha para la cara vieja y se metía en la mejilla. Mueve solo los
-vértices que quedaron adentro o al ras; el archivo no cambia de tamaño.
+El casco venía hecho para la cara vieja: el pelo lo atravesaba y la cinta se metía
+en la mejilla. Mete el pelo adentro, apoya la cinta sobre la piel y pega al casco
+las tiras de arpillera que quedaron en el aire. Solo mueve vértices.
 
-    python3 herramientas/ajustar_barbijo.py [--mirar] assets/modelos/beto_pozo.glb ...
+    python3 herramientas/ajustar_casco.py [--mirar] assets/modelos/beto_pozo.glb ...
 """
 import json
 import struct
@@ -25,8 +26,8 @@ def ver(j, datos, cual):
                       (v.get("byteStride", tipo.itemsize * n), tipo.itemsize))
 
 
-def salida(centro, d, tri):
-    """Hasta dónde llega la piel desde el centro en cada dirección (0 si no la toca)."""
+def salida(centro, d, tri, cual=np.max):
+    """A qué distancia del centro está la malla en cada dirección (0 si no la toca). Con np.min, la capa de adentro."""
     a, e1, e2 = tri[:, 0], tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]
     lejos = np.zeros(len(d))
     for i, dd in enumerate(d):
@@ -40,7 +41,7 @@ def salida(centro, d, tri):
         r = (e2 * q).sum(1) / det
         toca = (u >= 0) & (w >= 0) & (u + w <= 1) & (r > 0)
         if toca.any():
-            lejos[i] = r[toca].max()
+            lejos[i] = cual(r[toca])
     return lejos
 
 
@@ -62,9 +63,65 @@ def ajustar(ruta, mirar):
     _, atada_cara = cabeza(nodos["Cara"])
     hueso, atada = cabeza(nodos["Equipo"])
     pasa = np.linalg.inv(atada) @ atada_cara
-    v = ver(j, datos, piel["attributes"]["POSITION"]) @ pasa[:3, :3].T + pasa[:3, 3]
-    tri = v[ver(j, datos, piel["indices"]).reshape(-1, 3)]
+    cara = ver(j, datos, piel["attributes"]["POSITION"])
     centro = np.linalg.inv(atada)[:3, 3] + [0, 0.053, 0.008]
+
+    def partes(material):
+        """Cada malla de ese material: posiciones, triángulos y cómo llevarla a la medida del equipo."""
+        for nombre in ("Casco", "Equipo"):
+            for pr in j["meshes"][nodos[nombre]["mesh"]]["primitives"] if nombre in nodos else []:
+                if j["materials"][pr["material"]]["name"].startswith(material):
+                    yield ver(j, datos, pr["attributes"]["POSITION"]), ver(j, datos, pr["indices"]).reshape(-1, 3), pr, np.linalg.inv(atada) @ cabeza(nodos[nombre])[1]
+
+    def cerrar(acceso, pos):
+        a = j["accessors"][acceso]
+        a["min"], a["max"] = [[round(float(x), 6) for x in f(0)] for f in (pos.min, pos.max)]
+
+    # El pelo, adentro del casco
+    casco = np.concatenate([(p @ t[:3, :3].T + t[:3, 3])[i] for p, i, _, t in partes("casco")])
+    alto = centro + [0, 0.080, -0.045]
+    d = cara @ pasa[:3, :3].T + pasa[:3, 3] - alto
+    r = np.linalg.norm(d, axis=1)
+    tope = salida(alto, d / r[:, None], casco, np.min)
+    sale = (tope > 0) & (r > tope - 0.004)
+    print(ruta, int(sale.sum()), "vértices de pelo afuera, hasta", round(float((r - tope)[sale].max(initial=0)) * 1000, 1), "mm")
+    if not mirar:
+        cara[sale] = (alto + d[sale] / r[sale, None] * (tope[sale, None] - 0.004) - pasa[:3, 3]) @ np.linalg.inv(pasa[:3, :3]).T
+        cerrar(piel["attributes"]["POSITION"], cara)
+    # Las tiras de arpillera, pegadas al casco: cada una se corre entera
+    for pos, ind, pr, t in partes("arpillera"):
+        q = pos @ t[:3, :3].T + t[:3, 3]
+        # Los vértices repetidos en el mismo lugar son de la misma tira
+        _, junto = np.unique(np.round(q, 5), axis=0, return_inverse=True)
+        junto = junto.reshape(-1)
+        while True:
+            menor = np.full(len(q), len(q))
+            np.minimum.at(menor, ind.reshape(-1), junto[ind].min(1).repeat(3))
+            por = np.full(junto.max() + 1, len(q))
+            np.minimum.at(por, junto, np.minimum(menor, junto))
+            nuevo = por[junto]
+            if (nuevo == junto).all():
+                break
+            junto = nuevo
+        d = q - alto
+        r = np.linalg.norm(d, axis=1)
+        aire = r - salida(alto, d / r[:, None], casco)
+        aire[aire > r - 0.001] = np.nan
+        tiras = 0
+        for k in np.unique(junto):
+            suya = junto == k
+            if np.isnan(aire[suya]).all():
+                continue
+            falta = np.nanmin(aire[suya]) - 0.0005
+            if falta > 0.002:
+                tiras += 1
+                if not mirar:
+                    m = d[suya].mean(0)
+                    pos[suya] -= (m / np.linalg.norm(m) * falta) @ np.linalg.inv(t[:3, :3]).T
+        print(ruta, tiras, "tiras de arpillera en el aire")
+        cerrar(pr["attributes"]["POSITION"], pos)
+    v = cara @ pasa[:3, :3].T + pasa[:3, 3]
+    tri = v[ver(j, datos, piel["indices"]).reshape(-1, 3)]
     hechos = set()
     for pr in j["meshes"][nodos["Equipo"]["mesh"]]["primitives"]:
         if "lona" not in j["materials"][pr["material"]]["name"] or pr["attributes"]["POSITION"] in hechos:
@@ -86,8 +143,7 @@ def ajustar(ruta, mirar):
               round(float((lejos - r).max()) * 1000, 1), "mm")
         if not mirar:
             pos[suyos] = centro + d * np.maximum(r, pide)[:, None]
-            a = j["accessors"][at["POSITION"]]
-            a["min"], a["max"] = [[round(float(x), 6) for x in f(0)] for f in (pos.min, pos.max)]
+            cerrar(at["POSITION"], pos)
     if mirar:
         return
     texto = json.dumps(j, separators=(",", ":"), ensure_ascii=False).encode()

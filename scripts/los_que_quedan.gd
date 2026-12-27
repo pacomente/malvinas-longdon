@@ -6,6 +6,8 @@ extends Capitulo
 
 enum Paso { APERTURA, BETO, RECUERDO, RADIO, RAMON, FIN }
 
+## Nombre, modelo del que sale la cara y modelo del que sale la piel sucia.
+const GENTE: Array[Array] = [["Martín", "martin_81", "monte_1"], ["Beto", "beto_cuadra", "beto_pozo"], ["Ramón", "ramon_cuadra", "ramon_pozo"], ["Sosa", "sosa", "sosa_longdon"]]
 const SIGUE := "res://escenas/repliegue.tscn"
 const CAPITULO := "Capítulo III\nLOS QUE QUEDAN"
 const FECHA := "Monte Longdon, 11 de junio de 1982"
@@ -296,7 +298,7 @@ func _apoyar_fusiles() -> void:
 # --- Los cuatro
 
 func _sentar() -> void:
-	for datos: Array in [["Martín", "martin_81", "monte_1"], ["Beto", "beto_cuadra", "beto_pozo"], ["Ramón", "ramon_cuadra", "ramon_pozo"], ["Sosa", "sosa", "sosa_longdon"]]:
+	for datos: Array in GENTE:
 		var i := Interprete.new()
 		i.nombre = datos[0]
 		i.name = String(datos[0]).replace("í", "i").replace("ó", "o")
