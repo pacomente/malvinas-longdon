@@ -57,6 +57,10 @@ var _cable := ShaderMaterial.new()
 var _mochila: Node3D
 var _bandera := Node3D.new()
 var _poste: MeshInstance3D
+## Dónde está atado el poncho, a qué altura y cómo se inclina.
+var _toldo_lugar := Vector2(2.95, 5.25)
+var _toldo_en := 1.62
+var _toldo_giro := Vector3(-0.20, 0.32, -0.20)
 var _fusiles: Array[Node3D] = []
 var _gesto := Gesto.new()
 
@@ -190,8 +194,8 @@ func _poner_toldo() -> void:
 	var toldo := MeshInstance3D.new()
 	toldo.mesh = plano
 	add_child(toldo)
-	toldo.position = _piso(2.95, 5.25, 1.62)
-	toldo.rotation = Vector3(-0.20, 0.32, -0.20)
+	toldo.position = _piso(_toldo_lugar.x, _toldo_lugar.y, _toldo_en)
+	toldo.rotation = _toldo_giro
 	var madera := StandardMaterial3D.new()
 	madera.albedo_texture = load("res://assets/modelos/comunes/madera_silla_color_15e2835e.jpg")
 	madera.albedo_color = Color(0.42, 0.37, 0.30)
@@ -390,7 +394,12 @@ func _ocupar_lugares() -> void:
 		i.cuerpo.asentar()
 	for i in 3:
 		await get_tree().process_frame
-	# El tubo queda bien puesto en la oreja; de ahí en más va con la mano
+	_tomar_el_tubo()
+
+
+## El tubo queda bien puesto en la oreja de Sosa; de ahí en más va con la mano.
+func _tomar_el_tubo() -> void:
+	var sosa := _gente["Sosa"]
 	var oreja := sosa._en_la_cabeza(Vector3(-0.088, 0.088, 0.034))
 	var derecho := oreja.basis.orthonormalized()
 	var abajo := (derecho * Vector3(0.10, -0.86, 0.50)).normalized()

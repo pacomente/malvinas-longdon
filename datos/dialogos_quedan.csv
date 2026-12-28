@@ -42,3 +42,48 @@ fin_2,Radio,...están adentro... están adentro del monte...,4.2,,lq_50_radio_ad
 fin_3,Sosa,El casco y el fusil. Y nadie se separa.,3.8,,lq_51_sosa_nadie_se_separa
 fin_4,Beto,"Tenemos que volver, ¿eh?",3.0,,lq_52_beto_tenemos_que_volver
 fin_5,Martín,Los cuatro.,2.6,,lq_53_martin_los_cuatro
+co_llama_1,Sosa,"¡Vengan! ¡Atrás, donde la lata!",3.0,,lq_109_sosa_vengan_atras
+co_llega_1,Beto,¡MARTÍN! ¡ACÁ!,2.0,,lq_110_beto_martin_aca
+co_beto_1,Beto,¿ESTOY GRITANDO?,2.2,,lq_111_beto_estoy_gritando
+co_beto_2,Martín,Un poco.,1.9,,lq_112_martin_un_poco
+co_beto_3,Beto,¿Y ahora?,1.8,,lq_113_beto_y_ahora
+co_beto_4,Martín,Ahora está bien.,2.2,,lq_114_martin_ahora_esta_bien
+co_beto_5,Beto,Decime algo. A ver si te leo la boca.,3.4,,lq_115_beto_te_leo_la_boca
+co_beto_6,Martín,Tenemos que volver.,3.2,,lq_116_martin_tenemos_que_volver
+co_beto_7,Beto,Eso lo dije yo.,2.4,,lq_117_beto_eso_lo_dije_yo
+co_beto_8,Beto,Vos hablame igual. Aunque no escuche.,3.8,,lq_118_beto_hablame_igual
+co_falta_1,Sosa,Nueve cargadores. Dos granadas. Tres tipos.,4.2,,lq_119_sosa_tres_tipos
+co_falta_2,Martín,Cuatro.,1.8,,lq_120_martin_cuatro
+co_falta_3,Sosa,A Ramón lo llamé dos veces. No se da vuelta.,3.8,,lq_121_sosa_no_se_da_vuelta
+co_falta_4,Martín,Voy yo.,1.8,,lq_122_martin_voy_yo
+co_falta_5,Sosa,No lo apures. Pero traelo.,3.2,,lq_123_sosa_no_lo_apures
+co_solo_1,Martín,Ramón.,1.8,,lq_124_martin_ramon_bajo
+co_solo_2,Martín,"Soy yo, Martín. Ya pararon.",3.4,,lq_125_martin_ya_pararon
+co_fusil_1,Martín,Dame. Ya no hace falta.,3.0,,lq_126_martin_ya_no_hace_falta
+co_lado_1,Ramón,Los están juntando.,3.0,,lq_127_ramon_los_estan_juntando
+co_lado_2,Martín,Sí.,1.6,,lq_128_martin_si
+co_lado_3,Ramón,Uno llamaba a la madre.,3.4,,lq_129_ramon_llamaba_a_la_madre
+co_lado_4,Ramón,Yo no sé inglés. Y le entendía.,4.4,,lq_130_ramon_le_entendia
+co_lado_5,Martín,Vení. Te están esperando.,3.2,,lq_131_martin_te_estan_esperando
+co_lata_1,Sosa,Fijate si quedó algo prendido.,2.8,,lq_132_sosa_algo_prendido
+co_lata_2,Martín,Una. Quedó una.,2.6,,lq_133_martin_quedo_una
+co_lata_3,Beto,Mirala. Enterrada y prendida. Como yo.,4.0,,lq_134_beto_como_yo
+co_pan_1,Sosa,Queda una galleta.,2.6,,lq_135_sosa_una_galleta
+co_pan_2,Beto,¿Una para cada uno?,2.4,,lq_136_beto_una_para_cada_uno
+co_pan_3,Sosa,Una para los cuatro.,2.8,,lq_137_sosa_para_los_cuatro
+co_regla_1,Sosa,"Escuchen. De acá en más, nadie hace nada solo.",4.4,,lq_138_sosa_nadie_solo
+co_regla_2,Sosa,"El que va a buscar agua, va con otro. El que duerme, duerme al lado de otro.",6.0,,lq_139_sosa_al_lado_de_otro
+co_regla_3,Sosa,Y me dicen qué van a hacer cuando vuelvan. Martín.,4.4,,lq_140_sosa_que_van_a_hacer
+co_regla_4,Martín,Ver a mi vieja.,2.8,,lq_141_martin_ver_a_mi_vieja
+co_regla_5,Beto,Dormir. Tres días.,2.8,,lq_142_beto_dormir_tres_dias
+co_regla_6,Sosa,Ramón.,2.0,,lq_143_sosa_ramon_bajo
+co_regla_7,Sosa,Ramón lo está pensando.,3.4,,lq_144_sosa_lo_esta_pensando
+co_frio_1,Martín,Te tiemblan las manos.,2.8,,lq_145_martin_te_tiemblan
+co_frio_2,Sosa,Es el frío.,2.4,,lq_146_sosa_es_el_frio
+co_frio_3,Martín,Sí. Es el frío.,2.8,,lq_147_martin_es_el_frio
+co_radio_1,Radio,...puesto uno... puesto dos... contesten...,4.4,,lq_148_radio_contesten
+co_radio_2,Radio,...al que escuche... repliegue... hacia el pueblo... repito...,5.2,,lq_149_radio_repliegue
+co_radio_3,Sosa,Acá puesto tres. Somos cuatro. Cambio.,4.0,,lq_150_sosa_somos_cuatro
+co_radio_4,Sosa,Nos vamos. Los cuatro.,3.0,,lq_151_sosa_nos_vamos
+co_radio_5,Sosa,"Arriba, Ramón.",2.2,,lq_152_sosa_arriba_ramon
+co_radio_6,Ramón,Yo me quedo.,3.2,,lq_153_ramon_yo_me_quedo

@@ -492,7 +492,7 @@ Las cinco del texto del autor, enteras, más tres de su lámina: el 27 de diciem
 | 2. La noche cambia | Texto 2 | Se corta la calma. Explosiones a la distancia y comunicaciones confusas. La música desaparece. | 5 min | Hecha en la 0.26.0 |
 | 3. El ataque enemigo | Lámina 2 | Empieza el ataque británico y el combate se intensifica. | a definir | Hecha en la 0.27.0 |
 | 4. Defensa en la posición | Lámina 3 | Resistir y cubrir a los compañeros. | 4 min | Hecha en la 0.30.0 |
-| 5. Los compañeros | Texto 3 | El jugador vuelve a encontrarse con su escuadrón. Cada uno reacciona distinto. Ramón se bloquea emocionalmente y Sosa intenta mantener unido al grupo. | 8 min | Sin empezar |
+| 5. Los compañeros | Texto 3 | El jugador vuelve a encontrarse con su escuadrón. Cada uno reacciona distinto. Ramón se bloquea emocionalmente y Sosa intenta mantener unido al grupo. | 8 min | Hecha en la 0.31.0 |
 | 6. La decisión | Texto 4, lámina 4 | Martín decide cómo acompañar a sus compañeros ante una situación crítica. Lo que elige cambia los diálogos y la relación entre ellos. | 6 min | Sin empezar |
 | 7. Los que quedan | Texto 5, lámina 5 | El amanecer. El grupo contempla lo sucedido. Martín encuentra una fotografía familiar en su bolsillo. | 4 min | Sin empezar |
 | 8. El regreso | Lámina 6 | La vuelta, con el helicóptero. Cierra con Martín mirando la foto. | a definir | Sin empezar |
@@ -628,10 +628,22 @@ Después de probar la 0.29.0, el autor dijo que los disparos "parecen plástico"
 - **La tierra:** Sosa desentierra a Beto con las manos y Martín pelea desde el puesto de él. Si un británico llega a 10 metros, deja de cavar. A la mitad, a Ramón se le vienen por la derecha.
 - **Beto vive**, pero quedó sordo por la explosión. Vuelve lo de dormir tres días, de la escena 1. Se queda sentado al lado de Sosa cargando cargadores.
 - **La última:** 72 segundos, con los cajones vacíos. Cuando a Martín le quedan pocas balas, Beto le tira un cargador: lo que Martín hizo por él en la escena 3. Sosa grita lo de la lámina, "Acá no se rinde nadie".
-- **El final:** los británicos se van ladera abajo, para el fuego y se oye el viento. Aclara apenas (el amanecer es de la escena 7). Martín los nombra uno por uno desde su pozo; Beto tarda, porque no oye. "Todavía eran cuatro." No se juntan: el reencuentro es la escena 5. Hasta que esté, sigue en el repliegue.
+- **El final:** los británicos se van ladera abajo, para el fuego y se oye el viento. Aclara apenas (el amanecer es de la escena 7). Martín los nombra uno por uno desde su pozo; Beto tarda, porque no oye. "Todavía eran cuatro." No se juntan: el reencuentro es la escena 5. Desde la 0.31.0 pasa directo a ella.
 - La luz va de noche cerrada a la primera claridad durante la escena (`alba`, de 0 a 1).
 - **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas (`lq_77` a `lq_108`), que Beto viva y quede sordo, y que se nombren al final.
 - Pruebas: `probar_defensa` (la juega `pruebas/jugar_defensa.gd`), `fotos_defensa` y `video_defensa`, que empieza en la parte que se le pida.
+
+### Cómo está hecha la escena 5 (0.31.0)
+"El jugador vuelve a encontrarse con su escuadrón. Cada uno reacciona distinto. Ramón se bloquea emocionalmente y Sosa intenta mantener unido al grupo." El 28 de diciembre, después de la 0.30.0, el autor dijo "esta bien, vamos la ecena". Su texto no trae diálogos.
+- `escenas/los_companeros.tscn` y `scripts/los_companeros.gd`, que hereda de la escena 2: el mismo reparo de la calma, con la pelea encima. El poncho caído, la radio volcada, la lata casi apagada y un cielo gris que todavía no es el amanecer. No hay combate ni música.
+- **Silencio:** a Martín le tiemblan las manos. Sosa los llama y se vuelve caminando.
+- **Cada uno distinto:** Beto habla fuerte porque no se oye y hace chistes; cuando Martín le contesta tampoco lo oímos nosotros, y le lee los labios. Sosa cuenta: cargadores, granadas, tipos. Le dan tres.
+- **Ramón no vino.** Hay que ir por adentro de la trinchera. Está sentado afuera, abrazado al fusil, mirando a los que levantan a los suyos entre la niebla. No contesta. Martín le saca el fusil y se le sienta al lado sin hablar. Recién entonces Ramón dice lo que oyó toda la noche.
+- **La lata:** queda una brasa. Se destapa y se sopla cuatro veces (`SOPLIDOS`) hasta que prende.
+- **Una galleta para cuatro.** Sosa pone reglas para que nadie quede solo. Ramón no come ni contesta, y Sosa lo cubre: "Ramón lo está pensando". Después a Sosa le tiemblan las manos: "Es el frío".
+- **El final:** la radio ordena el repliegue. "Acá puesto tres. Somos cuatro." Ramón: "Yo me quedo." Ahí empieza la escena 6; hasta que esté, sigue en el repliegue.
+- **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas (`lq_109` a `lq_153`), lo que Ramón vio y oyó, y "Yo me quedo".
+- Pruebas: `probar_companeros` (la juega `pruebas/jugar_companeros.gd`; partes "entera", "espacio" y "lugar") y `fotos_companeros`, que empieza en la parte que se le pida y saca fotos o filma.
 
 ## Tráiler
 

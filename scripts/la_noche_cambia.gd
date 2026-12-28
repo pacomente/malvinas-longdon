@@ -29,6 +29,8 @@ var _abajo: Array[Soldado] = []
 ## A cuánto avanza cada uno, en metros por segundo. 0 está quieto.
 var _avanzan: Array[float] = []
 var _contorno := ShaderMaterial.new()
+## Cuánto ocupa cada piedra del reparo, respecto de su medida.
+var _bulto_de_piedra := 0.62
 ## Mientras está prendido, a lo lejos no para.
 var _hay_fuego := false
 
@@ -95,7 +97,7 @@ func _chocar_piedras() -> void:
 		var cuerpo := StaticBody3D.new()
 		var forma := CollisionShape3D.new()
 		var tubo := CylinderShape3D.new()
-		tubo.radius = 0.62 * p[4]
+		tubo.radius = _bulto_de_piedra * p[4]
 		tubo.height = 3.0
 		forma.shape = tubo
 		cuerpo.add_child(forma)

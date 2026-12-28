@@ -9,7 +9,7 @@ extends ElAtaque
 enum Parte { NADIE_CONTESTA, SOSA, TIERRA, BETO, ULTIMA, FIN }
 enum Sosa { PELEA, CRUZA, CAVA }
 
-const SIGUE := "res://escenas/repliegue.tscn"
+const SIGUE := "res://escenas/los_companeros.tscn"
 const PUESTO_DE_SOSA := Vector3(-6.0, 0, -3.55)
 ## Lo que se derrumbó: de dónde a dónde, el ancho, y cuánto pasa del borde (o cuánto le falta).
 const DERRUMBES: Array[Array] = [[Vector3(-8.8, 0, -3.25), Vector3(-10.2, 0, -2.45), 2.15, 0.36], [Vector3(-12.2, 0, -2.75), Vector3(-12.8, 0, -2.7), 1.75, -0.24]]
@@ -729,7 +729,7 @@ func _cerrar_la_escena() -> void:
 	_pantalla.mostrar_titulo("Todavía eran cuatro.")
 	Sonidos.parar(&"viento_suave", 5.0)
 	await _esperar(4.0)
-	_pantalla.mostrar_final("Seguir: el repliegue", SIGUE)
+	_pantalla.mostrar_final("Seguir: los compañeros", SIGUE)
 
 
 # --- Volver a empezar

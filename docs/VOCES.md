@@ -531,3 +531,54 @@ Las escribió Claude; faltan aprobar.
 | `lq_106_martin_beto_otra_vez` | Martín | ¿Beto? | Bajo, con miedo |
 | `lq_107_martin_beto_mas_fuerte` | Martín | ¡Beto! | Más fuerte, asustado |
 | `lq_108_beto_aca_aca` | Beto | ¿Qué? ¡Ah! ¡Acá, acá! | Fuerte: recién se da cuenta de que lo llaman |
+
+## Los que quedan, escena 5: Los compañeros (0.31.0)
+Las escribió Claude; faltan aprobar.
+
+| Archivo | Quién | Texto | Cómo |
+|---|---|---|---|
+| `lq_109_sosa_vengan_atras` | Sosa | ¡Vengan! ¡Atrás, donde la lata! | A los gritos, pero cansado |
+| `lq_110_beto_martin_aca` | Beto | ¡MARTÍN! ¡ACÁ! | Demasiado fuerte: no se oye |
+| `lq_111_beto_estoy_gritando` | Beto | ¿ESTOY GRITANDO? | Demasiado fuerte |
+| `lq_112_martin_un_poco` | Martín | Un poco. | Con media sonrisa |
+| `lq_113_beto_y_ahora` | Beto | ¿Y ahora? | Casi un susurro |
+| `lq_114_martin_ahora_esta_bien` | Martín | Ahora está bien. | Marcando bien la boca |
+| `lq_115_beto_te_leo_la_boca` | Beto | Decime algo. A ver si te leo la boca. | Bajo, jugando |
+| `lq_116_martin_tenemos_que_volver` | Martín | Tenemos que volver. | Despacio, para que lo lea |
+| `lq_117_beto_eso_lo_dije_yo` | Beto | Eso lo dije yo. | Sonríe |
+| `lq_118_beto_hablame_igual` | Beto | Vos hablame igual. Aunque no escuche. | La sonrisa ya se fue |
+| `lq_119_sosa_tres_tipos` | Sosa | Nueve cargadores. Dos granadas. Tres tipos. | Cuenta para no pensar |
+| `lq_120_martin_cuatro` | Martín | Cuatro. | Seco |
+| `lq_121_sosa_no_se_da_vuelta` | Sosa | A Ramón lo llamé dos veces. No se da vuelta. | Preocupado, sin mostrarlo |
+| `lq_122_martin_voy_yo` | Martín | Voy yo. | Bajo |
+| `lq_123_sosa_no_lo_apures` | Sosa | No lo apures. Pero traelo. | Bajo, de padre |
+| `lq_124_martin_ramon_bajo` | Martín | Ramón. | Bajo, para no asustarlo |
+| `lq_125_martin_ya_pararon` | Martín | Soy yo, Martín. Ya pararon. | Bajo, despacio |
+| `lq_126_martin_ya_no_hace_falta` | Martín | Dame. Ya no hace falta. | Bajo, con cuidado |
+| `lq_127_ramon_los_estan_juntando` | Ramón | Los están juntando. | Sin voz, la mirada fija |
+| `lq_128_martin_si` | Martín | Sí. | Apenas |
+| `lq_129_ramon_llamaba_a_la_madre` | Ramón | Uno llamaba a la madre. | Sin voz |
+| `lq_130_ramon_le_entendia` | Ramón | Yo no sé inglés. Y le entendía. | Se le quiebra al final |
+| `lq_131_martin_te_estan_esperando` | Martín | Vení. Te están esperando. | Bajo |
+| `lq_132_sosa_algo_prendido` | Sosa | Fijate si quedó algo prendido. | Cansado, ocupándolos en algo |
+| `lq_133_martin_quedo_una` | Martín | Una. Quedó una. | Con cuidado, como si se fuera a apagar |
+| `lq_134_beto_como_yo` | Beto | Mirala. Enterrada y prendida. Como yo. | Bajo, riéndose de él mismo |
+| `lq_135_sosa_una_galleta` | Sosa | Queda una galleta. | Serio |
+| `lq_136_beto_una_para_cada_uno` | Beto | ¿Una para cada uno? | Leyó mal |
+| `lq_137_sosa_para_los_cuatro` | Sosa | Una para los cuatro. | Mostrando cuatro dedos |
+| `lq_138_sosa_nadie_solo` | Sosa | Escuchen. De acá en más, nadie hace nada solo. | Firme y bajo |
+| `lq_139_sosa_al_lado_de_otro` | Sosa | El que va a buscar agua, va con otro. El que duerme, duerme al lado de otro. | Firme y bajo |
+| `lq_140_sosa_que_van_a_hacer` | Sosa | Y me dicen qué van a hacer cuando vuelvan. Martín. | Es una orden, pero no lo parece |
+| `lq_141_martin_ver_a_mi_vieja` | Martín | Ver a mi vieja. | Tarda en decirlo |
+| `lq_142_beto_dormir_tres_dias` | Beto | Dormir. Tres días. | Sin gracia, sin chiste |
+| `lq_143_sosa_ramon_bajo` | Sosa | Ramón. | Suave |
+| `lq_144_sosa_lo_esta_pensando` | Sosa | Ramón lo está pensando. | Lo cuida |
+| `lq_145_martin_te_tiemblan` | Martín | Te tiemblan las manos. | Muy bajo, que no lo oigan |
+| `lq_146_sosa_es_el_frio` | Sosa | Es el frío. | Sin mirarlo |
+| `lq_147_martin_es_el_frio` | Martín | Sí. Es el frío. | Le sigue la mentira |
+| `lq_148_radio_contesten` | Radio | ...puesto uno... puesto dos... contesten... | Cortado, con ruido |
+| `lq_149_radio_repliegue` | Radio | ...al que escuche... repliegue... hacia el pueblo... repito... | Cortado, con ruido |
+| `lq_150_sosa_somos_cuatro` | Sosa | Acá puesto tres. Somos cuatro. Cambio. | Claro y despacio |
+| `lq_151_sosa_nos_vamos` | Sosa | Nos vamos. Los cuatro. | Firme |
+| `lq_152_sosa_arriba_ramon` | Sosa | Arriba, Ramón. | Suave |
+| `lq_153_ramon_yo_me_quedo` | Ramón | Yo me quedo. | Tranquilo. Es lo que asusta |

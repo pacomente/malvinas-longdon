@@ -120,6 +120,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Los que quedan, escena 4: la defensa"
 
+[node name="LosCompaneros" type="Button" parent="Botones"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Los que quedan, escena 5: los compañeros"
+
 [node name="Repliegue" type="Button" parent="Botones"]
 layout_mode = 2
 size_flags_horizontal = 3

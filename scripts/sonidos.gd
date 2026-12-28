@@ -156,8 +156,13 @@ func explosion(donde: Vector3, a_cuanto := EXPLOSION_CERCA) -> void:
 	_en(0.6, tocar_en.bind(&"tierra_cayendo", donde))
 	temblo.emit(clampf(1.0 - lejos / EXPLOSION_CERCA, 0.25, 1.0))
 	if lejos <= a_cuanto:
-		tocar(&"zumbido_oido")
-		_aturdir()
+		ensordecer()
+
+
+## El mundo se apaga y queda el zumbido, y después vuelve: una explosión de cerca, o lo que oye el que quedó sordo.
+func ensordecer(segundos := SORDO) -> void:
+	tocar(&"zumbido_oido")
+	_aturdir(segundos)
 
 
 ## Un tiro ajeno, desde donde salió hasta donde pegó. Devuelve si pasó tan cerca que silbó.
@@ -202,12 +207,12 @@ func _elegir(id: StringName, fila: TablaSonidos.Fila) -> String:
 	return _ultimo[id]
 
 
-func _aturdir() -> void:
+func _aturdir(segundos: float) -> void:
 	if _recuperar:
 		_recuperar.kill()
 	_recuperar = create_tween()
 	_recuperar.tween_property(self, "_sordera", 1.0, 0.05)
-	_recuperar.tween_interval(SORDO)
+	_recuperar.tween_interval(segundos)
 	_recuperar.tween_property(self, "_sordera", 0.0, 0.8)
 
 

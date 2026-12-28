@@ -299,3 +299,15 @@ func _en_la_cabeza(corrido: Vector3) -> Transform3D:
 
 func mostrar_parte(cual: String, si: bool) -> void:
 	(_modelo.find_child(cual, true, false) as Node3D).visible = si
+
+
+## En el combate los cascos llevan red.
+func poner_red() -> void:
+	var equipo := _modelo.find_child("Equipo", true, false) as MeshInstance3D
+	for i in equipo.mesh.get_surface_count():
+		var liso := equipo.mesh.surface_get_material(i) as BaseMaterial3D
+		if liso and liso.resource_name == "casco":
+			var red := ShaderMaterial.new()
+			red.shader = preload("res://shaders/casco_red.gdshader")
+			red.set_shader_parameter("color", liso.albedo_texture)
+			equipo.set_surface_override_material(i, red)

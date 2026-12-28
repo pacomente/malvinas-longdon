@@ -532,15 +532,7 @@ func _sentar(quien: Interprete, nombre: String, donde: Vector3, giro: float) -> 
 	add_child(quien)
 	quien.global_position = _en_el_suelo(donde)
 	quien.rotation.y = giro
-	# En el combate los cascos llevan red
-	var equipo := quien._modelo.find_child("Equipo", true, false) as MeshInstance3D
-	for i in equipo.mesh.get_surface_count():
-		var liso := equipo.mesh.surface_get_material(i) as BaseMaterial3D
-		if liso and liso.resource_name == "casco":
-			var red := ShaderMaterial.new()
-			red.shader = preload("res://shaders/casco_red.gdshader")
-			red.set_shader_parameter("color", liso.albedo_texture)
-			equipo.set_surface_override_material(i, red)
+	quien.poner_red()
 	# Que Martín no lo atraviese
 	var cuerpo := StaticBody3D.new()
 	var forma := CollisionShape3D.new()
