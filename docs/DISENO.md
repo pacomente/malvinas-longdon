@@ -493,7 +493,7 @@ Las cinco del texto del autor, enteras, más tres de su lámina: el 27 de diciem
 | 3. El ataque enemigo | Lámina 2 | Empieza el ataque británico y el combate se intensifica. | a definir | Hecha en la 0.27.0 |
 | 4. Defensa en la posición | Lámina 3 | Resistir y cubrir a los compañeros. | 4 min | Hecha en la 0.30.0 |
 | 5. Los compañeros | Texto 3 | El jugador vuelve a encontrarse con su escuadrón. Cada uno reacciona distinto. Ramón se bloquea emocionalmente y Sosa intenta mantener unido al grupo. | 8 min | Hecha en la 0.31.0 |
-| 6. La decisión | Texto 4, lámina 4 | Martín decide cómo acompañar a sus compañeros ante una situación crítica. Lo que elige cambia los diálogos y la relación entre ellos. | 6 min | Sin empezar |
+| 6. La decisión | Texto 4, lámina 4 | Martín decide cómo acompañar a sus compañeros ante una situación crítica. Lo que elige cambia los diálogos y la relación entre ellos. | 6 min | Hecha en la 0.32.0 |
 | 7. Los que quedan | Texto 5, lámina 5 | El amanecer. El grupo contempla lo sucedido. Martín encuentra una fotografía familiar en su bolsillo. | 4 min | Sin empezar |
 | 8. El regreso | Lámina 6 | La vuelta, con el helicóptero. Cierra con Martín mirando la foto. | a definir | Sin empezar |
 
@@ -641,9 +641,23 @@ Después de probar la 0.29.0, el autor dijo que los disparos "parecen plástico"
 - **Ramón no vino.** Hay que ir por adentro de la trinchera. Está sentado afuera, abrazado al fusil, mirando a los que levantan a los suyos entre la niebla. No contesta. Martín le saca el fusil y se le sienta al lado sin hablar. Recién entonces Ramón dice lo que oyó toda la noche.
 - **La lata:** queda una brasa. Se destapa y se sopla cuatro veces (`SOPLIDOS`) hasta que prende.
 - **Una galleta para cuatro.** Sosa pone reglas para que nadie quede solo. Ramón no come ni contesta, y Sosa lo cubre: "Ramón lo está pensando". Después a Sosa le tiemblan las manos: "Es el frío".
-- **El final:** la radio ordena el repliegue. "Acá puesto tres. Somos cuatro." Ramón: "Yo me quedo." Ahí empieza la escena 6; hasta que esté, sigue en el repliegue.
+- **El final:** la radio ordena el repliegue. "Acá puesto tres. Somos cuatro." Ramón: "Yo me quedo." Ahí empieza la escena 6.
 - **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas (`lq_109` a `lq_153`), lo que Ramón vio y oyó, y "Yo me quedo".
 - Pruebas: `probar_companeros` (la juega `pruebas/jugar_companeros.gd`; partes "entera", "espacio" y "lugar") y `fotos_companeros`, que empieza en la parte que se le pida y saca fotos o filma.
+
+### Cómo está hecha la escena 6 (0.32.0)
+"Martín decide cómo acompañar a sus compañeros ante una situación crítica. Lo que elige cambia los diálogos y la relación entre ellos." De la lámina: "Cada decisión puede salvar una vida... o costarla". El 28 de diciembre, después de la 0.31.0, el autor dijo "Sigamos la escena 6". Su texto no trae diálogos.
+- `escenas/la_decision.tscn` y `scripts/la_decision.gd`, que hereda de la escena 5: mismo lugar, misma luz, y sigue de "Yo me quedo".
+- **La situación:** la radio avisa que con la primera luz la artillería propia va a tirar sobre la loma, porque creen que ya no queda nadie. Sosa contesta que son cuatro y no lo oyen. Se va con Beto a buscar por dónde bajar, y deja a Martín con Ramón.
+- **Por qué no baja:** "Uno de esos es mío." Es el que oyó llamar a la madre.
+- **Primera elección, con palabras:** quedarse con él, llevarlo a la rastra o preguntarle por la carta de la escena 1. Cada una es una charla distinta, con otra actuación. Se guarda en `ComoLoAcompano`. Espacio no la saltea.
+- **Segunda elección, con el cuerpo:** caen antes de hora. Beto está lejos, de espaldas, y no oye; Ramón no se mueve. Hay 13 segundos (`HAY_TIEMPO`) para tirar a Beto al suelo o cubrir a Ramón. Si no elige, es Ramón el que cubre a Martín. Se guarda en `AQuienCubrio`.
+- **Después:** Martín busca al otro entre el humo. Lo que dicen depende de las dos elecciones: son siete caminos. Si cubrió a Ramón, Beto vio que corría para el otro lado.
+- **Lo que no cambia:** no se muere ninguno, porque los cuatro siguen en el repliegue y en "14 de junio". Ramón ahora quiere bajar y no puede: le dieron en la pierna, que es como empieza el repliegue. La última explosión desmaya a Martín, y ahí Sosa lo despierta.
+- **En el repliegue** se acuerdan: Beto en el camino (`aviso_`) y Ramón en el descanso (`juntos_`).
+- **Sonido nuevo:** el silbido de la granada que cae (`herramientas/mezclar_silbido.py`).
+- **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas (`lq_154` a `lq_225` y `fin_dec_01` a `fin_dec_11`), las opciones, que tire la artillería propia y que no muera nadie.
+- Pruebas: `probar_decision` (la juega `pruebas/jugar_decision.gd`; una parte por camino) y `fotos_decision`.
 
 ## Tráiler
 

@@ -10,6 +10,7 @@ bala_silba,Combate/bala_silba_01|Combate/bala_silba_02|Combate/bala_silba_03,Arm
 explosion_cerca,Combate/explosion_cerca_01|Combate/explosion_cerca_02|Combate/explosion_cerca_03,Explosiones,0,0.06,40,no,"Con temblor, zumbido y el resto bajo por 3 s"
 explosion_media,Combate/explosion_media_01|Combate/explosion_media_02|Combate/explosion_media_03,Explosiones,-1,0.07,110,no,"De 40 a 220 m: sin golpe seco, con el eco del monte"
 explosion_lejos,Combate/explosion_lejos_01|Combate/explosion_lejos_02|Combate/explosion_lejos_03|Combate/explosion_lejos_04,Explosiones,4,0.08,400,no,Más de 220 m. Llega a 340 m por segundo
+silbido,Combate/silbido_01|Combate/silbido_02|Combate/silbido_03,Explosiones,2,0.05,60,no,La granada que viene cayendo: dura 2 s y se corta donde explota
 tierra_cayendo,Combate/tierra_cayendo,Explosiones,6,0.06,20,no,Después de una explosión cercana
 zumbido_oido,Combate/zumbido_oido,Oido,-6,0,1,no,"Adentro de la cabeza, sin lugar"
 bengala,Combate/bengala,Explosiones,-2,0,200,no,"La luz se prende a los 2,2 s"

@@ -16,6 +16,10 @@ const HABLO_DE_LAURA := "HabloDeLaura"
 const QUE_DEJO := "QueDejo"
 ## Iguales, Ramon o Manana: qué propuso Martín hacer con la única lata que había en el pozo.
 const LA_LATA := "LaLata"
+## Quedarse, Rastra o Carta: cómo acompañó Martín a Ramón cuando no quiso bajar de la loma.
+const COMO_LO_ACOMPANO := "ComoLoAcompano"
+## Beto, Ramon o Nadie: a quién cubrió cuando cayó la primera.
+const A_QUIEN_CUBRIO := "AQuienCubrio"
 
 var _datos := ConfigFile.new()
 

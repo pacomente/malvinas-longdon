@@ -146,3 +146,14 @@ frente_1c,Martín,Caminen. No miren.,,,pp_03_martin_caminen
 frente_2,Ramón,¿Vos sabés usar bien el fusil?,,frente_2b,pp_04_ramon_sabes_usar
 frente_2b,Martín,Tiré cinco tiros en la instrucción.,,frente_2c,pp_05_martin_cinco_tiros
 frente_2c,Beto,"Cinco más que yo, entonces.",,,pp_06_beto_cinco_mas
+juntos_quedo,Ramón,¿En serio te ibas a quedar?,,juntos_quedo_2,fin_dec_01_ramon_en_serio
+juntos_quedo_2,Martín,Ya estaba sentado.,,,fin_dec_02_martin_ya_estaba_sentado
+juntos_rastra,Ramón,Todavía me duele de cuando me agarraste.,,juntos_rastra_2,fin_dec_03_ramon_todavia_me_duele
+juntos_rastra_2,Martín,Me debés una piña.,,juntos_rastra_3,fin_dec_04_martin_me_debes_una_pina
+juntos_rastra_3,Ramón,Cuando pueda pararme.,,,fin_dec_05_ramon_cuando_pueda_pararme
+juntos_carta,Ramón,"Si me duermo, la carta está en el bolsillo de adentro.",,juntos_carta_2,fin_dec_06_ramon_si_me_duermo
+juntos_carta_2,Martín,No te duermas. Le falta una hoja.,,,fin_dec_07_martin_le_falta_una_hoja
+aviso_beto,Beto,Ésa la vi venir solo. Para que sepas.,,aviso_beto_2,fin_dec_08_beto_la_vi_venir
+aviso_beto_2,Martín,"Igual, no te alejes.",,,fin_dec_09_martin_no_te_alejes
+aviso_ramon,Beto,"La próxima, avisame a mí también.",,aviso_ramon_2,fin_dec_10_beto_avisame_a_mi
+aviso_ramon_2,Martín,Te aviso.,,,fin_dec_11_martin_te_aviso

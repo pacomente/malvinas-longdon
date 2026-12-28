@@ -61,6 +61,10 @@ func _ready() -> void:
 		($Otros.get_child(i) as Caminante).poner_en(en_la_huella(26.0 + i * 7.0, 0.8 if i % 2 else -0.7))
 	$Camion.position.y = _beto.suelo_en($Camion.position) - 0.18
 	_ramon.sentarse()
+	# Beto no se olvida de a quién cubrió Martín
+	var cubrio := Decisiones.leer(Decisiones.A_QUIEN_CUBRIO)
+	if cubrio in ["Beto", "Ramon"]:
+		_charlas[46.0] = "aviso_beto" if cubrio == "Beto" else "aviso_ramon"
 	if not has_meta("quieto"):
 		_despertar()
 
@@ -281,6 +285,9 @@ func _descansar() -> void:
 	if Decisiones.leer(Decisiones.QUE_DEJO) == "Nada":
 		await _elegir_que_dejar("deja_2")
 	await _decir("descanso_" + Decisiones.leer(Decisiones.QUE_DEJO).to_lower())
+	var como := Decisiones.leer(Decisiones.COMO_LO_ACOMPANO)
+	if como != "":
+		await _decir("juntos_" + como.to_lower().replace("quedarse", "quedo"))
 	await _decir("la_plata_1")
 	create_tween().tween_property(_jugador, "altura_ojos", 1.5, 1.2).set_trans(Tween.TRANS_SINE)
 	_ramon.apoyarse_en(_jugador)

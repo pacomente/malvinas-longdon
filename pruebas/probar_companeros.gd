@@ -70,7 +70,7 @@ func _entera() -> void:
 	_revisar("la radio llama y Sosa contesta que son cuatro", await _hasta(func() -> bool: return _dichas.has("Sosa: Acá puesto tres. Somos cuatro. Cambio."), 90.0))
 	_revisar("Sosa tiene el tubo en la mano", _c._tubo.global_position.distance_to(_c._gente["Sosa"].cuerpo.muneca("r").origin) < 0.3)
 	_revisar("Ramón se queda", await _hasta(func() -> bool: return _dichas.has("Ramón: Yo me quedo."), 60.0))
-	_revisar("termina y sigue en el repliegue", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 40.0) and _c._pantalla._siguiente == LosCompaneros.REPLIEGUE)
+	_revisar("termina y sigue en la decisión", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 40.0) and _c._pantalla._siguiente == LosCompaneros.LA_DECISION)
 	_revisar("con el título", _titulo.text == "Ramón no se levantó.")
 	var faltan := _c._dialogo.tabla.ids().filter(func(id: String) -> bool: return id.begins_with("co_") and not _dichas.any(func(d: String) -> bool: return d.ends_with(": " + String(_c._dialogo.tabla.filas(id)[0]["texto"]))))
 	_revisar("se dijeron todas las líneas %s" % [faltan], faltan.is_empty())

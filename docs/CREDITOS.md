@@ -93,6 +93,10 @@ Grabaciones reales de freesound.org, todas CC0, guardadas en herramientas/sonido
 - bombardeo: "S16-31 Bombardment with distant explosions", craigsmith. https://freesound.org/s/675609/
 - derrumbe: "S09-15 Falling rock & dirt debris", craigsmith. https://freesound.org/s/675728/
 
+El silbido de la granada que cae (silbido_01 a silbido_03, assets/audio/Combate) se mezcla con herramientas/mezclar_silbido.py, también de freesound.org y CC0:
+- silbido_1 y silbido_2: "Incoming mortar 1" y "Incoming mortar 3", Zagge28. https://freesound.org/s/241840/ y https://freesound.org/s/241838/ . La ficha no dice si es una grabación directa o un efecto armado.
+- silbido_canon: "R12-28-Cannon Shot and Whistling", craigsmith, de un archivo de efectos de cine. https://freesound.org/s/486026/
+
 ## Hecho para este proyecto
 - Casa, calle, muebles, radio, sonidos, código.
 - Camión militar: modelado con herramientas/generar_camion.py a partir de una imagen que mandó el autor (docs/referencias/objetivo_visual_camion.png). Sin marca ni insignias.

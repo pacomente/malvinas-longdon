@@ -6,6 +6,7 @@ extends LaNocheCambia
 
 enum Parte { SILENCIO, BETO, SOSA, RAMON, LATA, GRUPO, RADIO, FIN }
 
+const LA_DECISION := "res://escenas/la_decision.tscn"
 const REPLIEGUE := "res://escenas/repliegue.tscn"
 const DIA := "12 de junio de 1982, antes de que aclare"
 ## Martín al empezar, sentado en el fondo de su pozo; y él y Ramón, sentados en el borde de atrás de la trinchera (x, z).
@@ -860,15 +861,21 @@ func _partir_galleta() -> Array[MeshInstance3D]:
 	return pedazos
 
 
-## Dónde queda el hueco de la mano, visto desde la muñeca.
-func _palma(quien: String, lado: String) -> Vector3:
-	var c := _gente[quien].cuerpo
-	var e := c.get_skeleton()
+## Dónde queda el hueco de la mano, visto desde la muñeca. despega: a cuánto de la palma, en metros.
+func _palma(quien: String, lado: String, despega := 0.030) -> Vector3:
+	var m := _mano_abierta(quien, lado)
+	return m.x * 0.85 + m.y.normalized() * despega
+
+
+## Los ejes de la mano, vistos desde la muñeca: x hacia los nudillos (y tan largo como la palma), y hacia donde mira la palma, z de costado.
+func _mano_abierta(quien: String, lado: String) -> Basis:
+	var e := _gente[quien].cuerpo.get_skeleton()
 	var reposo := e.get_bone_global_rest(e.find_bone("hand_" + lado))
 	var dedos := e.get_bone_global_rest(e.find_bone("middle_01_" + lado)).origin - reposo.origin
 	var costado := e.get_bone_global_rest(e.find_bone("index_01_" + lado)).origin - e.get_bone_global_rest(e.find_bone("pinky_01_" + lado)).origin
 	var afuera: Vector3 = (dedos.cross(costado) * Actuacion.LADOS[lado]).normalized()
-	return reposo.basis.orthonormalized().inverse() * (dedos * 0.85 + afuera * 0.030)
+	var a_la_muneca := reposo.basis.orthonormalized().inverse()
+	return Basis(a_la_muneca * dedos, a_la_muneca * afuera, a_la_muneca * dedos.cross(afuera).normalized())
 
 
 func _repartir(pedazos: Array[MeshInstance3D]) -> void:
@@ -1044,4 +1051,4 @@ func _contesta_la_radio() -> void:
 	_pantalla.mostrar_titulo("Ramón no se levantó.")
 	Sonidos.parar(&"viento_suave", 5.0)
 	await _esperar(4.0)
-	_pantalla.mostrar_final("Seguir: el repliegue", REPLIEGUE)
+	_pantalla.mostrar_final("Seguir: la decisión", LA_DECISION)

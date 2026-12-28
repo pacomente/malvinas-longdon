@@ -582,3 +582,92 @@ Las escribió Claude; faltan aprobar.
 | `lq_151_sosa_nos_vamos` | Sosa | Nos vamos. Los cuatro. | Firme |
 | `lq_152_sosa_arriba_ramon` | Sosa | Arriba, Ramón. | Suave |
 | `lq_153_ramon_yo_me_quedo` | Ramón | Yo me quedo. | Tranquilo. Es lo que asusta |
+
+## Los que quedan, escena 6: La decisión (0.32.0)
+Las escribió Claude; faltan aprobar. No se oyen todas en una partida: cambian con lo que elige Martín.
+
+| Archivo | Quién | Texto | Cómo |
+|---|---|---|---|
+| `lq_154_beto_que_dijo` | Beto | ¿Qué dijo? | No alcanzó a leerle la boca |
+| `lq_155_martin_que_se_queda` | Martín | Que se queda. | Moviendo bien la boca, para que Beto lea |
+| `lq_156_beto_donde` | Beto | ¿Dónde? | No es un chiste: no entiende |
+| `lq_157_sosa_no_queda_nada` | Sosa | Ramón. Acá no queda nada. | Bajo, con paciencia |
+| `lq_158_ramon_quedo_yo` | Ramón | Quedo yo. | Tranquilo. Es lo que más asusta |
+| `lq_159_radio_fuego_propio` | Radio | ...con la primera luz... fuego propio sobre la loma... repito... despejen la loma... | Cortada, con ruido |
+| `lq_160_martin_fuego_de_quien` | Martín | ¿Fuego de quién? | Ya lo entendió |
+| `lq_161_sosa_creen_que_no_queda_nadie` | Sosa | Nuestro. Creen que acá ya no queda nadie. | Sin levantar la vista de la radio |
+| `lq_162_sosa_hay_cuatro_hombres` | Sosa | ¡Acá puesto tres! ¡Hay cuatro hombres en la loma! ¿Me copia? | La única vez que levanta la voz |
+| `lq_163_sosa_por_donde_bajar` | Sosa | No nos oyen. Beto, vení conmigo. Hay que ver por dónde bajar. | Decide rápido; a Beto le hace señas |
+| `lq_164_beto_y_ellos` | Beto | ¿Y ellos? | Mira a Martín y a Ramón |
+| `lq_165_sosa_hablale_vos` | Sosa | Hablale vos, Martín. A mí ya no me escucha. | Le cuesta decirlo |
+| `lq_166_martin_por_que` | Martín | ¿Por qué? | Despacio |
+| `lq_167_ramon_uno_es_mio` | Ramón | Uno de esos es mío. | Mira para la ladera |
+| `lq_168_ramon_le_di_yo` | Ramón | Le di yo. Lo vi caer. Y después empezó a llamar. | Lo cuenta sin llorar |
+| `lq_169_ramon_como_si_nada` | Ramón | No puedo bajar como si nada. | Se le quiebra al final |
+| `lq_170_martin_me_quedo_con_vos` | Martín | Entonces me quedo con vos. | Tranquilo, sin heroísmo |
+| `lq_171_martin_te_llevo_a_la_rastra` | Martín | Levantate. Te llevo a la rastra. | Con bronca, porque tiene miedo |
+| `lq_172_martin_quien_la_lleva` | Martín | ¿Y la carta? ¿Quién la lleva? | Le nombra lo único que le importa |
+| `lq_173_ramon_vos_andate` | Ramón | No. Vos andate. | Lo sorprende |
+| `lq_174_martin_correte` | Martín | Correte, que hace frío. | Se sienta al lado, como si nada |
+| `lq_175_ramon_van_a_tirar_aca` | Ramón | Van a tirar acá, Martín. | Es la primera vez que se preocupa por algo |
+| `lq_176_martin_ya_escuche` | Martín | Ya escuché. | Mirando para adelante |
+| `lq_177_ramon_te_espera_tu_vieja` | Ramón | A vos te espera tu vieja. | Enojado con él |
+| `lq_178_martin_quien_te_espera` | Martín | Y a vos, ¿quién te espera? | Pregunta de verdad |
+| `lq_179_ramon_no_me_hagas_esto` | Ramón | No me hagas esto. | Bajo, sin mirarlo |
+| `lq_180_martin_estoy_sentado` | Martín | No te hago nada. Estoy sentado. | Suave |
+| `lq_181_ramon_soltame` | Ramón | Soltame. | Seco |
+| `lq_182_martin_no` | Martín | No. | Sin gritar |
+| `lq_183_ramon_vos_no_sabes` | Ramón | ¡Soltame! ¡Vos no sabés! | Explota |
+| `lq_184_martin_contamelo_abajo` | Martín | ¡No, no sé! ¡Contámelo abajo! | Le grita en la cara |
+| `lq_185_ramon_no_me_agarres` | Ramón | No me agarres más así. | Le tiembla la voz |
+| `lq_186_martin_abajo_me_pegas` | Martín | Abajo me pegás, si querés. Pero abajo. | Ya sin bronca |
+| `lq_187_ramon_llevala_vos` | Ramón | Llevala vos. | Saca el sobre de la campera |
+| `lq_188_martin_que_les_digo` | Martín | ¿Y qué les digo? | No la agarra |
+| `lq_189_ramon_esta_todo_ahi` | Ramón | Está todo ahí. | Le insiste con el sobre |
+| `lq_190_martin_esto_tambien` | Martín | ¿Esto también? | Señala alrededor con la cabeza |
+| `lq_191_ramon_esto_no` | Ramón | No. Esto no. | Tarda mucho en contestar |
+| `lq_192_martin_le_falta_una_hoja` | Martín | Entonces le falta una hoja. Y esa la tenés que escribir vos. | Le devuelve la mano con el sobre |
+| `lq_193_sosa_se_adelantaron` | Sosa | ¡Se adelantaron! ¡Al suelo! ¡Beto! ¡BETO! | Desesperado, de lejos |
+| `lq_194_martin_no_oye` | Martín | No oye. ¡No oye! | Entre dientes, y después gritando |
+| `lq_195_beto_que_haces` | Beto | ¿Qué hacés? ¿Qué pasó? | Aplastado, sin entender |
+| `lq_196_beto_no_la_oi` | Beto | No la oí. | Mira el pozo donde estaba parado |
+| `lq_197_martin_ya_se` | Martín | Ya sé. | Sin aire |
+| `lq_198_ramon_dijiste_que_te_quedabas` | Ramón | Dijiste que te quedabas. | Dolido, tirado afuera del reparo |
+| `lq_199_martin_volvi` | Martín | Volví. | Arrodillado al lado |
+| `lq_200_ramon_te_sali_a_buscar` | Ramón | Yo te salí a buscar. | Se sorprende él mismo |
+| `lq_201_ramon_me_levante_solo` | Ramón | Me levanté solo. ¿Viste? | Casi orgulloso, con dolor |
+| `lq_202_martin_vi` | Martín | Vi. | Le sale una sonrisa |
+| `lq_203_ramon_la_carta_esta_sana` | Ramón | La carta está sana. Yo no tanto. | La lleva contra el pecho |
+| `lq_204_martin_te_falta_una_hoja` | Martín | Te falta una hoja. | Bajito |
+| `lq_205_ramon_ya_se` | Ramón | Ya sé. | Acepta |
+| `lq_206_ramon_te_quedaste` | Ramón | Te quedaste. | No lo puede creer |
+| `lq_207_martin_te_dije` | Martín | Te dije. | Todavía encima de él |
+| `lq_208_ramon_soltame_bajo` | Ramón | Soltame. | Igual que antes, por costumbre |
+| `lq_209_ramon_no_me_sueltes` | Ramón | No. No me sueltes. | Se agarra de la manga |
+| `lq_210_ramon_la_carta_la_llevo_yo` | Ramón | La carta la llevo yo. | Es una decisión |
+| `lq_211_martin_mas_te_vale` | Martín | Más te vale. | Aliviado |
+| `lq_212_beto_me_tiro_sosa` | Beto | Me tiró Sosa. Vos, ¿me viste? | No lo dice con bronca, y por eso duele |
+| `lq_213_martin_te_vi` | Martín | Te vi. | No se justifica |
+| `lq_214_beto_el_tampoco_podia_solo` | Beto | Está bien. Él tampoco podía solo. | Mira a Ramón, no a Martín |
+| `lq_215_ramon_te_quedaste_duro` | Ramón | Te quedaste duro. | Encima de Martín: lo cubrió él |
+| `lq_216_martin_si_bajo` | Martín | Sí. | Avergonzado |
+| `lq_217_ramon_como_yo` | Ramón | Como yo. | Lo entiende mejor que nadie |
+| `lq_218_sosa_donde_te_dio` | Sosa | ¿Dónde te dio? | Llega corriendo |
+| `lq_219_ramon_la_pierna_bajo` | Ramón | La pierna. | Apretando los dientes |
+| `lq_220_sosa_arriba_ramon_otra_vez` | Sosa | Arriba, Ramón. | Igual que en la escena 5 |
+| `lq_221_ramon_voy` | Ramón | Voy. | Lo contrario de "Yo me quedo" |
+| `lq_222_ramon_no_me_sostiene` | Ramón | No me sostiene. | Lo intentó |
+| `lq_223_martin_te_sostengo_yo` | Martín | Te sostengo yo. | Sin dudar |
+| `lq_224_martin_llama_a_beto` | Martín | ¡Beto! ¡Beto! | Entre el humo. Sabe que no lo puede oír |
+| `lq_225_martin_llama_a_ramon` | Martín | ¡Ramón! | Entre el humo |
+| `fin_dec_01_ramon_en_serio` | Ramón | ¿En serio te ibas a quedar? | En el repliegue, según lo que eligió Martín |
+| `fin_dec_02_martin_ya_estaba_sentado` | Martín | Ya estaba sentado. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_03_ramon_todavia_me_duele` | Ramón | Todavía me duele de cuando me agarraste. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_04_martin_me_debes_una_pina` | Martín | Me debés una piña. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_05_ramon_cuando_pueda_pararme` | Ramón | Cuando pueda pararme. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_06_ramon_si_me_duermo` | Ramón | Si me duermo, la carta está en el bolsillo de adentro. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_07_martin_le_falta_una_hoja` | Martín | No te duermas. Le falta una hoja. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_08_beto_la_vi_venir` | Beto | Ésa la vi venir solo. Para que sepas. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_09_martin_no_te_alejes` | Martín | Igual, no te alejes. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_10_beto_avisame_a_mi` | Beto | La próxima, avisame a mí también. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_11_martin_te_aviso` | Martín | Te aviso. | En el repliegue, según lo que eligió Martín |
