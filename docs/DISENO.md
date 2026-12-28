@@ -657,6 +657,7 @@ Después de probar la 0.29.0, el autor dijo que los disparos "parecen plástico"
 - **En el repliegue** se acuerdan: Beto en el camino (`aviso_`) y Ramón en el descanso (`juntos_`).
 - **Sonido nuevo:** el silbido de la granada que cae (`herramientas/mezclar_silbido.py`).
 - **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas (`lq_154` a `lq_225` y `fin_dec_01` a `fin_dec_11`), las opciones, que tire la artillería propia y que no muera nadie.
+- **0.32.1:** el 28 de diciembre, después de probarla, el autor dijo "Dale un toque más y estaría", sin decir qué. Se tocó lo más flojo: las que caen mientras corre pegan más cerca, dejan cráter y sacuden la vista (`CAEN`); Sosa se agacha y Beto no; se ve a Martín tirar a Beto y el fogonazo antes del negro; la vista se acerca a Ramón mientras habla y él se mueve; y la radio se escucha en las caras de Ramón y Beto. Los diálogos no cambiaron.
 - Pruebas: `probar_decision` (la juega `pruebas/jugar_decision.gd`; una parte por camino) y `fotos_decision`.
 
 ## Tráiler

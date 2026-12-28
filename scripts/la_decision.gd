@@ -20,6 +20,12 @@ const RAMON_SALIO := Vector2(-1.35, 5.05)
 ## Desde que se oye la primera hasta que cae la que mata.
 const HAY_TIEMPO := 13.0
 const SILBA := 2.15
+## Las que caen mientras corre: a los cuántos segundos silba cada una, y dónde pega. Cada una más cerca.
+const CAEN: Array[Vector3] = [Vector3(-9.0, 0.3, 25.0), Vector3(3.6, 2.2, 22.5), Vector3(-10.0, 4.8, 19.0), Vector3(8.5, 7.6, 17.5)]
+## La que les toca: entre el reparo y Beto.
+const LA_QUE_PEGA := Vector2(1.4, 7.2)
+## Cuánto se acerca la vista a Ramón mientras habla, en grados de campo.
+const DE_CERCA := 34.0
 const POLVO := Color(0.20, 0.19, 0.18, 0.5)
 
 @export var beto_de_pie: PackedScene
@@ -39,6 +45,8 @@ var _encontrar := Gesto.new()
 var _choque_de_beto := StaticBody3D.new()
 var _sobre: Node3D
 var _eligiendo := false
+var _campo := 0.0
+var _hoyos := PackedVector3Array(CRATERES)
 
 
 func _choques() -> Array[Array]:
@@ -85,6 +93,8 @@ func _ocupar_lugares() -> void:
 	sosa.cara.gesto = "Triste"
 	ramon.cuerpo.manos("falda", 0.0)
 	ramon.cuerpo.torso = Vector3(0.14, 0, 0)
+	await _pausa(0.5)
+	_seguirlo()
 	ramon.cuerpo.tirita = 0.1
 	ramon.cuerpo.respira = 10.0
 	ramon.cuerpo.vida = 0.4
@@ -97,10 +107,12 @@ func _ocupar_lugares() -> void:
 
 func _preparar_lugar() -> void:
 	super()
+	Sonidos.temblo.connect(_sacudir)
+	_campo = _jugador.camara().fov
 	_brasas.vivas = SOPLIDOS[-1]
 	_poner_gesto(_agacharse, "Agacharte con Ramón", _piso(LUGARES["Ramón"][0].x, LUGARES["Ramón"][0].y, 0.6), Vector3(0.9, 1.3, 0.9))
 	_poner_gesto(_cubrirlo, "Cubrir a Ramón con el cuerpo", _agacharse.global_position, Vector3(0.9, 1.4, 0.9))
-	_poner_gesto(_tirarlo, "Tirar a Beto al suelo", _piso(BETO_AFUERA.x, BETO_AFUERA.y, 1.0), Vector3(0.6, 2.0, 0.6))
+	_poner_gesto(_tirarlo, "Tirar a Beto al suelo", _piso(BETO_AFUERA.x, BETO_AFUERA.y, 1.0), Vector3(1.2, 2.0, 1.2))
 	_poner_gesto(_encontrar, "", _piso(RAMON_SALIO.x, RAMON_SALIO.y, 0.5), Vector3(0.8, 1.4, 0.8))
 	for datos: Array in [[_beto, "Beto", beto_de_pie], [_sosa, "Sosa", sosa_de_pie]]:
 		var c := datos[0] as Caminante
@@ -188,9 +200,18 @@ func _fuego_propio() -> void:
 	for i: Interprete in [martin, sosa]:
 		i.cuerpo.mirar(_radio, 4.0)
 	await _pausa(1.2)
-	await _decir("de_radio_1")
+	_decir("de_radio_1")
+	await _pausa(2.5)
+	# Mientras habla la radio: Ramón la oye y no se mueve, y Beto la lee en la cara de Sosa
+	var ramon := _gente["Ramón"]
+	_primer_plano("Ramón", "Sosa", 0.78, 0.50, 0.0, 28.0, 10.0)
+	ramon.cuerpo.mirar(_radio, 1.6)
+	await _pausa(1.9)
 	_gente["Beto"].cuerpo.mirar(sosa, 2.6)
-	await _pausa(0.6)
+	_primer_plano("Beto", "Sosa", 0.80, -0.55, 0.01, 29.0)
+	while _dialogo.activo() and not _apurado:
+		await get_tree().process_frame
+	await _pausa(0.5)
 	_primer_plano("Martín", "Sosa", 0.78, 0.55, 0.01, 28.0)
 	martin.cuerpo.mirar(sosa, 3.0)
 	martin.cara.fuerza = 0.6
@@ -284,22 +305,38 @@ func _hablarle_a_ramon() -> void:
 	_sosa.mirar_a(_piso(3.0, 18.0))
 	await _esperar(0.9)
 	_apurado = false
+	var camara := _jugador.camara()
+	create_tween().tween_property(camara, "fov", DE_CERCA, 9.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await _decir("de_por_1")
 	await _pausa(1.6)
 	ramon.cuerpo.mirar(LADERA, 1.4)
+	ramon.cuerpo.manos("juntas", 1.4)
 	ramon.cara.gesto_al_hablar = "Triste"
 	await _pausa(1.2)
+	_seguirlo()
 	await _decir("de_por_2")
 	await _pausa(1.6)
 	ramon.cara.fuerza = 0.45
+	ramon.cuerpo.torso = Vector3(0.26, 0, 0)
+	_seguirlo()
 	await _decir("de_por_3")
-	await _pausa(1.0)
+	# Se tapa la oreja: todavía lo oye
+	ramon.cuerpo.mano("l", "casco", 1.2)
+	await _pausa(1.6)
+	ramon.cuerpo.manos("abrazo", 1.3)
+	ramon.cuerpo.torso = Vector3(0.14, 0, 0)
 	ramon.cuerpo.mirar(_jugador.camara(), 1.6)
 	ramon.cuerpo.tirita = 0.5
 	ramon.cara.fuerza = 0.7
 	await _decir("de_por_4")
+	_seguirlo()
 	await _pausa(0.9)
 	await _elegir_como()
+
+
+## La vista de Martín no se le va de la cara mientras se acerca.
+func _seguirlo() -> void:
+	_jugador.girar_hacia(_gente["Ramón"].ojos() + Vector3.DOWN * 0.10)
 
 
 func _elegir_como() -> void:
@@ -319,6 +356,7 @@ func _a_su_modo() -> void:
 	var martin := _gente["Martín"]
 	var ramon := _gente["Ramón"]
 	await _pasar_a_la_escena()
+	_jugador.camara().fov = _campo
 	_mudar(martin, A_SU_LADO if modo == "Quedarse" else ENFRENTE, LUGARES["Ramón"][1] + Vector2(0.4, -0.7) if modo == "Quedarse" else LUGARES["Ramón"][0])
 	martin.show()
 	martin.cuerpo.manias = false
@@ -615,24 +653,25 @@ func _para_uno_solo() -> void:
 	for g: Gesto in [_tirarlo, _cubrirlo]:
 		g.habilitado = true
 		g.collision_layer = 2
+	# Pegado a Beto alcanza con estar ahí: corriendo no hay que apuntarle justo
+	var rayo := _jugador.camara().get_node("Rayo") as RayCast3D
+	rayo.hit_from_inside = true
 	var reloj := 0.0
-	var otra := 2.2
+	var van := 0
 	var dicho := false
 	while fue_a == "" and reloj < HAY_TIEMPO:
 		await get_tree().process_frame
-		var paso := get_process_delta_time()
-		reloj += paso
-		otra -= paso
+		reloj += get_process_delta_time()
 		if not dicho and reloj > 1.0 and not _dialogo.activo():
 			dicho = true
 			_dialogo.empezar("de_cae_2")
-		# Cada una un poco más cerca
-		if otra < 0.0 and reloj < HAY_TIEMPO - 3.0:
-			otra = 3.6
-			_silba_y_cae(Vector3(20, 0, 38).lerp(Vector3(-13, 0, 24), reloj / HAY_TIEMPO))
+		if van < CAEN.size() and reloj > CAEN[van].y:
+			_silba_y_cae(CAEN[van])
+			van += 1
 	for g: Gesto in [_tirarlo, _cubrirlo]:
 		g.habilitado = false
 		g.collision_layer = 0
+	rayo.hit_from_inside = false
 	if fue_a == "":
 		fue_a = "Nadie"
 
@@ -640,8 +679,35 @@ func _para_uno_solo() -> void:
 func _silba_y_cae(donde: Vector3) -> void:
 	var en := _piso(donde.x, donde.z)
 	Sonidos.tocar_en(&"silbido", en.lerp(_jugador.global_position, 0.6) + Vector3.UP * 6.0)
+	# Sosa la oye venir y se agacha. Beto sigue parado
+	if _sosa.visible and _sosa.modo == Caminante.Modo.QUIETO:
+		_sosa.quieto(true)
 	await _esperar(SILBA)
-	Explosion.en(self, en)
+	# Sin aturdir: tiene que oírse venir la siguiente
+	Explosion.en(self, en, false, 0.0)
+	_hacer_hoyo(Vector3(en.x, en.z, 1.7))
+
+
+## Un cráter más en el suelo. El dibujo del piso tiene lugar para dieciséis.
+func _hacer_hoyo(cual: Vector3) -> void:
+	_hoyos.append(cual)
+	var todos := _hoyos.duplicate()
+	todos.resize(16)
+	(suelo as ShaderMaterial).set_shader_parameter("crateres", todos)
+
+
+## Lo que pega cerca se siente en la vista del que juega. En los planos de cine ya lo hace la cámara de cine.
+func _sacudir(fuerza: float) -> void:
+	var camara := _jugador.camara()
+	if not camara.current:
+		return
+	var t := camara.create_tween()
+	for i in 10:
+		var cuanto := fuerza * (0.075 if Opciones.balanceo else 0.012) * (1.0 - i / 10.0)
+		t.tween_property(camara, "h_offset", randf_range(-1, 1) * cuanto, 0.055)
+		t.parallel().tween_property(camara, "v_offset", randf_range(-1, 1) * cuanto, 0.055)
+	t.tween_property(camara, "h_offset", 0.0, 0.06)
+	t.parallel().tween_property(camara, "v_offset", 0.0, 0.06)
 
 
 ## Se tira encima del que eligió. Después, tierra y nada más.
@@ -650,10 +716,16 @@ func _al_suelo() -> void:
 	Sonidos.tocar_en(&"silbido", _jugador.global_position + Vector3(2, 5, 3))
 	match fue_a:
 		"Beto":
-			_jugador.girar_hacia(_beto.global_position + Vector3.UP * 0.9)
-			t.tween_property(_jugador, "global_position", _beto.global_position.lerp(_jugador.global_position, 0.35), 0.55)
-			t.tween_property(_jugador, "altura_ojos", 0.30, 0.75)
-			_beto.quieto(true)
+			var hacia := (_beto.global_position - _jugador.global_position) * Vector3(1, 0, 1)
+			hacia = hacia.normalized()
+			_jugador.girar_hacia(_beto.global_position + hacia * 0.5 + Vector3.UP * 0.7)
+			t.tween_property(_jugador, "global_position", _beto.global_position - hacia * 0.10, 0.75).set_delay(0.12)
+			t.tween_property(_jugador, "altura_ojos", 0.62, 0.80).set_delay(0.20)
+			# Lo agarra de atrás y se van los dos para adelante
+			_beto.mirar_a(Vector3.ZERO)
+			var parado := _beto.quaternion
+			var tirado := Quaternion(Vector3.UP.cross(hacia), 1.42) * parado
+			t.tween_method(func(cuanto: float) -> void: _beto.quaternion = parado.slerp(tirado, cuanto), 0.0, 1.0, 0.78).set_delay(0.24)
 		"Ramon":
 			var ramon := _gente["Ramón"]
 			_jugador.girar_hacia(ramon.ojos() + Vector3.DOWN * 0.35)
@@ -667,9 +739,11 @@ func _al_suelo() -> void:
 			_jugador.girar_hacia(_jugador.global_position + Vector3(0.6, 0.2, -0.8))
 			t.tween_property(_jugador, "altura_ojos", 0.25, 0.6).set_delay(0.5)
 			_sosa.ir_a(_beto.global_position, 3.4)
-	await _esperar(0.75)
-	await _pantalla.cerrar_telon(0.12)
-	Explosion.en(self, _piso(1.4, 7.2))
+	await _esperar(1.05 if fue_a == "Beto" else 0.8)
+	# Se llega a ver el fogonazo y la tierra encima
+	Explosion.en(self, _piso(LA_QUE_PEGA.x, LA_QUE_PEGA.y))
+	await _esperar(0.22)
+	await _pantalla.cerrar_telon(0.05)
 	Sonidos.parar(&"viento_suave", 0.1)
 	_brasas.vivas = 0.0
 	await _esperar(1.2)
@@ -700,11 +774,8 @@ func _acomodar_despues() -> void:
 	humo.ancho = 1.6
 	humo.color = POLVO
 	add_child(humo)
-	humo.position = _piso(1.4, 7.2)
-	var hoyos := PackedVector3Array(CRATERES)
-	hoyos.append(Vector3(1.4, 7.2, 1.5))
-	hoyos.resize(16)
-	(suelo as ShaderMaterial).set_shader_parameter("crateres", hoyos)
+	humo.position = _piso(LA_QUE_PEGA.x, LA_QUE_PEGA.y)
+	_hacer_hoyo(Vector3(LA_QUE_PEGA.x, LA_QUE_PEGA.y, 1.5))
 	_aire.fog_depth_end = 40.0
 	_brasas.vivas = 0.0
 	# Afuera del reparo no llega ninguna de las luces de adentro
