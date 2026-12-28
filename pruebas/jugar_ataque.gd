@@ -12,6 +12,7 @@ var t: Combatiente
 ## No lo dejan caer: para filmar de corrido.
 var aguanta := true
 var espera_la_orden := true
+var saca_del_cajon := true
 var anda := false
 
 var _meta := Vector2.ZERO
@@ -135,7 +136,7 @@ func _pelear(hasta: Callable) -> void:
 			await _pasa(2.8)
 			await _tecla(KEY_CTRL)
 			await _pasa(0.3)
-		if t.reserva == 0:
+		if t.reserva == 0 and saca_del_cajon:
 			t.reabastecer()
 		var b := _objetivo()
 		if b == null:

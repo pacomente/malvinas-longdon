@@ -61,6 +61,9 @@ const A_SALVO := 3.2
 var paso := Paso.DESPERTAR
 var oleada := 0
 
+## Cuando para el fuego también alrededor: ni ráfagas, ni bengalas, ni artillería.
+var en_calma := false
+
 var _pozo := Vector3.ZERO
 var _ramon: Companero
 var _herido: Herido
@@ -614,6 +617,8 @@ func _relampagos() -> void:
 	var luz: DirectionalLight3D = $Relampago
 	while is_inside_tree():
 		await _esperar(randf_range(RELAMPAGOS.x, RELAMPAGOS.y))
+		if en_calma:
+			return
 		luz.rotation.y = randf_range(-0.6, 0.6) + PI
 		luz.light_color = Color(0.72, 0.88, 1.0) if randf() < 0.65 else Color(1.0, 0.62, 0.32)
 		var t := create_tween()
@@ -629,6 +634,8 @@ func _bengalas() -> void:
 	while is_inside_tree():
 		var cada := BENGALAS_ATACANDO if paso == Paso.OLEADA else BENGALAS
 		await _esperar(randf_range(cada.x, cada.y))
+		if en_calma:
+			return
 		_alumbrar()
 
 
@@ -641,6 +648,8 @@ func _alumbrar() -> void:
 func _pelea_al_lado() -> void:
 	while is_inside_tree():
 		await _esperar(randf_range(VECINOS.x, VECINOS.y))
+		if en_calma:
+			return
 		var lado: float = [-1, 1].pick_random()
 		var arriba := Vector3(lado * randf_range(36, 50), randf_range(3.0, 5.0), randf_range(-6, 4))
 		var abajo := Vector3(lado * randf_range(28, 55), randf_range(-9.0, -5.0), randf_range(-100, -70))
@@ -657,6 +666,8 @@ func _pelea_al_lado() -> void:
 func _artilleria() -> void:
 	while is_inside_tree():
 		await _esperar(randf_range(ARTILLERIA.x, ARTILLERIA.y))
+		if en_calma:
+			return
 		var donde := Vector3([-1, 1].pick_random() * randf_range(24, 80), 0, randf_range(-110, -34))
 		var toque := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(donde + Vector3.UP * 60, donde + Vector3.DOWN * 60, 1))
 		Explosion.en(self, toque.position if toque else donde + Vector3.DOWN * 6)

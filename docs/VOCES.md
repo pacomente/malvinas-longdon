@@ -493,3 +493,41 @@ Líneas escritas por Claude, sin aprobar todavía. Las que son a los gritos conv
 | `lq_74_martin_beto` | Martín | ¿Beto? | Bajo, no quiere entender |
 | `lq_75_martin_beto_grita` | Martín | ¡Beto! | Un grito que se le rompe |
 | `lq_76_sosa_siguen_viniendo` | Sosa | ¡No paren! ¡Siguen viniendo! | A los gritos, lejos |
+
+## Los que quedan, escena 4: Defensa en la posición (0.30.0)
+Las escribió Claude; faltan aprobar.
+
+| Archivo | Quién | Texto | Cómo |
+|---|---|---|---|
+| `lq_77_sosa_beto_no_contesta` | Sosa | ¡Beto no contesta, Martín! | A los gritos, mirando el humo |
+| `lq_78_martin_no_salgas` | Martín | ¡No salgas, Sosa! ¡Te van a dar! | A los gritos, con miedo |
+| `lq_79_sosa_voy_igual` | Sosa | Voy igual. Vos cubrime. | Seco, ya lo decidió |
+| `lq_80_sosa_me_tienen_clavado` | Sosa | ¡Me tienen clavado! ¡Cubrime, Martín! | A los gritos, contra el piso |
+| `lq_81_sosa_asi_no_paso` | Sosa | ¡Tirales! ¡Así no paso! | A los gritos, contra el piso |
+| `lq_82_sosa_segui_segui` | Sosa | ¡Así! ¡Seguí, seguí! | A los gritos, sin aire, arrastrándose |
+| `lq_83_sosa_lo_tapo_la_tierra` | Sosa | ¡Acá está! ¡Lo tapó la tierra! | A los gritos, desesperado |
+| `lq_84_sosa_respira` | Sosa | ¡Respira! ¡Dame tiempo, Martín! | A los gritos, no lo puede creer |
+| `lq_85_sosa_los_tengo_encima` | Sosa | ¡Los tengo encima! ¡Sacámelos! | A los gritos |
+| `lq_86_ramon_por_la_derecha` | Ramón | ¡Por la derecha! ¡Martín, se vienen por la derecha! | A los gritos; ya no tiembla |
+| `lq_87_sosa_ya_sale` | Sosa | ¡Lo tengo! ¡Ya sale, ya sale! | A los gritos, casi llorando |
+| `lq_88_martin_beto_mirame` | Martín | Beto. Mirame. | Bajo, cerca |
+| `lq_89_beto_no_te_escucho` | Beto | ¿Qué? No te escucho. | Más fuerte de lo que hace falta: quedó sordo |
+| `lq_90_martin_estas_bien` | Martín | ¿Estás bien? | Más fuerte, marcando la boca |
+| `lq_91_beto_me_zumba_todo` | Beto | Me zumba todo. Te veo mover la boca, nada más. | Fuerte y perdido, tocándose la oreja |
+| `lq_92_sosa_que_cargue` | Sosa | Que no se levante. Que cargue, si puede. | Sin aire, tratando de sonar tranquilo |
+| `lq_93_beto_que_dice` | Beto | ¿Qué dice? | Fuerte, mirando a uno y a otro |
+| `lq_94_martin_que_descanses` | Martín | Que descanses. | Bajo, casi sonriendo |
+| `lq_95_beto_pero_no_asi` | Beto | Quería dormir tres días. Pero no así. | Fuerte; un chiste que le sale a medias |
+| `lq_96_sosa_cuiden_los_tiros` | Sosa | ¡Ahí vienen de nuevo! ¡Cuiden los tiros! | A los gritos |
+| `lq_97_sosa_no_se_rinde_nadie` | Sosa | ¡Acá no se rinde nadie! | El grito más fuerte de la escena, ronco |
+| `lq_98_beto_martin_toma` | Beto | ¡MARTÍN! ¡TOMÁ! | Gritando de más, porque no se oye |
+| `lq_99_beto_ahi_va_otro` | Beto | ¡AHÍ VA OTRO! | Gritando de más, porque no se oye |
+| `lq_100_ramon_se_estan_yendo` | Ramón | Bajan. Se están yendo. | Bajo, sin creerlo |
+| `lq_101_sosa_dejenlos` | Sosa | No tiren más. Déjenlos. | Agotado |
+| `lq_102_martin_sosa` | Martín | ¿Sosa? | Bajo, en el silencio |
+| `lq_103_sosa_aca` | Sosa | Acá. | Bajo, cansado |
+| `lq_104_martin_ramon` | Martín | ¿Ramón? | Bajo |
+| `lq_105_ramon_aca_estoy` | Ramón | Acá estoy. | Bajo, firme |
+| `lq_106_martin_beto_otra_vez` | Martín | ¿Beto? | Bajo, con miedo |
+| `lq_107_martin_beto_mas_fuerte` | Martín | ¡Beto! | Más fuerte, asustado |
+| `lq_108_beto_aca_aca` | Beto | ¿Qué? ¡Ah! ¡Acá, acá! | Fuerte: recién se da cuenta de que lo llaman |

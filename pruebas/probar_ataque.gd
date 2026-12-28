@@ -99,7 +99,7 @@ func _entera() -> void:
 	_revisar("6. y después sí, solo", await _hasta(func() -> bool: return _a._ramon._tirados > tirados, 40.0))
 	_revisar("7. la explosión sobre Beto", await _hasta(func() -> bool: return _a.momento == ElAtaque.Momento.FIN, 60.0))
 	_revisar("7. Martín lo llama y no contesta", await _hasta(func() -> bool: return _dijo("Martín: ¡Beto!"), 20.0))
-	_revisar("7. termina y sigue en el repliegue", await _hasta(func() -> bool: return (_a.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 40.0) and _a._pantalla._siguiente == ElAtaque.DESPUES)
+	_revisar("7. termina y sigue en la defensa", await _hasta(func() -> bool: return (_a.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 40.0) and _a._pantalla._siguiente == ElAtaque.DESPUES)
 	_revisar("7. con el título", _titulo.text == "Siguen viniendo.")
 	print("dura %.0f segundos" % (_tiempo - desde))
 

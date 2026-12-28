@@ -7,7 +7,7 @@ extends Longdon
 
 enum Momento { SILENCIO, ENCIMA, BETO, RAMON, ADENTRO, FIN }
 
-const DESPUES := "res://escenas/repliegue.tscn"
+const DESPUES := "res://escenas/la_defensa.tscn"
 ## De dónde sale corriendo cada uno hacia su puesto.
 const SALEN_DE := {"Beto": Vector3(-3.6, 0, 1.5), "Ramón": Vector3(2.2, 0, -0.3), "Sosa": Vector3(-5.1, 0, 3.4)}
 ## Los que vienen en silencio: por qué lado va cada pareja, y a cuántos metros por segundo caminan agachados.
@@ -16,8 +16,8 @@ const PASO_CALLADO := 0.93
 ## A cuántos metros de la línea de los pozos se quedan.
 const NO_PASAN_DE := 18.5
 ## En cada parte: hasta cuántos metros de los pozos llegan, y cuántos hay siempre subiendo por lo menos.
-const LLEGAN_A := {Momento.ENCIMA: 16.0, Momento.BETO: 13.5, Momento.RAMON: 11.5, Momento.ADENTRO: 8.0}
-const SIEMPRE_HAY := {Momento.BETO: 5, Momento.RAMON: 6, Momento.ADENTRO: 9}
+var llegan_a := {Momento.ENCIMA: 16.0, Momento.BETO: 13.5, Momento.RAMON: 11.5, Momento.ADENTRO: 8.0}
+var siempre_hay := {Momento.BETO: 5, Momento.RAMON: 6, Momento.ADENTRO: 9}
 ## El alambre con latas está ladera abajo.
 const ALAMBRE := Vector3(-1.2, 0, -23.9)
 const LATAS: AudioStream = preload("res://assets/sonidos/latas_alambre.wav")
@@ -39,7 +39,8 @@ const NO_SE_ACERCAN := 17.0
 ## La luz que rebota de noche. Más que en la misión: adentro de la trinchera hay cosas para ver.
 const CLARIDAD := 0.33
 
-var momento := Momento.SILENCIO
+## Por dónde va la escena.
+var momento: int = Momento.SILENCIO
 var terminado := false
 
 var _beto: Companero
@@ -409,34 +410,46 @@ func _descubrir() -> void:
 	Sonidos.parar(&"respira_temblando", 0.3)
 	Sonidos.bucle(&"viento_fuerte", 3.0)
 	if not has_node(^"Lejanos"):
-		var aire := ($Ambiente as WorldEnvironment).environment
-		create_tween().tween_property(aire, "ambient_light_energy", CLARIDAD, 1.0)
-		_prender_la_batalla()
-		_bengalas()
-		_artilleria()
-		_morteros()
-		_barrer()
+		_empezar_la_batalla()
+
+
+## Todo lo que pasa alrededor, hasta el final de la escena.
+func _empezar_la_batalla() -> void:
+	create_tween().tween_property(($Ambiente as WorldEnvironment).environment, "ambient_light_energy", CLARIDAD, 1.0)
+	_prender_la_batalla()
+	_bengalas()
+	_artilleria()
+	_morteros()
+	_barrer()
 
 
 # --- 3. La pelea
 
-func _pelear_desde(cual: Momento) -> void:
+func _partes() -> Dictionary:
+	return {Momento.ENCIMA: _encima, Momento.BETO: _con_beto, Momento.RAMON: _con_ramon, Momento.ADENTRO: _adentro}
+
+
+func _pelear_desde(cual: int) -> void:
 	var yo := _intento
-	var partes := {Momento.ENCIMA: _encima, Momento.BETO: _con_beto, Momento.RAMON: _con_ramon, Momento.ADENTRO: _adentro}
-	for m: Momento in partes:
+	var partes := _partes()
+	for m: int in partes:
 		if m < cual:
 			continue
 		momento = m
-		_ataque.cerca = LLEGAN_A[m]
+		_ataque.cerca = llegan_a[m]
 		await partes[m].call(yo)
 		if yo != _intento:
 			return
+	_cerrar_la_escena()
+
+
+func _cerrar_la_escena() -> void:
 	_quedarse_solo()
 
 
 ## Que nunca falten: si quedan pocos, suben más. Por qué lado, lo dice cada parte.
 func _que_no_falten(flancos: Array, aflojan := 0) -> void:
-	if _ataque.vivos.size() < SIEMPRE_HAY[momento] - aflojan:
+	if _ataque.vivos.size() < siempre_hay[momento] - aflojan:
 		var van: Array[int] = []
 		van.assign(flancos)
 		_ataque.mandar(van)
@@ -499,16 +512,28 @@ func _con_beto(yo: int) -> void:
 
 ## Sentado contra su piedra, con las manos sobre el casco. Es otro cuerpo, que actúa: el que pelea no sabe sentarse.
 func _armar_quebrado() -> void:
-	_quebrado.nombre = "Ramón"
-	_quebrado.formas = load("res://assets/modelos/ramon_cuadra.glb")
-	_quebrado.piel = load("res://assets/modelos/ramon_pozo.glb")
-	add_child(_quebrado)
-	_quebrado.global_position = _en_el_suelo(PUESTO_DE_RAMON + SE_SIENTA)
-	_quebrado.rotation.y = 0.25
+	_sentar(_quebrado, "Ramón", PUESTO_DE_RAMON + SE_SIENTA, 0.25)
 	_quebrado.cara.abre = 0.68
 	_quebrado.cuerpo.manias = false
+	_fusil_de_ramon = Caminante.FUSIL.instantiate() as Node3D
+	add_child(_fusil_de_ramon)
+	var arriba := Vector3(0.30, 1, -0.32).normalized()
+	var costado := arriba.cross(Vector3.FORWARD).normalized()
+	_fusil_de_ramon.global_transform = Transform3D(Basis(costado, arriba.cross(costado), arriba).orthonormalized(), _en_el_suelo(PUESTO_DE_RAMON + SE_SIENTA + Vector3(0.55, 0, 0.05)) + arriba * 0.42)
+	_quebrarse(false)
+
+
+## Pone a uno de los cuatro sentado en ese lugar, con la cara de las escenas de antes.
+func _sentar(quien: Interprete, nombre: String, donde: Vector3, giro: float) -> void:
+	var archivo := nombre.to_lower().replace("ó", "o")
+	quien.nombre = nombre
+	quien.formas = load("res://assets/modelos/%s_cuadra.glb" % archivo)
+	quien.piel = load("res://assets/modelos/%s_pozo.glb" % archivo)
+	add_child(quien)
+	quien.global_position = _en_el_suelo(donde)
+	quien.rotation.y = giro
 	# En el combate los cascos llevan red
-	var equipo := _quebrado._modelo.find_child("Equipo", true, false) as MeshInstance3D
+	var equipo := quien._modelo.find_child("Equipo", true, false) as MeshInstance3D
 	for i in equipo.mesh.get_surface_count():
 		var liso := equipo.mesh.surface_get_material(i) as BaseMaterial3D
 		if liso and liso.resource_name == "casco":
@@ -526,13 +551,7 @@ func _armar_quebrado() -> void:
 	forma.name = "Bulto"
 	cuerpo.add_child(forma)
 	cuerpo.name = "Cuerpo"
-	_quebrado.add_child(cuerpo)
-	_fusil_de_ramon = Caminante.FUSIL.instantiate() as Node3D
-	add_child(_fusil_de_ramon)
-	var arriba := Vector3(0.30, 1, -0.32).normalized()
-	var costado := arriba.cross(Vector3.FORWARD).normalized()
-	_fusil_de_ramon.global_transform = Transform3D(Basis(costado, arriba.cross(costado), arriba).orthonormalized(), _en_el_suelo(PUESTO_DE_RAMON + SE_SIENTA + Vector3(0.55, 0, 0.05)) + arriba * 0.42)
-	_quebrarse(false)
+	quien.add_child(cuerpo)
 
 
 ## Cambia un Ramón por el otro.
@@ -604,8 +623,9 @@ func _que_se_cubran(si: bool) -> void:
 		b._pasar_a(Britanico.Estado.CUBIERTO)
 
 
-## Por un rato, para Martín no hay otra cosa. Los tiros se oyen de lejos.
-func _quedate_conmigo(yo: int) -> void:
+## Por un rato, para Martín no hay otra cosa: se le agacha enfrente al que está sentado y los tiros se oyen de lejos.
+## Devuelve la luz que le da en la cara.
+func _agacharse_enfrente() -> OmniLight3D:
 	_pantalla.mostrar_objetivo("")
 	_a_solas = true
 	_martin.libre = false
@@ -615,7 +635,7 @@ func _quedate_conmigo(yo: int) -> void:
 	($Pantalla/Punto as Control).hide()
 	Sonidos.antes_del_ataque()
 	_que_se_cubran(true)
-	# Se le agacha enfrente. La cámara queda donde están sus ojos
+	# La cámara queda donde están sus ojos
 	var enfrente := _quebrado.global_basis.z
 	var costado := _quebrado.global_basis.x
 	var ojos := _quebrado.ojos()
@@ -634,6 +654,33 @@ func _quedate_conmigo(yo: int) -> void:
 	add_child(luz)
 	luz.global_position = ojos + enfrente * 0.9 + costado * 0.8 + Vector3.UP * 0.7
 	_cine.cerrar_franjas(true)
+	return luz
+
+
+## Y vuelve a la pelea.
+func _dejarlo(yo: int, luz: OmniLight3D) -> void:
+	luz.queue_free()
+	_que_se_cubran(false)
+	_martin._soldado.show()
+	_ver_a_martin(false)
+	_cine.cerrar_franjas(false, true)
+	_martin.camara().make_current()
+	($Pantalla/Punto as Control).show()
+	_a_solas = false
+	if yo != _intento:
+		return
+	_martin.invulnerable = false
+	_martin.ponerse(Recluta.Postura.PARADO)
+	_martin.libre = true
+	_tablero.show()
+	paso = Paso.OLEADA
+
+
+func _quedate_conmigo(yo: int) -> void:
+	var luz := _agacharse_enfrente()
+	var enfrente := _quebrado.global_basis.z
+	var costado := _quebrado.global_basis.x
+	var ojos := _quebrado.ojos()
 	var desde := ojos + enfrente * 1.45 + costado * 0.18 + Vector3.UP * 0.16
 	_cine.plano(desde, ojos + Vector3.DOWN * 0.10, 42.0, _quebrado, 9.0, desde - enfrente * 0.35, ojos + Vector3.DOWN * 0.06)
 	await _esperar(1.3)
@@ -657,21 +704,7 @@ func _quedate_conmigo(yo: int) -> void:
 		await get_tree().process_frame
 	_dialogo.linea.disconnect(suelta)
 	await _esperar(1.4)
-	luz.queue_free()
-	_que_se_cubran(false)
-	_martin._soldado.show()
-	_ver_a_martin(false)
-	_cine.cerrar_franjas(false, true)
-	_martin.camara().make_current()
-	($Pantalla/Punto as Control).show()
-	_a_solas = false
-	if yo != _intento:
-		return
-	_martin.invulnerable = false
-	_martin.ponerse(Recluta.Postura.PARADO)
-	_martin.libre = true
-	_tablero.show()
-	paso = Paso.OLEADA
+	_dejarlo(yo, luz)
 
 
 # --- 6. Lo peor
@@ -758,7 +791,7 @@ func _quedarse_solo() -> void:
 	await _esperar(1.6)
 	_pantalla.mostrar_titulo("Siguen viniendo.")
 	await _esperar(4.0)
-	_pantalla.mostrar_final("Seguir: el repliegue", DESPUES)
+	_pantalla.mostrar_final("Seguir: defensa en la posición", DESPUES)
 
 
 # --- Lo que en Longdon cuenta oleadas
@@ -799,25 +832,32 @@ func _al_caer_martin() -> void:
 		c.reponer()
 		c.ubicar()
 		_mirar_a(c, null)
-	var donde := _pozo
-	if momento == Momento.RAMON:
-		donde = _en_el_suelo(PUESTO_DE_BETO + Vector3(0.95, 0, 0.35)) + Vector3.UP * 0.05
-	elif momento == Momento.ADENTRO:
-		donde = _en_el_suelo(PUESTO_DE_RAMON + Vector3(-0.95, 0, 0.55)) + Vector3.UP * 0.05
-	_martin.global_position = donde
+	_martin.global_position = _donde_vuelve()
 	_martin.velocity = Vector3.ZERO
 	_martin.orientar(Basis.looking_at(Vector3(0, -0.08, -1)))
 	_martin.reset_physics_interpolation()
 	_martin.reponer()
 	_martin.ponerse(Recluta.Postura.PARADO)
 	_ataque.set_physics_process(true)
+	_al_volver()
+	_otra_bengala()
+	await _pantalla.abrir_telon(1.2)
+	_martin.libre = true
+	paso = Paso.OLEADA
+	_pelear_desde(maxi(momento, Momento.ENCIMA))
+
+
+func _donde_vuelve() -> Vector3:
+	match momento:
+		Momento.RAMON: return _en_el_suelo(PUESTO_DE_BETO + Vector3(0.95, 0, 0.35)) + Vector3.UP * 0.05
+		Momento.ADENTRO: return _en_el_suelo(PUESTO_DE_RAMON + Vector3(-0.95, 0, 0.55)) + Vector3.UP * 0.05
+	return _pozo
+
+
+## Los que ya están subiendo cuando abre los ojos.
+func _al_volver() -> void:
 	if momento <= Momento.ENCIMA:
 		_descubiertos = true
 		_ataque.mandar([0, -1, 1, 0] as Array[int])
 	elif momento == Momento.BETO:
 		_ataque.mandar([0, 1] as Array[int])
-	_otra_bengala()
-	await _pantalla.abrir_telon(1.2)
-	_martin.libre = true
-	paso = Paso.OLEADA
-	_pelear_desde(maxi(momento, Momento.ENCIMA) as Momento)

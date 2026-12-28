@@ -491,7 +491,7 @@ Las cinco del texto del autor, enteras, más tres de su lámina: el 27 de diciem
 | 1. La calma antes de la tormenta | Texto 1, lámina 1 | Martín y Beto conversan. Ramón intenta descansar. Sosa escucha la radio. El viento domina el paisaje. | 4 min | Hecha en la 0.25.0 |
 | 2. La noche cambia | Texto 2 | Se corta la calma. Explosiones a la distancia y comunicaciones confusas. La música desaparece. | 5 min | Hecha en la 0.26.0 |
 | 3. El ataque enemigo | Lámina 2 | Empieza el ataque británico y el combate se intensifica. | a definir | Hecha en la 0.27.0 |
-| 4. Defensa en la posición | Lámina 3 | Resistir y cubrir a los compañeros. | a definir | Sin empezar |
+| 4. Defensa en la posición | Lámina 3 | Resistir y cubrir a los compañeros. | 4 min | Hecha en la 0.30.0 |
 | 5. Los compañeros | Texto 3 | El jugador vuelve a encontrarse con su escuadrón. Cada uno reacciona distinto. Ramón se bloquea emocionalmente y Sosa intenta mantener unido al grupo. | 8 min | Sin empezar |
 | 6. La decisión | Texto 4, lámina 4 | Martín decide cómo acompañar a sus compañeros ante una situación crítica. Lo que elige cambia los diálogos y la relación entre ellos. | 6 min | Sin empezar |
 | 7. Los que quedan | Texto 5, lámina 5 | El amanecer. El grupo contempla lo sucedido. Martín encuentra una fotografía familiar en su bolsillo. | 4 min | Sin empezar |
@@ -586,12 +586,12 @@ El autor: "mejora los sonidos de las bombas", los personajes quedan "re duros" y
 
 ### Cómo está hecha la escena 3 (0.27.0)
 "Comienza el ataque británico. El combate se intensifica."
-- `escenas/el_ataque.tscn` y `scripts/el_ataque.gd`, que hereda de Longdon (`scripts/longdon.gd`): el mismo monte, los mismos británicos y la misma batalla alrededor, pero sin MAG, sin oleadas contadas y sin herido. La escena 2 pasa a esta, y esta al repliegue hasta que esté la 4.
+- `escenas/el_ataque.tscn` y `scripts/el_ataque.gd`, que hereda de Longdon (`scripts/longdon.gd`): el mismo monte, los mismos británicos y la misma batalla alrededor, pero sin MAG, sin oleadas contadas y sin herido. La escena 2 pasa a esta, y esta a la 4.
 - **A oscuras:** los tres corren a su puesto y Sosa prohíbe tirar. Doce británicos suben agachados sin que se los vea: se oyen los pasos en la turba y las latas del alambre. La bengala los muestra a trece metros. Si Martín tira antes, los descubre y empieza igual, con otra línea.
 - **Beto se queda sin nada:** hay que sacar cargadores del cajón y llevárselos bajo fuego. Se va por adentro de la trinchera. Después se meten por la izquierda.
 - **Ramón deja de tirar:** está sentado contra su piedra, con las manos en el casco y el fusil a un costado. Martín se le agacha enfrente. Ese Ramón es un `Interprete`, como en las escenas 1 y 2; el que pelea es un `Companero`, y se cambian cuando Martín mira para otro lado.
 - **Lo peor:** 62 segundos con británicos por todos lados. A la mitad Ramón vuelve a tirar solo, sin que nadie se lo pida.
-- **El final:** una explosión cae sobre el puesto de Beto. Martín lo llama y no contesta. "Siguen viniendo." La escena no dice si está vivo: eso queda para la 5.
+- **El final:** una explosión cae sobre el puesto de Beto. Martín lo llama y no contesta. "Siguen viniendo." La escena no dice si está vivo: se sabe en la 4.
 - Si Martín cae, vuelve a empezar la parte en la que estaba, no toda la escena.
 - **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas (`lq_54` a `lq_76`), que Beto se quede sin municiones, que Ramón se quiebre y vuelva, y el final con Beto sin contestar.
 - Pruebas: `probar_ataque` (la juega entera `pruebas/jugar_ataque.gd`, con teclas simuladas) y `video_ataque`.
@@ -619,6 +619,19 @@ Después de probar la 0.29.0, el autor dijo que los disparos "parecen plástico"
 - **Por distancia:** `fal_cerca` hasta 7 metros, con el golpe en el pecho; `fal_ajeno` hasta 150, sin ese empujón y con el rebote de la ladera; `fal_lejos` más allá. Seis tomas distintas de los dos primeros, cuatro de la MAG suelta y una ráfaga armada con doce.
 - **La bala que pasa** es un chasquido seco: va más rápido que el sonido.
 - **Los gritos** van todos emparejados al mismo volumen, se oyen de más lejos y, mientras alguien grita, los tiros bajan apenas (el canal Armas tiene un compresor que escucha a Voces).
+
+### Cómo está hecha la escena 4 (0.30.0)
+"Deberás resistir y cubrir a tus compañeros." El 28 de diciembre el autor pidió "la otra ecena 4". No dijo nada de los disparos, de los gritos ni del final de la escena 3.
+- `escenas/la_defensa.tscn` hereda de `el_ataque.tscn`, y `scripts/la_defensa.gd` de `ElAtaque`. Las partes de la pelea salen de `_partes()`; cada escena pone las suyas, y hasta dónde llegan los británicos y cuántos hay en `llegan_a` y `siempre_hay`.
+- **Nadie contesta:** la explosión con la que terminó la 3 tapó de tierra el puesto de Beto y el tramo de trinchera que llega hasta él (`DERRUMBES`: la tierra se arma al empezar). Sosa decide ir a buscarlo.
+- **Cubrir a Sosa:** cruza arrastrándose por arriba, a la vista de todos. Avanza solo mientras los tiros de Martín pasan cerca de los que suben por la izquierda; si no, se queda pegado al piso y lo pide. No se muere: la historia lo necesita.
+- **La tierra:** Sosa desentierra a Beto con las manos y Martín pelea desde el puesto de él. Si un británico llega a 10 metros, deja de cavar. A la mitad, a Ramón se le vienen por la derecha.
+- **Beto vive**, pero quedó sordo por la explosión. Vuelve lo de dormir tres días, de la escena 1. Se queda sentado al lado de Sosa cargando cargadores.
+- **La última:** 72 segundos, con los cajones vacíos. Cuando a Martín le quedan pocas balas, Beto le tira un cargador: lo que Martín hizo por él en la escena 3. Sosa grita lo de la lámina, "Acá no se rinde nadie".
+- **El final:** los británicos se van ladera abajo, para el fuego y se oye el viento. Aclara apenas (el amanecer es de la escena 7). Martín los nombra uno por uno desde su pozo; Beto tarda, porque no oye. "Todavía eran cuatro." No se juntan: el reencuentro es la escena 5. Hasta que esté, sigue en el repliegue.
+- La luz va de noche cerrada a la primera claridad durante la escena (`alba`, de 0 a 1).
+- **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas (`lq_77` a `lq_108`), que Beto viva y quede sordo, y que se nombren al final.
+- Pruebas: `probar_defensa` (la juega `pruebas/jugar_defensa.gd`), `fotos_defensa` y `video_defensa`, que empieza en la parte que se le pida.
 
 ## Tráiler
 

@@ -45,6 +45,10 @@ func filas(id: String) -> Array:
 	return _filas.get(id, [])
 
 
+func ids() -> Array:
+	return _filas.keys()
+
+
 static func segun_largo(texto: String) -> float:
 	return maxf(MINIMO, 0.8 + texto.length() * POR_LETRA)
 
