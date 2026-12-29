@@ -213,6 +213,8 @@ func _probar_historia() -> void:
 	await _esperar(3.6)
 	_revisar("4. última línea de papá", _dice(3))
 	await _esperar(6.2)
+	_revisar("4. mamá: nunca dejes de aprender", _texto.text == "Martín, nunca dejes de aprender.")
+	await _esperar(4.4)
 	_revisar("4. termina la charla y se puede caminar", not _caja.visible and _jugador.libre)
 	# 5. Ventana
 	await _esperar(1.2)

@@ -671,3 +671,52 @@ Las escribió Claude; faltan aprobar. No se oyen todas en una partida: cambian c
 | `fin_dec_09_martin_no_te_alejes` | Martín | Igual, no te alejes. | En el repliegue, según lo que eligió Martín |
 | `fin_dec_10_beto_avisame_a_mi` | Beto | La próxima, avisame a mí también. | En el repliegue, según lo que eligió Martín |
 | `fin_dec_11_martin_te_aviso` | Martín | Te aviso. | En el repliegue, según lo que eligió Martín |
+
+## Los que quedan, escena 7: Los que quedan (0.33.0)
+Las escribió Claude y faltan aprobar, menos la de la madre, que es del autor. No se oyen todas en una partida: algunas cambian con lo que se eligió en la escena 6.
+
+| Archivo | Quién | Texto | Cómo |
+|---|---|---|---|
+| `lq_226_sosa_martin` | Sosa | Martín. | Bajo, cansado, sin apuro |
+| `lq_227_sosa_martin_me_escuchas` | Sosa | Martín. ¿Me escuchás? | Bajo, cansado, sin apuro |
+| `lq_228_martin_si` | Martín | Sí. | Bajo, cansado, sin apuro |
+| `lq_229_sosa_ya_esta_pararon` | Sosa | Ya está. Pararon. | Bajo, cansado, sin apuro |
+| `lq_230_martin_se_apago_sola` | Martín | Se apagó sola. | Bajo, cansado, sin apuro |
+| `lq_231_ramon_duro_mas_que_la_noche` | Ramón | Duró más que la noche. | Bajo, cansado, sin apuro |
+| `lq_232_martin_tres_dias_cavandolo` | Martín | Tres días cavándolo. | Bajo, cansado, sin apuro |
+| `lq_233_beto_que` | Beto | ¿Qué? | Bajo, cansado, sin apuro |
+| `lq_234_martin_que_aguanto` | Martín | Que aguantó. | Bajo, cansado, sin apuro |
+| `lq_235_martin_de_quien_es` | Martín | ¿De quién es? | Bajo, cansado, sin apuro |
+| `lq_236_sosa_no_se_no_tenia_nada` | Sosa | No sé. No tenía nada encima con el nombre. | Bajo, cansado, sin apuro |
+| `lq_237_martin_y_por_que_la_hiciste` | Martín | ¿Y por qué la hiciste? | Bajo, cansado, sin apuro |
+| `lq_238_sosa_porque_alguien_lo_esta_esperando` | Sosa | Porque alguien lo está esperando. | Como si fuera obvio |
+| `lq_239_beto_el_viento` | Beto | El viento. | Bajo, cansado, sin apuro |
+| `lq_240_beto_lo_escucho_de_este_lado` | Beto | Lo escucho. De este lado. | Bajo, cansado, sin apuro |
+| `lq_241_martin_me_ois` | Martín | ¿Me oís? | Bajo, cansado, sin apuro |
+| `lq_242_beto_no_grites` | Beto | No grites. | Seco. Es el primer chiste que le sale |
+| `lq_243_ramon_ya_no_llama_nadie` | Ramón | Ya no llama nadie. | Bajo, cansado, sin apuro |
+| `lq_244_ramon_no_te_fuiste` | Ramón | No te fuiste. | Según lo que eligió Martín en la escena 6 |
+| `lq_245_martin_no` | Martín | No. | Según lo que eligió Martín en la escena 6 |
+| `lq_246_ramon_abajo_te_iba_a_pegar` | Ramón | Abajo te iba a pegar. | Según lo que eligió Martín en la escena 6 |
+| `lq_247_martin_todavia_no_llegamos_abajo` | Martín | Todavía no llegamos abajo. | Según lo que eligió Martín en la escena 6 |
+| `lq_248_ramon_tenes_un_lapiz` | Ramón | ¿Tenés un lápiz? | Según lo que eligió Martín en la escena 6 |
+| `lq_249_martin_te_consigo` | Martín | Te consigo. | Según lo que eligió Martín en la escena 6 |
+| `lq_250_beto_cuando_me_tiraste_pense_que` | Beto | Cuando me tiraste, pensé que eras uno de ellos. | Según lo que eligió Martín en la escena 6 |
+| `lq_251_martin_y_yo_pense_que_no` | Martín | Y yo pensé que no llegaba. | Según lo que eligió Martín en la escena 6 |
+| `lq_252_beto_sosa_pesas_una_barbaridad` | Beto | Sosa. Pesás una barbaridad. | Según lo que eligió Martín en la escena 6 |
+| `lq_253_sosa_de_nada` | Sosa | De nada. | Según lo que eligió Martín en la escena 6 |
+| `lq_254_martin_no_supe_para_donde_correr` | Martín | No supe para dónde correr. | Según lo que eligió Martín en la escena 6 |
+| `lq_255_sosa_nadie_sabe_el_que_diga` | Sosa | Nadie sabe. El que diga que sí, miente. | Según lo que eligió Martín en la escena 6 |
+| `lq_256_sosa_somos_cuatro` | Sosa | Somos cuatro. | Bajo, cansado, sin apuro |
+| `lq_257_beto_siempre_fuimos_cuatro` | Beto | Siempre fuimos cuatro. | Bajo, cansado, sin apuro |
+| `lq_258_sosa_no_eramos_mas` | Sosa | No. Éramos más. | Sin dramatizar. Los está contando |
+| `lq_259_sosa_fijense_si_llevan_algo_con` | Sosa | Fíjense si llevan algo con el nombre. Los tres. | Bajo, cansado, sin apuro |
+| `lq_260_beto_para_que` | Beto | ¿Para qué? | Bajo, cansado, sin apuro |
+| `lq_261_sosa_para_que_nadie_tenga_que` | Sosa | Para que nadie tenga que preguntar. | Bajo, cansado, sin apuro |
+| `lq_262_martin_esto_no_lo_puse_yo` | Martín | Esto no lo puse yo. | Para él |
+| `lq_263_beto_quien_es_ese_pibe` | Beto | ¿Quién es ese pibe? | Bajo, cansado, sin apuro |
+| `lq_264_martin_yo` | Martín | Yo. | Bajo, cansado, sin apuro |
+| `lq_265_beto_que_cara_de_bueno` | Beto | Qué cara de bueno. | Bajo, cansado, sin apuro |
+| `lq_266_martin_tenia_trece_anos` | Martín | Tenía trece años. | Bajo, cansado, sin apuro |
+| `lq_267_mama_martin_nunca_dejes_de_aprender` | Mamá | Martín, nunca dejes de aprender. | Tibia, cerca, sin apuro. **Esta línea es del autor.** Es la misma que dice en la cocina de 1976 |
+| `c1_06_mama_nunca_dejes_de_aprender` | Mamá | Martín, nunca dejes de aprender. | Capítulo 1, en la cocina de 1976, después de que habla el padre. Es la línea del autor que vuelve en la escena 7 |

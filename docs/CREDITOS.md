@@ -228,6 +228,7 @@ Las carpas y las lomas del horizonte (lomas.glb) son propias: herramientas/gener
 
 - Música del recuerdo y de la calma (assets/sonidos/musica_recuerdo.ogg y musica_calma.ogg): originales, compuestas con herramientas/componer_quedan.py. El piano y las cuerdas suenan con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.
 - Radio de campaña (assets/modelos/radio_campana.glb): modelo propio, sin marca ni inscripciones, hecho con herramientas/generar_radio_campana.py.
+- Foto de la familia y su dorso (assets/texturas/foto_familia.jpg y foto_familia_dorso.jpg): propias, sacadas dentro del juego con herramientas/foto_familia.tscn y reveladas con herramientas/revelar_familia.py. La letra del dorso es Cedarville Cursive, de Kimberly Geswein, licencia SIL OFL 1.1.
 - Los movimientos chicos del cuerpo salen de la biblioteca Microsoft Rocketbox (MIT) que ya usa el juego. Rocas, telas y sonidos: los mismos de Longdon y del pozo.
 
 ## Tráiler (el video, no el juego)

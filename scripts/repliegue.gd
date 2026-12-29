@@ -89,13 +89,16 @@ func _despertar() -> void:
 	_jugador.camara().near = 0.05
 	_jugador.camara().far = VISTA
 	_jugador.altura_ojos = 0.6
-	Sonidos.tocar(&"zumbido_oido")
+	var ya_despierto := Decisiones.viene_del_amanecer
+	Decisiones.viene_del_amanecer = false
 	Sonidos.bucle(&"viento_suave", 5.0)
 	Sonidos.antes_del_ataque()
-	await _esperar(2.0)
-	await _decir("despierta_1")
-	_pantalla.mostrar_titulo(TITULO)
-	await _esperar(2.6)
+	if not ya_despierto:
+		Sonidos.tocar(&"zumbido_oido")
+		await _esperar(2.0)
+		await _decir("despierta_1")
+		_pantalla.mostrar_titulo(TITULO)
+		await _esperar(2.6)
 	await _pantalla.abrir_telon(3.0)
 	create_tween().tween_property(_jugador, "altura_ojos", 1.5, 2.2).set_trans(Tween.TRANS_SINE)
 	_jugador.girar_hacia(_sosa.global_position + Vector3.UP * 1.4)

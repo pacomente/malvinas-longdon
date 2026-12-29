@@ -7,6 +7,7 @@ extends LaNocheCambia
 enum Parte { SILENCIO, BETO, SOSA, RAMON, LATA, GRUPO, RADIO, FIN }
 
 const LA_DECISION := "res://escenas/la_decision.tscn"
+const EL_AMANECER := "res://escenas/el_amanecer.tscn"
 const REPLIEGUE := "res://escenas/repliegue.tscn"
 const DIA := "12 de junio de 1982, antes de que aclare"
 ## Martín al empezar, sentado en el fondo de su pozo; y él y Ramón, sentados en el borde de atrás de la trinchera (x, z).

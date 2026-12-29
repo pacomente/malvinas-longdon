@@ -494,8 +494,8 @@ Las cinco del texto del autor, enteras, más tres de su lámina: el 27 de diciem
 | 4. Defensa en la posición | Lámina 3 | Resistir y cubrir a los compañeros. | 4 min | Hecha en la 0.30.0 |
 | 5. Los compañeros | Texto 3 | El jugador vuelve a encontrarse con su escuadrón. Cada uno reacciona distinto. Ramón se bloquea emocionalmente y Sosa intenta mantener unido al grupo. | 8 min | Hecha en la 0.31.0 |
 | 6. La decisión | Texto 4, lámina 4 | Martín decide cómo acompañar a sus compañeros ante una situación crítica. Lo que elige cambia los diálogos y la relación entre ellos. | 6 min | Hecha en la 0.32.0 |
-| 7. Los que quedan | Texto 5, lámina 5 | El amanecer. El grupo contempla lo sucedido. Martín encuentra una fotografía familiar en su bolsillo. | 4 min | Sin empezar |
-| 8. El regreso | Lámina 6 | La vuelta, con el helicóptero. Cierra con Martín mirando la foto. | a definir | Sin empezar |
+| 7. Los que quedan | Texto 5, lámina 5 | El amanecer. El grupo contempla lo sucedido. Martín encuentra una fotografía familiar en su bolsillo. Termina con la voz de la madre. | 4 min | Hecha en la 0.33.0 |
+| 8. El regreso | Lámina 6 | La vuelta, con el helicóptero. Si se hace, el final de la foto (`_la_voz`) se puede pasar acá. | a definir | Sin empezar |
 
 Para no repetir la misión Longdon, las escenas 3 y 4 muestran otro rato de esa misma noche, con su combate como base.
 
@@ -659,6 +659,19 @@ Después de probar la 0.29.0, el autor dijo que los disparos "parecen plástico"
 - **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas (`lq_154` a `lq_225` y `fin_dec_01` a `fin_dec_11`), las opciones, que tire la artillería propia y que no muera nadie.
 - **0.32.1:** el 28 de diciembre, después de probarla, el autor dijo "Dale un toque más y estaría", sin decir qué. Se tocó lo más flojo: las que caen mientras corre pegan más cerca, dejan cráter y sacuden la vista (`CAEN`); Sosa se agacha y Beto no; se ve a Martín tirar a Beto y el fogonazo antes del negro; la vista se acerca a Ramón mientras habla y él se mueve; y la radio se escucha en las caras de Ramón y Beto. Los diálogos no cambiaron.
 - Pruebas: `probar_decision` (la juega `pruebas/jugar_decision.gd`; una parte por camino) y `fotos_decision`.
+
+### Cómo está hecha la escena 7 (0.33.0)
+"El amanecer. El grupo contempla lo sucedido. Martín encuentra una fotografía familiar en su bolsillo." Y el final que mandó el autor: Martín mira la foto, la cámara se acerca, la voz de la madre («Martín, nunca dejes de aprender»), negro, "CAPÍTULO IV / LA DISTANCIA DE CASA". El 29 de diciembre pidió "Siga en la otra cena 7".
+- `escenas/el_amanecer.tscn` y `scripts/el_amanecer.gd`, que hereda de la escena 6. El mismo lugar, por primera vez con sol: sale enfrente, del otro lado del valle, y les da en la cara. No hay combate.
+- **Despierta:** en primera persona, tirado. Sosa: "Ya está. Pararon."
+- **Lo que quedó:** Martín camina y mira tres cosas, en el orden que quiera: la lata apagada, el pozo, y a Sosa, que ata una cruz con dos tablas de cajón para alguien que no tenía encima nada con el nombre. No se dice quién era.
+- **Los cuatro:** en los mismos lugares y con el mismo encuadre con que empezó el capítulo. Beto vuelve a oír de un lado. Ramón y Beto se acuerdan de lo que Martín eligió en la escena 6 (`am_quedarse_`, `am_rastra_`, `am_carta_`, `am_por_`). "Siempre fuimos cuatro." "No. Éramos más."
+- **La foto:** Sosa les pide que lleven algo con el nombre. Martín busca en el bolsillo (E), la mira y la da vuelta (E). La sacó `herramientas/foto_familia.tscn` con los personajes del capítulo 1 y la gastó `herramientas/revelar_familia.py`.
+- **El final** está aparte, en `_la_voz()`. La música es la del recuerdo de la escena 1.
+- **La cocina de 1976:** la madre dice ahora esa misma línea (`charla_5` en `datos/dialogos.csv`), así lo que Martín recuerda pasó de verdad.
+- **El repliegue** no vuelve a despertar a Martín si viene de acá (`Decisiones.viene_del_amanecer`); desde el menú empieza como siempre.
+- **Escrito por Claude, falta que el autor lo apruebe:** las líneas `lq_226` a `lq_266`, la cruz y lo que dice el dorso de la foto. La de la madre es del autor.
+- Dura unos 4 minutos. Pruebas: `probar_amanecer` (la juega `pruebas/jugar_amanecer.gd`) y `fotos_amanecer`.
 
 ## Tráiler
 

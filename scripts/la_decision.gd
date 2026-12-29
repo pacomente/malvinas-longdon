@@ -1066,7 +1066,7 @@ func _la_pierna() -> void:
 	await _pausa(1.0)
 	await _decir("de_pierna_6")
 	await _pausa(0.4)
-	# La última ya no los agarra lejos. En el repliegue, Sosa despierta a Martín
+	# La última ya no los agarra lejos. En la escena 7, Sosa despierta a Martín
 	Sonidos.tocar_en(&"silbido", martin.ojos() + Vector3(1, 3, 2))
 	await _pausa(0.7)
 	for i: Interprete in [martin, ramon]:
@@ -1084,7 +1084,7 @@ func _la_pierna() -> void:
 	_pantalla.mostrar_titulo("Ramón quiso levantarse.")
 	Sonidos.parar(&"viento_suave", 4.0)
 	await _esperar(4.0)
-	_pantalla.mostrar_final("Seguir: el repliegue", REPLIEGUE)
+	_pantalla.mostrar_final("Seguir: los que quedan", EL_AMANECER)
 
 
 func _ver_la_pierna() -> void:

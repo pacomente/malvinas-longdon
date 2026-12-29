@@ -159,3 +159,45 @@ de_pierna_5,Ramón,No me sostiene.,2.6,,lq_222_ramon_no_me_sostiene
 de_pierna_6,Martín,Te sostengo yo.,2.8,,lq_223_martin_te_sostengo_yo
 de_busca_beto,Martín,¡Beto! ¡Beto!,2.4,,lq_224_martin_llama_a_beto
 de_busca_ramon,Martín,¡Ramón!,2.0,,lq_225_martin_llama_a_ramon
+am_despierta_1,Sosa,Martín.,1.8,,lq_226_sosa_martin
+am_despierta_2,Sosa,Martín. ¿Me escuchás?,2.6,,lq_227_sosa_martin_me_escuchas
+am_despierta_3,Martín,Sí.,1.6,,lq_228_martin_si
+am_despierta_4,Sosa,Ya está. Pararon.,2.8,,lq_229_sosa_ya_esta_pararon
+am_lata_1,Martín,Se apagó sola.,2.4,am_lata_2,lq_230_martin_se_apago_sola
+am_lata_2,Ramón,Duró más que la noche.,3.0,,lq_231_ramon_duro_mas_que_la_noche
+am_pozo_1,Martín,Tres días cavándolo.,2.6,am_pozo_2,lq_232_martin_tres_dias_cavandolo
+am_pozo_2,Beto,¿Qué?,1.4,am_pozo_3,lq_233_beto_que
+am_pozo_3,Martín,Que aguantó.,2.2,,lq_234_martin_que_aguanto
+am_cruz_1,Martín,¿De quién es?,2.0,am_cruz_2,lq_235_martin_de_quien_es
+am_cruz_2,Sosa,No sé. No tenía nada encima con el nombre.,4.0,am_cruz_3,lq_236_sosa_no_se_no_tenia_nada
+am_cruz_3,Martín,¿Y por qué la hiciste?,2.6,am_cruz_4,lq_237_martin_y_por_que_la_hiciste
+am_cruz_4,Sosa,Porque alguien lo está esperando.,3.6,,lq_238_sosa_porque_alguien_lo_esta_esperando
+am_oye_1,Beto,El viento.,2.2,,lq_239_beto_el_viento
+am_oye_2,Beto,Lo escucho. De este lado.,3.0,,lq_240_beto_lo_escucho_de_este_lado
+am_oye_3,Martín,¿Me oís?,1.8,,lq_241_martin_me_ois
+am_oye_4,Beto,No grites.,2.0,,lq_242_beto_no_grites
+am_calla_1,Ramón,Ya no llama nadie.,3.2,,lq_243_ramon_ya_no_llama_nadie
+am_quedarse_1,Ramón,No te fuiste.,2.6,,lq_244_ramon_no_te_fuiste
+am_quedarse_2,Martín,No.,1.6,,lq_245_martin_no
+am_rastra_1,Ramón,Abajo te iba a pegar.,2.8,,lq_246_ramon_abajo_te_iba_a_pegar
+am_rastra_2,Martín,Todavía no llegamos abajo.,3.0,,lq_247_martin_todavia_no_llegamos_abajo
+am_carta_1,Ramón,¿Tenés un lápiz?,2.6,,lq_248_ramon_tenes_un_lapiz
+am_carta_2,Martín,Te consigo.,2.2,,lq_249_martin_te_consigo
+am_por_beto_1,Beto,"Cuando me tiraste, pensé que eras uno de ellos.",4.0,,lq_250_beto_cuando_me_tiraste_pense_que
+am_por_beto_2,Martín,Y yo pensé que no llegaba.,3.0,,lq_251_martin_y_yo_pense_que_no
+am_por_ramon_1,Beto,Sosa. Pesás una barbaridad.,3.0,,lq_252_beto_sosa_pesas_una_barbaridad
+am_por_ramon_2,Sosa,De nada.,2.0,,lq_253_sosa_de_nada
+am_por_nadie_1,Martín,No supe para dónde correr.,3.2,,lq_254_martin_no_supe_para_donde_correr
+am_por_nadie_2,Sosa,"Nadie sabe. El que diga que sí, miente.",3.8,,lq_255_sosa_nadie_sabe_el_que_diga
+am_somos_1,Sosa,Somos cuatro.,2.6,,lq_256_sosa_somos_cuatro
+am_somos_2,Beto,Siempre fuimos cuatro.,2.8,,lq_257_beto_siempre_fuimos_cuatro
+am_somos_3,Sosa,No. Éramos más.,3.4,,lq_258_sosa_no_eramos_mas
+am_nombre_1,Sosa,Fíjense si llevan algo con el nombre. Los tres.,4.0,,lq_259_sosa_fijense_si_llevan_algo_con
+am_nombre_2,Beto,¿Para qué?,1.8,,lq_260_beto_para_que
+am_nombre_3,Sosa,Para que nadie tenga que preguntar.,3.6,,lq_261_sosa_para_que_nadie_tenga_que
+am_foto_1,Martín,Esto no lo puse yo.,3.0,,lq_262_martin_esto_no_lo_puse_yo
+am_foto_2,Beto,¿Quién es ese pibe?,2.4,am_foto_3,lq_263_beto_quien_es_ese_pibe
+am_foto_3,Martín,Yo.,1.6,am_foto_4,lq_264_martin_yo
+am_foto_4,Beto,Qué cara de bueno.,2.6,,lq_265_beto_que_cara_de_bueno
+am_foto_5,Martín,Tenía trece años.,3.2,,lq_266_martin_tenia_trece_anos
+am_mama_1,Mamá,"Martín, nunca dejes de aprender.",4.6,,lq_267_mama_martin_nunca_dejes_de_aprender

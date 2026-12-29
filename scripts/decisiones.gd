@@ -21,6 +21,9 @@ const COMO_LO_ACOMPANO := "ComoLoAcompano"
 ## Beto, Ramon o Nadie: a quién cubrió cuando cayó la primera.
 const A_QUIEN_CUBRIO := "AQuienCubrio"
 
+## La escena 7 ya mostró a Martín despertándose: el repliegue, si viene de ahí, no lo repite. No se guarda.
+var viene_del_amanecer := false
+
 var _datos := ConfigFile.new()
 
 

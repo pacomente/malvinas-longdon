@@ -66,7 +66,7 @@ func _entera(modo: String, cubre: String) -> void:
 	print("tardó %.1f segundos" % (_tiempo - corre))
 	_revisar(va + "se guarda a quién cubrió", await _hasta(func() -> bool: return Decisiones.leer(Decisiones.A_QUIEN_CUBRIO) == cubre, 2.0))
 	_revisar(va + "Ramón quiere bajar", await _hasta(func() -> bool: return _dijo("de_pierna_4"), 90.0))
-	_revisar(va + "termina en el repliegue", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 60.0) and _c._pantalla._siguiente == LaDecision.REPLIEGUE)
+	_revisar(va + "termina y sigue en el amanecer", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 60.0) and _c._pantalla._siguiente == LaDecision.EL_AMANECER)
 	_revisar(va + "con el título", _titulo.text == "Ramón quiso levantarse.")
 	# Lo que tenía que decirse, y nada de los otros caminos
 	var mal: Array[String] = []
