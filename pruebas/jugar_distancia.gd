@@ -29,7 +29,7 @@ func _gesto(cual: String) -> Gesto:
 func _physics_process(delta: float) -> void:
 	if not anda or not c or not is_instance_valid(c):
 		return
-	if not c._jugador.libre or quiere.is_empty():
+	if not c._jugador.libre or quiere.is_empty() or c._dialogo.activo():
 		_apretar(false)
 		_espera = 0.0
 		return
