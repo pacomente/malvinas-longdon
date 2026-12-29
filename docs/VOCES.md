@@ -672,7 +672,7 @@ Las escribió Claude; faltan aprobar. No se oyen todas en una partida: cambian c
 | `fin_dec_10_beto_avisame_a_mi` | Beto | La próxima, avisame a mí también. | En el repliegue, según lo que eligió Martín |
 | `fin_dec_11_martin_te_aviso` | Martín | Te aviso. | En el repliegue, según lo que eligió Martín |
 
-## Los que quedan, escena 7: Los que quedan (0.33.0)
+## Los que quedan, escena 7: Los que quedan (0.33.1)
 Las escribió Claude y faltan aprobar, menos la de la madre, que es del autor. No se oyen todas en una partida: algunas cambian con lo que se eligió en la escena 6.
 
 | Archivo | Quién | Texto | Cómo |
@@ -713,9 +713,15 @@ Las escribió Claude y faltan aprobar, menos la de la madre, que es del autor. N
 | `lq_259_sosa_fijense_si_llevan_algo_con` | Sosa | Fíjense si llevan algo con el nombre. Los tres. | Bajo, cansado, sin apuro |
 | `lq_260_beto_para_que` | Beto | ¿Para qué? | Bajo, cansado, sin apuro |
 | `lq_261_sosa_para_que_nadie_tenga_que` | Sosa | Para que nadie tenga que preguntar. | Bajo, cansado, sin apuro |
+| `lq_268_beto_tu_vecina` | Beto | Tu vecina. | Si en el capítulo 4 Martín le dijo "Mi vecina" |
+| `lq_269_martin_laura_se_la_llevaron` | Martín | Laura. Se la llevaron. | Le cuesta. Es la primera vez que se lo dice |
+| `lq_270_beto_la_que_se_llevaron` | Beto | La que se llevaron. | Si Martín ya le había contado |
+| `lq_271_martin_laura` | Martín | Laura. | Bajo |
+| `lq_272_beto_nunca_me_dijiste_quien_era` | Beto | Nunca me dijiste quién era. | Si Martín guardó la foto sin contestar |
+| `lq_273_martin_laura_se_llama_laura` | Martín | Laura. Se llama Laura. | En presente |
 | `lq_262_martin_esto_no_lo_puse_yo` | Martín | Esto no lo puse yo. | Para él |
-| `lq_263_beto_quien_es_ese_pibe` | Beto | ¿Quién es ese pibe? | Bajo, cansado, sin apuro |
-| `lq_264_martin_yo` | Martín | Yo. | Bajo, cansado, sin apuro |
+| `lq_263_beto_ese_tambien_sos_vos` | Beto | ¿Ese también sos vos? | Bajo, cansado, sin apuro |
+| `lq_264_martin_tambien` | Martín | También. | Bajo, cansado, sin apuro |
 | `lq_265_beto_que_cara_de_bueno` | Beto | Qué cara de bueno. | Bajo, cansado, sin apuro |
 | `lq_266_martin_tenia_trece_anos` | Martín | Tenía trece años. | Bajo, cansado, sin apuro |
 | `lq_267_mama_martin_nunca_dejes_de_aprender` | Mamá | Martín, nunca dejes de aprender. | Tibia, cerca, sin apuro. **Esta línea es del autor.** Es la misma que dice en la cocina de 1976 |

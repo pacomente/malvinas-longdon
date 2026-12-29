@@ -11,6 +11,9 @@ const FRENTE: Texture2D = preload("res://assets/texturas/foto_familia.jpg")
 const DORSO: Texture2D = preload("res://assets/texturas/foto_familia_dorso.jpg")
 ## De qué tamaño es la copia en papel, en metros.
 const FOTO := Vector2(0.105, 0.0762)
+## La que les sacaron juntos en 1977. La lleva siempre encima desde entonces.
+const LAURA: Texture2D = preload("res://assets/texturas/foto_laura.jpg")
+const FOTO_DE_LAURA := Vector2(0.092, 0.1086)
 const MUSICA_DE_CASA: AudioStream = preload("res://assets/sonidos/musica_recuerdo.ogg")
 ## Por dónde sale el sol: enfrente, del otro lado del valle y recién asomado.
 const SOL := Vector3(0.20, 0.25, -1.0)
@@ -545,6 +548,7 @@ func _la_foto() -> void:
 	_papel.play()
 	await _esperar(1.0)
 	_jugador.girar_hacia(_delante())
+	await _la_de_laura()
 	_en_la_mano.cerca = _con_la_vista_en(Vector3(0, -0.012, 0), 0.215)
 	await _en_la_mano.levantar(FRENTE, FOTO, 1.8)
 	await _esperar(2.6)
@@ -569,6 +573,33 @@ func _la_foto() -> void:
 	_pantalla.mostrar_objetivo("")
 	await _dar_vuelta(DORSO)
 	await _esperar(5.0)
+
+
+## La primera que sale es la de siempre. Beto ya la vio en la cuadra, y se acuerda de lo que Martín le contestó.
+func _la_de_laura() -> void:
+	var beto := _gente["Beto"]
+	_en_la_mano.cerca = _con_la_vista_en(Vector3(0, 0.004, 0), 0.195, FOTO_DE_LAURA)
+	await _en_la_mano.levantar(LAURA, FOTO_DE_LAURA, 1.8)
+	await _esperar(2.8)
+	beto.cuerpo.torso = Vector3(0.14, 0.06, 0.12)
+	beto.cuerpo.mirar(_en_la_mano, 2.0)
+	var contesto := Decisiones.leer(Decisiones.HABLO_DE_LAURA)
+	var como: String = {"Vecina": "vecina", "Llevaron": "llevaron"}.get(contesto, "callo")
+	await _decir("am_laura_%s_1" % como)
+	await _esperar(1.2)
+	await _decir("am_laura_%s_2" % como)
+	beto.cuerpo.torso = Vector3(0.12, 0, 0)
+	beto.cuerpo.mirar(_al_sol("Beto"), 1.4)
+	await _esperar(0.8)
+	await _apretar_e("Guardar la foto de Laura")
+	_papel.play()
+	await _en_la_mano.guardar(1.1)
+	await _esperar(0.8)
+	_pantalla.mostrar_objetivo("Hay algo más en el bolsillo")
+	await _apretar_e("Sacarlo")
+	_pantalla.mostrar_objetivo("")
+	_papel.play()
+	await _esperar(0.5)
 
 
 ## Una sola cosa para hacer, sin tener que apuntarle.
@@ -662,8 +693,8 @@ func _delante() -> Vector3:
 
 
 ## Dónde poner la foto para que ese lugar de la foto quede en el centro de la vista.
-func _con_la_vista_en(lugar: Vector3, lejos := 0.31) -> Vector3:
-	var agarrada := Vector3((FOTO.x - EnLaMano.HOJA.x) / 2.0, (FOTO.y - EnLaMano.HOJA.y) / 2.0, EnLaMano.DELANTE)
+func _con_la_vista_en(lugar: Vector3, lejos := 0.31, medida := FOTO) -> Vector3:
+	var agarrada := Vector3((medida.x - EnLaMano.HOJA.x) / 2.0, (medida.y - EnLaMano.HOJA.y) / 2.0, EnLaMano.DELANTE)
 	return Vector3(0, 0, -lejos) - _en_la_mano.basis * (agarrada + lugar)
 
 

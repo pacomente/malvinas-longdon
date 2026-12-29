@@ -195,9 +195,15 @@ am_somos_3,Sosa,No. Éramos más.,3.4,,lq_258_sosa_no_eramos_mas
 am_nombre_1,Sosa,Fíjense si llevan algo con el nombre. Los tres.,4.0,,lq_259_sosa_fijense_si_llevan_algo_con
 am_nombre_2,Beto,¿Para qué?,1.8,,lq_260_beto_para_que
 am_nombre_3,Sosa,Para que nadie tenga que preguntar.,3.6,,lq_261_sosa_para_que_nadie_tenga_que
+am_laura_vecina_1,Beto,Tu vecina.,2.2,,lq_268_beto_tu_vecina
+am_laura_vecina_2,Martín,Laura. Se la llevaron.,3.8,,lq_269_martin_laura_se_la_llevaron
+am_laura_llevaron_1,Beto,La que se llevaron.,2.8,,lq_270_beto_la_que_se_llevaron
+am_laura_llevaron_2,Martín,Laura.,2.4,,lq_271_martin_laura
+am_laura_callo_1,Beto,Nunca me dijiste quién era.,3.0,,lq_272_beto_nunca_me_dijiste_quien_era
+am_laura_callo_2,Martín,Laura. Se llama Laura.,3.6,,lq_273_martin_laura_se_llama_laura
 am_foto_1,Martín,Esto no lo puse yo.,3.0,,lq_262_martin_esto_no_lo_puse_yo
-am_foto_2,Beto,¿Quién es ese pibe?,2.4,am_foto_3,lq_263_beto_quien_es_ese_pibe
-am_foto_3,Martín,Yo.,1.6,am_foto_4,lq_264_martin_yo
+am_foto_2,Beto,¿Ese también sos vos?,2.6,am_foto_3,lq_263_beto_ese_tambien_sos_vos
+am_foto_3,Martín,También.,1.8,am_foto_4,lq_264_martin_tambien
 am_foto_4,Beto,Qué cara de bueno.,2.6,,lq_265_beto_que_cara_de_bueno
 am_foto_5,Martín,Tenía trece años.,3.2,,lq_266_martin_tenia_trece_anos
 am_mama_1,Mamá,"Martín, nunca dejes de aprender.",4.6,,lq_267_mama_martin_nunca_dejes_de_aprender

@@ -667,10 +667,11 @@ Después de probar la 0.29.0, el autor dijo que los disparos "parecen plástico"
 - **Lo que quedó:** Martín camina y mira tres cosas, en el orden que quiera: la lata apagada, el pozo, y a Sosa, que ata una cruz con dos tablas de cajón para alguien que no tenía encima nada con el nombre. No se dice quién era.
 - **Los cuatro:** en los mismos lugares y con el mismo encuadre con que empezó el capítulo. Beto vuelve a oír de un lado. Ramón y Beto se acuerdan de lo que Martín eligió en la escena 6 (`am_quedarse_`, `am_rastra_`, `am_carta_`, `am_por_`). "Siempre fuimos cuatro." "No. Éramos más."
 - **La foto:** Sosa les pide que lleven algo con el nombre. Martín busca en el bolsillo (E), la mira y la da vuelta (E). La sacó `herramientas/foto_familia.tscn` con los personajes del capítulo 1 y la gastó `herramientas/revelar_familia.py`.
+- **La foto de Laura (0.33.1):** el autor avisó que faltaba. Es la primera que sale del bolsillo, porque Martín la lleva siempre (capítulo 6). Beto la vio en el capítulo 4 y se acuerda de lo que Martín le contestó (`HabloDeLaura`, líneas `am_laura_`). Después la guarda y encuentra la de la familia.
 - **El final** está aparte, en `_la_voz()`. La música es la del recuerdo de la escena 1.
 - **La cocina de 1976:** la madre dice ahora esa misma línea (`charla_5` en `datos/dialogos.csv`), así lo que Martín recuerda pasó de verdad.
 - **El repliegue** no vuelve a despertar a Martín si viene de acá (`Decisiones.viene_del_amanecer`); desde el menú empieza como siempre.
-- **Escrito por Claude, falta que el autor lo apruebe:** las líneas `lq_226` a `lq_266`, la cruz y lo que dice el dorso de la foto. La de la madre es del autor.
+- **Escrito por Claude, falta que el autor lo apruebe:** las líneas `lq_226` a `lq_266` y `lq_268` a `lq_273`, la cruz y lo que dice el dorso de la foto. La de la madre es del autor.
 - Dura unos 4 minutos. Pruebas: `probar_amanecer` (la juega `pruebas/jugar_amanecer.gd`) y `fotos_amanecer`.
 
 ## Tráiler

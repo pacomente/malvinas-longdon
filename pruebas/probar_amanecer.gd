@@ -32,6 +32,7 @@ func _process(delta: float) -> void:
 func _empezar(como: String, cubrio: String) -> void:
 	Decisiones.guardar(Decisiones.COMO_LO_ACOMPANO, como if como != "Nada" else "")
 	Decisiones.guardar(Decisiones.A_QUIEN_CUBRIO, cubrio if cubrio != "Nada" else "")
+	Decisiones.guardar(Decisiones.HABLO_DE_LAURA, {"Rastra": "Llevaron", "Carta": "Vecina"}.get(como, ""))
 	Decisiones.viene_del_amanecer = false
 	_abrir(ESCENA)
 	_c = _escena as ElAmanecer
@@ -59,9 +60,12 @@ func _entera(como: String, cubrio: String) -> void:
 	_revisar(va + "Sosa cuenta", await _hasta(func() -> bool: return _dijo("am_somos_3"), 60.0))
 	var mal: Array[String] = []
 	for id: String in _c._dialogo.tabla.ids():
-		if id.begins_with("am_") and id != "am_mama_1" and not id.begins_with("am_nombre") and not id.begins_with("am_foto") and _dijo(id) != _toca(id, como, cubrio):
+		if id.begins_with("am_") and id != "am_mama_1" and not id.begins_with("am_nombre") and not id.begins_with("am_foto") and not id.begins_with("am_laura") and _dijo(id) != _toca(id, como, cubrio):
 			mal.append(id)
 	_revisar(va + "se dijo lo que correspondía %s" % [mal], mal.is_empty())
+	var laura: String = {"Rastra": "llevaron", "Carta": "vecina"}.get(como, "callo")
+	_revisar(va + "primero saca la de Laura", await _hasta(func() -> bool: return _dijo("am_laura_%s_2" % laura), 60.0) and _c._en_la_mano.visible and _la_hoja() == ElAmanecer.LAURA)
+	_revisar(va + "y Beto se acuerda de lo que le contestó", ["vecina", "llevaron", "callo"].all(func(m: String) -> bool: return _dijo("am_laura_%s_1" % m) == (m == laura)))
 	_revisar(va + "saca la foto del bolsillo", await _hasta(func() -> bool: return _dijo("am_foto_1"), 50.0) and _c._en_la_mano.visible and _la_hoja() == ElAmanecer.FRENTE)
 	_revisar(va + "y la da vuelta", await _hasta(func() -> bool: return _la_hoja() == ElAmanecer.DORSO, 40.0))
 	_revisar(va + "se oye a la madre", await _hasta(func() -> bool: return _dijo("am_mama_1"), 50.0) and _c._musica_de_casa.playing)
