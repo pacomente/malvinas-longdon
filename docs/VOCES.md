@@ -51,6 +51,15 @@ Grabar los gritos lejos del micrófono, a un metro o más, para que no saturen.
 | `lg_27_sosa_municion` | Sosa | Agarren munición. Esto no terminó. | Bajo, sin aire, después del tiroteo |
 | `lg_28_sosa_nadie` | Sosa | ¡Nadie se queda atrás! ¡Nadie! | Cansado, sosteniéndose |
 | `lg_29_beto_los_cuatro` | Beto | Acá estamos. Los cuatro. | Cansado, sosteniéndose |
+| `lg_50_sosa_a_la_mag` | Sosa | ¡Martín! ¡A la MAG, a la derecha! | Gritado, con la ametralladora |
+| `lg_51_beto_te_doy_la_cinta` | Beto | ¡Vení, vení! ¡Yo te doy la cinta! | Gritado, con la ametralladora |
+| `lg_52_beto_esta_cargada` | Beto | ¡Está cargada! ¡Dale, Martín, tirá! | Gritado, con la ametralladora |
+| `lg_53_beto_cinta_nueva` | Beto | ¡Cinta nueva! ¡Dale! | Gritado, con la ametralladora |
+| `lg_54_beto_lista` | Beto | ¡Lista! ¡Tirá! | Gritado, con la ametralladora |
+| `lg_55_beto_no_hay_mas_cinta` | Beto | ¡No hay más cinta! ¡Quedó un cajón ahí adelante, a la izquierda! | Gritado, con la ametralladora |
+| `lg_56_martin_voy_yo` | Martín | ¡Voy yo! ¡Cubrime! | Gritado, con la ametralladora |
+| `lg_57_sosa_corre` | Sosa | ¡Corré, Martín! ¡Corré! | Gritado, con la ametralladora |
+| `lg_58_beto_ponela_aca` | Beto | ¡Traé, traé! ¡Ponela acá! | Gritado, con la ametralladora |
 
 ### Cuando hieren a Ramón
 Con el combate encima: los de Ramón, sin aire; los demás, gritados.
@@ -276,46 +285,6 @@ Bajo y despacio. Nadie llora ni declama.
 | `fin_094_martin_caminar_por_mi_cuadra` | Martín | Caminar por mi cuadra. |
 | `fin_095_beto_y_despues` | Beto | ¿Y después? |
 | `fin_096_martin_no_se` | Martín | No sé. |
-| `fin_097_oficial_esto_ya_esta_ganado` | Oficial | Esto ya está ganado, muchachos. |
-| `fin_098_oficial_aguanten_aca_en_dos` | Oficial | Aguanten acá. En dos semanas los relevan. |
-| `fin_099_beto_pregunta_y_cuando_se` | Beto | Pregunta. ¿Y cuándo se come? |
-| `fin_100_oficial_cuando_llegue_la_cocina` | Oficial | Cuando llegue la cocina. |
-| `fin_101_beto_y_la_cocina_sabe` | Beto | ¿Y la cocina sabe dónde estamos? |
-| `fin_102_ramon_cuantos_grados_hara` | Ramón | ¿Cuántos grados hará? |
-| `fin_103_martin_no_quiero_saber` | Martín | No quiero saber. |
-| `fin_104_beto_anda_a_dormir_la` | Beto | Andá a dormir, La Plata. Me toca a mí. |
-| `fin_105_ramon_otra_vez_se_lleno` | Ramón | Otra vez se llenó. |
-| `fin_106_martin_dame_el_jarro` | Martín | Dame el jarro. |
-| `fin_107_beto_consegui_una_lata` | Beto | Conseguí una lata. |
-| `fin_108_ramon_una_para_cada_uno` | Ramón | ¿Una para cada uno? |
-| `fin_109_beto_una` | Beto | Una. |
-| `fin_110_martin_en_tres_partes_iguales` | Martín | En tres partes. Iguales. |
-| `fin_111_martin_que_coma_ramon_primero` | Martín | Que coma Ramón primero. |
-| `fin_112_martin_guardemosla_para_manana` | Martín | Guardémosla para mañana. |
-| `fin_113_beto_la_tuya_es_mas` | Beto | La tuya es más grande. |
-| `fin_114_martin_es_una_cucharada_beto` | Martín | Es una cucharada, Beto. |
-| `fin_115_ramon_no_o_comemos_todos` | Ramón | No. O comemos todos o no come nadie. |
-| `fin_116_beto_entonces_comemos_todos_rapido` | Beto | Entonces comemos todos. Rápido. |
-| `fin_117_beto_manana_puede_no_haber` | Beto | Mañana puede no haber mañana. Dame. |
-| `fin_118_ramon_no_digas_eso` | Ramón | No digas eso. |
-| `fin_119_mama_martin_aca_tambien_hace` | Mamá | Martín: acá también hace frío, y yo pienso en el que hace allá. |
-| `fin_120_mama_te_teji_un_par` | Mamá | Te tejí un par de medias. No sé si llegan. |
-| `fin_121_mama_tu_papa_escucha_la` | Mamá | Tu papá escucha la radio todo el día. Dicen que vamos ganando. |
-| `fin_122_mama_yo_la_apago_cuando` | Mamá | Yo la apago cuando se duerme. |
-| `fin_123_mama_contame_si_comes` | Mamá | Contame si comés. |
-| `fin_124_ramon_que_dice` | Ramón | ¿Qué dice? |
-| `fin_125_martin_que_me_mando_medias` | Martín | Que me mandó medias. |
-| `fin_126_beto_llegaron` | Beto | ¿Llegaron? |
-| `fin_127_martin_llego_la_carta` | Martín | Llegó la carta. |
-| `fin_128_sosa_esta_noche_duerme_uno` | Sosa | Esta noche duerme uno solo por vez. |
-| `fin_129_beto_por_que_si_no` | Beto | ¿Por qué? Si no se escucha nada. |
-| `fin_130_sosa_por_eso` | Sosa | Por eso. |
-| `fin_131_ramon_vos_crees_que_vienen` | Ramón | ¿Vos creés que vienen? |
-| `fin_132_martin_no_se` | Martín | No sé. |
-| `fin_133_ramon_si_pasa_algo` | Ramón | Si pasa algo... |
-| `fin_134_martin_no_pasa_nada_dormi` | Martín | No pasa nada. Dormí. |
-| `fin_135_ramon_si_pasa_algo_no` | Ramón | Si pasa algo, no me dejes acá. |
-| `fin_136_martin_no_te_voy_a` | Martín | No te voy a dejar. |
 
 ## Capítulo 4
 
@@ -441,7 +410,7 @@ Martín tiene 13 años en el capítulo 1 y 14 en el 2: conviene que sea la misma
 | `pp_05_martin_cinco_tiros` | Martín | Tiré cinco tiros en la instrucción. | Sin orgullo |
 | `pp_06_beto_cinco_mas` | Beto | Cinco más que yo, entonces. | Chiste sin ganas |
 
-## El contraataque (0.23.0)
+## El contraataque (0.23.0): fuera del juego, no hace falta grabarla
 
 | Archivo | Quién | Línea | Emoción |
 |---|---|---|---|
