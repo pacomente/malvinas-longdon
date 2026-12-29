@@ -48,6 +48,10 @@ fog_enabled = true
 fog_light_color = Color(0.88, 0.78, 0.62, 1)
 fog_density = 0.0035
 fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_brightness = 0.99
+adjustment_contrast = 1.1
+adjustment_saturation = 0.92
 
 [sub_resource type="CapsuleShape3D" id="cuerpo"]
 radius = 0.26
