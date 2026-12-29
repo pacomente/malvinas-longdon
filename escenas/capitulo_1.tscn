@@ -52,6 +52,10 @@ glow_enabled = true
 glow_intensity = 0.5
 glow_bloom = 0.04
 glow_hdr_threshold = 1.2
+adjustment_enabled = true
+adjustment_brightness = 1.03
+adjustment_contrast = 1.13
+adjustment_saturation = 0.82
 
 [sub_resource type="BoxShape3D" id="caja_persona"]
 size = Vector3(0.52, 1.35, 0.56)
