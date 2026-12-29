@@ -136,6 +136,9 @@ func _apagar_ojos(i: Interprete) -> void:
 			if de is BaseMaterial3D and "ojos" in (de.resource_name + m.mesh.surface_get_material(cual).resource_name):
 				var mio := de.duplicate() as BaseMaterial3D
 				mio.albedo_color = Color(0.46, 0.44, 0.42)
+				# El sol da de frente: con el brillo de siempre, el reflejo tapa el iris
+				mio.roughness = 0.55
+				mio.metallic_specular = 0.12
 				m.set_surface_override_material(cual, mio)
 
 
