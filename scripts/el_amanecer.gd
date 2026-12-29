@@ -34,7 +34,8 @@ var _foto := MeshInstance3D.new()
 var _papel := AudioStreamPlayer.new()
 var _musica_de_casa := AudioStreamPlayer.new()
 
-@onready var _en_la_mano: EnLaMano = $Jugador/Ojos/Camara/EnLaMano
+## Se cuelga de la cámara al empezar: puesta en la escena, que hereda de otras, el juego exportado la perdía.
+var _en_la_mano: EnLaMano
 
 
 func _contar() -> void:
@@ -151,6 +152,8 @@ func _preparar_lugar() -> void:
 	_poner_gesto(_ver_cruz, "Mirar la cruz", _piso(LA_CRUZ.x, LA_CRUZ.y, 0.55), Vector3(1.0, 1.3, 0.8))
 	_poner_gesto(_con_ellos, "Sentarte con ellos", _piso(MIRANDO["Martín"][0].x, MIRANDO["Martín"][0].y, 0.4), Vector3(0.7, 1.0, 0.8))
 	_poner_cruz()
+	_en_la_mano = preload("res://escenas/foto_en_la_mano.tscn").instantiate()
+	_jugador.camara().add_child(_en_la_mano)
 	_vestir_las_manos()
 	_papel.stream = preload("res://assets/sonidos/papel_carta.wav")
 	_papel.volume_db = -8.0

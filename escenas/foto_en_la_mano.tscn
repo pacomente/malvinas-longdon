@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/en_la_mano.gd" id="en_la_mano"]
+[ext_resource type="PackedScene" path="res://assets/modelos/manos_papel.glb" id="manos"]
+
+[sub_resource type="StandardMaterial3D" id="hoja_m"]
+roughness = 0.7
+metallic_specular = 0.25
+cull_mode = 2
+
+[sub_resource type="QuadMesh" id="hoja"]
+material = SubResource("hoja_m")
+size = Vector2(0.105, 0.0762)
+
+[node name="EnLaMano" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 0.95534, 0.29552, 0, -0.29552, 0.95534, 0, -0.42, -0.3)
+script = ExtResource("en_la_mano")
+
+[node name="Hoja" type="MeshInstance3D" parent="."]
+mesh = SubResource("hoja")
+
+[node name="Manos" parent="." instance=ExtResource("manos")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)

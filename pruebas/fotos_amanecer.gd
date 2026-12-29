@@ -37,7 +37,8 @@ func _ready() -> void:
 	var t := 0.0
 	var i := 0
 	var va := -1
-	while t < hasta and not c.terminado:
+	# La última parte se filma hasta el nombre del capítulo que sigue
+	while t < hasta and (not c.terminado or (cada <= 0.0 and cual == "voz")):
 		var filma := t >= desde
 		var toca := cada > 0.0 and fposmod(desde - t, cada) < 0.5 / CUADROS
 		var cerca := cada > 0.0 and fposmod(desde - t, cada) < 3.5 / CUADROS
