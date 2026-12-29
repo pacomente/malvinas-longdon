@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/los_companeros.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/la_decision.gd" id="decision"]
+[ext_resource type="PackedScene" path="res://assets/modelos/beto_longdon.glb" id="beto"]
+[ext_resource type="PackedScene" path="res://assets/modelos/sosa_longdon.glb" id="sosa"]
+
+[node name="LaDecision" instance=ExtResource("base")]
+script = ExtResource("decision")
+beto_de_pie = ExtResource("beto")
+sosa_de_pie = ExtResource("sosa")

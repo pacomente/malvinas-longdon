@@ -45,9 +45,9 @@ func _tabla() -> void:
 		archivos.append_array(tabla.filas[id].archivos)
 		for a in tabla.filas[id].archivos:
 			en_bucle = en_bucle and a.ends_with("_loop") == tabla.filas[id].bucle and ((tabla.grabacion(a) as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD) == tabla.filas[id].bucle
-	_revisar("están los 24 archivos, y el eco que repite uno: %d" % archivos.size(), archivos.size() == 25)
+	_revisar("están los 89 archivos, y el eco que repite tres: %d" % archivos.size(), archivos.size() == 92)
 	_revisar("los _loop se repiten y los demás no", en_bucle)
-	for mala: Array in [["un número mal escrito", "x,Combate/fal_lejos,Armas,fuerte,0,1,no,"], ["un canal que no existe", "x,Combate/fal_lejos,Otro,0,0,1,no,"], ["un archivo que falta", "x,Combate/nada,Armas,0,0,1,no,"], ["columnas de menos", "x,Combate/fal_lejos,Armas"]]:
+	for mala: Array in [["un número mal escrito", "x,Combate/fal_lejos_01,Armas,fuerte,0,1,no,"], ["un canal que no existe", "x,Combate/fal_lejos_01,Otro,0,0,1,no,"], ["un archivo que falta", "x,Combate/nada,Armas,0,0,1,no,"], ["columnas de menos", "x,Combate/fal_lejos_01,Armas"]]:
 		var f := FileAccess.open("user://mala.csv", FileAccess.WRITE)
 		f.store_string(",".join(TablaSonidos.COLUMNAS) + "\n" + mala[1] + "\n")
 		f.close()
@@ -57,7 +57,7 @@ func _tabla() -> void:
 
 func _archivos() -> void:
 	var botones := _sala._archivos.get_children()
-	_revisar("hay un botón por archivo y uno para comparar: %d" % botones.size(), botones.size() == 26)
+	_revisar("hay un botón por archivo y uno para comparar: %d" % botones.size(), botones.size() == 93)
 	var todos := true
 	for boton: Button in botones:
 		await _clic(boton)
@@ -71,7 +71,7 @@ func _archivos() -> void:
 
 func _fal() -> void:
 	_oidos.clear()
-	for i in 24:
+	for i in 60:
 		await _tocar("FAL a 5 m")
 	var repite := false
 	var tonos := {}
@@ -80,17 +80,17 @@ func _fal() -> void:
 		repite = repite or (i > 0 and _oidos[i].archivo == _oidos[i - 1].archivo)
 		tonos[snappedf(_oidos[i].tono, 0.001)] = true
 		cuales[_oidos[i].archivo] = true
-	_revisar("FAL: usa los tres y nunca repite seguido %s" % [cuales.keys()], cuales.size() == 3 and not repite and _oidos.size() == 24)
+	_revisar("FAL: usa los seis y nunca repite seguido %s" % [cuales.keys()], cuales.size() == 6 and not repite and _oidos.size() == 60)
 	_revisar("FAL: el tono varía hasta un 4 %%: %d tonos" % tonos.size(), tonos.size() > 12 and _oidos.all(func(o: Dictionary) -> bool: return absf(o.tono - 1.0) <= 0.04))
 	_oidos.clear()
 	await _tocar("FAL a 100 m")
-	_revisar("a 100 m todavía es fal_cerca", _oidos[0].archivo.begins_with("fal_cerca"))
+	_revisar("a 100 m es fal_ajeno, el que ya trae el eco", _oidos[0].archivo.begins_with("fal_ajeno"))
 	await _tocar("FAL a 200 m (lejos)")
-	_revisar("a 200 m es fal_lejos", _oidos[1].archivo == "fal_lejos")
+	_revisar("a 200 m es fal_lejos", _oidos[1].archivo.begins_with("fal_lejos"))
 	for metros: float in [149.0, 151.0]:
 		_oidos.clear()
 		Sonidos.disparo_fal(Sonidos.oyente() + Vector3(0, 0, -metros))
-		_revisar("a %d m: %s" % [metros, _oidos[0].archivo], (_oidos[0].archivo == "fal_lejos") == (metros > 150.0))
+		_revisar("a %d m: %s" % [metros, _oidos[0].archivo], _oidos[0].archivo.begins_with("fal_lejos") == (metros > 150.0))
 
 
 func _mag() -> void:
@@ -147,8 +147,12 @@ func _explosion_lejos() -> void:
 	await _pasar(1.8)
 	_revisar("explosión lejos: a 1,8 s todavía no se oye", _oidos.is_empty())
 	await _pasar(0.5)
-	_revisar("explosión lejos: %s a los %.2f s" % [_oidos[0].archivo, _oidos[0].cuando - salio], _oidos.size() == 1 and _oidos[0].archivo == "explosion_lejos" and absf(_oidos[0].cuando - salio - 2.0) < 0.06)
+	_revisar("explosión lejos: %s a los %.2f s" % [_oidos[0].archivo, _oidos[0].cuando - salio], _oidos.size() == 1 and _oidos[0].archivo.begins_with("explosion_lejos") and absf(_oidos[0].cuando - salio - 2.0) < 0.06)
 	_revisar("explosión lejos: ni tiembla ni aturde", _temblo == 0.0 and _volumen() > -0.1)
+	_oidos.clear()
+	Sonidos.explosion(Sonidos.oyente() + Vector3(0, 0, -100))
+	await _pasar(0.5)
+	_revisar("explosión a 100 m: %s, tiembla %.2f y no aturde" % [_oidos[0].archivo, _temblo], _oidos.size() == 1 and _oidos[0].archivo.begins_with("explosion_media") and _temblo > 0.05 and _temblo < 0.3 and _volumen() > -0.1)
 
 
 func _bala() -> void:
@@ -217,6 +221,9 @@ func _tocar(texto: String, despues := 0.05) -> void:
 
 
 func _clic(boton: Button) -> void:
+	# La lista no entra entera en la pantalla
+	(_sala.get_node("Panel/Lista") as ScrollContainer).ensure_control_visible(boton)
+	await get_tree().process_frame
 	for aprieta: bool in [true, false]:
 		var e := InputEventMouseButton.new()
 		e.button_index = MOUSE_BUTTON_LEFT

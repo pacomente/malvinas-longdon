@@ -67,6 +67,10 @@ func _sacar(nombre: String, carpeta: String) -> void:
 			for alguien: Personaje in [laura, martin]:
 				alguien.animar("Foto")
 				alguien.seguir_con_la_mirada(guion)
+				# Que nadie salga con los ojos cerrados
+				alguien.cara.queue_free()
+				alguien.cara = null
+				alguien.sonreir(0.75, 0.01)
 	for i in 40 if vista[2] in ["objetivo", "papa", "visor"] else (60 if vista[2] == "polaroid" else 22):
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw

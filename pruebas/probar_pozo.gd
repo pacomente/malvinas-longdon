@@ -30,7 +30,7 @@ func _ready() -> void:
 	_revisar("2. lee la carta", await _hasta(func() -> bool: return _nombre.text == "Mamá", 20.0))
 	_revisar("3. la última tarde", await _hasta(func() -> bool: return _p.dia == 3 and _nombre.text == "Sosa" and _caja.visible, 70.0))
 	_revisar("3. Ramón le pide que no lo deje", await _hasta(func() -> bool: return _texto.text.contains("no me dejes acá"), 40.0))
-	_revisar("3. sigue en el repliegue", await _hasta(func() -> bool: return (_p.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 40.0) and _p._pantalla._siguiente == Pozo.SIGUE)
+	_revisar("3. sigue en Los que quedan", await _hasta(func() -> bool: return (_p.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 40.0) and _p._pantalla._siguiente == Pozo.SIGUE)
 	terminar()
 
 

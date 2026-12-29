@@ -11,7 +11,9 @@ const SONIDO := 340.0
 const AJENOS := 10
 const TRAZADORAS := 28
 const RAPIDEZ_TRAZADORA := 260.0
-const LARGO_TRAZADORA := 5.0
+const LARGO_TRAZADORA := 6.5
+## A esta distancia la trazadora tiene su tamaño; más cerca se afina y se acorta, para que sea un chispazo y no un rayo.
+const TRAZADORA_ENTERA := 26.0
 
 @export var golpe_tierra: AudioStream
 @export var golpe_chapa: AudioStream
@@ -20,6 +22,7 @@ const LARGO_TRAZADORA := 5.0
 @export var vaina_cae: AudioStream
 
 var _agujeros: Array[MeshInstance3D] = []
+var _malla_agujero: QuadMesh
 var _vainas: Array[RigidBody3D] = []
 var _salpicaduras: Array[GPUParticles3D] = []
 var _turno := {"agujero": 0, "vaina": 0, "salpicadura": 0, "ajeno": 0, "trazadora": 0}
@@ -41,24 +44,30 @@ func _ready() -> void:
 	var cuadro := QuadMesh.new()
 	cuadro.size = Vector2(0.035, 0.035)
 	cuadro.material = quemado
+	_malla_agujero = cuadro
 	for i in AGUJEROS:
-		var agujero := MeshInstance3D.new()
-		agujero.mesh = cuadro
-		agujero.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		agujero.hide()
-		add_child(agujero)
-		_agujeros.append(agujero)
+		_agujeros.append(_crear_agujero())
 	_preparar_vainas()
 	for i in SALPICADURAS:
-		_salpicaduras.append(_particulas(26, 0.9))
+		_salpicaduras.append(_particulas(16, 0.9, true))
 	_chispas = _particulas(14, 0.3)
 	var c := _chispas.process_material as ParticleProcessMaterial
 	c.color = Color(4.0, 2.4, 0.9, 1.0)
 	c.initial_velocity_min = 2.5
 	c.initial_velocity_max = 8.0
 	c.spread = 55.0
-	c.scale_min = 0.12
-	c.scale_max = 0.28
+	c.scale_min = 0.5
+	c.scale_max = 1.3
+	# Rayitas en la dirección en que vuelan
+	_chispas.transform_align = GPUParticles3D.TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY
+	var raya := (_chispas.draw_pass_1 as QuadMesh).duplicate() as QuadMesh
+	raya.size = Vector2(0.007, 0.11)
+	var brasa := (raya.material as StandardMaterial3D).duplicate() as StandardMaterial3D
+	brasa.billboard_mode = BaseMaterial3D.BILLBOARD_DISABLED
+	brasa.cull_mode = BaseMaterial3D.CULL_DISABLED
+	brasa.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	raya.material = brasa
+	_chispas.draw_pass_1 = raya
 	_preparar_fogonazo()
 	_preparar_ajenos()
 
@@ -77,6 +86,15 @@ func _process(delta: float) -> void:
 			_volar(t, delta)
 
 
+func _crear_agujero() -> MeshInstance3D:
+	var agujero := MeshInstance3D.new()
+	agujero.mesh = _malla_agujero
+	agujero.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	agujero.hide()
+	add_child(agujero)
+	return agujero
+
+
 ## De qué está hecho lo que tocó la bala: elige la salpicadura y el ruido.
 static func material_de(contra: Node3D) -> String:
 	for grupo: String in ["madera", "chapa", "roca"]:
@@ -88,7 +106,7 @@ static func material_de(contra: Node3D) -> String:
 ## Fogonazo y humo en la boca del caño.
 func fogonazo(boca: Vector3, hacia: Vector3, tamano: float) -> void:
 	_fogonazo.global_position = boca + hacia * 0.05
-	_fogonazo.scale = Vector3.ONE * tamano * randf_range(0.8, 1.2)
+	_fogonazo.scale = Vector3.ONE * tamano * randf_range(0.6, 0.95)
 	(_fogonazo.material_override as StandardMaterial3D).uv1_offset.x = randi() % 2 * 0.5
 	_luz.global_position = boca + hacia * 0.15
 	_luz.light_energy = 2.2 * tamano
@@ -107,7 +125,7 @@ func fogonazo_ajeno(boca: Vector3, hacia: Vector3) -> void:
 	var f := _ajenos[_siguiente("ajeno", AJENOS)]
 	var lejos := boca.distance_to(get_viewport().get_camera_3d().global_position)
 	f.global_position = boca + hacia * 0.06
-	f.get_child(0).scale = Vector3.ONE * (2.0 + lejos * 0.07) * randf_range(0.8, 1.2)
+	f.get_child(0).scale = Vector3.ONE * (0.9 + lejos * 0.065) * randf_range(0.8, 1.2)
 	f.reset_physics_interpolation()
 	f.set_meta("cuadro", Engine.get_process_frames())
 	f.set_meta("hasta", Time.get_ticks_msec() + 45)
@@ -136,7 +154,14 @@ func _volar(t: MeshInstance3D, delta: float) -> void:
 		t.hide()
 		return
 	var rumbo := hacia.normalized()
-	t.global_transform = Transform3D(Basis.looking_at(rumbo, Vector3.UP if absf(rumbo.y) < 0.95 else Vector3.RIGHT).scaled_local(Vector3(1, 1, largo)), desde + rumbo * (va + largo * 0.5))
+	var camara := get_viewport().get_camera_3d()
+	var chico := 1.0
+	if camara:
+		var en := camara.global_position
+		var lejos := en.distance_to(Geometry3D.get_closest_point_to_segment(en, desde + rumbo * va, desde + rumbo * (va + largo)))
+		chico = clampf(lejos / TRAZADORA_ENTERA, 0.06, 1.0)
+	largo *= lerpf(0.3, 1.0, chico)
+	t.global_transform = Transform3D(Basis.looking_at(rumbo, Vector3.UP if absf(rumbo.y) < 0.95 else Vector3.RIGHT).scaled_local(Vector3(chico, chico, largo)), desde + rumbo * (va + largo * 0.5))
 	viaje[2] = va + RAPIDEZ_TRAZADORA * delta
 
 
@@ -164,7 +189,13 @@ func impacto(punto: Vector3, normal: Vector3, contra: Node3D, tipo: String) -> v
 	var hondo := normal.cross(Vector3.UP if absf(normal.y) < 0.9 else Vector3.RIGHT).normalized()
 	var base := Basis(hondo, normal.cross(hondo).normalized(), normal).orthonormalized()
 	if tipo != "tierra":
-		var a := _agujeros[_siguiente("agujero", AGUJEROS)]
+		var indice := _siguiente("agujero", AGUJEROS)
+		var a := _agujeros[indice]
+		# El objeto impactado puede desaparecer; en ese caso Godot libera también el agujero.
+		# Se reconstruye esa entrada del conjunto antes de volver a utilizarla.
+		if not is_instance_valid(a):
+			a = _crear_agujero()
+			_agujeros[indice] = a
 		a.reparent(contra, false)
 		a.global_transform = Transform3D(base, punto + normal * 0.004)
 		a.show()
@@ -172,13 +203,13 @@ func impacto(punto: Vector3, normal: Vector3, contra: Node3D, tipo: String) -> v
 	s.global_position = punto + normal * 0.03
 	var m := s.process_material as ParticleProcessMaterial
 	m.direction = normal
-	m.color = {"tierra": Color(0.17, 0.12, 0.075, 0.9), "chapa": Color(3.0, 1.9, 0.8, 1.0), "madera": Color(0.42, 0.32, 0.2, 0.9), "roca": Color(0.55, 0.53, 0.5, 0.9)}[tipo]
+	m.color = {"tierra": Color(0.20, 0.15, 0.10, 0.8), "chapa": Color(0.25, 0.25, 0.25, 0.35), "madera": Color(0.42, 0.32, 0.2, 0.9), "roca": Color(0.55, 0.53, 0.5, 0.55)}[tipo]
 	m.initial_velocity_max = 5.0 if tipo in ["chapa", "roca"] else 3.2
-	m.scale_min = 0.15 if tipo == "chapa" else 0.5
-	m.scale_max = 0.3 if tipo == "chapa" else 1.6
-	s.lifetime = 0.35 if tipo == "chapa" else 0.9
+	m.scale_min = 0.4
+	m.scale_max = 1.5
+	s.lifetime = 0.5 if tipo == "chapa" else 0.9
 	s.restart()
-	if tipo == "roca":
+	if tipo in ["roca", "chapa"]:
 		_chispear(punto + normal * 0.02, normal)
 	var lejos := punto.distance_to(get_viewport().get_camera_3d().global_position)
 	await get_tree().create_timer(lejos / SONIDO, false).timeout
@@ -193,8 +224,8 @@ func polvo(punto: Vector3, normal: Vector3) -> void:
 	m.direction = normal
 	m.color = Color(0.42, 0.41, 0.38, 0.7)
 	m.initial_velocity_max = 1.6
-	m.scale_min = 0.8
-	m.scale_max = 2.2
+	m.scale_min = 0.5
+	m.scale_max = 1.1
 	s.lifetime = 0.6
 	s.restart()
 
@@ -274,7 +305,8 @@ func _al_caer_vaina(_con: Node, v: RigidBody3D) -> void:
 		_sonar(vaina_cae, v.global_position, 1.2, -6.0)
 
 
-func _particulas(cuantas: int, duran: float) -> GPUParticles3D:
+## es_polvo: nubecitas que toman la luz del lugar, en vez de puntos que brillan solos.
+func _particulas(cuantas: int, duran: float, es_polvo := false) -> GPUParticles3D:
 	var p := GPUParticles3D.new()
 	p.emitting = false
 	p.one_shot = true
@@ -306,6 +338,19 @@ func _particulas(cuantas: int, duran: float) -> GPUParticles3D:
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	q.material = mat
+	if es_polvo:
+		q.size = Vector2(0.45, 0.45)
+		var nube := Mancha.animado(Mancha.BOCANADAS, true, 2)
+		nube.proximity_fade_distance = 0.25
+		q.material = nube
+		m.anim_offset_max = 1.0
+		m.angle_max = 360.0
+		var crece := Curve.new()
+		crece.add_point(Vector2(0, 0.25))
+		crece.add_point(Vector2(1, 1))
+		var textura := CurveTexture.new()
+		textura.curve = crece
+		m.scale_curve = textura
 	p.draw_pass_1 = q
 	add_child(p)
 	return p
@@ -334,13 +379,13 @@ func _preparar_fogonazo() -> void:
 	_luz.omni_range = 5.0
 	_luz.hide()
 	add_child(_luz)
-	_humo = _particulas(9, 1.1)
+	_humo = _particulas(9, 1.1, true)
 	var h := _humo.process_material as ParticleProcessMaterial
-	h.color = Color(0.62, 0.62, 0.62, 0.16)
+	h.color = Color(0.42, 0.42, 0.42, 0.09)
 	h.gravity = Vector3(0.25, 0.35, 0)
 	h.spread = 14.0
 	h.scale_min = 1.2
-	h.scale_max = 3.2
+	h.scale_max = 2.2
 
 
 func _preparar_ajenos() -> void:
@@ -351,14 +396,14 @@ func _preparar_ajenos() -> void:
 		f.add_child(estrella)
 		var luz := OmniLight3D.new()
 		luz.light_color = _luz.light_color
-		luz.light_energy = 3.5
-		luz.omni_range = 9.0
+		luz.light_energy = 7.0
+		luz.omni_range = 13.0
 		f.add_child(luz)
 		f.hide()
 		add_child(f)
 		_ajenos.append(f)
 	var raya := BoxMesh.new()
-	raya.size = Vector3(0.05, 0.05, 1.0)
+	raya.size = Vector3(0.034, 0.034, 1.0)
 	for i in TRAZADORAS:
 		var t := MeshInstance3D.new()
 		t.mesh = raya

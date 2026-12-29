@@ -1,5 +1,5 @@
 """Modela las armas del campo de tiro: un fusil FAL de culata fija y una pistola 9 mm tipo Browning. Sin marcas, escudos ni números.
-Uso: python generar_armas.py [fal|pistola] <carpeta de texturas> <salida.glb>
+Uso: python generar_armas.py [fal|pistola|mag] <carpeta de texturas> <salida.glb>
 El caño apunta a -Y y Z es arriba. El origen es el centro de la empuñadura. Las medidas son en metros: FAL 1,09 de largo; pistola 0,197.
 Las piezas que se mueven quedan sueltas: Cargador, Cerrojo, Palanca y Gatillo en el FAL; Cargador, Corredera, Martillo y Gatillo en la pistola."""
 import sys, math
@@ -10,7 +10,7 @@ from modelado import MATS, material, objeto, caja, torno, tubo, vacio, juntar, e
 CUAL, SALIDA = sys.argv[-3], sys.argv[-1]
 for args in (dict(nombre='acero', color=(.038, .037, .036), rug=.42, metal=.85), dict(nombre='acero_gastado', color=(.17, .17, .175), rug=.33, metal=1.), dict(nombre='plastico', color=(.013, .013, .014), rug=.62),
              dict(nombre='madera', tex='madera_silla_color', normal='madera_silla_normal', trug='madera_silla_rugosidad', tinte=(.62, .42, .30)), dict(nombre='hueco', color=(.004, .004, .004), rug=.9), dict(nombre='laton', color=(.60, .40, .14), rug=.28, metal=1.), dict(nombre='cobre', color=(.48, .20, .10), rug=.3, metal=1.),
-             dict(nombre='blanco', color=(.55, .55, .50), rug=.6)):
+             dict(nombre='verde', color=(.055, .065, .035), rug=.55, metal=.3), dict(nombre='blanco', color=(.55, .55, .50), rug=.6)):
     material(**args)
 
 
@@ -111,7 +111,58 @@ def pistola():
     return {'Cargador': ('Cargador', 'CargadorBase', 'Vaina', 'Punta'), 'Corredera': ('Corredera', 'CorrederaEstria', 'CorrederaVentana', 'CorrederaAlza', 'CorrederaMuesca', 'CorrederaPunto'), 'Gatillo': ('Gatillo',), 'Martillo': ('Martillo',)}
 
 
-SUELTAS = {'fal': fal, 'pistola': pistola}[CUAL]()
+def mag():
+    """Ametralladora de cinta con culata de madera y bípode: 1,26 m. La cinta entra por la izquierda (+X). Cartucho es un eslabón con su bala, para repetirlo en el juego."""
+    B = .092
+    # Cajón de chapa remachada, con las guías de los costados
+    perfil('Cajon', [(-.090, .044), (-.090, .118), (.300, .122), (.300, .050), (.268, .040), (.0, .040), (-.03, .040)], .050, 'acero', bisel=.004, seg=4)
+    for s in (-1, 1):
+        perfil('Chapa', [(-.082, .052), (-.082, .110), (.060, .112), (.074, .100), (.292, .100), (.292, .056)], .0034, 'acero', s * .0256, .0014)
+        for a, z in [(-.070 + i * .034, .058) for i in range(11)] + [(-.070 + i * .034, .104) for i in range(4)]: pasador(a, z, .0036, .0582 if s > 0 else .058)
+    perfil('Corredera', [(.050, .074), (.050, .082), (.284, .082), (.284, .074)], .003, 'hueco', -.0276, 0)
+    perfil('Palanca', [(.236, .069), (.236, .087), (.262, .087), (.262, .069)], .010, 'acero_gastado', -.032, .002); o = torno('PalancaPomo', [(0, 0), (.0065, 0), (.0075, .004), (.0075, .030), (.0055, .034), (0, .034)], (-.036, -.250, .078), 'acero_gastado', 18); o.rotation_euler.y = -math.pi / 2
+    # Mesa de alimentación y tapa abisagrada adelante
+    perfil('Mesa', [(.080, .116), (.080, .123), (.222, .123), (.222, .116)], .128, 'acero', .012, .0016); perfil('MesaBorde', [(.082, .121), (.082, .129), (.090, .129), (.090, .121)], .124, 'acero_gastado', .012, .001)
+    perfil('Tapa', [(-.062, .120), (-.056, .143), (-.030, .152), (.215, .152), (.262, .144), (.284, .130), (.286, .120)], .058, 'acero', bisel=.010, seg=5); perfil('TapaNervio', [(-.028, .150), (-.024, .1565), (.200, .1565), (.206, .150)], .026, 'acero', bisel=.004)
+    perfil('Traba', [(-.066, .128), (-.076, .140), (-.066, .150), (-.050, .148), (-.050, .130)], .030, 'acero_gastado', bisel=.003); pasador(.274, .131, .0085, .066, 'acero')
+    # Alza de corredera, levantada, y punto de mira sobre el caño
+    perfil('BaseAlza', [(-.040, .150), (-.036, .162), (.012, .162), (.018, .150)], .024, 'acero', bisel=.002)
+    for s in (-1, 1): perfil('HojaAlza', [(-.036, .158), (-.036, .194), (-.031, .194), (-.031, .158)], .005, 'acero', s * .0105, .001)
+    perfil('HojaAlzaArriba', [(-.036, .189), (-.036, .194), (-.031, .194), (-.031, .189)], .026, 'acero', bisel=.001); perfil('HojaAlzaCorredera', [(-.038, .165), (-.038, .174), (-.030, .174), (-.030, .165)], .029, 'acero_gastado', bisel=.001)
+    # Empuñadura con cachas y gatillo
+    perfil('Armazon', [(-.058, .046), (-.050, .028), (.014, .026), (.090, .030), (.100, .046)], .034, 'acero', bisel=.004)
+    perfil('Empunadura', [(-.034, .034), (.018, .034), (.014, .010), (.004, -.026), (-.008, -.064), (-.048, -.058), (-.046, -.030), (-.034, .002), (-.040, .022)], .033, 'plastico', bisel=.009, seg=5)
+    tubo('Guardamonte', [(0, -.020, .030), (0, -.026, .010), (0, -.040, .001), (0, -.066, .001), (0, -.080, .010), (0, -.086, .030)], .0034, 'acero', 10); perfil('Gatillo', [(.036, .034), (.042, .020), (.052, .008), (.056, .009), (.049, .022), (.047, .034)], .008, 'acero_gastado', bisel=.0014)
+    # Culata de madera con cantonera
+    perfil('Culata', [(-.086, .116), (-.086, .050), (-.118, .040), (-.170, .046), (-.215, .026), (-.330, -.018), (-.338, .110), (-.250, .116)], .042, 'madera', bisel=.013, seg=6, uv=.16); perfil('Cantonera', [(-.334, -.022), (-.348, -.024), (-.352, .040), (-.346, .114), (-.334, .113)], .044, 'acero', bisel=.005, seg=4); perfil('UnionCulata', [(-.092, .046), (-.092, .120), (-.080, .120), (-.080, .046)], .047, 'acero', bisel=.003)
+    # Caño pesado, cilindro de gases abajo, y el apagallamas
+    cano('Cano', .296, B, [(0, .0), (0, .0185), (.030, .0185), (.034, .0150), (.18, .0135), (.30, .0118), (.52, .0100), (.53, .0100)], 'acero'); cano('TuercaCano', .300, B, [(0, .021), (.020, .021), (.021, .018)], 'acero_gastado')
+    for i in range(6): cano('Aro', .330 + i * .012, B, [(0, .0150), (.0008, .0168), (.0052, .0168), (.006, .0150)], 'acero')
+    cano('Gases', .296, B - .040, [(0, 0), (0, .0140), (.250, .0140), (.252, .0115), (.285, .0115), (.286, 0)], 'acero')
+    perfil('BloqueGases', [(.520, .038), (.520, .110), (.530, .114), (.556, .114), (.566, .106), (.566, .038), (.556, .034), (.530, .034)], .024, 'acero', bisel=.004); cano('Regulador', .566, B - .040, [(0, .0135), (.006, .0145), (.022, .0145), (.024, .009), (.024, 0)], 'acero_gastado')
+    perfil('BaseMira', [(.772, .088), (.776, .110), (.784, .118), (.802, .118), (.810, .108), (.812, .088)], .020, 'acero', bisel=.003); perfil('PieMira', [(.784, .116), (.787, .150), (.799, .150), (.803, .116)], .008, 'acero', bisel=.0015); torno('PuntoMira', [(0, 0), (.0024, 0), (.0024, .010), (.0013, .015), (.0013, .0192), (0, .0194)], (0, -.793, .150), 'acero', 14)
+    for s in (-1, 1): perfil('OrejaMira', [(.784, .144), (.786, .176), (.800, .176), (.804, .144)], .0025, 'acero', s * .0105, .0008)
+    cano('Apagallamas', .822, B, [(0, .0100), (0, .0142), (.018, .0142), (.020, .0120), (.026, .0120), (.028, .0145), (.084, .0152), (.086, .0145), (.086, .0085), (.030, .0080)], 'acero')
+    for i in range(5):
+        a = 2 * math.pi * i / 5 + .3; o = caja('RanuraBoca', (math.cos(a) * .0147, -.878, B + math.sin(a) * .0147), (.0016, .046, .0036), 'hueco', .0006); o.rotation_euler.y = -a
+    # Manija de transporte, volcada a la derecha para no tapar la mira
+    tubo('Manija', [(-.012, -.352, .100), (-.034, -.352, .118), (-.056, -.352, .122)], .0050, 'acero', 10); tubo('ManijaAgarre', [(-.056, -.300, .122), (-.058, -.352, .123), (-.056, -.420, .122)], [.0125, .0140, .0125], 'madera', 16)
+    # Bípode abierto
+    perfil('BipodeCabeza', [(.584, .030), (.584, .074), (.606, .074), (.606, .030)], .034, 'acero', bisel=.004)
+    for s in (-1, 1):
+        tubo('BipodePata', [(s * .014, -.596, .038), (s * .085, -.606, -.085), (s * .150, -.616, -.196)], [.0085, .0075, .0065], 'acero', 12, suavizar=0); o = caja('BipodePie', (s * .154, -.617, -.202), (.044, .060, .007), 'acero', .002); o.rotation_euler.y = s * .25
+        tubo('BipodeResorte', [(s * .020, -.598, .026), (s * .062, -.603, -.046)], .0105, 'acero_gastado', 10, suavizar=0)
+    # Un eslabón con su cartucho. Y la caja verde de la cinta, con la tapa abierta
+    bala(0, 0); cano('Eslabon', .012, 0, [(0, .0060), (0, .0068), (.018, .0068), (.018, .0060)], 'acero_gastado', 0, 14); perfil('EslabonUnion', [(.014, -.0062), (.014, -.0048), (.028, -.0048), (.028, -.0062)], .0135, 'acero_gastado', .0065, .0004, 1)
+    for x, y, m in ((0, -.062, (.30, .003, .19)), (0, .062, (.30, .003, .19)), (-.149, 0, (.003, .124, .19)), (.149, 0, (.003, .124, .19)), (0, 0, (.30, .124, .003))): caja('Lata', (x, y, .095 if m[2] > .1 else .002), m, 'verde', .001, .4)
+    for z in (.04, .15): 
+        for y in (-.064, .064): caja('LataNervio', (0, y, z), (.28, .003, .008), 'verde', .001, .4)
+    o = caja('LataTapa', (0, .10, .225), (.31, .134, .004), 'verde', .001, .4); o.rotation_euler.x = 1.05
+    vacio('Boca', (0, -.908, B)); vacio('Expulsion', (-.004, -.16, .036)); vacio('Mira', (0, .034, .1695)); vacio('Cinta', (.076, -.150, .127))
+    return {'Cartucho': ('Vaina', 'Punta', 'Eslabon', 'EslabonUnion'), 'Lata': ('Lata', 'LataNervio', 'LataTapa')}
+
+
+SUELTAS = {'fal': fal, 'pistola': pistola, 'mag': mag}[CUAL]()
 DE = {p: g for g, ps in SUELTAS.items() for p in ps}
 juntar((), lambda o: DE.get(o.name.split('.')[0], 'Fija'))
 if __name__ == '__main__': exportar(SALIDA)

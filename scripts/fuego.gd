@@ -23,7 +23,8 @@ func _ready() -> void:
 	_luz.position.y = 1.0 * medida
 	add_child(_luz)
 	_soltar(Mancha.FUEGO, 9, 0.9, 1.9, Vector2(0.9, 2.0), Vector2(0.04, 0.16), 0.22, Color(2.4, 1.7, 1.2, 0.9), false)
-	_soltar(Mancha.HUMO, 12, 7.0, 4.2, Vector2(1.2, 2.2), Vector2(0.3, 0.5), 0.35, Color(0.10, 0.10, 0.10, 0.45), true)
+	# Muchas bocanadas encimadas: con pocas, contra el cielo claro se ven bolas sueltas
+	_soltar(Mancha.BOCANADAS, 44, 9.0, 3.4, Vector2(1.3, 2.0), Vector2(0.0, 1.0), 0.0, Color(0.10, 0.095, 0.09, 0.34), true)
 
 
 func _process(delta: float) -> void:
@@ -41,8 +42,8 @@ func _soltar(hoja: Texture2D, cuantas: int, duran: float, ancho: float, sube: Ve
 	m.initial_velocity_max = sube.y * medida
 	# El viento acuesta el humo
 	m.gravity = Vector3(0.45, 0.05, 0.1) if humo else Vector3(0.3, 0.4, 0)
-	m.angle_min = -25.0
-	m.angle_max = 25.0
+	m.angle_min = -180.0 if humo else -25.0
+	m.angle_max = 180.0 if humo else 25.0
 	m.scale_min = 0.6
 	m.scale_max = 1.25
 	m.color = color
@@ -52,7 +53,7 @@ func _soltar(hoja: Texture2D, cuantas: int, duran: float, ancho: float, sube: Ve
 	m.anim_speed_max = pasan
 	var crece := Curve.new()
 	var alfa := Curve.new()
-	for punto: Vector2 in [Vector2(0, 0.35), Vector2(1, 1.0 if humo else 0.6)]:
+	for punto: Vector2 in [Vector2(0, 0.25 if humo else 0.35), Vector2(1, 1.0 if humo else 0.6)]:
 		crece.add_point(punto)
 	for punto: Vector2 in [Vector2(0, 0), Vector2(0.2, 1), Vector2(1, 0)]:
 		alfa.add_point(punto)
@@ -64,13 +65,13 @@ func _soltar(hoja: Texture2D, cuantas: int, duran: float, ancho: float, sube: Ve
 	m.alpha_curve = textura_alfa
 	var cuadro := QuadMesh.new()
 	cuadro.size = Vector2.ONE * ancho * medida
-	cuadro.material = Mancha.animado(hoja, humo)
+	cuadro.material = Mancha.animado(hoja, humo, 2 if humo else Mancha.HOJA)
 	var p := GPUParticles3D.new()
 	p.amount = cuantas
 	p.lifetime = duran
 	p.preprocess = duran
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	p.visibility_aabb = AABB(Vector3(-6, -1, -6) * medida, Vector3(18, 22, 12) * medida)
+	p.visibility_aabb = AABB(Vector3(-6, -1, -6) * medida, Vector3(30, 30, 18) * medida)
 	p.process_material = m
 	p.draw_pass_1 = cuadro
 	p.position.y = (0.55 if not humo else 1.4) * medida

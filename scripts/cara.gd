@@ -4,7 +4,7 @@ extends Node
 ## Los labios salen del texto (qué letra toca) y de la grabación (cuánto se abre y en qué momento). Los modelos viejos solo tienen "Boca".
 
 const FORMAS: Array[String] = ["A", "E", "I", "O", "U", "M", "F", "S", "L"]
-const GESTOS: Array[String] = ["Enojo", "Miedo", "Triste", "Frio"]
+const GESTOS: Array[String] = ["Enojo", "Miedo", "Triste", "Frio", "Sonrisa"]
 ## Qué forma pone cada letra, y cuánto dura respecto de una vocal.
 const LETRAS := {
 	"a": ["A", 1.0], "á": ["A", 1.5], "e": ["E", 1.0], "é": ["E", 1.4], "i": ["I", 0.9], "í": ["I", 1.3], "y": ["I", 0.6], "o": ["O", 1.0], "ó": ["O", 1.4], "u": ["U", 0.9], "ú": ["U", 1.3],
@@ -20,6 +20,13 @@ var tirita := false
 ## Qué gesto tiene cuando no habla, y cuando habla.
 var gesto := ""
 var gesto_al_hablar := ""
+## Cuánto se le nota el gesto, y si tiene los ojos cerrados.
+var fuerza := 0.85
+## Cuánto abre la boca al hablar: de noche y en voz baja, menos.
+var abre := 1.0
+## Formas que se suman siempre al gesto: por ejemplo, unas cejas menos duras.
+var ademas: Dictionary[String, float] = {}
+var cerrados := false
 
 var _mallas: Array[MeshInstance3D] = []
 var _hay := {}
@@ -32,6 +39,10 @@ var _desde := 0.0
 var _segundo := -1.0
 ## Va por su cuenta, sin que nadie le marque el tiempo: hasta qué segundo.
 var _solo := 0.0
+## Los movimientos chicos: cejas que se levantan un momento y un gesto que sube y baja.
+var _reloj := randf() * 100.0
+var _cejas := 0.0
+var _ruido := FastNoiseLite.new()
 var _parpadea := randf_range(1.0, 4.0)
 
 
@@ -55,6 +66,8 @@ static func en(cuerpo: Node) -> Cara:
 				piel.subsurf_scatter_enabled = true
 				piel.subsurf_scatter_skin_mode = true
 				piel.subsurf_scatter_strength = 0.18
+	c._ruido.seed = randi()
+	c._ruido.frequency = 1.0
 	cuerpo.add_child(c)
 	return c
 
@@ -94,6 +107,11 @@ func callar() -> void:
 	_letras.clear()
 
 
+## Un parpadeo ahora, por el susto.
+func parpadear() -> void:
+	_parpadea = 0.0
+
+
 func hablando() -> bool:
 	return not _letras.is_empty()
 
@@ -119,6 +137,10 @@ func _forma() -> String:
 
 func _process(delta: float) -> void:
 	var quiere := {}
+	_reloj += delta
+	_cejas -= delta
+	if _cejas < -3.0 and randf() < delta * 0.35:
+		_cejas = 0.9
 	if _solo > 0.0:
 		_segundo += delta
 		if _segundo > _solo:
@@ -126,25 +148,35 @@ func _process(delta: float) -> void:
 			callar()
 	var habla := hablando()
 	if habla:
-		var fuerza := _fuerza(_segundo) if not _sonido.is_empty() else 0.8 if _solo > 0.0 else 0.45
-		if fuerza > SILENCIO:
+		var suena := _fuerza(_segundo) if not _sonido.is_empty() else 0.8 if _solo > 0.0 else 0.45
+		if suena > SILENCIO:
 			var forma := _forma()
 			if forma != "":
-				quiere[forma] = clampf(0.45 + fuerza * 0.7, 0.0, 1.0)
+				quiere[forma] = clampf(0.45 + suena * 0.7, 0.0, 1.0) * abre
 			if forma in ["A", "E", "O"]:
-				quiere["Abierta"] = clampf((fuerza - 0.2) * 1.1, 0.0, 0.8)
-			quiere["Boca"] = fuerza
+				quiere["Abierta"] = clampf((suena - 0.2) * 1.1, 0.0, 0.8) * abre * abre
+			quiere["Boca"] = suena
 	var cual := gesto_al_hablar if habla and gesto_al_hablar != "" else gesto
 	if cual != "":
-		quiere[cual] = 0.85
+		# El gesto no queda pegado: sube y baja, y al hablar marca lo que dice
+		quiere[cual] = clampf(fuerza * (1.0 + _ruido.get_noise_1d(_reloj * 0.55) * 0.9) + (maxf(0.0, _ruido.get_noise_1d(_reloj * 2.4 + 300.0)) * 0.30 if habla else 0.0), 0.0, 1.0)
+	if _cejas > 0.0 and not cerrados:
+		quiere["Miedo"] = maxf(quiere.get("Miedo", 0.0), 0.28 * sin(PI * minf(_cejas / 0.9, 1.0)))
+	if not habla:
+		# Los labios se despegan al respirar
+		quiere["Abierta"] = maxf(0.0, _ruido.get_noise_1d(_reloj * 0.8 + 600.0)) * 0.12
+	for f in ademas:
+		quiere[f] = quiere.get(f, 0.0) + ademas[f]
 	if tirita and not habla:
 		var ahora := Time.get_ticks_msec() / 1000.0
-		quiere["Abierta"] = maxf(0.0, sin(ahora * 47.0)) * 0.10 * maxf(0.0, sin(ahora * 0.9 + _mallas[0].get_instance_id() % 7))
+		quiere["Abierta"] += maxf(0.0, sin(ahora * 47.0)) * 0.10 * maxf(0.0, sin(ahora * 0.9 + _mallas[0].get_instance_id() % 7))
 	_parpadea -= delta
 	if _parpadea < 0.0:
 		quiere["Parpadeo"] = 1.0
 		if _parpadea < -0.13:
 			_parpadea = randf_range(1.8, 5.5)
+	if cerrados:
+		quiere["Parpadeo"] = 1.0
 	for f: String in _hay:
 		var rapidez := 5.0 if f in GESTOS else 30.0 if f == "Parpadeo" else RAPIDEZ
 		var v := lerpf(_valores.get(f, 0.0), quiere.get(f, 0.0), 1.0 - exp(-rapidez * delta))

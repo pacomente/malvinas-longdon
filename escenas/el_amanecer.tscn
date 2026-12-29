@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/la_decision.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/el_amanecer.gd" id="amanecer"]
+
+[node name="ElAmanecer" instance=ExtResource("base")]
+script = ExtResource("amanecer")

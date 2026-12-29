@@ -5,17 +5,11 @@ extends Node3D
 signal oleada_vencida
 signal bajas(quedan: int)
 
-## Cuántos pueden tirar a la vez. El resto espera agachado o corre.
-const TIRAN_A_LA_VEZ := 5
 ## Metros entre un punto y otro al buscar rocas donde esconderse.
 const GRILLA := 1.3
-const TERRENO := Rect2(-30, -66, 60, 58)
-## Lo más cerca que llegan del pozo.
 ## Con Ramón del hombro no se puede cubrir: los demás los tapan a tiros y les cuesta más.
 const LLEVANDO := 1.5
-const CERCA := 10.0
 const AVANZA := Vector2(7, 15)
-const CADA_AVANCE := Vector2(2.0, 4.5)
 const MUNDO := 1
 const SUELO := 4
 const SUSTO := 1.3
@@ -26,16 +20,33 @@ const SE_AGACHA_CON_OTROS := 0.2
 const A_MARTIN := 0.62
 ## Con Ramón del hombro, los otros tiran para que les apunten a ellos.
 const A_MARTIN_LLEVANDO := 0.3
-const COLOR_TRAZADORA := Color(2.6, 0.9, 0.45, 0.85)
+## Los caídos que se ven son a lo sumo los últimos tantos: así no pesan.
+const CAIDOS_A_LA_VISTA := 26
+const COLOR_TRAZADORA := Color(4.2, 1.9, 0.6, 0.9)
 
 @export var martin: Combatiente
 @export var efectos: EfectosTiro
 @export var caminos: NavigationMesh
+## Dónde se pelea (x, z), y para qué lado están los británicos.
+@export var terreno := Rect2(-30, -66, 60, 58)
+@export var frente := Vector3(0, 0, -1)
+## Cuánto más le erran a Martín. En el pozo es 1; corriendo por el campo hace falta más.
+@export var erran := 1.0
+## Cuántos pueden tirar a la vez. El resto espera agachado o corre.
+@export var tiran_a_la_vez := 5
+## Desde qué distancia salen, y cada cuántos segundos avanza cada uno.
+## Lo más cerca que llegan de Martín.
+@export var cerca := 10.0
+@export var salen := Vector2(32, 37)
+## Los que ya llegaron cerca cambian de piedra hacia los costados en lugar de quedarse.
+@export var rodean := false
+@export var cada_avance := Vector2(2.0, 4.5)
 
 var vivos: Array[Britanico] = []
 var todos: Array[Britanico] = []
 ## Los que pelean al lado de Martín.
 var companeros: Array[Companero] = []
+var voces := Voceria.new()
 
 var _region := NavigationRegion3D.new()
 ## Lugares con una roca al lado.
@@ -48,6 +59,8 @@ var _avance := {}
 func _ready() -> void:
 	_region.navigation_mesh = caminos
 	add_child(_region)
+	voces.ataque = self
+	add_child(voces)
 
 
 ## Busca dónde se pueden esconder. Hay que llamarla cuando el monte ya tiene sus choques.
@@ -55,25 +68,32 @@ func reconocer() -> void:
 	# El mapa tarda unos pasos en estar listo; hasta entonces contesta cero
 	while NavigationServer3D.map_get_iteration_id(_mapa()) == 0 or NavigationServer3D.map_get_closest_point(_mapa(), Vector3(0, 0, -30)) == Vector3.ZERO:
 		await get_tree().physics_frame
-	var x := TERRENO.position.x
-	while x < TERRENO.end.x:
-		var z := TERRENO.position.y
-		while z < TERRENO.end.y:
+	_rocas = buscar_rocas(terreno, -frente)
+
+
+## Los lugares de esa zona con una roca que tapa de ese lado.
+func buscar_rocas(zona: Rect2, de_donde: Vector3) -> PackedVector3Array:
+	var hay := PackedVector3Array()
+	var x := zona.position.x
+	while x < zona.end.x:
+		var z := zona.position.y
+		while z < zona.end.y:
 			var punto := NavigationServer3D.map_get_closest_point(_mapa(), Vector3(x, suelo_en(Vector3(x, 0, z)), z))
-			if Vector2(punto.x - x, punto.z - z).length() < 0.6 and _tiene_roca(punto):
-				_rocas.append(punto)
+			if Vector2(punto.x - x, punto.z - z).length() < 0.6 and _tiene_roca(punto, de_donde):
+				hay.append(punto)
 			z += GRILLA
 		x += GRILLA
+	return hay
 
 
 func _mapa() -> RID:
 	return get_world_3d().navigation_map
 
 
-func _tiene_roca(punto: Vector3) -> bool:
+func _tiene_roca(punto: Vector3, de_donde: Vector3) -> bool:
 	for i in 8:
 		var hacia := Vector3.BACK.rotated(Vector3.UP, i * TAU / 8.0)
-		if hacia.z > -0.1 and not se_ve(punto + Vector3.UP * 0.55, punto + Vector3.UP * 0.55 + hacia * 1.6):
+		if hacia.dot(de_donde) > -0.1 and not se_ve(punto + Vector3.UP * 0.55, punto + Vector3.UP * 0.55 + hacia * 1.6):
 			return true
 	return false
 
@@ -87,14 +107,53 @@ func camino(desde: Vector3, hasta: Vector3) -> PackedVector3Array:
 ## Una oleada de parejas. flancos: por qué lado va cada una (-1 izquierda, 0 de frente, 1 derecha).
 func mandar(flancos: Array[int]) -> void:
 	for i in flancos.size():
-		var medio := Vector3(flancos[i] * 13.0 + randf_range(-4, 4), 0, randf_range(-37, -32) - i * 1.5)
-		var primero := _aparecer(medio + Vector3(-1.6, 0, 0), flancos[i])
-		var segundo := _aparecer(medio + Vector3(1.6, 0, -1.5), flancos[i])
-		primero.companero = segundo
-		segundo.companero = primero
-		_avance[primero] = randf_range(0.2, 1.2)
-		_avance[segundo] = randf_range(2.5, 4.5)
+		var medio := Vector3(flancos[i] * 13.0 + randf_range(-4, 4), 0, -randf_range(salen.x, salen.y) - i * 1.2)
+		_pareja(medio, flancos[i])
+	if flancos.size() >= 3:
+		voces.se_largan(Vector3(0, suelo_en(Vector3(0, 0, -salen.x)), -salen.x))
 	bajas.emit(vivos.size())
+
+
+## Los que ya están adentro, esperando: cada uno atrás de una roca de esa zona, separados, y no avanzan.
+func guarnecer(zona: Rect2, cuantos: int, mira_a: Vector3) -> Array[Britanico]:
+	var puestos := Array(buscar_rocas(zona, (mira_a - Vector3(zona.get_center().x, mira_a.y, zona.get_center().y)).normalized()))
+	puestos.shuffle()
+	var sirve := func(p: Vector3) -> bool: return se_ve(p + Vector3.UP * Britanico.OJOS_PARADO, mira_a + Vector3.UP * 1.4)
+	puestos.sort_custom(func(a: Vector3, b: Vector3) -> bool: return sirve.call(a) and not sirve.call(b))
+	var nuevos: Array[Britanico] = []
+	for separados: float in [6.0, 3.5, 1.8]:
+		for p: Vector3 in puestos:
+			if nuevos.size() < cuantos and nuevos.all(func(b: Britanico) -> bool: return b.global_position.distance_to(p) > separados):
+				var b := _aparecer(p, 0)
+				b.companero = b
+				_ocupadas[b] = b.global_position
+				nuevos.append(b)
+	bajas.emit(vivos.size())
+	return nuevos
+
+
+## Varios que salen de ese lugar y avanzan de a dos.
+func mandar_desde(lugar: Vector3, parejas: int, ancho := 10.0) -> void:
+	for i in parejas:
+		var medio := lugar + frente.cross(Vector3.UP) * randf_range(-ancho, ancho) + frente * i * 1.5
+		_pareja(medio, 0)
+	bajas.emit(vivos.size())
+
+
+## Los que estaban quietos atrás de su piedra también empiezan a avanzar, de a uno.
+func que_salgan() -> void:
+	for b in vivos:
+		if not b.fijo and not _avance.has(b):
+			_avance[b] = randf_range(0.5, 6.0)
+
+
+func _pareja(medio: Vector3, flanco: int) -> void:
+	var primero := _aparecer(medio + Vector3(-1.6, 0, 0), flanco)
+	var segundo := _aparecer(medio + Vector3(1.6, 0, -1.5), flanco)
+	primero.companero = segundo
+	segundo.companero = primero
+	_avance[primero] = randf_range(0.2, 1.2)
+	_avance[segundo] = randf_range(2.5, 4.5)
 
 
 func _aparecer(donde: Vector3, flanco: int) -> Britanico:
@@ -104,9 +163,11 @@ func _aparecer(donde: Vector3, flanco: int) -> Britanico:
 	var punto := NavigationServer3D.map_get_closest_point(_mapa(), Vector3(donde.x, suelo_en(donde), donde.z))
 	add_child(nuevo)
 	nuevo.global_position = Vector3(punto.x, suelo_en(punto), punto.z)
-	nuevo.rotation.y = PI
+	nuevo.rotation.y = atan2(frente.x, frente.z)
 	nuevo.reset_physics_interpolation()
 	nuevo.cayo.connect(_al_caer)
+	nuevo.cayo.connect(voces.cayo)
+	nuevo.herido.connect(voces.le_dieron)
 	vivos.append(nuevo)
 	todos.append(nuevo)
 	return nuevo
@@ -127,6 +188,9 @@ func limpiar() -> void:
 
 func _al_caer(quien: Britanico) -> void:
 	vivos.erase(quien)
+	var caidos := todos.filter(func(b: Britanico) -> bool: return not b.vivo() and b.visible)
+	if caidos.size() > CAIDOS_A_LA_VISTA:
+		(caidos[0] as Britanico).hide()
 	_ocupadas.erase(quien)
 	_avance.erase(quien)
 	bajas.emit(vivos.size())
@@ -145,7 +209,7 @@ func _physics_process(delta: float) -> void:
 		if b.estado != Britanico.Estado.CUBIERTO or (b.companero.vivo() and b.companero.corriendo()):
 			_avance[b] = 0.4
 			continue
-		_avance[b] = randf_range(CADA_AVANCE.x, CADA_AVANCE.y)
+		_avance[b] = randf_range(cada_avance.x, cada_avance.y)
 		var meta := _elegir_roca(b)
 		if meta != Vector3.INF:
 			_ocupadas[b] = meta
@@ -156,17 +220,19 @@ func _physics_process(delta: float) -> void:
 func _elegir_roca(b: Britanico) -> Vector3:
 	var pozo := martin.global_position
 	var ahora := _plano(b.global_position).distance_to(_plano(pozo))
-	if ahora < CERCA + 2.0:
+	var llego := ahora < cerca + 6.0
+	if ahora < cerca + 2.0 and not rodean:
 		return Vector3.INF
 	var mejor := Vector3.INF
 	var puntaje := -INF
 	for roca in _rocas:
 		var falta := _plano(roca).distance_to(_plano(pozo))
 		var viaje := _plano(roca).distance_to(_plano(b.global_position))
-		if falta < CERCA or falta > ahora - 2.0 or viaje < 3.0 or viaje > AVANZA.y + 4.0 or _ocupada(roca, b):
+		if falta < cerca or falta > (ahora + 4.0 if rodean and llego else ahora - 2.0) or viaje < 3.0 or viaje > AVANZA.y + 4.0 or _ocupada(roca, b):
 			continue
 		var costado := clampf(falta * 0.5, 0.0, 15.0) * b.flanco
-		var puntos := -absf(viaje - AVANZA.y * 0.7) * 0.5 - absf(roca.x - pozo.x - costado) * (0.35 if b.flanco else 0.12) + randf() * 3.0
+		var al_lado := (roca - pozo).dot(frente.cross(Vector3.UP))
+		var puntos := -absf(viaje - AVANZA.y * 0.7) * 0.5 - absf(al_lado - costado) * (0.35 if b.flanco else 0.12) + randf() * 3.0
 		if puntos <= puntaje:
 			continue
 		if se_ve(roca + Vector3.UP * 0.75, blanco()):
@@ -194,7 +260,7 @@ func _plano(p: Vector3) -> Vector2:
 
 ## Si le toca, además le dice a quién tirarle.
 func pedir_turno(b: Britanico) -> bool:
-	if _tirando.size() >= TIRAN_A_LA_VEZ or not martin.en_pie():
+	if _tirando.size() >= tiran_a_la_vez or not martin.en_pie():
 		return false
 	var a_la_vista: Array[CharacterBody3D] = []
 	a_la_vista.assign(companeros.filter(func(c: Companero) -> bool: return not c.herido() and _lo_ve(b, c.pecho())))
@@ -220,20 +286,23 @@ func soltar_turno(b: Britanico) -> void:
 # --- Tiros de ida y de vuelta
 
 ## Un tiro británico: silba, pega en la roca o lastima a Martín o a un compañero.
-func tiro_de(quien: Britanico, desde: Vector3, hacia: Vector3, trazador: bool) -> void:
+func tiro_de(quien: Britanico, desde: Vector3, hacia: Vector3, trazador: bool, suena := true) -> void:
 	var rumbo := (hacia - desde).normalized()
 	var hasta := desde + rumbo * Tirador.ALCANCE
 	var toque := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(desde, hasta, MUNDO | Companero.CAPA))
 	if toque:
 		hasta = toque.position
 	efectos.fogonazo_ajeno(desde, rumbo)
-	Sonidos.disparo_fal(desde)
+	if suena:
+		Sonidos.disparo_fal(desde)
 	if trazador:
 		efectos.trazadora(desde, hasta, COLOR_TRAZADORA)
 	if toque and toque.collider == martin:
 		martin.herir(randf_range(Britanico.DANO.x, Britanico.DANO.y), quien.global_position)
 		return
-	Sonidos.pasa_bala(desde, hasta)
+	# Si un disparo pasa muy cerca, la cámara transmite la presión sin mostrar avisos arcade.
+	if Sonidos.pasa_bala(desde, hasta):
+		Sonidos.temblo.emit(0.16)
 	if toque and toque.collider is Companero:
 		(toque.collider as Companero).herir(randf_range(Britanico.DANO.x, Britanico.DANO.y) * Companero.AGUANTE)
 		efectos.polvo(toque.position, toque.normal)
@@ -291,7 +360,7 @@ func dificultad_de(quien: CharacterBody3D) -> float:
 	if quien is Companero:
 		return 1.0 if (quien as Companero).estado != Infante.Estado.CUBIERTO else 1.3
 	var v := Vector2(martin.velocity.x, martin.velocity.z).length()
-	return {Recluta.Postura.PARADO: 1.0, Recluta.Postura.AGACHADO: 1.7, Recluta.Postura.TIERRA: 2.0}[martin.postura] + v * 0.18 + (LLEVANDO if martin.lleva else 0.0)
+	return erran * {Recluta.Postura.PARADO: 1.0, Recluta.Postura.AGACHADO: 1.7, Recluta.Postura.TIERRA: 2.0}[martin.postura] + v * 0.18 + (LLEVANDO if martin.lleva else 0.0)
 
 
 func se_ve(desde: Vector3, hasta: Vector3) -> bool:

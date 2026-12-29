@@ -1,0 +1,209 @@
+id,personaje,texto,segundos,sigue,voz
+beto_1,Beto,¿Sabés qué es lo primero que voy a hacer cuando vuelva?,4.4,,lq_01_beto_lo_primero
+beto_2,Martín,¿Qué?,1.5,,lq_02_martin_que
+beto_3,Beto,Voy a dormir tres días seguidos.,3.2,,lq_03_beto_dormir
+beto_4,Martín,Sos un vago.,2.2,,lq_04_martin_vago
+beto_5,Beto,"Y vos vas a visitar a tu vieja, ¿no?",3.4,,lq_05_beto_tu_vieja
+beto_6,Martín,Sí. Hace mucho que no la veo.,3.8,,lq_06_martin_hace_mucho
+beto_7,Beto,Entonces tenemos que volver.,3.4,,lq_07_beto_volver
+radio_1,Radio,...sin novedad en el sector. Cambio.,3.6,,lq_20_radio_sin_novedad
+radio_2,Sosa,Arrimate. Se escucha mal.,2.8,radio_3,lq_21_sosa_arrimate
+radio_3,Radio,...puesto dos... sin novedad... repita. No se copia. Repita.,5.0,radio_4,lq_22_radio_puesto_dos
+radio_4,Martín,¿Qué dicen?,1.8,radio_5,lq_23_martin_que_dicen
+radio_5,Sosa,Que está tranquilo.,2.4,radio_6,lq_24_sosa_tranquilo
+radio_6,Martín,¿Y está tranquilo?,2.4,radio_7,lq_25_martin_y_esta
+radio_7,Sosa,Está callado. No es lo mismo.,3.6,,lq_26_sosa_callado
+ramon_1,Ramón,Sosa... ¿vos creés que vamos a salir de esta?,4.8,,lq_08_ramon_sosa
+ramon_2,Sosa,"No sé, Ramón. Pero mientras estemos juntos, nadie está solo.",5.6,,lq_09_sosa_juntos
+ramon_3,Ramón,Tengo una carta en la mochila.,3.2,,lq_10_ramon_carta
+ramon_4,Sosa,¿Para quién?,1.8,,lq_11_sosa_para_quien
+ramon_5,Ramón,Para mi familia.,3.0,,lq_12_ramon_familia
+noche_1,Beto,"Paró el viento, nomás.",3.0,,lq_30_beto_paro_el_viento
+noche_2,Sosa,Acá no para nunca.,2.8,,lq_31_sosa_no_para
+noche_3,Beto,Se habrá ido a dormir. Qué envidia.,3.8,,lq_32_beto_envidia
+noche_4,Ramón,"En mi casa, cuando para así, es que viene la tormenta.",4.6,,lq_33_ramon_tormenta
+mina_1,Martín,¿Qué fue eso?,2.0,,lq_34_martin_que_fue
+mina_2,Beto,Una oveja. Habrá pisado una mina.,3.4,,lq_35_beto_oveja
+mina_3,Sosa,Callate. Escuchá.,2.4,,lq_36_sosa_escucha
+aire_1,Radio,"...puesto uno, puesto uno... ¿qué fue esa explosión? Cambio.",4.6,aire_2,lq_37_radio_puesto_uno
+aire_2,Radio,...acá no fuimos... hay gente adelante... repito... gente adelante...,5.0,,lq_38_radio_gente
+aire_3,Radio,"...no tiren, que son nuestros... no... no son...",4.4,,lq_39_radio_no_tiren
+aire_4,Sosa,Acá puesto tres. ¿De qué lado vienen? Cambio.,3.8,,lq_40_sosa_puesto_tres
+aire_5,Ramón,¿Por qué no contestan?,2.6,,lq_41_ramon_no_contestan
+luz_1,Sosa,"¡Bengala! ¡La lata, Martín! ¡Tapá la lata!",3.4,,lq_42_sosa_tapa_la_lata
+luz_2,Sosa,Andá hasta el pozo y fijate. Agachado.,3.4,,lq_43_sosa_fijate
+valle_1,Martín,¡Hay gente abajo!,2.4,valle_2,lq_44_martin_gente
+valle_2,Sosa,¿Cuántos?,1.6,valle_3,lq_45_sosa_cuantos
+valle_3,Martín,No sé... Se tiraron al piso.,3.4,,lq_46_martin_al_piso
+valle_4,Martín,No están. Ya no están.,3.2,,lq_47_martin_no_estan
+valle_5,Sosa,¡Martín! ¡Volvé! ¡Volvé para acá!,3.2,,lq_48_sosa_volve
+fin_1,Beto,"Ramón. Ramón, mirame.",3.2,,lq_49_beto_mirame
+fin_2,Radio,...están adentro... están adentro del monte...,4.2,,lq_50_radio_adentro
+fin_3,Sosa,El casco y el fusil. Y nadie se separa.,3.8,,lq_51_sosa_nadie_se_separa
+fin_4,Beto,"Tenemos que volver, ¿eh?",3.0,,lq_52_beto_tenemos_que_volver
+fin_5,Martín,Los cuatro.,2.6,,lq_53_martin_los_cuatro
+co_llama_1,Sosa,"¡Vengan! ¡Atrás, donde la lata!",3.0,,lq_109_sosa_vengan_atras
+co_llega_1,Beto,¡MARTÍN! ¡ACÁ!,2.0,,lq_110_beto_martin_aca
+co_beto_1,Beto,¿ESTOY GRITANDO?,2.2,,lq_111_beto_estoy_gritando
+co_beto_2,Martín,Un poco.,1.9,,lq_112_martin_un_poco
+co_beto_3,Beto,¿Y ahora?,1.8,,lq_113_beto_y_ahora
+co_beto_4,Martín,Ahora está bien.,2.2,,lq_114_martin_ahora_esta_bien
+co_beto_5,Beto,Decime algo. A ver si te leo la boca.,3.4,,lq_115_beto_te_leo_la_boca
+co_beto_6,Martín,Tenemos que volver.,3.2,,lq_116_martin_tenemos_que_volver
+co_beto_7,Beto,Eso lo dije yo.,2.4,,lq_117_beto_eso_lo_dije_yo
+co_beto_8,Beto,Vos hablame igual. Aunque no escuche.,3.8,,lq_118_beto_hablame_igual
+co_falta_1,Sosa,Nueve cargadores. Dos granadas. Tres tipos.,4.2,,lq_119_sosa_tres_tipos
+co_falta_2,Martín,Cuatro.,1.8,,lq_120_martin_cuatro
+co_falta_3,Sosa,A Ramón lo llamé dos veces. No se da vuelta.,3.8,,lq_121_sosa_no_se_da_vuelta
+co_falta_4,Martín,Voy yo.,1.8,,lq_122_martin_voy_yo
+co_falta_5,Sosa,No lo apures. Pero traelo.,3.2,,lq_123_sosa_no_lo_apures
+co_solo_1,Martín,Ramón.,1.8,,lq_124_martin_ramon_bajo
+co_solo_2,Martín,"Soy yo, Martín. Ya pararon.",3.4,,lq_125_martin_ya_pararon
+co_fusil_1,Martín,Dame. Ya no hace falta.,3.0,,lq_126_martin_ya_no_hace_falta
+co_lado_1,Ramón,Los están juntando.,3.0,,lq_127_ramon_los_estan_juntando
+co_lado_2,Martín,Sí.,1.6,,lq_128_martin_si
+co_lado_3,Ramón,Uno llamaba a la madre.,3.4,,lq_129_ramon_llamaba_a_la_madre
+co_lado_4,Ramón,Yo no sé inglés. Y le entendía.,4.4,,lq_130_ramon_le_entendia
+co_lado_5,Martín,Vení. Te están esperando.,3.2,,lq_131_martin_te_estan_esperando
+co_lata_1,Sosa,Fijate si quedó algo prendido.,2.8,,lq_132_sosa_algo_prendido
+co_lata_2,Martín,Una. Quedó una.,2.6,,lq_133_martin_quedo_una
+co_lata_3,Beto,Mirala. Enterrada y prendida. Como yo.,4.0,,lq_134_beto_como_yo
+co_pan_1,Sosa,Queda una galleta.,2.6,,lq_135_sosa_una_galleta
+co_pan_2,Beto,¿Una para cada uno?,2.4,,lq_136_beto_una_para_cada_uno
+co_pan_3,Sosa,Una para los cuatro.,2.8,,lq_137_sosa_para_los_cuatro
+co_regla_1,Sosa,"Escuchen. De acá en más, nadie hace nada solo.",4.4,,lq_138_sosa_nadie_solo
+co_regla_2,Sosa,"El que va a buscar agua, va con otro. El que duerme, duerme al lado de otro.",6.0,,lq_139_sosa_al_lado_de_otro
+co_regla_3,Sosa,Y me dicen qué van a hacer cuando vuelvan. Martín.,4.4,,lq_140_sosa_que_van_a_hacer
+co_regla_4,Martín,Ver a mi vieja.,2.8,,lq_141_martin_ver_a_mi_vieja
+co_regla_5,Beto,Dormir. Tres días.,2.8,,lq_142_beto_dormir_tres_dias
+co_regla_6,Sosa,Ramón.,2.0,,lq_143_sosa_ramon_bajo
+co_regla_7,Sosa,Ramón lo está pensando.,3.4,,lq_144_sosa_lo_esta_pensando
+co_frio_1,Martín,Te tiemblan las manos.,2.8,,lq_145_martin_te_tiemblan
+co_frio_2,Sosa,Es el frío.,2.4,,lq_146_sosa_es_el_frio
+co_frio_3,Martín,Sí. Es el frío.,2.8,,lq_147_martin_es_el_frio
+co_radio_1,Radio,...puesto uno... puesto dos... contesten...,4.4,,lq_148_radio_contesten
+co_radio_2,Radio,...al que escuche... repliegue... hacia el pueblo... repito...,5.2,,lq_149_radio_repliegue
+co_radio_3,Sosa,Acá puesto tres. Somos cuatro. Cambio.,4.0,,lq_150_sosa_somos_cuatro
+co_radio_4,Sosa,Nos vamos. Los cuatro.,3.0,,lq_151_sosa_nos_vamos
+co_radio_5,Sosa,"Arriba, Ramón.",2.2,,lq_152_sosa_arriba_ramon
+co_radio_6,Ramón,Yo me quedo.,3.2,,lq_153_ramon_yo_me_quedo
+de_queda_1,Beto,¿Qué dijo?,1.8,,lq_154_beto_que_dijo
+de_queda_2,Martín,Que se queda.,2.2,,lq_155_martin_que_se_queda
+de_queda_3,Beto,¿Dónde?,1.8,,lq_156_beto_donde
+de_queda_4,Sosa,Ramón. Acá no queda nada.,3.2,,lq_157_sosa_no_queda_nada
+de_queda_5,Ramón,Quedo yo.,2.8,,lq_158_ramon_quedo_yo
+de_radio_1,Radio,...con la primera luz... fuego propio sobre la loma... repito... despejen la loma...,6.2,,lq_159_radio_fuego_propio
+de_radio_2,Martín,¿Fuego de quién?,2.2,,lq_160_martin_fuego_de_quien
+de_radio_3,Sosa,Nuestro. Creen que acá ya no queda nadie.,4.0,,lq_161_sosa_creen_que_no_queda_nadie
+de_radio_4,Sosa,¡Acá puesto tres! ¡Hay cuatro hombres en la loma! ¿Me copia?,4.6,,lq_162_sosa_hay_cuatro_hombres
+de_orden_1,Sosa,"No nos oyen. Beto, vení conmigo. Hay que ver por dónde bajar.",4.8,,lq_163_sosa_por_donde_bajar
+de_orden_2,Beto,¿Y ellos?,1.8,,lq_164_beto_y_ellos
+de_orden_3,Sosa,"Hablale vos, Martín. A mí ya no me escucha.",4.0,,lq_165_sosa_hablale_vos
+de_por_1,Martín,¿Por qué?,1.8,,lq_166_martin_por_que
+de_por_2,Ramón,Uno de esos es mío.,3.0,,lq_167_ramon_uno_es_mio
+de_por_3,Ramón,Le di yo. Lo vi caer. Y después empezó a llamar.,5.0,,lq_168_ramon_le_di_yo
+de_por_4,Ramón,No puedo bajar como si nada.,3.4,,lq_169_ramon_como_si_nada
+de_elige,Martín,Entonces me quedo con vos.,2.8,,lq_170_martin_me_quedo_con_vos
+de_elige,Martín,Levantate. Te llevo a la rastra.,2.8,,lq_171_martin_te_llevo_a_la_rastra
+de_elige,Martín,¿Y la carta? ¿Quién la lleva?,3.0,,lq_172_martin_quien_la_lleva
+de_quedo_1,Ramón,No. Vos andate.,2.4,,lq_173_ramon_vos_andate
+de_quedo_2,Martín,"Correte, que hace frío.",2.6,,lq_174_martin_correte
+de_quedo_3,Ramón,"Van a tirar acá, Martín.",3.0,,lq_175_ramon_van_a_tirar_aca
+de_quedo_4,Martín,Ya escuché.,1.8,,lq_176_martin_ya_escuche
+de_quedo_5,Ramón,A vos te espera tu vieja.,3.0,,lq_177_ramon_te_espera_tu_vieja
+de_quedo_6,Martín,"Y a vos, ¿quién te espera?",3.0,,lq_178_martin_quien_te_espera
+de_quedo_7,Ramón,No me hagas esto.,3.0,,lq_179_ramon_no_me_hagas_esto
+de_quedo_8,Martín,No te hago nada. Estoy sentado.,3.6,,lq_180_martin_estoy_sentado
+de_rastra_1,Ramón,Soltame.,1.8,,lq_181_ramon_soltame
+de_rastra_2,Martín,No.,1.4,,lq_182_martin_no
+de_rastra_3,Ramón,¡Soltame! ¡Vos no sabés!,2.8,,lq_183_ramon_vos_no_sabes
+de_rastra_4,Martín,"¡No, no sé! ¡Contámelo abajo!",3.2,,lq_184_martin_contamelo_abajo
+de_rastra_5,Ramón,No me agarres más así.,2.8,,lq_185_ramon_no_me_agarres
+de_rastra_6,Martín,"Abajo me pegás, si querés. Pero abajo.",4.2,,lq_186_martin_abajo_me_pegas
+de_carta_1,Ramón,Llevala vos.,2.2,,lq_187_ramon_llevala_vos
+de_carta_2,Martín,¿Y qué les digo?,2.4,,lq_188_martin_que_les_digo
+de_carta_3,Ramón,Está todo ahí.,2.4,,lq_189_ramon_esta_todo_ahi
+de_carta_4,Martín,¿Esto también?,2.4,,lq_190_martin_esto_tambien
+de_carta_5,Ramón,No. Esto no.,3.0,,lq_191_ramon_esto_no
+de_carta_6,Martín,Entonces le falta una hoja. Y esa la tenés que escribir vos.,5.0,,lq_192_martin_le_falta_una_hoja
+de_cae_1,Sosa,¡Se adelantaron! ¡Al suelo! ¡Beto! ¡BETO!,3.4,,lq_193_sosa_se_adelantaron
+de_cae_2,Martín,No oye. ¡No oye!,2.2,,lq_194_martin_no_oye
+de_fue_1,Beto,¿Qué hacés? ¿Qué pasó?,2.4,,lq_195_beto_que_haces
+de_fue_2,Beto,No la oí.,2.6,,lq_196_beto_no_la_oi
+de_fue_3,Martín,Ya sé.,1.8,,lq_197_martin_ya_se
+de_fue_quedo_1,Ramón,Dijiste que te quedabas.,3.0,,lq_198_ramon_dijiste_que_te_quedabas
+de_fue_quedo_2,Martín,Volví.,1.8,,lq_199_martin_volvi
+de_fue_quedo_3,Ramón,Yo te salí a buscar.,3.0,,lq_200_ramon_te_sali_a_buscar
+de_fue_rastra_1,Ramón,Me levanté solo. ¿Viste?,3.2,,lq_201_ramon_me_levante_solo
+de_fue_rastra_2,Martín,Vi.,1.6,,lq_202_martin_vi
+de_fue_carta_1,Ramón,La carta está sana. Yo no tanto.,3.8,,lq_203_ramon_la_carta_esta_sana
+de_fue_carta_2,Martín,Te falta una hoja.,2.6,,lq_204_martin_te_falta_una_hoja
+de_fue_carta_3,Ramón,Ya sé.,2.0,,lq_205_ramon_ya_se
+de_cubre_quedo_1,Ramón,Te quedaste.,2.4,,lq_206_ramon_te_quedaste
+de_cubre_quedo_2,Martín,Te dije.,2.0,,lq_207_martin_te_dije
+de_cubre_rastra_1,Ramón,Soltame.,2.0,,lq_208_ramon_soltame_bajo
+de_cubre_rastra_2,Ramón,No. No me sueltes.,3.2,,lq_209_ramon_no_me_sueltes
+de_cubre_carta_1,Ramón,La carta la llevo yo.,3.0,,lq_210_ramon_la_carta_la_llevo_yo
+de_cubre_carta_2,Martín,Más te vale.,2.2,,lq_211_martin_mas_te_vale
+de_beto_1,Beto,"Me tiró Sosa. Vos, ¿me viste?",3.4,,lq_212_beto_me_tiro_sosa
+de_beto_2,Martín,Te vi.,2.2,,lq_213_martin_te_vi
+de_beto_3,Beto,Está bien. Él tampoco podía solo.,3.8,,lq_214_beto_el_tampoco_podia_solo
+de_nadie_1,Ramón,Te quedaste duro.,2.8,,lq_215_ramon_te_quedaste_duro
+de_nadie_2,Martín,Sí.,1.8,,lq_216_martin_si_bajo
+de_nadie_3,Ramón,Como yo.,2.4,,lq_217_ramon_como_yo
+de_pierna_1,Sosa,¿Dónde te dio?,2.0,,lq_218_sosa_donde_te_dio
+de_pierna_2,Ramón,La pierna.,2.0,,lq_219_ramon_la_pierna_bajo
+de_pierna_3,Sosa,"Arriba, Ramón.",2.4,,lq_220_sosa_arriba_ramon_otra_vez
+de_pierna_4,Ramón,Voy.,2.2,,lq_221_ramon_voy
+de_pierna_5,Ramón,No me sostiene.,2.6,,lq_222_ramon_no_me_sostiene
+de_pierna_6,Martín,Te sostengo yo.,2.8,,lq_223_martin_te_sostengo_yo
+de_busca_beto,Martín,¡Beto! ¡Beto!,2.4,,lq_224_martin_llama_a_beto
+de_busca_ramon,Martín,¡Ramón!,2.0,,lq_225_martin_llama_a_ramon
+am_despierta_1,Sosa,Martín.,1.8,,lq_226_sosa_martin
+am_despierta_2,Sosa,Martín. ¿Me escuchás?,2.6,,lq_227_sosa_martin_me_escuchas
+am_despierta_3,Martín,Sí.,1.6,,lq_228_martin_si
+am_despierta_4,Sosa,Ya está. Pararon.,2.8,,lq_229_sosa_ya_esta_pararon
+am_lata_1,Martín,Se apagó sola.,2.4,am_lata_2,lq_230_martin_se_apago_sola
+am_lata_2,Ramón,Duró más que la noche.,3.0,,lq_231_ramon_duro_mas_que_la_noche
+am_pozo_1,Martín,Tres días cavándolo.,2.6,am_pozo_2,lq_232_martin_tres_dias_cavandolo
+am_pozo_2,Beto,¿Qué?,1.4,am_pozo_3,lq_233_beto_que
+am_pozo_3,Martín,Que aguantó.,2.2,,lq_234_martin_que_aguanto
+am_cruz_1,Martín,¿De quién es?,2.0,am_cruz_2,lq_235_martin_de_quien_es
+am_cruz_2,Sosa,No sé. No tenía nada encima con el nombre.,4.0,am_cruz_3,lq_236_sosa_no_se_no_tenia_nada
+am_cruz_3,Martín,¿Y por qué la hiciste?,2.6,am_cruz_4,lq_237_martin_y_por_que_la_hiciste
+am_cruz_4,Sosa,Porque alguien lo está esperando.,3.6,,lq_238_sosa_porque_alguien_lo_esta_esperando
+am_oye_1,Beto,El viento.,2.2,,lq_239_beto_el_viento
+am_oye_2,Beto,Lo escucho. De este lado.,3.0,,lq_240_beto_lo_escucho_de_este_lado
+am_oye_3,Martín,¿Me oís?,1.8,,lq_241_martin_me_ois
+am_oye_4,Beto,No grites.,2.0,,lq_242_beto_no_grites
+am_calla_1,Ramón,Ya no llama nadie.,3.2,,lq_243_ramon_ya_no_llama_nadie
+am_quedarse_1,Ramón,No te fuiste.,2.6,,lq_244_ramon_no_te_fuiste
+am_quedarse_2,Martín,No.,1.6,,lq_245_martin_no
+am_rastra_1,Ramón,Abajo te iba a pegar.,2.8,,lq_246_ramon_abajo_te_iba_a_pegar
+am_rastra_2,Martín,Todavía no llegamos abajo.,3.0,,lq_247_martin_todavia_no_llegamos_abajo
+am_carta_1,Ramón,¿Tenés un lápiz?,2.6,,lq_248_ramon_tenes_un_lapiz
+am_carta_2,Martín,Te consigo.,2.2,,lq_249_martin_te_consigo
+am_por_beto_1,Beto,"Cuando me tiraste, pensé que eras uno de ellos.",4.0,,lq_250_beto_cuando_me_tiraste_pense_que
+am_por_beto_2,Martín,Y yo pensé que no llegaba.,3.0,,lq_251_martin_y_yo_pense_que_no
+am_por_ramon_1,Beto,Sosa. Pesás una barbaridad.,3.0,,lq_252_beto_sosa_pesas_una_barbaridad
+am_por_ramon_2,Sosa,De nada.,2.0,,lq_253_sosa_de_nada
+am_por_nadie_1,Martín,No supe para dónde correr.,3.2,,lq_254_martin_no_supe_para_donde_correr
+am_por_nadie_2,Sosa,"Nadie sabe. El que diga que sí, miente.",3.8,,lq_255_sosa_nadie_sabe_el_que_diga
+am_somos_1,Sosa,Somos cuatro.,2.6,,lq_256_sosa_somos_cuatro
+am_somos_2,Beto,Siempre fuimos cuatro.,2.8,,lq_257_beto_siempre_fuimos_cuatro
+am_somos_3,Sosa,No. Éramos más.,3.4,,lq_258_sosa_no_eramos_mas
+am_nombre_1,Sosa,Fíjense si llevan algo con el nombre. Los tres.,4.0,,lq_259_sosa_fijense_si_llevan_algo_con
+am_nombre_2,Beto,¿Para qué?,1.8,,lq_260_beto_para_que
+am_nombre_3,Sosa,Para que nadie tenga que preguntar.,3.6,,lq_261_sosa_para_que_nadie_tenga_que
+am_laura_vecina_1,Beto,Tu vecina.,2.2,,lq_268_beto_tu_vecina
+am_laura_vecina_2,Martín,Laura. Se la llevaron.,3.8,,lq_269_martin_laura_se_la_llevaron
+am_laura_llevaron_1,Beto,La que se llevaron.,2.8,,lq_270_beto_la_que_se_llevaron
+am_laura_llevaron_2,Martín,Laura.,2.4,,lq_271_martin_laura
+am_laura_callo_1,Beto,Nunca me dijiste quién era.,3.0,,lq_272_beto_nunca_me_dijiste_quien_era
+am_laura_callo_2,Martín,Laura. Se llama Laura.,3.6,,lq_273_martin_laura_se_llama_laura
+am_foto_1,Martín,Esto no lo puse yo.,3.0,,lq_262_martin_esto_no_lo_puse_yo
+am_foto_2,Beto,¿Ese también sos vos?,2.6,am_foto_3,lq_263_beto_ese_tambien_sos_vos
+am_foto_3,Martín,También.,1.8,am_foto_4,lq_264_martin_tambien
+am_foto_4,Beto,Qué cara de bueno.,2.6,,lq_265_beto_que_cara_de_bueno
+am_foto_5,Martín,Tenía trece años.,3.2,,lq_266_martin_tenia_trece_anos
+am_mama_1,Mamá,"Martín, nunca dejes de aprender.",4.6,,lq_267_mama_martin_nunca_dejes_de_aprender

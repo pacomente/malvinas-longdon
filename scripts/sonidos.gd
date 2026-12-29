@@ -8,8 +8,11 @@ signal temblo(fuerza: float)
 
 ## Metros por segundo.
 const VELOCIDAD := 340.0
+## Hasta acá un tiro se siente en el pecho; más allá, los ajenos ya vienen con el eco de la ladera.
+const FAL_CERCA := 7.0
 const FAL_LEJOS := 150.0
 const EXPLOSION_CERCA := 40.0
+const EXPLOSION_MEDIA := 220.0
 ## Segundos que tarda cada eco en volver y hacia qué lado, en radianes.
 const ECOS: Array[Vector2] = [Vector2(0.42, 0.7), Vector2(0.85, -1.1)]
 const TIROS_MAG := 12
@@ -29,11 +32,20 @@ var _recuperar: Tween
 ## 0 oye bien, 1 aturdido.
 var _sordera := 0.0:
 	set(valor):
-		_sordera = valor
+		_sordera = clampf(valor, 0.0, 1.0)
 		var canal := AudioServer.get_bus_index(&"Mundo")
-		AudioServer.set_bus_volume_db(canal, SORDO_DB * valor)
-		AudioServer.set_bus_effect_enabled(canal, 0, valor > 0.0)
-		(AudioServer.get_bus_effect(canal, 0) as AudioEffectLowPassFilter).cutoff_hz = CORTE_ABIERTO * pow(SORDO_CORTE / CORTE_ABIERTO, valor)
+		if canal < 0:
+			push_warning("Sonidos: no existe el bus de audio 'Mundo'.")
+			return
+		AudioServer.set_bus_volume_db(canal, SORDO_DB * _sordera)
+		if AudioServer.get_bus_effect_count(canal) == 0:
+			return
+		var filtro := AudioServer.get_bus_effect(canal, 0) as AudioEffectLowPassFilter
+		if filtro == null:
+			push_warning("Sonidos: el primer efecto del bus 'Mundo' no es un filtro pasa-bajos.")
+			return
+		AudioServer.set_bus_effect_enabled(canal, 0, _sordera > 0.0)
+		filtro.cutoff_hz = CORTE_ABIERTO * pow(SORDO_CORTE / CORTE_ABIERTO, _sordera)
 
 
 # --- Lo básico
@@ -101,7 +113,8 @@ func oyente() -> Vector3:
 # --- El combate
 
 func disparo_fal(desde: Vector3) -> void:
-	tocar_en(&"fal_lejos" if oyente().distance_to(desde) > FAL_LEJOS else &"fal_cerca", desde)
+	var lejos := oyente().distance_to(desde)
+	tocar_en(&"fal_cerca" if lejos < FAL_CERCA else &"fal_ajeno" if lejos < FAL_LEJOS else &"fal_lejos", desde)
 
 
 ## Una ráfaga de doce. Llama a cada_tiro con cada estampido, para el fogonazo.
@@ -119,6 +132,13 @@ func disparo_propio(desde: Vector3, hacia: Vector3) -> void:
 		_en(eco.x, _eco.bind(desde + hacia.rotated(Vector3.UP, eco.y) * eco.x * VELOCIDAD / 2.0))
 
 
+## Un tiro de la MAG de Martín. Se corta cuando suelta el gatillo, por eso va de a uno.
+func tiro_mag(desde: Vector3, hacia: Vector3, con_eco: bool) -> void:
+	tocar_en(&"mag_tiro", desde)
+	if con_eco:
+		_en(ECOS[0].x, _eco.bind(desde + hacia.rotated(Vector3.UP, ECOS[0].y) * ECOS[0].x * VELOCIDAD / 2.0))
+
+
 func _eco(donde: Vector3) -> void:
 	tocar_en(&"eco_monte", donde)
 
@@ -127,14 +147,22 @@ func _eco(donde: Vector3) -> void:
 func explosion(donde: Vector3, a_cuanto := EXPLOSION_CERCA) -> void:
 	var lejos := oyente().distance_to(donde)
 	if lejos > EXPLOSION_CERCA:
-		_en(lejos / VELOCIDAD, tocar_en.bind(&"explosion_lejos", donde))
+		_en(lejos / VELOCIDAD, tocar_en.bind(&"explosion_media" if lejos < EXPLOSION_MEDIA else &"explosion_lejos", donde))
+		# A media distancia el suelo avisa: un temblor chico, junto con el estampido
+		if lejos < EXPLOSION_MEDIA:
+			_en(lejos / VELOCIDAD, temblo.emit.bind(0.30 * (1.0 - lejos / EXPLOSION_MEDIA)))
 		return
 	tocar_en(&"explosion_cerca", donde)
 	_en(0.6, tocar_en.bind(&"tierra_cayendo", donde))
 	temblo.emit(clampf(1.0 - lejos / EXPLOSION_CERCA, 0.25, 1.0))
 	if lejos <= a_cuanto:
-		tocar(&"zumbido_oido")
-		_aturdir()
+		ensordecer()
+
+
+## El mundo se apaga y queda el zumbido, y después vuelve: una explosión de cerca, o lo que oye el que quedó sordo.
+func ensordecer(segundos := SORDO) -> void:
+	tocar(&"zumbido_oido")
+	_aturdir(segundos)
 
 
 ## Un tiro ajeno, desde donde salió hasta donde pegó. Devuelve si pasó tan cerca que silbó.
@@ -179,12 +207,12 @@ func _elegir(id: StringName, fila: TablaSonidos.Fila) -> String:
 	return _ultimo[id]
 
 
-func _aturdir() -> void:
+func _aturdir(segundos: float) -> void:
 	if _recuperar:
 		_recuperar.kill()
 	_recuperar = create_tween()
 	_recuperar.tween_property(self, "_sordera", 1.0, 0.05)
-	_recuperar.tween_interval(SORDO)
+	_recuperar.tween_interval(segundos)
 	_recuperar.tween_property(self, "_sordera", 0.0, 0.8)
 
 

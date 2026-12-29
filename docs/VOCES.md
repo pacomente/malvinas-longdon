@@ -51,6 +51,15 @@ Grabar los gritos lejos del micrófono, a un metro o más, para que no saturen.
 | `lg_27_sosa_municion` | Sosa | Agarren munición. Esto no terminó. | Bajo, sin aire, después del tiroteo |
 | `lg_28_sosa_nadie` | Sosa | ¡Nadie se queda atrás! ¡Nadie! | Cansado, sosteniéndose |
 | `lg_29_beto_los_cuatro` | Beto | Acá estamos. Los cuatro. | Cansado, sosteniéndose |
+| `lg_50_sosa_a_la_mag` | Sosa | ¡Martín! ¡A la MAG, a la derecha! | Gritado, con la ametralladora |
+| `lg_51_beto_te_doy_la_cinta` | Beto | ¡Vení, vení! ¡Yo te doy la cinta! | Gritado, con la ametralladora |
+| `lg_52_beto_esta_cargada` | Beto | ¡Está cargada! ¡Dale, Martín, tirá! | Gritado, con la ametralladora |
+| `lg_53_beto_cinta_nueva` | Beto | ¡Cinta nueva! ¡Dale! | Gritado, con la ametralladora |
+| `lg_54_beto_lista` | Beto | ¡Lista! ¡Tirá! | Gritado, con la ametralladora |
+| `lg_55_beto_no_hay_mas_cinta` | Beto | ¡No hay más cinta! ¡Quedó un cajón ahí adelante, a la izquierda! | Gritado, con la ametralladora |
+| `lg_56_martin_voy_yo` | Martín | ¡Voy yo! ¡Cubrime! | Gritado, con la ametralladora |
+| `lg_57_sosa_corre` | Sosa | ¡Corré, Martín! ¡Corré! | Gritado, con la ametralladora |
+| `lg_58_beto_ponela_aca` | Beto | ¡Traé, traé! ¡Ponela acá! | Gritado, con la ametralladora |
 
 ### Cuando hieren a Ramón
 Con el combate encima: los de Ramón, sin aire; los demás, gritados.
@@ -113,6 +122,55 @@ Hablado bajo, con frío y cansancio. La carta la lee Mamá.
 | `fin_134_martin_no_pasa_nada_dormi` | Martín | No pasa nada. Dormí. |
 | `fin_135_ramon_si_pasa_algo_no` | Ramón | Si pasa algo, no me dejes acá. |
 | `fin_136_martin_no_te_voy_a` | Martín | No te voy a dejar. |
+
+## Los que quedan, escena 1 (ya funciona en el juego)
+Todo hablado bajo, de noche y con frío, a un palmo del micrófono. Las de Beto con Martín y las de Sosa con Ramón son del autor; las `lq_2x` las escribió Claude y falta aprobarlas.
+
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `lq_01_beto_lo_primero` | Beto | ¿Sabés qué es lo primero que voy a hacer cuando vuelva? | Contento de tener algo para contar |
+| `lq_02_martin_que` | Martín | ¿Qué? | Distraído, vuelve de otra cosa |
+| `lq_03_beto_dormir` | Beto | Voy a dormir tres días seguidos. | Muy serio, como un plan |
+| `lq_04_martin_vago` | Martín | Sos un vago. | Casi riéndose |
+| `lq_05_beto_tu_vieja` | Beto | Y vos vas a visitar a tu vieja, ¿no? | Más bajo, con cuidado |
+| `lq_06_martin_hace_mucho` | Martín | Sí. Hace mucho que no la veo. | Tarda en contestar |
+| `lq_07_beto_volver` | Beto | Entonces tenemos que volver. | Tranquilo, sin chiste |
+| `lq_20_radio_sin_novedad` | Radio | ...sin novedad en el sector. Cambio. | Voz de radio, lejos |
+| `lq_21_sosa_arrimate` | Sosa | Arrimate. Se escucha mal. | Bajo, sin mirarlo |
+| `lq_22_radio_puesto_dos` | Radio | ...puesto dos... sin novedad... repita. No se copia. Repita. | Voz de radio, cortada |
+| `lq_23_martin_que_dicen` | Martín | ¿Qué dicen? | Susurro |
+| `lq_24_sosa_tranquilo` | Sosa | Que está tranquilo. | Bajo |
+| `lq_25_martin_y_esta` | Martín | ¿Y está tranquilo? | Bajo |
+| `lq_26_sosa_callado` | Sosa | Está callado. No es lo mismo. | Bajo, mirando el valle |
+| `lq_08_ramon_sosa` | Ramón | Sosa... ¿vos creés que vamos a salir de esta? | Le cuesta preguntarlo |
+| `lq_09_sosa_juntos` | Sosa | No sé, Ramón. Pero mientras estemos juntos, nadie está solo. | Se toma un tiempo. Sin discurso |
+| `lq_10_ramon_carta` | Ramón | Tengo una carta en la mochila. | Casi para él |
+| `lq_11_sosa_para_quien` | Sosa | ¿Para quién? | Suave |
+| `lq_12_ramon_familia` | Ramón | Para mi familia. | Apenas se oye |
+| `lq_30_beto_paro_el_viento` | Beto | Paró el viento, nomás. | Aliviado, quiere charla |
+| `lq_31_sosa_no_para` | Sosa | Acá no para nunca. | Seco |
+| `lq_32_beto_envidia` | Beto | Se habrá ido a dormir. Qué envidia. | Chiste bajito |
+| `lq_33_ramon_tormenta` | Ramón | En mi casa, cuando para así, es que viene la tormenta. | Pensando en su casa |
+| `lq_34_martin_que_fue` | Martín | ¿Qué fue eso? | Susurro, asustado |
+| `lq_35_beto_oveja` | Beto | Una oveja. Habrá pisado una mina. | Chiste que no le sale |
+| `lq_36_sosa_escucha` | Sosa | Callate. Escuchá. | Cortante, bajo |
+| `lq_37_radio_puesto_uno` | Radio | ...puesto uno, puesto uno... ¿qué fue esa explosión? Cambio. | Voz de radio, apurada |
+| `lq_38_radio_gente` | Radio | ...acá no fuimos... hay gente adelante... repito... gente adelante... | Voz de radio, cortada |
+| `lq_39_radio_no_tiren` | Radio | ...no tiren, que son nuestros... no... no son... | Voz de radio, a los gritos |
+| `lq_40_sosa_puesto_tres` | Sosa | Acá puesto tres. ¿De qué lado vienen? Cambio. | Firme, para la radio |
+| `lq_41_ramon_no_contestan` | Ramón | ¿Por qué no contestan? | Finito, asustado |
+| `lq_42_sosa_tapa_la_lata` | Sosa | ¡Bengala! ¡La lata, Martín! ¡Tapá la lata! | Grito ahogado |
+| `lq_43_sosa_fijate` | Sosa | Andá hasta el pozo y fijate. Agachado. | Bajo, rápido |
+| `lq_44_martin_gente` | Martín | ¡Hay gente abajo! | Sin gritar, con el aire justo |
+| `lq_45_sosa_cuantos` | Sosa | ¿Cuántos? | De lejos, bajo |
+| `lq_46_martin_al_piso` | Martín | No sé... Se tiraron al piso. | Susurro |
+| `lq_47_martin_no_estan` | Martín | No están. Ya no están. | Se le va la voz |
+| `lq_48_sosa_volve` | Sosa | ¡Martín! ¡Volvé! ¡Volvé para acá! | Grito |
+| `lq_49_beto_mirame` | Beto | Ramón. Ramón, mirame. | Despacio, con cariño |
+| `lq_50_radio_adentro` | Radio | ...están adentro... están adentro del monte... | Voz de radio, se corta |
+| `lq_51_sosa_nadie_se_separa` | Sosa | El casco y el fusil. Y nadie se separa. | Bajo y claro, los cuida |
+| `lq_52_beto_tenemos_que_volver` | Beto | Tenemos que volver, ¿eh? | Sin chiste, casi pregunta |
+| `lq_53_martin_los_cuatro` | Martín | Los cuatro. | Bajo, para que sea verdad |
 
 ## El repliegue (ya funciona en el juego)
 Caminando, con la respiración cortada. Los avisos de artillería, gritados.
@@ -227,46 +285,6 @@ Bajo y despacio. Nadie llora ni declama.
 | `fin_094_martin_caminar_por_mi_cuadra` | Martín | Caminar por mi cuadra. |
 | `fin_095_beto_y_despues` | Beto | ¿Y después? |
 | `fin_096_martin_no_se` | Martín | No sé. |
-| `fin_097_oficial_esto_ya_esta_ganado` | Oficial | Esto ya está ganado, muchachos. |
-| `fin_098_oficial_aguanten_aca_en_dos` | Oficial | Aguanten acá. En dos semanas los relevan. |
-| `fin_099_beto_pregunta_y_cuando_se` | Beto | Pregunta. ¿Y cuándo se come? |
-| `fin_100_oficial_cuando_llegue_la_cocina` | Oficial | Cuando llegue la cocina. |
-| `fin_101_beto_y_la_cocina_sabe` | Beto | ¿Y la cocina sabe dónde estamos? |
-| `fin_102_ramon_cuantos_grados_hara` | Ramón | ¿Cuántos grados hará? |
-| `fin_103_martin_no_quiero_saber` | Martín | No quiero saber. |
-| `fin_104_beto_anda_a_dormir_la` | Beto | Andá a dormir, La Plata. Me toca a mí. |
-| `fin_105_ramon_otra_vez_se_lleno` | Ramón | Otra vez se llenó. |
-| `fin_106_martin_dame_el_jarro` | Martín | Dame el jarro. |
-| `fin_107_beto_consegui_una_lata` | Beto | Conseguí una lata. |
-| `fin_108_ramon_una_para_cada_uno` | Ramón | ¿Una para cada uno? |
-| `fin_109_beto_una` | Beto | Una. |
-| `fin_110_martin_en_tres_partes_iguales` | Martín | En tres partes. Iguales. |
-| `fin_111_martin_que_coma_ramon_primero` | Martín | Que coma Ramón primero. |
-| `fin_112_martin_guardemosla_para_manana` | Martín | Guardémosla para mañana. |
-| `fin_113_beto_la_tuya_es_mas` | Beto | La tuya es más grande. |
-| `fin_114_martin_es_una_cucharada_beto` | Martín | Es una cucharada, Beto. |
-| `fin_115_ramon_no_o_comemos_todos` | Ramón | No. O comemos todos o no come nadie. |
-| `fin_116_beto_entonces_comemos_todos_rapido` | Beto | Entonces comemos todos. Rápido. |
-| `fin_117_beto_manana_puede_no_haber` | Beto | Mañana puede no haber mañana. Dame. |
-| `fin_118_ramon_no_digas_eso` | Ramón | No digas eso. |
-| `fin_119_mama_martin_aca_tambien_hace` | Mamá | Martín: acá también hace frío, y yo pienso en el que hace allá. |
-| `fin_120_mama_te_teji_un_par` | Mamá | Te tejí un par de medias. No sé si llegan. |
-| `fin_121_mama_tu_papa_escucha_la` | Mamá | Tu papá escucha la radio todo el día. Dicen que vamos ganando. |
-| `fin_122_mama_yo_la_apago_cuando` | Mamá | Yo la apago cuando se duerme. |
-| `fin_123_mama_contame_si_comes` | Mamá | Contame si comés. |
-| `fin_124_ramon_que_dice` | Ramón | ¿Qué dice? |
-| `fin_125_martin_que_me_mando_medias` | Martín | Que me mandó medias. |
-| `fin_126_beto_llegaron` | Beto | ¿Llegaron? |
-| `fin_127_martin_llego_la_carta` | Martín | Llegó la carta. |
-| `fin_128_sosa_esta_noche_duerme_uno` | Sosa | Esta noche duerme uno solo por vez. |
-| `fin_129_beto_por_que_si_no` | Beto | ¿Por qué? Si no se escucha nada. |
-| `fin_130_sosa_por_eso` | Sosa | Por eso. |
-| `fin_131_ramon_vos_crees_que_vienen` | Ramón | ¿Vos creés que vienen? |
-| `fin_132_martin_no_se` | Martín | No sé. |
-| `fin_133_ramon_si_pasa_algo` | Ramón | Si pasa algo... |
-| `fin_134_martin_no_pasa_nada_dormi` | Martín | No pasa nada. Dormí. |
-| `fin_135_ramon_si_pasa_algo_no` | Ramón | Si pasa algo, no me dejes acá. |
-| `fin_136_martin_no_te_voy_a` | Martín | No te voy a dejar. |
 
 ## Capítulo 4
 
@@ -391,3 +409,289 @@ Martín tiene 13 años en el capítulo 1 y 14 en el 2: conviene que sea la misma
 | `pp_04_ramon_sabes_usar` | Ramón | ¿Vos sabés usar bien el fusil? | Preocupado |
 | `pp_05_martin_cinco_tiros` | Martín | Tiré cinco tiros en la instrucción. | Sin orgullo |
 | `pp_06_beto_cinco_mas` | Beto | Cinco más que yo, entonces. | Chiste sin ganas |
+
+## El contraataque (0.23.0): fuera del juego, no hace falta grabarla
+
+| Archivo | Quién | Línea | Emoción |
+|---|---|---|---|
+| `ca_01_beto_volvamos_a_subir` | Beto | Quieren que volvamos a subir, Martín. | Bajito |
+| `ca_02_martin_y_ramon` | Martín | ¿Y Ramón? | Preocupado |
+| `ca_03_beto_esta_vivo` | Beto | Con el enfermero. Está vivo. | Bajito |
+| `ca_04_sosa_peguense_a_mi` | Sosa | Péguense a mí. De piedra en piedra, y nadie se queda parado. | Firme |
+| `ca_05_sosa_al_camion` | Sosa | ¡Ahora! ¡Al camión! ¡Corran! | A los gritos |
+| `ca_06_sosa_en_las_piedras` | Sosa | ¡Están en las piedras! ¡Tiren! | A los gritos |
+| `ca_07_beto_ametralladora` | Beto | ¡Una ametralladora, allá arriba! ¡Al suelo! | A los gritos |
+| `ca_08_sosa_cambia_la_cinta` | Sosa | ¡Cuando cambia la cinta se corre! ¡Antes no! | A los gritos |
+| `ca_09_sosa_a_las_otras` | Sosa | ¡Vamos! ¡A las otras piedras! | A los gritos |
+| `ca_10_beto_encima` | Beto | ¡Los tenemos encima, Martín! | A los gritos |
+| `ca_11_sosa_con_granadas` | Sosa | ¡La ametralladora! ¡Con granadas! ¡Por el costado! | A los gritos |
+| `ca_12_beto_se_callo` | Beto | ¡Se calló! ¡Arriba! ¡Arriba! | A los gritos |
+| `ca_13_beto_es_nuestra` | Beto | ¡Es nuestra! ¡La loma es nuestra! | A los gritos |
+| `ca_14_sosa_den_vuelta` | Sosa | Den vuelta esa ametralladora. Van a volver. | A los gritos |
+| `ca_15_beto_son_muchos` | Beto | ¡Por la izquierda! ¡Son muchos! | A los gritos |
+| `ca_16_sosa_nos_cierran` | Sosa | ¡Nos cierran por atrás! ¡Abajo! ¡Abajo todos! | A los gritos |
+| `ca_17_beto_la_teniamos` | Beto | La teníamos. La teníamos. | Sin aire, vencido |
+| `ca_18_sosa_respira` | Sosa | Respirá, pibe. Respirá. | Bajito, cuidándolo |
+
+## Los que quedan, escena 3: El ataque enemigo (0.27.0)
+
+Líneas escritas por Claude, sin aprobar todavía. Las que son a los gritos conviene grabarlas lejos del micrófono.
+
+| Archivo | Quién | Texto | Cómo |
+|---|---|---|---|
+| `lq_54_beto_ves_algo` | Beto | Sosa, ¿ves algo? | Bajito, sin mirarlo |
+| `lq_55_sosa_nadie_tira` | Sosa | Nadie tira hasta que yo diga. Nadie. | Seco, bajo, sin discusión |
+| `lq_56_beto_el_alambre` | Beto | El alambre. Tocaron el alambre. | Casi sin aire |
+| `lq_57_sosa_quietos` | Sosa | Quietos. | Apenas un soplo |
+| `lq_58_sosa_ahora` | Sosa | ¡Ahora! ¡Fuego! | A los gritos |
+| `lq_59_sosa_ya_nos_vieron` | Sosa | ¡Ya nos vieron! ¡Tiren, tiren! | A los gritos, con bronca |
+| `lq_60_beto_sin_nada` | Beto | ¡Me quedé sin nada! ¡Martín! ¡Cargadores! | A los gritos, desesperado |
+| `lq_61_sosa_yo_te_cubro` | Sosa | ¡Andá, Martín! ¡Yo te cubro! | A los gritos |
+| `lq_62_beto_no_llegabas` | Beto | ¡Pensé que no llegabas! | A los gritos, casi riéndose |
+| `lq_63_martin_yo_tambien` | Martín | ¡Yo también! | A los gritos |
+| `lq_64_beto_se_meten` | Beto | ¡La izquierda, la izquierda! ¡Se meten por acá! | A los gritos |
+| `lq_65_sosa_ramon_contesta` | Sosa | ¡Ramón! ¡Ramón, contestá! | A los gritos, lo llama |
+| `lq_66_beto_no_esta_tirando` | Beto | ¡No está tirando, Martín! ¡Fijate! | A los gritos |
+| `lq_67_martin_soy_yo` | Martín | Ramón. Soy yo. | Bajo, cerca |
+| `lq_68_ramon_no_puedo` | Ramón | No puedo, Martín. No puedo. | Quebrado, temblando |
+| `lq_69_martin_quedate_conmigo` | Martín | No tires. Quedate acá conmigo, nada más. | Bajo, calmo, aunque tiene miedo |
+| `lq_70_ramon_no_te_vas` | Ramón | ¿No te vas? | Como un chico |
+| `lq_71_martin_no_me_voy` | Martín | No me voy. | Bajo, para que sea verdad |
+| `lq_72_sosa_aguanten` | Sosa | ¡Vienen todos! ¡Aguanten! | A los gritos |
+| `lq_73_sosa_entre_las_piedras` | Sosa | ¡Están adentro! ¡Están entre las piedras! | A los gritos |
+| `lq_74_martin_beto` | Martín | ¿Beto? | Bajo, no quiere entender |
+| `lq_75_martin_beto_grita` | Martín | ¡Beto! | Un grito que se le rompe |
+| `lq_76_sosa_siguen_viniendo` | Sosa | ¡No paren! ¡Siguen viniendo! | A los gritos, lejos |
+
+## Los que quedan, escena 4: Defensa en la posición (0.30.0)
+Las escribió Claude; faltan aprobar.
+
+| Archivo | Quién | Texto | Cómo |
+|---|---|---|---|
+| `lq_77_sosa_beto_no_contesta` | Sosa | ¡Beto no contesta, Martín! | A los gritos, mirando el humo |
+| `lq_78_martin_no_salgas` | Martín | ¡No salgas, Sosa! ¡Te van a dar! | A los gritos, con miedo |
+| `lq_79_sosa_voy_igual` | Sosa | Voy igual. Vos cubrime. | Seco, ya lo decidió |
+| `lq_80_sosa_me_tienen_clavado` | Sosa | ¡Me tienen clavado! ¡Cubrime, Martín! | A los gritos, contra el piso |
+| `lq_81_sosa_asi_no_paso` | Sosa | ¡Tirales! ¡Así no paso! | A los gritos, contra el piso |
+| `lq_82_sosa_segui_segui` | Sosa | ¡Así! ¡Seguí, seguí! | A los gritos, sin aire, arrastrándose |
+| `lq_83_sosa_lo_tapo_la_tierra` | Sosa | ¡Acá está! ¡Lo tapó la tierra! | A los gritos, desesperado |
+| `lq_84_sosa_respira` | Sosa | ¡Respira! ¡Dame tiempo, Martín! | A los gritos, no lo puede creer |
+| `lq_85_sosa_los_tengo_encima` | Sosa | ¡Los tengo encima! ¡Sacámelos! | A los gritos |
+| `lq_86_ramon_por_la_derecha` | Ramón | ¡Por la derecha! ¡Martín, se vienen por la derecha! | A los gritos; ya no tiembla |
+| `lq_87_sosa_ya_sale` | Sosa | ¡Lo tengo! ¡Ya sale, ya sale! | A los gritos, casi llorando |
+| `lq_88_martin_beto_mirame` | Martín | Beto. Mirame. | Bajo, cerca |
+| `lq_89_beto_no_te_escucho` | Beto | ¿Qué? No te escucho. | Más fuerte de lo que hace falta: quedó sordo |
+| `lq_90_martin_estas_bien` | Martín | ¿Estás bien? | Más fuerte, marcando la boca |
+| `lq_91_beto_me_zumba_todo` | Beto | Me zumba todo. Te veo mover la boca, nada más. | Fuerte y perdido, tocándose la oreja |
+| `lq_92_sosa_que_cargue` | Sosa | Que no se levante. Que cargue, si puede. | Sin aire, tratando de sonar tranquilo |
+| `lq_93_beto_que_dice` | Beto | ¿Qué dice? | Fuerte, mirando a uno y a otro |
+| `lq_94_martin_que_descanses` | Martín | Que descanses. | Bajo, casi sonriendo |
+| `lq_95_beto_pero_no_asi` | Beto | Quería dormir tres días. Pero no así. | Fuerte; un chiste que le sale a medias |
+| `lq_96_sosa_cuiden_los_tiros` | Sosa | ¡Ahí vienen de nuevo! ¡Cuiden los tiros! | A los gritos |
+| `lq_97_sosa_no_se_rinde_nadie` | Sosa | ¡Acá no se rinde nadie! | El grito más fuerte de la escena, ronco |
+| `lq_98_beto_martin_toma` | Beto | ¡MARTÍN! ¡TOMÁ! | Gritando de más, porque no se oye |
+| `lq_99_beto_ahi_va_otro` | Beto | ¡AHÍ VA OTRO! | Gritando de más, porque no se oye |
+| `lq_100_ramon_se_estan_yendo` | Ramón | Bajan. Se están yendo. | Bajo, sin creerlo |
+| `lq_101_sosa_dejenlos` | Sosa | No tiren más. Déjenlos. | Agotado |
+| `lq_102_martin_sosa` | Martín | ¿Sosa? | Bajo, en el silencio |
+| `lq_103_sosa_aca` | Sosa | Acá. | Bajo, cansado |
+| `lq_104_martin_ramon` | Martín | ¿Ramón? | Bajo |
+| `lq_105_ramon_aca_estoy` | Ramón | Acá estoy. | Bajo, firme |
+| `lq_106_martin_beto_otra_vez` | Martín | ¿Beto? | Bajo, con miedo |
+| `lq_107_martin_beto_mas_fuerte` | Martín | ¡Beto! | Más fuerte, asustado |
+| `lq_108_beto_aca_aca` | Beto | ¿Qué? ¡Ah! ¡Acá, acá! | Fuerte: recién se da cuenta de que lo llaman |
+
+## Los que quedan, escena 5: Los compañeros (0.31.0)
+Las escribió Claude; faltan aprobar.
+
+| Archivo | Quién | Texto | Cómo |
+|---|---|---|---|
+| `lq_109_sosa_vengan_atras` | Sosa | ¡Vengan! ¡Atrás, donde la lata! | A los gritos, pero cansado |
+| `lq_110_beto_martin_aca` | Beto | ¡MARTÍN! ¡ACÁ! | Demasiado fuerte: no se oye |
+| `lq_111_beto_estoy_gritando` | Beto | ¿ESTOY GRITANDO? | Demasiado fuerte |
+| `lq_112_martin_un_poco` | Martín | Un poco. | Con media sonrisa |
+| `lq_113_beto_y_ahora` | Beto | ¿Y ahora? | Casi un susurro |
+| `lq_114_martin_ahora_esta_bien` | Martín | Ahora está bien. | Marcando bien la boca |
+| `lq_115_beto_te_leo_la_boca` | Beto | Decime algo. A ver si te leo la boca. | Bajo, jugando |
+| `lq_116_martin_tenemos_que_volver` | Martín | Tenemos que volver. | Despacio, para que lo lea |
+| `lq_117_beto_eso_lo_dije_yo` | Beto | Eso lo dije yo. | Sonríe |
+| `lq_118_beto_hablame_igual` | Beto | Vos hablame igual. Aunque no escuche. | La sonrisa ya se fue |
+| `lq_119_sosa_tres_tipos` | Sosa | Nueve cargadores. Dos granadas. Tres tipos. | Cuenta para no pensar |
+| `lq_120_martin_cuatro` | Martín | Cuatro. | Seco |
+| `lq_121_sosa_no_se_da_vuelta` | Sosa | A Ramón lo llamé dos veces. No se da vuelta. | Preocupado, sin mostrarlo |
+| `lq_122_martin_voy_yo` | Martín | Voy yo. | Bajo |
+| `lq_123_sosa_no_lo_apures` | Sosa | No lo apures. Pero traelo. | Bajo, de padre |
+| `lq_124_martin_ramon_bajo` | Martín | Ramón. | Bajo, para no asustarlo |
+| `lq_125_martin_ya_pararon` | Martín | Soy yo, Martín. Ya pararon. | Bajo, despacio |
+| `lq_126_martin_ya_no_hace_falta` | Martín | Dame. Ya no hace falta. | Bajo, con cuidado |
+| `lq_127_ramon_los_estan_juntando` | Ramón | Los están juntando. | Sin voz, la mirada fija |
+| `lq_128_martin_si` | Martín | Sí. | Apenas |
+| `lq_129_ramon_llamaba_a_la_madre` | Ramón | Uno llamaba a la madre. | Sin voz |
+| `lq_130_ramon_le_entendia` | Ramón | Yo no sé inglés. Y le entendía. | Se le quiebra al final |
+| `lq_131_martin_te_estan_esperando` | Martín | Vení. Te están esperando. | Bajo |
+| `lq_132_sosa_algo_prendido` | Sosa | Fijate si quedó algo prendido. | Cansado, ocupándolos en algo |
+| `lq_133_martin_quedo_una` | Martín | Una. Quedó una. | Con cuidado, como si se fuera a apagar |
+| `lq_134_beto_como_yo` | Beto | Mirala. Enterrada y prendida. Como yo. | Bajo, riéndose de él mismo |
+| `lq_135_sosa_una_galleta` | Sosa | Queda una galleta. | Serio |
+| `lq_136_beto_una_para_cada_uno` | Beto | ¿Una para cada uno? | Leyó mal |
+| `lq_137_sosa_para_los_cuatro` | Sosa | Una para los cuatro. | Mostrando cuatro dedos |
+| `lq_138_sosa_nadie_solo` | Sosa | Escuchen. De acá en más, nadie hace nada solo. | Firme y bajo |
+| `lq_139_sosa_al_lado_de_otro` | Sosa | El que va a buscar agua, va con otro. El que duerme, duerme al lado de otro. | Firme y bajo |
+| `lq_140_sosa_que_van_a_hacer` | Sosa | Y me dicen qué van a hacer cuando vuelvan. Martín. | Es una orden, pero no lo parece |
+| `lq_141_martin_ver_a_mi_vieja` | Martín | Ver a mi vieja. | Tarda en decirlo |
+| `lq_142_beto_dormir_tres_dias` | Beto | Dormir. Tres días. | Sin gracia, sin chiste |
+| `lq_143_sosa_ramon_bajo` | Sosa | Ramón. | Suave |
+| `lq_144_sosa_lo_esta_pensando` | Sosa | Ramón lo está pensando. | Lo cuida |
+| `lq_145_martin_te_tiemblan` | Martín | Te tiemblan las manos. | Muy bajo, que no lo oigan |
+| `lq_146_sosa_es_el_frio` | Sosa | Es el frío. | Sin mirarlo |
+| `lq_147_martin_es_el_frio` | Martín | Sí. Es el frío. | Le sigue la mentira |
+| `lq_148_radio_contesten` | Radio | ...puesto uno... puesto dos... contesten... | Cortado, con ruido |
+| `lq_149_radio_repliegue` | Radio | ...al que escuche... repliegue... hacia el pueblo... repito... | Cortado, con ruido |
+| `lq_150_sosa_somos_cuatro` | Sosa | Acá puesto tres. Somos cuatro. Cambio. | Claro y despacio |
+| `lq_151_sosa_nos_vamos` | Sosa | Nos vamos. Los cuatro. | Firme |
+| `lq_152_sosa_arriba_ramon` | Sosa | Arriba, Ramón. | Suave |
+| `lq_153_ramon_yo_me_quedo` | Ramón | Yo me quedo. | Tranquilo. Es lo que asusta |
+
+## Los que quedan, escena 6: La decisión (0.32.0)
+Las escribió Claude; faltan aprobar. No se oyen todas en una partida: cambian con lo que elige Martín.
+
+| Archivo | Quién | Texto | Cómo |
+|---|---|---|---|
+| `lq_154_beto_que_dijo` | Beto | ¿Qué dijo? | No alcanzó a leerle la boca |
+| `lq_155_martin_que_se_queda` | Martín | Que se queda. | Moviendo bien la boca, para que Beto lea |
+| `lq_156_beto_donde` | Beto | ¿Dónde? | No es un chiste: no entiende |
+| `lq_157_sosa_no_queda_nada` | Sosa | Ramón. Acá no queda nada. | Bajo, con paciencia |
+| `lq_158_ramon_quedo_yo` | Ramón | Quedo yo. | Tranquilo. Es lo que más asusta |
+| `lq_159_radio_fuego_propio` | Radio | ...con la primera luz... fuego propio sobre la loma... repito... despejen la loma... | Cortada, con ruido |
+| `lq_160_martin_fuego_de_quien` | Martín | ¿Fuego de quién? | Ya lo entendió |
+| `lq_161_sosa_creen_que_no_queda_nadie` | Sosa | Nuestro. Creen que acá ya no queda nadie. | Sin levantar la vista de la radio |
+| `lq_162_sosa_hay_cuatro_hombres` | Sosa | ¡Acá puesto tres! ¡Hay cuatro hombres en la loma! ¿Me copia? | La única vez que levanta la voz |
+| `lq_163_sosa_por_donde_bajar` | Sosa | No nos oyen. Beto, vení conmigo. Hay que ver por dónde bajar. | Decide rápido; a Beto le hace señas |
+| `lq_164_beto_y_ellos` | Beto | ¿Y ellos? | Mira a Martín y a Ramón |
+| `lq_165_sosa_hablale_vos` | Sosa | Hablale vos, Martín. A mí ya no me escucha. | Le cuesta decirlo |
+| `lq_166_martin_por_que` | Martín | ¿Por qué? | Despacio |
+| `lq_167_ramon_uno_es_mio` | Ramón | Uno de esos es mío. | Mira para la ladera |
+| `lq_168_ramon_le_di_yo` | Ramón | Le di yo. Lo vi caer. Y después empezó a llamar. | Lo cuenta sin llorar |
+| `lq_169_ramon_como_si_nada` | Ramón | No puedo bajar como si nada. | Se le quiebra al final |
+| `lq_170_martin_me_quedo_con_vos` | Martín | Entonces me quedo con vos. | Tranquilo, sin heroísmo |
+| `lq_171_martin_te_llevo_a_la_rastra` | Martín | Levantate. Te llevo a la rastra. | Con bronca, porque tiene miedo |
+| `lq_172_martin_quien_la_lleva` | Martín | ¿Y la carta? ¿Quién la lleva? | Le nombra lo único que le importa |
+| `lq_173_ramon_vos_andate` | Ramón | No. Vos andate. | Lo sorprende |
+| `lq_174_martin_correte` | Martín | Correte, que hace frío. | Se sienta al lado, como si nada |
+| `lq_175_ramon_van_a_tirar_aca` | Ramón | Van a tirar acá, Martín. | Es la primera vez que se preocupa por algo |
+| `lq_176_martin_ya_escuche` | Martín | Ya escuché. | Mirando para adelante |
+| `lq_177_ramon_te_espera_tu_vieja` | Ramón | A vos te espera tu vieja. | Enojado con él |
+| `lq_178_martin_quien_te_espera` | Martín | Y a vos, ¿quién te espera? | Pregunta de verdad |
+| `lq_179_ramon_no_me_hagas_esto` | Ramón | No me hagas esto. | Bajo, sin mirarlo |
+| `lq_180_martin_estoy_sentado` | Martín | No te hago nada. Estoy sentado. | Suave |
+| `lq_181_ramon_soltame` | Ramón | Soltame. | Seco |
+| `lq_182_martin_no` | Martín | No. | Sin gritar |
+| `lq_183_ramon_vos_no_sabes` | Ramón | ¡Soltame! ¡Vos no sabés! | Explota |
+| `lq_184_martin_contamelo_abajo` | Martín | ¡No, no sé! ¡Contámelo abajo! | Le grita en la cara |
+| `lq_185_ramon_no_me_agarres` | Ramón | No me agarres más así. | Le tiembla la voz |
+| `lq_186_martin_abajo_me_pegas` | Martín | Abajo me pegás, si querés. Pero abajo. | Ya sin bronca |
+| `lq_187_ramon_llevala_vos` | Ramón | Llevala vos. | Saca el sobre de la campera |
+| `lq_188_martin_que_les_digo` | Martín | ¿Y qué les digo? | No la agarra |
+| `lq_189_ramon_esta_todo_ahi` | Ramón | Está todo ahí. | Le insiste con el sobre |
+| `lq_190_martin_esto_tambien` | Martín | ¿Esto también? | Señala alrededor con la cabeza |
+| `lq_191_ramon_esto_no` | Ramón | No. Esto no. | Tarda mucho en contestar |
+| `lq_192_martin_le_falta_una_hoja` | Martín | Entonces le falta una hoja. Y esa la tenés que escribir vos. | Le devuelve la mano con el sobre |
+| `lq_193_sosa_se_adelantaron` | Sosa | ¡Se adelantaron! ¡Al suelo! ¡Beto! ¡BETO! | Desesperado, de lejos |
+| `lq_194_martin_no_oye` | Martín | No oye. ¡No oye! | Entre dientes, y después gritando |
+| `lq_195_beto_que_haces` | Beto | ¿Qué hacés? ¿Qué pasó? | Aplastado, sin entender |
+| `lq_196_beto_no_la_oi` | Beto | No la oí. | Mira el pozo donde estaba parado |
+| `lq_197_martin_ya_se` | Martín | Ya sé. | Sin aire |
+| `lq_198_ramon_dijiste_que_te_quedabas` | Ramón | Dijiste que te quedabas. | Dolido, tirado afuera del reparo |
+| `lq_199_martin_volvi` | Martín | Volví. | Arrodillado al lado |
+| `lq_200_ramon_te_sali_a_buscar` | Ramón | Yo te salí a buscar. | Se sorprende él mismo |
+| `lq_201_ramon_me_levante_solo` | Ramón | Me levanté solo. ¿Viste? | Casi orgulloso, con dolor |
+| `lq_202_martin_vi` | Martín | Vi. | Le sale una sonrisa |
+| `lq_203_ramon_la_carta_esta_sana` | Ramón | La carta está sana. Yo no tanto. | La lleva contra el pecho |
+| `lq_204_martin_te_falta_una_hoja` | Martín | Te falta una hoja. | Bajito |
+| `lq_205_ramon_ya_se` | Ramón | Ya sé. | Acepta |
+| `lq_206_ramon_te_quedaste` | Ramón | Te quedaste. | No lo puede creer |
+| `lq_207_martin_te_dije` | Martín | Te dije. | Todavía encima de él |
+| `lq_208_ramon_soltame_bajo` | Ramón | Soltame. | Igual que antes, por costumbre |
+| `lq_209_ramon_no_me_sueltes` | Ramón | No. No me sueltes. | Se agarra de la manga |
+| `lq_210_ramon_la_carta_la_llevo_yo` | Ramón | La carta la llevo yo. | Es una decisión |
+| `lq_211_martin_mas_te_vale` | Martín | Más te vale. | Aliviado |
+| `lq_212_beto_me_tiro_sosa` | Beto | Me tiró Sosa. Vos, ¿me viste? | No lo dice con bronca, y por eso duele |
+| `lq_213_martin_te_vi` | Martín | Te vi. | No se justifica |
+| `lq_214_beto_el_tampoco_podia_solo` | Beto | Está bien. Él tampoco podía solo. | Mira a Ramón, no a Martín |
+| `lq_215_ramon_te_quedaste_duro` | Ramón | Te quedaste duro. | Encima de Martín: lo cubrió él |
+| `lq_216_martin_si_bajo` | Martín | Sí. | Avergonzado |
+| `lq_217_ramon_como_yo` | Ramón | Como yo. | Lo entiende mejor que nadie |
+| `lq_218_sosa_donde_te_dio` | Sosa | ¿Dónde te dio? | Llega corriendo |
+| `lq_219_ramon_la_pierna_bajo` | Ramón | La pierna. | Apretando los dientes |
+| `lq_220_sosa_arriba_ramon_otra_vez` | Sosa | Arriba, Ramón. | Igual que en la escena 5 |
+| `lq_221_ramon_voy` | Ramón | Voy. | Lo contrario de "Yo me quedo" |
+| `lq_222_ramon_no_me_sostiene` | Ramón | No me sostiene. | Lo intentó |
+| `lq_223_martin_te_sostengo_yo` | Martín | Te sostengo yo. | Sin dudar |
+| `lq_224_martin_llama_a_beto` | Martín | ¡Beto! ¡Beto! | Entre el humo. Sabe que no lo puede oír |
+| `lq_225_martin_llama_a_ramon` | Martín | ¡Ramón! | Entre el humo |
+| `fin_dec_01_ramon_en_serio` | Ramón | ¿En serio te ibas a quedar? | En el repliegue, según lo que eligió Martín |
+| `fin_dec_02_martin_ya_estaba_sentado` | Martín | Ya estaba sentado. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_03_ramon_todavia_me_duele` | Ramón | Todavía me duele de cuando me agarraste. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_04_martin_me_debes_una_pina` | Martín | Me debés una piña. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_05_ramon_cuando_pueda_pararme` | Ramón | Cuando pueda pararme. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_06_ramon_si_me_duermo` | Ramón | Si me duermo, la carta está en el bolsillo de adentro. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_07_martin_le_falta_una_hoja` | Martín | No te duermas. Le falta una hoja. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_08_beto_la_vi_venir` | Beto | Ésa la vi venir solo. Para que sepas. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_09_martin_no_te_alejes` | Martín | Igual, no te alejes. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_10_beto_avisame_a_mi` | Beto | La próxima, avisame a mí también. | En el repliegue, según lo que eligió Martín |
+| `fin_dec_11_martin_te_aviso` | Martín | Te aviso. | En el repliegue, según lo que eligió Martín |
+
+## Los que quedan, escena 7: Los que quedan (0.33.1)
+Las escribió Claude y faltan aprobar, menos la de la madre, que es del autor. No se oyen todas en una partida: algunas cambian con lo que se eligió en la escena 6.
+
+| Archivo | Quién | Texto | Cómo |
+|---|---|---|---|
+| `lq_226_sosa_martin` | Sosa | Martín. | Bajo, cansado, sin apuro |
+| `lq_227_sosa_martin_me_escuchas` | Sosa | Martín. ¿Me escuchás? | Bajo, cansado, sin apuro |
+| `lq_228_martin_si` | Martín | Sí. | Bajo, cansado, sin apuro |
+| `lq_229_sosa_ya_esta_pararon` | Sosa | Ya está. Pararon. | Bajo, cansado, sin apuro |
+| `lq_230_martin_se_apago_sola` | Martín | Se apagó sola. | Bajo, cansado, sin apuro |
+| `lq_231_ramon_duro_mas_que_la_noche` | Ramón | Duró más que la noche. | Bajo, cansado, sin apuro |
+| `lq_232_martin_tres_dias_cavandolo` | Martín | Tres días cavándolo. | Bajo, cansado, sin apuro |
+| `lq_233_beto_que` | Beto | ¿Qué? | Bajo, cansado, sin apuro |
+| `lq_234_martin_que_aguanto` | Martín | Que aguantó. | Bajo, cansado, sin apuro |
+| `lq_235_martin_de_quien_es` | Martín | ¿De quién es? | Bajo, cansado, sin apuro |
+| `lq_236_sosa_no_se_no_tenia_nada` | Sosa | No sé. No tenía nada encima con el nombre. | Bajo, cansado, sin apuro |
+| `lq_237_martin_y_por_que_la_hiciste` | Martín | ¿Y por qué la hiciste? | Bajo, cansado, sin apuro |
+| `lq_238_sosa_porque_alguien_lo_esta_esperando` | Sosa | Porque alguien lo está esperando. | Como si fuera obvio |
+| `lq_239_beto_el_viento` | Beto | El viento. | Bajo, cansado, sin apuro |
+| `lq_240_beto_lo_escucho_de_este_lado` | Beto | Lo escucho. De este lado. | Bajo, cansado, sin apuro |
+| `lq_241_martin_me_ois` | Martín | ¿Me oís? | Bajo, cansado, sin apuro |
+| `lq_242_beto_no_grites` | Beto | No grites. | Seco. Es el primer chiste que le sale |
+| `lq_243_ramon_ya_no_llama_nadie` | Ramón | Ya no llama nadie. | Bajo, cansado, sin apuro |
+| `lq_244_ramon_no_te_fuiste` | Ramón | No te fuiste. | Según lo que eligió Martín en la escena 6 |
+| `lq_245_martin_no` | Martín | No. | Según lo que eligió Martín en la escena 6 |
+| `lq_246_ramon_abajo_te_iba_a_pegar` | Ramón | Abajo te iba a pegar. | Según lo que eligió Martín en la escena 6 |
+| `lq_247_martin_todavia_no_llegamos_abajo` | Martín | Todavía no llegamos abajo. | Según lo que eligió Martín en la escena 6 |
+| `lq_248_ramon_tenes_un_lapiz` | Ramón | ¿Tenés un lápiz? | Según lo que eligió Martín en la escena 6 |
+| `lq_249_martin_te_consigo` | Martín | Te consigo. | Según lo que eligió Martín en la escena 6 |
+| `lq_250_beto_cuando_me_tiraste_pense_que` | Beto | Cuando me tiraste, pensé que eras uno de ellos. | Según lo que eligió Martín en la escena 6 |
+| `lq_251_martin_y_yo_pense_que_no` | Martín | Y yo pensé que no llegaba. | Según lo que eligió Martín en la escena 6 |
+| `lq_252_beto_sosa_pesas_una_barbaridad` | Beto | Sosa. Pesás una barbaridad. | Según lo que eligió Martín en la escena 6 |
+| `lq_253_sosa_de_nada` | Sosa | De nada. | Según lo que eligió Martín en la escena 6 |
+| `lq_254_martin_no_supe_para_donde_correr` | Martín | No supe para dónde correr. | Según lo que eligió Martín en la escena 6 |
+| `lq_255_sosa_nadie_sabe_el_que_diga` | Sosa | Nadie sabe. El que diga que sí, miente. | Según lo que eligió Martín en la escena 6 |
+| `lq_256_sosa_somos_cuatro` | Sosa | Somos cuatro. | Bajo, cansado, sin apuro |
+| `lq_257_beto_siempre_fuimos_cuatro` | Beto | Siempre fuimos cuatro. | Bajo, cansado, sin apuro |
+| `lq_258_sosa_no_eramos_mas` | Sosa | No. Éramos más. | Sin dramatizar. Los está contando |
+| `lq_259_sosa_fijense_si_llevan_algo_con` | Sosa | Fíjense si llevan algo con el nombre. Los tres. | Bajo, cansado, sin apuro |
+| `lq_260_beto_para_que` | Beto | ¿Para qué? | Bajo, cansado, sin apuro |
+| `lq_261_sosa_para_que_nadie_tenga_que` | Sosa | Para que nadie tenga que preguntar. | Bajo, cansado, sin apuro |
+| `lq_268_beto_tu_vecina` | Beto | Tu vecina. | Si en el capítulo 4 Martín le dijo "Mi vecina" |
+| `lq_269_martin_laura_se_la_llevaron` | Martín | Laura. Se la llevaron. | Le cuesta. Es la primera vez que se lo dice |
+| `lq_270_beto_la_que_se_llevaron` | Beto | La que se llevaron. | Si Martín ya le había contado |
+| `lq_271_martin_laura` | Martín | Laura. | Bajo |
+| `lq_272_beto_nunca_me_dijiste_quien_era` | Beto | Nunca me dijiste quién era. | Si Martín guardó la foto sin contestar |
+| `lq_273_martin_laura_se_llama_laura` | Martín | Laura. Se llama Laura. | En presente |
+| `lq_262_martin_esto_no_lo_puse_yo` | Martín | Esto no lo puse yo. | Para él |
+| `lq_263_beto_ese_tambien_sos_vos` | Beto | ¿Ese también sos vos? | Bajo, cansado, sin apuro |
+| `lq_264_martin_tambien` | Martín | También. | Bajo, cansado, sin apuro |
+| `lq_265_beto_que_cara_de_bueno` | Beto | Qué cara de bueno. | Bajo, cansado, sin apuro |
+| `lq_266_martin_tenia_trece_anos` | Martín | Tenía trece años. | Bajo, cansado, sin apuro |
+| `lq_267_mama_martin_nunca_dejes_de_aprender` | Mamá | Martín, nunca dejes de aprender. | Tibia, cerca, sin apuro. **Esta línea es del autor.** Es la misma que dice en la cocina de 1976 |
+| `c1_06_mama_nunca_dejes_de_aprender` | Mamá | Martín, nunca dejes de aprender. | Capítulo 1, en la cocina de 1976, después de que habla el padre. Es la línea del autor que vuelve en la escena 7 |

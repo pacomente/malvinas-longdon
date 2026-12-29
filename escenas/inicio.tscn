@@ -100,6 +100,41 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Capítulo 8: el pozo"
 
+[node name="Quedan" type="Button" parent="Botones"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Malvinas 2.0, capítulo III: los que quedan"
+
+[node name="NocheCambia" type="Button" parent="Botones"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Los que quedan, escena 2: la noche cambia"
+
+[node name="ElAtaque" type="Button" parent="Botones"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Los que quedan, escena 3: el ataque"
+
+[node name="LaDefensa" type="Button" parent="Botones"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Los que quedan, escena 4: la defensa"
+
+[node name="LosCompaneros" type="Button" parent="Botones"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Los que quedan, escena 5: los compañeros"
+
+[node name="LaDecision" type="Button" parent="Botones"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Los que quedan, escena 6: la decisión"
+
+[node name="ElAmanecer" type="Button" parent="Botones"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Los que quedan, escena 7: el amanecer"
+
 [node name="Repliegue" type="Button" parent="Botones"]
 layout_mode = 2
 size_flags_horizontal = 3

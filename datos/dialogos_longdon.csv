@@ -47,3 +47,67 @@ levanta_1b,Ramón,"No me sueltes, Martín.",,levanta_1c,lg_34_ramon_no_me_suelte
 levanta_1c,Martín,No te suelto.,,,lg_35_martin_no_te_suelto
 final_1,Sosa,¡Nadie se queda atrás! ¡Nadie!,,final_1b,lg_36_sosa_nadie
 final_1b,Beto,Acá estamos. Los cuatro.,,,lg_37_beto_los_cuatro
+mag_1,Sosa,"¡Martín! ¡A la MAG, a la derecha!",,mag_1b,lg_50_sosa_a_la_mag
+mag_1b,Beto,"¡Vení, vení! ¡Yo te doy la cinta!",,,lg_51_beto_te_doy_la_cinta
+monta_1,Beto,"¡Está cargada! ¡Dale, Martín, tirá!",,,lg_52_beto_esta_cargada
+cinta_1,Beto,¡Cinta nueva! ¡Dale!,,,lg_53_beto_cinta_nueva
+cinta_2,Beto,¡Lista! ¡Tirá!,,,lg_54_beto_lista
+sin_cinta_1,Beto,"¡No hay más cinta! ¡Quedó un cajón ahí adelante, a la izquierda!",,sin_cinta_1b,lg_55_beto_no_hay_mas_cinta
+sin_cinta_1b,Martín,¡Voy yo! ¡Cubrime!,,,lg_56_martin_voy_yo
+agarra_1,Sosa,"¡Corré, Martín! ¡Corré!",,,lg_57_sosa_corre
+vuelve_1,Beto,"¡Traé, traé! ¡Ponela acá!",,,lg_58_beto_ponela_aca
+at_ves_1,Beto,"Sosa, ¿ves algo?",2.4,,lq_54_beto_ves_algo
+at_ves_2,Sosa,Nadie tira hasta que yo diga. Nadie.,3.6,,lq_55_sosa_nadie_tira
+at_alambre_1,Beto,El alambre. Tocaron el alambre.,2.8,,lq_56_beto_el_alambre
+at_alambre_2,Sosa,Quietos.,1.6,,lq_57_sosa_quietos
+at_ahora,Sosa,¡Ahora! ¡Fuego!,2.2,,lq_58_sosa_ahora
+at_antes,Sosa,"¡Ya nos vieron! ¡Tiren, tiren!",2.4,,lq_59_sosa_ya_nos_vieron
+at_beto_1,Beto,¡Me quedé sin nada! ¡Martín! ¡Cargadores!,3.0,at_beto_2,lq_60_beto_sin_nada
+at_beto_2,Sosa,"¡Andá, Martín! ¡Yo te cubro!",2.4,,lq_61_sosa_yo_te_cubro
+at_beto_3,Beto,¡Pensé que no llegabas!,2.2,at_beto_4,lq_62_beto_no_llegabas
+at_beto_4,Martín,¡Yo también!,1.8,,lq_63_martin_yo_tambien
+at_izquierda,Beto,"¡La izquierda, la izquierda! ¡Se meten por acá!",3.0,,lq_64_beto_se_meten
+at_ramon_1,Sosa,"¡Ramón! ¡Ramón, contestá!",2.8,at_ramon_2,lq_65_sosa_ramon_contesta
+at_ramon_2,Beto,"¡No está tirando, Martín! ¡Fijate!",2.8,,lq_66_beto_no_esta_tirando
+at_hombro_1,Martín,Ramón. Soy yo.,2.4,at_hombro_2,lq_67_martin_soy_yo
+at_hombro_2,Ramón,"No puedo, Martín. No puedo.",3.4,at_hombro_3,lq_68_ramon_no_puedo
+at_hombro_3,Martín,"No tires. Quedate acá conmigo, nada más.",3.6,at_hombro_4,lq_69_martin_quedate_conmigo
+at_hombro_4,Ramón,¿No te vas?,2.2,at_hombro_5,lq_70_ramon_no_te_vas
+at_hombro_5,Martín,No me voy.,2.0,,lq_71_martin_no_me_voy
+at_todos_1,Sosa,¡Vienen todos! ¡Aguanten!,2.4,,lq_72_sosa_aguanten
+at_adentro_1,Sosa,¡Están adentro! ¡Están entre las piedras!,2.8,,lq_73_sosa_entre_las_piedras
+at_fin_1,Martín,¿Beto?,2.0,,lq_74_martin_beto
+at_fin_2,Martín,¡Beto!,2.2,,lq_75_martin_beto_grita
+at_fin_3,Sosa,¡No paren! ¡Siguen viniendo!,2.6,,lq_76_sosa_siguen_viniendo
+de_voy_1,Sosa,"¡Beto no contesta, Martín!",2.4,,lq_77_sosa_beto_no_contesta
+de_voy_2,Martín,"¡No salgas, Sosa! ¡Te van a dar!",2.6,,lq_78_martin_no_salgas
+de_voy_3,Sosa,Voy igual. Vos cubrime.,2.6,,lq_79_sosa_voy_igual
+de_fija_1,Sosa,"¡Me tienen clavado! ¡Cubrime, Martín!",2.8,,lq_80_sosa_me_tienen_clavado
+de_fija_2,Sosa,¡Tirales! ¡Así no paso!,2.2,,lq_81_sosa_asi_no_paso
+de_pasa_1,Sosa,"¡Así! ¡Seguí, seguí!",2.0,,lq_82_sosa_segui_segui
+de_tierra_1,Sosa,¡Acá está! ¡Lo tapó la tierra!,2.8,de_tierra_2,lq_83_sosa_lo_tapo_la_tierra
+de_tierra_2,Sosa,"¡Respira! ¡Dame tiempo, Martín!",2.8,,lq_84_sosa_respira
+de_cerca_1,Sosa,¡Los tengo encima! ¡Sacámelos!,2.4,,lq_85_sosa_los_tengo_encima
+de_ramon_1,Ramón,"¡Por la derecha! ¡Martín, se vienen por la derecha!",3.0,,lq_86_ramon_por_la_derecha
+de_sale_1,Sosa,"¡Lo tengo! ¡Ya sale, ya sale!",2.4,,lq_87_sosa_ya_sale
+de_beto_1,Martín,Beto. Mirame.,2.2,,lq_88_martin_beto_mirame
+de_beto_2,Beto,¿Qué? No te escucho.,2.6,,lq_89_beto_no_te_escucho
+de_beto_3,Martín,¿Estás bien?,1.8,,lq_90_martin_estas_bien
+de_beto_4,Beto,"Me zumba todo. Te veo mover la boca, nada más.",4.0,,lq_91_beto_me_zumba_todo
+de_beto_5,Sosa,"Que no se levante. Que cargue, si puede.",3.2,,lq_92_sosa_que_cargue
+de_beto_6,Beto,¿Qué dice?,1.8,,lq_93_beto_que_dice
+de_beto_7,Martín,Que descanses.,2.0,,lq_94_martin_que_descanses
+de_beto_8,Beto,Quería dormir tres días. Pero no así.,3.6,,lq_95_beto_pero_no_asi
+de_todo_1,Sosa,¡Ahí vienen de nuevo! ¡Cuiden los tiros!,3.0,,lq_96_sosa_cuiden_los_tiros
+de_nadie_1,Sosa,¡Acá no se rinde nadie!,2.6,,lq_97_sosa_no_se_rinde_nadie
+de_toma_1,Beto,¡MARTÍN! ¡TOMÁ!,2.0,,lq_98_beto_martin_toma
+de_toma_2,Beto,¡AHÍ VA OTRO!,1.8,,lq_99_beto_ahi_va_otro
+de_bajan_1,Ramón,Bajan. Se están yendo.,2.8,de_bajan_2,lq_100_ramon_se_estan_yendo
+de_bajan_2,Sosa,No tiren más. Déjenlos.,2.8,,lq_101_sosa_dejenlos
+de_lista_1,Martín,¿Sosa?,1.8,,lq_102_martin_sosa
+de_lista_2,Sosa,Acá.,1.6,,lq_103_sosa_aca
+de_lista_3,Martín,¿Ramón?,1.8,,lq_104_martin_ramon
+de_lista_4,Ramón,Acá estoy.,2.0,,lq_105_ramon_aca_estoy
+de_lista_5,Martín,¿Beto?,1.8,,lq_106_martin_beto_otra_vez
+de_lista_6,Martín,¡Beto!,1.8,,lq_107_martin_beto_mas_fuerte
+de_lista_7,Beto,"¿Qué? ¡Ah! ¡Acá, acá!",2.8,,lq_108_beto_aca_aca

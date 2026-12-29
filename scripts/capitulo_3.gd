@@ -133,6 +133,8 @@ func _al_terminar_relato() -> void:
 	_mama.animar("Gol", false)
 	_papa.sonreir(0.7, 0.5)
 	_mama.sonreir(0.6, 0.8)
+	_papa.cara.gritar("gol goool", 2.6)
+	_mama.cara.gritar("gool", 1.6)
 	_barrio.play()
 	await _esperar(0.95)
 	_papa.animar("Festejar")

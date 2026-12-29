@@ -2,11 +2,11 @@
 
 Cada recurso externo del juego, con su licencia. Los marcados CC0 se pueden usar sin pedir permiso.
 
-## Personajes (assets/modelos: padre, madre, padre_camara, padre_living, madre_living, padre_pie, madre_pie, laura, martin, elvira, elvira_panuelo, hombre, zapato, vecino_1 a vecino_12 y siluetas)
-- Cuerpo, piel, pelo y ropa de base: MakeHuman / MPFB, "MakeHuman system assets". CC0 1.0 - https://static.makehumancommunity.org
-- Postura sentada de base: "Universal Animation Library", Quaternius. CC0 1.0 - https://quaternius.com/packs/universalanimationlibrary.html
-- Chaleco, camisa, saco, vestido, rodete y postura: hechos para este proyecto (herramientas/generar_padres.py).
-- Ropa, posturas y cámara de fotos de Laura, Martín y el papá de pie: hechos para este proyecto (herramientas/generar_vecinos.py). Los gestos al hablar y la respiración parten de la "Universal Animation Library".
+## Personajes (assets/modelos: padre, madre, padre_camara, padre_living, madre_living, padre_pie, madre_pie, laura, martin, elvira, elvira_panuelo, hombre, zapato, vecino_1 a vecino_12 y gente_lejos)
+- Cuerpos, caras, ropa y movimientos (desde la 0.22.0): "Microsoft Rocketbox Avatar Library", © 2020 Microsoft, licencia MIT (el texto está más abajo). https://github.com/microsoft/Microsoft-Rocketbox. Se usan 26 personas de la biblioteca, con los colores de la ropa retocados. No son personas reales del relato. Se arman con herramientas/civil_real.py.
+- Zapato, camisas y camas de los que duermen, y proporciones del esqueleto: MakeHuman / MPFB, "MakeHuman system assets". CC0 1.0 - https://static.makehumancommunity.org
+- Posturas de sentado, y el salto y los gestos del festejo: parten de la "Universal Animation Library", Quaternius. CC0 1.0 - https://quaternius.com/packs/universalanimationlibrary.html
+- Cámara de fotos, pañuelo, gorra, mantita, carta, máquina de cortar el pelo y capa: hechos para este proyecto (herramientas/generar_padres.py y generar_vecinos.py).
 
 ## Texturas
 - painted_plaster_wall: Amal Kumar, Poly Haven. CC0 1.0 - https://polyhaven.com/a/painted_plaster_wall
@@ -78,9 +78,24 @@ Grabaciones CC0 1.0 de freesound.org:
 - espoleta: sonido 876008, loganzsound. https://freesound.org/s/876008/
 
 ## Sonidos del combate (assets/audio)
-- Combate y Ambiente (19 archivos): los mandó el autor el 25/12/2026 en Sonidos_Malvinas.zip. Según su LEEME, están sintetizados desde cero para este proyecto y no salen de películas ni de bancos de sonido.
+- Combate y Ambiente (19 archivos): (las bombas se cambiaron en la 0.26.2, ver "Bombas") los mandó el autor el 25/12/2026 en Sonidos_Malvinas.zip. Según su LEEME, están sintetizados desde cero para este proyecto y no salen de películas ni de bancos de sonido.
 - Archivo_Rotondo (5 archivos): recortes del video de Eduardo Rotondo, mandados por el autor, que dijo tener los derechos. El LEEME pide usarlos solo si el permiso escrito cubre también el audio. "columna_en_el_pueblo" suena en el capítulo 7, parte 1; los otros cuatro todavía no se usan.
   Crédito: Audio de archivo: Eduardo Rotondo. Usado con autorización.
+
+## Bombas (0.26.2)
+
+Grabaciones reales de freesound.org, todas CC0, guardadas en herramientas/sonidos_base y mezcladas con herramientas/mezclar_bombas.py. De ahí salen explosion_cerca, explosion_media, explosion_lejos y tierra_cayendo (assets/audio/Combate) y batalla_lejana_loop (assets/audio/Ambiente). Reemplazan a las sintetizadas de Sonidos_Malvinas.zip.
+
+- canon_k55: "K-55 Artillery", qubodup, de un video del gobierno de Estados Unidos. https://freesound.org/s/184365/
+- canon_ejercito: "Artillery Gunfire", qubodup. https://freesound.org/s/239137/
+- canon_tiros: "Artillery Shots", qubodup. https://freesound.org/s/182822/
+- explosion_tierra: "S17-25 Land explosion", craigsmith. https://freesound.org/s/674898/
+- bombardeo: "S16-31 Bombardment with distant explosions", craigsmith. https://freesound.org/s/675609/
+- derrumbe: "S09-15 Falling rock & dirt debris", craigsmith. https://freesound.org/s/675728/
+
+El silbido de la granada que cae (silbido_01 a silbido_03, assets/audio/Combate) se mezcla con herramientas/mezclar_silbido.py, también de freesound.org y CC0:
+- silbido_1 y silbido_2: "Incoming mortar 1" y "Incoming mortar 3", Zagge28. https://freesound.org/s/241840/ y https://freesound.org/s/241838/ . La ficha no dice si es una grabación directa o un efecto armado.
+- silbido_canon: "R12-28-Cannon Shot and Whistling", craigsmith, de un archivo de efectos de cine. https://freesound.org/s/486026/
 
 ## Hecho para este proyecto
 - Casa, calle, muebles, radio, sonidos, código.
@@ -103,9 +118,18 @@ Todos CC0, https://polyhaven.com. Preparados con herramientas/preparar_escaneado
 
 - Rocas (assets/escaneados/rocas.glb): "Rock Moss Set 01" y "Rock Moss Set 02".
 - Matas (assets/escaneados/matas.glb): "Grass Medium 02" y "Wild Rooibos Bush".
-- Cajones (assets/escaneados/cajones.glb, todavía sin usar): "Old Military Crate" y "Ammo Box".
+- Cajones (assets/escaneados/cajones.glb): "Old Military Crate" y "Ammo Box".
 - Suelo (assets/texturas): "Brown Mud 03", "Brown Mud Rocks 01" y "Burned Ground 01".
 - Cielo de tormenta (assets/texturas/cielo_tormenta.jpg): "Mud Road (Pure Sky)".
+- Grano de las piedras (0.23.0, assets/texturas/rock_boulder_dry_*.jpg): "Rock Boulder Dry", Dimitrios Savva y Rico Cilliers. https://polyhaven.com/a/rock_boulder_dry
+- Cielo del amanecer (0.23.0, assets/texturas/cielo_amanecer.jpg): "Belfast Sunset (Pure Sky)", Dimitrios Savva, Greg Zaal y Jarod Guest, achicado y con menos color. https://polyhaven.com/a/belfast_sunset_puresky
+
+La trinchera de "Los que quedan" (0.28.0), también de Poly Haven y CC0 (https://polyhaven.com/a/ y el nombre en minúsculas con guiones bajos):
+
+- Rocas (assets/escaneados/rocas_longdon.glb, preparadas con herramientas/preparar_rocas_longdon.py): "Namaqualand Cliff 01" (Jenelle van Heerden, Rico Cilliers), "Namaqualand Cliff 02" (Dario Barresi, Rico Cilliers), "Rock Face 01" (Dario Barresi), "Rock Face 02" (Dario Barresi, Rico Cilliers), "Namaqualand Boulder 02" (Greg Zaal, Rico Cilliers), "03" y "05" (Jenelle van Heerden, Dario Barresi), "04" (Jenelle van Heerden), "06" y "Namaqualand Rocks 01" (Greg Zaal, Jenelle van Heerden), "Boulder 01" (Rico Cilliers).
+- Pala y bidón: "Rusted Spade 01" (Blemonade) y "Metal Jerrycan Green" (Ulan Cabanilla).
+- Paredes, pasto, chapas y bolsas: "Excavated Soil Wall" (Amal Kumar), "Withered Grass" (Charlotte Baglioni), "Corrugated Iron 02" (Jenelle van Heerden, Sergej Majboroda) y "Hessian 230" (colormass, Rico Cilliers).
+- El terreno, la trinchera, el refugio y lo demás: hechos con herramientas/generar_trinchera.py.
 
 El fuego y el humo de las explosiones (assets/texturas/explosion_fuego.png y explosion_humo.png) salen de una simulación propia: herramientas/simular_explosion.py. Las bocanadas del humo que queda (bocanadas.png) son ruido generado por herramientas/generar_bocanadas.py.
 
@@ -115,11 +139,36 @@ Grabaciones reales de freesound.org, CC0, con el volumen parejo y recortadas.
 
 - respira_temblando_loop: "Male_Breath_Scared_Frozen_Loop_Stereo.wav". https://freesound.org/s/554906/
 - se_frota_las_manos: "Person Rub Hands Together 1", FunWithSound. https://freesound.org/s/361673/
+- radio_voces: hecha con el mismo gritos_lejos, pasado por radio con herramientas/pasar_por_radio.py.
 - gritos_lejos: "R15-73-Small Group of Men Shouting", craigsmith. Suena lejos y no se entiende. https://freesound.org/s/480805/
+- latas_alambre: "rattling of cans.wav", jpjurilla. Las latas del alambre, en "El ataque" (recortada, sin graves y con un poco de eco). La versión de partida está en herramientas/sonidos_base. https://freesound.org/s/562407/
+
+## Los disparos del combate (0.29.1, assets/audio/Combate y assets/sonidos)
+
+Grabaciones reales de freesound.org, CC0, mezcladas con herramientas/mezclar_disparos.py. Las versiones de partida están en herramientas/sonidos_base/tiros. Reemplazan a los tiros del paquete de 24 sonidos, que estaban hechos por computadora.
+
+- fusil_afuera: "shooting_2.ogg", mchrpt. Un fusil tirando al aire libre: el chasquido de todos los tiros. https://freesound.org/s/660977/
+- g3: "Heckler & Koch G3", areniporgen. El mismo cartucho del FAL. https://freesound.org/s/712577/
+- barrett: "50CaliberOnePigRoast2012.mp3", kvgarlic. Solo los graves. https://freesound.org/s/169170/
+- bosque: "Rifle kaliber 6.5-55 compressed the spike by 12 dB.wav", straget. La cola y el eco. https://freesound.org/s/410552/
+- campo_lejos: "G35-14-Booming Rifle Blasts.wav", craigsmith. Los tiros de lejos. https://freesound.org/s/438579/
+
+## Los gritos del combate (0.29.0, assets/audio/Gritos)
+
+Grabaciones reales de freesound.org, CC0, recortadas y emparejadas con herramientas/mezclar_gritos.py. Las versiones de partida están en herramientas/sonidos_base/gritos. Son actores, archivos de sonido y gente que se grabó gritando: ninguna es de la guerra.
+
+- orden: "R21-25-Man Yells Hold Up", craigsmith. https://freesound.org/s/481758/
+- asalto: "Scream 2", ihitokage (https://freesound.org/s/656065/); "Man Screaming - Again", esmayorga (https://freesound.org/s/569083/); "R28-33-Man Long and Short Yells", craigsmith (https://freesound.org/s/482801/)
+- asalto_coro: "CRWDBatl_Crowd Yells Charge", ShangusBurger. https://freesound.org/s/763823/
+- dolor: "Soft Male Vocal, Short Pained/Exhertion Groans", salemaudio (https://freesound.org/s/803168/); "WoundedMaleShort", AncientWarrior (https://freesound.org/s/567989/); "Male Screams [1]", marc3122 (https://freesound.org/s/556976/)
+- caida: "Wounded man scream", joseppujol (https://freesound.org/s/221544/); "Male Death 4", scorpion67890 (https://freesound.org/s/396801/); "Man Screams", Capt_Bligh1 (Sam Qualiana) (https://freesound.org/s/690702/); "Grito-hombre", esmayorga (https://freesound.org/s/356313/); "Medium Male Pain Grunts", unfa (https://freesound.org/s/610998/)
+- quejido: "Medium Male Pain Grunts", unfa; "Wounded man", Ranner (https://freesound.org/s/488424/)
+- nuestro: "15-GritoCuidado", ureuchiha (https://freesound.org/s/471720/); "GRITOS_LEJANOS", SAUL92 (https://freesound.org/s/365004/); "76-GritoPersona", Caap (https://freesound.org/s/427124/); "39-gritos hombre", Tomycatts (https://freesound.org/s/429336/)
 
 ## Voces de la película (0.20.0, assets/voces_pelicula)
 
 - Película "Iluminados por el fuego" (2005), dirigida por Tristán Bauer. El audio sale del video La_Guerra_De_Malvina_Representacion.mp4 que mandó el autor del juego, cortado con herramientas/cortar_pelicula.py. Los subtítulos están en datos/voces_pelicula.csv.
+- En el contraataque (0.23.0) se agregaron "Ahí es donde se combate de verdad", "Rápido, muévanse", "Viva la patria" y "Vamos, soldados".
 - **Permiso:** el autor del juego declaró el 25/12/2026 que tiene el permiso escrito. **Falta guardar la copia acá: hasta que esté, el juego no se publica ni se reparte con estas voces.**
 - Las voces van en su propia carpeta para poder sacarlas sin tocar lo demás. No se clonó ni se modificó ninguna.
 - Los personajes del juego tienen nombre, cara y uniforme propios: no reproducen a los actores.
@@ -129,6 +178,7 @@ Grabaciones reales de freesound.org, CC0, con el volumen parejo y recortadas.
 - "Microsoft Rocketbox Avatar Library", © 2020 Microsoft, licencia MIT. https://github.com/microsoft/Microsoft-Rocketbox. Referencia: M. Gonzalez-Franco y otros, "The Rocketbox Library and the Utility of Freely Available Rigged Avatars", Frontiers in Virtual Reality, 2020.
 - De ahí salen los cuerpos, las caras y los movimientos de actores del teniente, el sargento, Beto, Ramón, Sosa, los conscriptos y los británicos de la primera parte, Longdon, el pozo, el repliegue y el pueblo (assets/modelos: teniente, sargento, beto_pozo, ramon_pozo, monte_1 a 5, beto_longdon, ramon_longdon, sosa_longdon y britanico).
 - Cambios (herramientas/ropa_real.py, movimientos_reales.py y gente_real.py): el uniforme pasa a verde oliva o a un camuflado propio, sin insignias ni nombres; las caras tienen tierra y frío; el cuerpo y los movimientos se adaptan al esqueleto del juego. El equipo, los fusiles y las posturas de combate son los de antes.
+- La corrida de combate (0.23.0, assets/modelos/carrera.glb) sale de la misma biblioteca, con herramientas/carrera_real.py.
 - Son personajes de una biblioteca: no representan a ningún soldado ni a ningún actor de la película.
 
 Texto de la licencia:
@@ -169,9 +219,30 @@ Las carpas y las lomas del horizonte (lomas.glb) son propias: herramientas/gener
 - "L1A1 SLR - Animated", de user77, licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). https://sketchfab.com/3d-models/l1a1-slr-animated-a7bf6558c54443e7ab9a75e07eb0a1cd
 - Ese modelo parte de otros dos: los brazos y las animaciones de "battle rifle animated", de DJMaesen (bumstrum), CC BY-SA 4.0, https://sketchfab.com/3d-models/battle-rifle-animated-83307e082fe14162960712d22d25b5e4; y el fusil de "[FREE - Modular] L1A1 SLR", de Apeture_Aerospace, CC BY 4.0, https://sketchfab.com/3d-models/free-modular-l1a1-slr-d63c3e0d97464bc5b2a58cadf35e52f5
 - Cambios (herramientas/preparar_l1a1.py): tamaño real, texturas más chicas, manga del color de la campera del soldado, una pose para correr y las animaciones separadas por movimiento. Los archivos modificados siguen con la licencia CC BY-SA 4.0.
+- Otros cambios (0.24.0): el juego pinta de negro las piezas de plástico, y herramientas/tejer_guantes.py teje guantes de lana sobre la textura de los brazos (assets/texturas/guante_lana_*.jpg, dibujo propio sobre esa textura, también CC BY-SA 4.0).
 - Los tiros del L1A1 salen de las mismas grabaciones del FAL, porque usa el mismo cartucho.
 
 - Living y televisor del capítulo tres: modelados con herramientas/generar_living.py. La tele es inventada, sin marca. El relato del partido es original.
+
+## Los que quedan (0.25.0)
+
+- Música del recuerdo y de la calma (assets/sonidos/musica_recuerdo.ogg y musica_calma.ogg): originales, compuestas con herramientas/componer_quedan.py. El piano y las cuerdas suenan con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.
+- Radio de campaña (assets/modelos/radio_campana.glb): modelo propio, sin marca ni inscripciones, hecho con herramientas/generar_radio_campana.py.
+- Foto de la familia y su dorso (assets/texturas/foto_familia.jpg y foto_familia_dorso.jpg): propias, sacadas dentro del juego con herramientas/foto_familia.tscn y reveladas con herramientas/revelar_familia.py. La letra del dorso es Cedarville Cursive, de Kimberly Geswein, licencia SIL OFL 1.1.
+- Los movimientos chicos del cuerpo salen de la biblioteca Microsoft Rocketbox (MIT) que ya usa el juego. Rocas, telas y sonidos: los mismos de Longdon y del pozo.
+
+## Movimientos de los heridos (0.34.1, assets/animaciones/heridos.res)
+Son capturas de movimiento de personas reales, de la base de Carnegie Mellon: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." Se puede usar, copiar y modificar, también en juegos que se vendan; lo que no se puede es revender la base (https://mocap.cs.cmu.edu/faqs.php).
+- Capturas: 90_18, 111_12, 111_21, 111_03, 113_08, 139_16, 140_08, 77_18, 77_20, 82_05, 91_24 y 91_26, sacadas de https://huggingface.co/datasets/codepawl/cmu-mocap-glb (mismos términos).
+- Cómo se encadenaron: `herramientas/heridos/LEEME.md`.
+- Las ocho animaciones que trajo el autor en `Soldado_Herido_Malvinas.zip` estuvieron en la 0.34.0 y ya no se usan.
+
+## Tráiler (el video, no el juego)
+
+- Música: original, compuesta con herramientas/componer_trailer.py. La guitarra y las cuerdas suenan con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.
+- Bombo legüero: "Bombo Leguero 122 Bpm", de CarlosCarty, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), recortado golpe por golpe. https://freesound.org/s/451314/ . Donde se publique el tráiler hay que nombrarlo; ya figura en el cartel del final.
+- Golpes de cine, CC0, de freesound.org: "Deep Cinematic Boom", de Alliare (https://freesound.org/s/825864/); "Drama Boom 02", de modusmogulus (https://freesound.org/s/802075/); "Reverse Swell 2.5s", de Qvantor (https://freesound.org/s/877966/).
+- El resto de los sonidos son los del juego. No usa las voces de la película.
 
 ## Motor
 - Godot Engine 4.8, © Juan Linietsky, Ariel Manzur y colaboradores. Licencia MIT - https://godotengine.org/license

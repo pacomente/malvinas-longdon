@@ -14,6 +14,8 @@ uniform vec3 crateres[16];
 uniform float mojado : hint_range(0.0, 1.0) = 0.7;
 // La huella del repliegue: medio ancho en metros, 0 si no hay. Pasa por donde dice Repliegue.medio().
 uniform float huella = 0.0;
+// Los terrenos con trinchera traen un color por vértice: r = pisado, g = piso de la trinchera, b = tierra sacada.
+uniform float trinchera : hint_range(0.0, 1.0) = 0.0;
 varying vec3 mundo;
 
 void vertex() {
@@ -28,6 +30,8 @@ void fragment() {
 	for (int i = 0; i < 8; i++) {
 		sucio = max(sucio, (1.0 - smoothstep(pisado[i].z * 0.6, pisado[i].z, distance(p, pisado[i].xy) + (fina - 0.5) * 1.6)) * step(0.01, pisado[i].z));
 	}
+	vec3 zanja = COLOR.rgb * trinchera;
+	sucio = max(sucio, smoothstep(0.15, 0.6, zanja.r + (fina - 0.5) * 0.7 * step(0.01, zanja.r)));
 	float rodada = 0.0;
 	if (huella > 0.0) {
 		float d = clamp(-p.y, -20.0, 170.0);
@@ -48,10 +52,12 @@ void fragment() {
 	c = mix(c, texture(quemado, p * 0.6).rgb * 0.35, pozo);
 	ALBEDO = c * (0.55 + 0.7 * texture(manchas, p * 0.006).r) * tinte;
 	NORMAL_MAP = mix(texture(turba_normal, p * 0.42).rgb, texture(barro_normal, p * 0.45).rgb, b);
-	NORMAL_MAP_DEPTH = 1.6;
+	NORMAL_MAP_DEPTH = 1.15;
+	// Donde tiraron la tierra asoma la turba negra, y el piso de la trinchera es un barrial
+	ALBEDO *= mix(vec3(1.0), vec3(0.62, 0.56, 0.52), smoothstep(0.35, 0.8, zanja.b + (fina - 0.5) * 0.5)) * mix(1.0, 2.6, zanja.g);
 	float charco = max(b * smoothstep(0.42, 0.33, fina), rodada * smoothstep(0.52, 0.42, fina)) * mojado;
 	ROUGHNESS = mix(0.92, 0.26, max(charco, b * mojado * 0.30));
-	SPECULAR = mix(0.35, 0.16, charco);
+	SPECULAR = mix(0.12, 0.16, charco);
 	ALBEDO *= 1.0 - 0.5 * charco;
 	NORMAL_MAP_DEPTH *= 1.0 - 0.88 * charco;
 }

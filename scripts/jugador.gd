@@ -16,6 +16,8 @@ const FRENADO := 5.5
 const SENSIBILIDAD_MOUSE := 0.0018
 const SENSIBILIDAD_JOYSTICK := 2.2
 const LARGO_PASO := 0.72
+## Corriendo, el paso se estira: cuántos metros más por cada metro por segundo de más.
+const ESTIRA := 0.24
 ## Balanceo: cuánto baja, cuánto va a los costados (metros) y cuánto se inclina (radianes).
 const BALANCEO_ALTO := 0.014
 const BALANCEO_ANCHO := 0.008
@@ -136,10 +138,14 @@ func _seguir_cuerpo() -> void:
 
 ## Avanza la marcha y hace sonar un paso cada vez que un pie apoya.
 func _caminar(delta: float) -> void:
+	if not is_on_floor():
+		# Al bajar un escalón o caer, no se cuentan pasos en el aire.
+		_ritmo = move_toward(_ritmo, 0.0, 4.0 * delta)
+		return
 	var real := get_real_velocity()
 	var rapidez := Vector2(real.x, real.z).length()
 	var antes := floori(_marcha)
-	_marcha += rapidez * delta / LARGO_PASO
+	_marcha += rapidez * delta / (LARGO_PASO + maxf(0.0, rapidez - VELOCIDAD) * ESTIRA)
 	_ritmo = move_toward(_ritmo, clampf(rapidez / VELOCIDAD, 0.0, 1.0), 4.0 * delta)
 	if floori(_marcha) != antes:
 		_pisar()
@@ -166,6 +172,13 @@ func _balancear(delta: float) -> void:
 	var fuerza := _ritmo if Opciones.balanceo else 0.0
 	var lado := sin(_marcha * PI)
 	var meta := Vector3(lado * BALANCEO_ANCHO, -(0.5 + 0.5 * cos(_marcha * TAU)) * BALANCEO_ALTO, 0.0) * fuerza
+	var corre := _zancada() if Opciones.balanceo else Vector3.ZERO
+	meta += Vector3(corre.x, corre.y, 0.0)
 	var suave := 1.0 - exp(-18.0 * delta)
 	_camara.position = _camara.position.lerp(meta, suave)
-	_camara.rotation.z = lerpf(_camara.rotation.z, -lado * BALANCEO_GIRO * fuerza, suave)
+	_camara.rotation.z = lerpf(_camara.rotation.z, -lado * BALANCEO_GIRO * fuerza + corre.z, suave)
+
+
+## Lo que le suma correr: costado y alto en metros, y ladeo en radianes.
+func _zancada() -> Vector3:
+	return Vector3.ZERO

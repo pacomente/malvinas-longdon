@@ -96,6 +96,17 @@ Orden del 25/12: primero "El pueblo" (capítulo siete, parte 1) y después la et
 - **La batalla:** soldados que suben por los costados, fuera de donde llega Martín, tiran y caen (scripts/lejanos.gd).
 - Las escenas, los personajes y las líneas son propios. El audio de la película espera el permiso escrito.
 
+### El primer ataque como el boceto (0.24.0)
+
+La persona rechazó la misión "El contraataque" entera, así que quedó afuera de la historia y del menú. Lo que sigue es dejar bien un tramo corto de Longdon, comparado con docs/referencias/objetivo_visual_monte_longdon.png.
+
+- Luz: noche azul cerrada. Casi todo lo alumbran la bengala, las explosiones y los fogonazos. Las piedras están mojadas.
+- scripts/contraluz.gd: la bengala aclara el aire a lo lejos y los británicos se recortan en oscuro. shaders/silueta.gdshader les apaga los brillos de lejos, que los confundían con las piedras. Un borde claro alrededor los hacía parecer fantasmas.
+- Los británicos salen más cerca, tiran hasta ocho a la vez, tres de cada cinco veces de pie, y los que llegan cerca cambian de piedra hacia los costados (`rodean` en scripts/ataque.gd). En el primer ataque suben 14 y después 6 más.
+- Los compañeros aguantan más y no se agachan con cada tiro: con ocho tirando casi no contestaban.
+- Martín lleva guantes de lana y, al correr, el fusil cruzado sobre el pecho. La lista de teclas aparece con la H.
+- Para mirarlo: pruebas/fotos_boceto (encuadre armado), fotos_combate (el ataque de verdad), fotos_correr y medir_vista (cuántos británicos se ven por segundo).
+
 ### Cómo sigue la historia después de Longdon
 El 25 de diciembre el autor mandó un video de 20 minutos ("La Guerra De Malvina Representacion") "para que haga la historia". Es un montaje de la película *Iluminados por el fuego* (Tristán Bauer, 2005). De ahí se toma el recorrido: la arenga, el hambre y el maltrato, el combate de noche, el amigo herido, el repliegue y el final en el pueblo. Las escenas, los personajes y los diálogos del juego son propios, como pidió el autor ("no copies ninguna película"). El audio de la película no se usa hasta que confirme que tiene el permiso escrito de sus dueños.
 
@@ -114,7 +125,7 @@ El 25/12 a las 19:24 UTC el autor pidió hacer todo seguido ("hace todo y usando
 - **El repliegue** (escenas/repliegue.tscn): la huella al amanecer con Ramón del hombro y tres tandas de artillería, que hay que pasar atrás de las piedras. Martín elige dejar el fusil, la mochila o nada (`QueDejo`). Si no deja nada, camina más lento y tiene que elegir en el descanso.
 - **El pueblo otra vez y el 14 de junio** (escenas/final_pueblo.tscn): la misma calle con humo y heridos, la casa de sanidad donde queda Ramón, la nevada, la entrega de fusiles y cascos, y las palabras del oficial. Lo que Martín dejó en el camino vuelve en esas charlas. Al final, los muertos de la guerra: 649 argentinos, 255 británicos y 3 habitantes de las islas.
 - Ramón vive: se va en el buque hospital. Es una decisión de Claude, para que el autor la confirme.
-- En el menú, Longdon sigue primero, porque abre el juego. Al terminar "El pozo" se pasa a "El repliegue", para no repetir la batalla.
+- En el menú, Longdon sigue primero, porque abre el juego. Al terminar "El pozo" se pasaba a "El repliegue", para no repetir la batalla; desde la 0.25.0, en el medio está "Los que quedan".
 
 ## Mejoras del capítulo uno
 Pedidas el 24 de diciembre de 2026. Van en cinco etapas, una por vez; cada una se prueba antes de seguir. El capítulo dos no empieza hasta terminar estas. Objetivo general: 60 FPS.
@@ -286,7 +297,7 @@ Pedido del 26/12/2026: la primera parte del video con todo su guion y su audio, 
 2. **La noche del sargento.** De rodillas frente a la pistola. Después, gatear hasta el pozo.
 3. **Al frente.** El sargento manda a juntar las cosas y a llevar un cajón a las primeras líneas. El camino oscurece y termina en Longdon.
 
-Orden de la historia, sin volver al menú: primera parte, Longdon, 1976, 1977, 1978, 1981, la noche, el pueblo, el pozo, el repliegue, 14 de junio.
+Orden de la historia, sin volver al menú: primera parte, Longdon, 1976, 1977, 1978, 1981, la noche, el pueblo, el pozo, los que quedan (desde la 0.25.0), el repliegue, 14 de junio.
 
 ## Capítulos cinco y seis: "1982"
 **Cambio del 25 de diciembre de 2026, pedido por el autor ("saquemos eso y vamos directo abril"):** la plaza sale de la historia. No van las etapas 1 a 4 (la plaza, la marcha, la corrida y el festejo) y `AQuienAyudo` no se va a guardar nunca. La etapa 1 se llegó a construir; sus archivos quedan en el repositorio, fuera del menú y del juego exportado. Sigue en pie la etapa 5, la citación, que es la entrada a abril y guarda `Bolso`.
@@ -409,7 +420,6 @@ Pedido del 26 de diciembre: "hay que mejorar las animaciones, los personajes, qu
 - **La arenga:** en "No existe el frío. No existe el hambre" el teniente se mete entre las filas y se lo dice a Martín a un metro.
 - **Ambiente:** cielo nublado real, lomas, bruma, garúa (`scripts/clima.gd`), campamento (`scripts/campamento.gd`) y farol.
 - **Para rehacer un soldado:** su generador de siempre, y después `ropa_real.py`, `movimientos_reales.py` y `gente_real.py`.
-- **Pendiente:** los capítulos de La Plata y del cuartel siguen con los personajes anteriores.
 
 ### Errores corregidos (0.21.1)
 - El pasto y los arbustos habían perdido la transparencia y cada hoja se dibujaba con un cuadrado negro (`herramientas/recortar_matas.py`).
@@ -418,3 +428,264 @@ Pedido del 26 de diciembre: "hay que mejorar las animaciones, los personajes, qu
 - Al hablarle a la cara, el teniente mira a Martín. El sargento apunta a Martín y respira mientras lo hace, y el farol está sobre un cajón para que el brazo no le tape el pecho con su sombra.
 - Los cascos bajan en la nuca y los pies no se clavan en el suelo.
 - El camino: lajas grises en mogotes desparejos, cajones escaneados y mochilas en lugar de cajas lisas. En el repliegue la bruma ya no se ve como manchas blancas.
+
+## Más combate y los personajes que faltaban (0.22.0)
+Pedido del 26 de diciembre: "necesito que sigamos con los otros, necesitamos mas accion y arregla los otros". Se leyó así: más combate en Longdon, y los personajes de La Plata y del cuartel a la altura de los de Malvinas.
+
+### Longdon
+- **La MAG (`scripts/ametralladora.gd`):** en la segunda parte del combate Martín se sube a la ametralladora con la E y Beto le da la cinta. Tiros de a 100 por cinta, 700 por minuto, con trazadoras. Se baja con la E.
+- **La corrida:** cuando se acaban las cintas hay que ir a buscar más a un cajón (`scripts/caja_cintas.gd`), a unos 12 metros, con ellos subiendo. Se pueden llevar 4.
+- **Ellos:** 72 en las oleadas y 6 más si Martín hace la corrida (antes, 30), más 4 en el rescate de Ramón. Nunca hay más de 26 a la vista: los caídos más viejos se van.
+- **Morteros y ametralladora de ellos:** caen piques cerca del pozo y una ráfaga barre la cresta; el que está agachado no recibe.
+- Las líneas nuevas de Beto y Ramón (`lg_50` a `lg_58`) y todos estos números los eligió Claude, para confirmar.
+
+### La Plata y el cuartel
+- **Personas:** las 39 figuras pasan a la biblioteca Rocketbox con su propia ropa (`herramientas/civil_real.py`), sobre el esqueleto de siempre: cada escena conserva sus posturas y lo que tienen en las manos. Los que duermen en la cuadra: `herramientas/dormido_real.py`.
+- **Cara:** todos parpadean y mueven la boca con lo que dicen.
+- **Movimientos de actores:** estar parado, caminar, hablar, cantar y aplaudir.
+- **El corte de pelo:** la cabeza cambia por franjas junto con los mechones (`shaders/cara_corte.gdshader`).
+- **Quiénes son:** Laura es una chica de la edad de Martín; Elvira usa anteojos; Beto y Ramón tienen la misma cara que en Malvinas.
+- **Para rehacer uno:** su generador de siempre, `movimientos_reales.py ... civil`, `civil_real.py`, `compartir_texturas.py` e importar.
+
+## El contraataque y la imagen de Longdon (0.23.0)
+Pedido del 26 de diciembre: "se ve muy mal", "correr parece cualquiera", "también usa otras escenas", "busca y recrea escenas".
+
+### El contraataque (`scripts/contraataque.gd`): fuera de la historia
+**El 26 de diciembre la persona rechazó la misión entera.** No está en la historia ni en el menú; quedan los archivos. Se piensa de nuevo cuando apruebe el tramo de Longdon. Lo que sigue describe cómo era.
+- **En qué se basa:** en la madrugada del 12 de junio de 1982 hubo un contraataque argentino en Longdon que los hizo retroceder, hasta que lo frenó el fuego de mortero (argentina.gob.ar). Las personas, los diálogos y los detalles son inventados.
+- **Cómo se juega:** Martín sube con Beto, Sosa y cuatro conscriptos. Tres tramos de piedra en piedra, desde el segundo con una ametralladora enfrente (`scripts/nido_mag.gd`); hay que callarla, subir al nido, usarla contra los que vienen por la izquierda y volver cuando empiezan los morteros.
+- **La ametralladora de ellos:** tira a ráfagas y se calla para cambiar la cinta: ahí se corre. La atienden dos; si le pasan balas cerca, agacha la cabeza.
+- **Si le dan:** vuelve a la última línea tomada, con el pelotón entero.
+- **Luz:** va de la noche al amanecer a medida que se avanza.
+- Va entre el pozo y el repliegue. Las líneas `ca_01` a `ca_18` y los números los eligió Claude, para confirmar.
+- `scripts/combate.gd` tiene lo que comparten Longdon y esta misión.
+- Si cambia el lugar del nido o del camión, hay que cambiarlo también en `herramientas/hornear_caminos.gd` y volver a correrlo.
+
+### Imagen y movimiento
+- **Borroso:** las texturas del suelo no tenían versiones chicas para lejos, y `scripts/rendimiento.gd` bajaba la resolución hasta la mitad. Ahora primero saca efectos y no baja del 72 %.
+- **Correr:** los soldados usan una corrida de actor a 4,6 m/s; en primera persona cambian el paso, la cámara y cómo se lleva el fusil.
+- **Piedras mojadas** (`shaders/roca_mojada.gdshader`) y **acero gastado** en la MAG (`shaders/acero_gastado.gdshader`).
+- La lista de teclas se va a los 11 segundos y vuelve con la H.
+- **Explosiones y humo** (`scripts/explosion.gd`, `scripts/fuego.gd`): tierra en chorros, terrones con bulto, chispas en rayitas y humo de muchas bocanadas. De día las anteriores se veían como una bola negra con cuadraditos. Para mirarlas cuadro por cuadro: `pruebas/fotos_explosion`.
+
+### Lo que sumó la rama `malvinas-2.0/auditoria-plan`
+- Entró hasta `178ec82`: protecciones en personajes, soldados, sonidos, menú y preferencias, marcas de bala que se reponen, resolución que vuelve de a poco cuando sobra, y la cámara que tiembla cuando le pegan a Martín.
+- Cambios al unirla: el menú espera dos cuadros (con uno, "Cargando..." nunca se dibujaba); después de bajar la resolución espera 45 segundos para probar otra vez la que no alcanzó; el aviso de animación faltante sale una sola vez.
+- Los carteles "Impacto" y "Neutralizado" quedaron como color de la cruz de la mira: clara si le pega, roja si lo baja. El cartel no llegaba a verse, porque la cruz que ya existía lo borraba en el acto.
+- Hasta `bf03143`: garúa y bruma en Longdon, vapor al respirar, y un temblor apenas perceptible cuando pasa una bala cerca. La bruma va más baja y menos clara; el vapor sale de la boca real (agachado también), solo a menos de 14 metros, y el de Martín no aparece al apuntar.
+- `pruebas/probar_inicio` abre cada capítulo desde su botón.
+
+## Malvinas 2.0, capítulo III: "Los que quedan" (0.25.0)
+
+Texto del autor del 26 de diciembre de 2026. 1982, Monte Longdon, continuación directa. "No vamos a cambiar la historia original": siguen Martín, Beto, Ramón y Sosa. Es la numeración de Malvinas 2.0; no reemplaza al capítulo tres "1978".
+
+**Idea central:** que el jugador sienta que acompaña a cuatro personas que tienen miedo, recuerdos, familia y motivos para querer volver a casa.
+
+**Lugar en la historia** (propuesta de Claude): entre "El pozo" y "El repliegue". La escena 1 es la noche del 11 de junio, un rato antes del ataque; la batalla ya se jugó en Longdon, "Esa noche subieron." pasó del final del pozo al final de la última escena hecha (hoy, la 2).
+
+### Las escenas
+Las cinco del texto del autor, enteras, más tres de su lámina: el 27 de diciembre pidió agregarlas ("agregalo"). El orden es propuesta de Claude.
+
+| Escena | De dónde sale | Qué pasa | Dura | Estado |
+|---|---|---|---|---|
+| 1. La calma antes de la tormenta | Texto 1, lámina 1 | Martín y Beto conversan. Ramón intenta descansar. Sosa escucha la radio. El viento domina el paisaje. | 4 min | Hecha en la 0.25.0 |
+| 2. La noche cambia | Texto 2 | Se corta la calma. Explosiones a la distancia y comunicaciones confusas. La música desaparece. | 5 min | Hecha en la 0.26.0 |
+| 3. El ataque enemigo | Lámina 2 | Empieza el ataque británico y el combate se intensifica. | a definir | Hecha en la 0.27.0 |
+| 4. Defensa en la posición | Lámina 3 | Resistir y cubrir a los compañeros. | 4 min | Hecha en la 0.30.0 |
+| 5. Los compañeros | Texto 3 | El jugador vuelve a encontrarse con su escuadrón. Cada uno reacciona distinto. Ramón se bloquea emocionalmente y Sosa intenta mantener unido al grupo. | 8 min | Hecha en la 0.31.0 |
+| 6. La decisión | Texto 4, lámina 4 | Martín decide cómo acompañar a sus compañeros ante una situación crítica. Lo que elige cambia los diálogos y la relación entre ellos. | 6 min | Hecha en la 0.32.0 |
+| 7. Los que quedan | Texto 5, lámina 5 | El amanecer. El grupo contempla lo sucedido. Martín encuentra una fotografía familiar en su bolsillo. Termina con la voz de la madre. | 4 min | Hecha en la 0.33.0 |
+| 8. El regreso | Lámina 6 | La vuelta, con el helicóptero. Si se hace, el final de la foto (`_la_voz`) se puede pasar acá. | a definir | Sin empezar |
+
+Para no repetir la misión Longdon, las escenas 3 y 4 muestran otro rato de esa misma noche, con su combate como base.
+
+### El final (texto del autor, cierra la escena 8)
+El capítulo termina con Martín mirando la fotografía de su familia. La cámara se acerca lentamente. Se escucha la voz de su madre, recordando aquella mañana de 1976: «Martín, nunca dejes de aprender». La imagen se funde a negro. Aparece: CAPÍTULO IV / LA DISTANCIA DE CASA.
+
+Esa frase hoy **no se dice** en la cocina de 1976. Para que sea un recuerdo, hay que sumarla ahí; está para decidir con el autor. Del capítulo IV solo existe el título.
+
+### La lámina de guía (27 de diciembre de 2026)
+"Acá tenés algo para que te guíes": `docs/referencias/lamina_los_que_quedan.jpg`. El texto manda en la historia; la lámina guía la imagen, los personajes y el combate. El cuadro 1 (los compañeros de espaldas, cielo gris, bandera al fondo) es la apertura de la escena 1. Paleta: grises, verde oliva, marrones, ocre y celeste.
+
+Quedan por definir al llegar a cada escena:
+- El helicóptero de la 8: de quién es y a quién se lleva. En "14 de junio" Ramón se va en el buque hospital, y las dos cosas tienen que cerrar.
+- "Cada decisión puede salvar una vida... o costarla": si un compañero puede morir.
+- El minimapa, la lista de objetivos, la barra de vida y la munición 30/120: hoy el juego muestra un solo objetivo y casi nada en pantalla, y el FAL lleva 20 tiros.
+- "Acá no se rinde nadie..." y los escenarios Campamento, Puerto Argentino y Costa Atlántica: no tienen escena todavía.
+
+### Diálogos principales (del autor, palabra por palabra)
+Beto y Martín:
+> BETO: ¿Sabés qué es lo primero que voy a hacer cuando vuelva?
+> MARTÍN: ¿Qué?
+> BETO: Voy a dormir tres días seguidos.
+> MARTÍN: Sos un vago.
+> BETO: Y vos vas a visitar a tu vieja, ¿no?
+> MARTÍN: Sí. Hace mucho que no la veo.
+> BETO: Entonces tenemos que volver.
+>
+> *La cámara permanece unos segundos sobre Martín.*
+
+Sosa y Ramón:
+> RAMÓN: Sosa... ¿vos creés que vamos a salir de esta?
+> SOSA: No sé, Ramón. Pero mientras estemos juntos, nadie está solo.
+> RAMÓN: Tengo una carta en la mochila.
+> SOSA: ¿Para quién?
+> RAMÓN: Para mi familia.
+>
+> *Silencio. Se escucha el viento.*
+
+Con actuación facial, pausas, respiración y animaciones corporales. "Nada de personajes quietos hablando como muñecos."
+
+### Los personajes
+- **Martín:** protagonista, 19 años. Evolución emocional y recuerdos de su familia.
+- **Beto:** compañero cercano. Humor, amistad y lealtad.
+- **Ramón:** reservado. Tiene una historia familiar que se conoce más adelante.
+- **Sosa:** el más experimentado. Protector y figura de referencia.
+
+### Imagen y sonido (del autor)
+- Fríos: exterior, niebla, lluvia, noches y montañas. Cálidos: recuerdos, hogares, fotografías, fuego y amaneceres. El contraste es fundamental: 1976, cálido y familiar; 1982, frío, hostil y desolador.
+- Música ambiental original con cuerdas y piano, y emocional en los recuerdos de Martín. Nada de música permanente en el combate: el silencio también cuenta la historia.
+- Viento constante de intensidad variable, radio militar con interferencias, pasos sobre barro, piedras y agua, respiración, silencios en las cinemáticas.
+- Recursos pedidos: los cuatro en 3D con rostro y expresiones; el monte, pasto, rocas; viento, lluvia y niebla; noche, amanecer y fuego; cámaras y transiciones; voces, radio y ambiente; objetos, cartas y fotografías; comportamiento de los compañeros.
+
+### Cómo está hecha la escena 1
+- `escenas/los_que_quedan.tscn` y `scripts/los_que_quedan.gd`: el reparo entre las piedras, atrás del pozo, y los tiempos de la escena. Textos en `datos/dialogos_quedan.csv`.
+- `scripts/actuacion.gd` acomoda el cuerpo de alguien sentado: manos, espalda, piernas, respiración, frío y cabeza, con los movimientos chicos de un actor encima. `scripts/interprete.gd` junta ese cuerpo con su cara y el vapor. Una postura nueva es una línea en `POSTURAS`.
+- `scripts/cine.gd`: planos con foco, pulso de mano y franjas. `scripts/brasas.gd`: la lata, única luz cálida del monte. `scripts/recuerdo.gd`: la cocina de 1976; es la única parte con música (`herramientas/componer_quedan.py`).
+- Se juega un tramo: Martín se levanta y va a escuchar la radio. Espacio adelanta las cinemáticas y E, cada línea.
+- **Escrito por Claude, falta que el autor lo apruebe:** lo que se oye en la radio y la charla de Martín con Sosa (`radio_1` a `radio_7`), el recuerdo de la cocina, sin palabras, y el final en que para el viento.
+- Pruebas: `probar_quedan` (la escena entera, con los diálogos tal cual), `fotos_quedan` (cada plano) y `video_quedan` (la filma como se juega).
+
+### Arreglos de la escena 1 (0.25.1)
+
+- **Casco:** la cinta del casco se metía en la mejilla y asomaba de a pedazos (lo vio la persona). Pasaba en los once modelos de soldados: `herramientas/ajustar_casco.py` la apoya sobre la piel y se corre después de `gente_real.py`. A los cuatro de esta escena, que cambian de cara al arrancar, se la vuelve a apoyar `scripts/interprete.gd`.
+- **Caras:** tierra y hollín distintos en cada uno; Martín ya no se ve tan pálido.
+- **Manos:** acompañan lo que dicen, cada una por su lado. Beto las baja al terminar y Sosa abre una al contestar.
+- **La mamá:** la sonrisa ya no le deja las cejas duras.
+- **La luz no se toca:** a la persona le gusta la oscuridad del plano de Ramón con la mochila.
+- **Altura del casco (0.25.2):** quedaba muy alto, porque la cara que usan los cuatro está 4,5 cm más abajo que la del modelo con casco. Ahora `scripts/interprete.gd` lo baja hasta las cejas de cada uno. En otros soldados el pelo atravesaba el casco y al británico le flotaban las tiras de arpillera: lo corrige `herramientas/ajustar_casco.py`. Para revisarlo: `pruebas/fotos_cascos`.
+
+### Cómo está hecha la escena 2 (0.26.0)
+- `escenas/la_noche_cambia.tscn` y `scripts/la_noche_cambia.gd`, que hereda de la escena 1: mismo reparo, misma gente, mismos planos. La escena 1 pasa a esta sin menú en el medio.
+- **La música desaparece:** en la calma entra bajita `musica_calma` (original, `herramientas/componer_quedan.py calma`) y se corta en seco con el primer resplandor. Quedan más de dos segundos de silencio hasta que llega el estampido, y no vuelve a haber música.
+- **Las explosiones a la distancia:** `scripts/fuego_lejano.gd` prende el resplandor atrás de las lomas, alumbra las caras y hace llegar el sonido con el retraso de la distancia. Las de cerca son las de siempre (`explosion.gd`); ahora también sacuden las cámaras de `cine.gd`.
+- **Las comunicaciones confusas:** frases cortadas que se contradicen, voces encimadas que no se entienden (`radio_voces`, hecha con `herramientas/pasar_por_radio.py`) y, cuando Sosa contesta, solo ruido.
+- **Lo que se juega:** tapar la lata para que no los vean, ir agachado hasta el pozo y mirar el valle, volver y agarrar el fusil. Una bengala agarra a los británicos caminando en el campo abierto: unos se tiran, otros se agachan, uno corre. Con la siguiente ya no están.
+- La primera explosión es la mina que pisó un soldado británico y que cortó el avance en silencio sobre Longdon. En la escena nadie lo sabe.
+- **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas de la escena (`lq_30` a `lq_53`), porque su texto cuenta la situación y no trae diálogos, y las tres acciones.
+- Pruebas: `probar_noche` y `video_quedan` con `ESCENA=noche`.
+
+### Arreglos de las escenas 1 y 2 (0.26.2)
+El autor: "mejora los sonidos de las bombas", los personajes quedan "re duros" y "Beto, está muy duro las manos".
+- **Manos:** los dedos se doblaban para atrás en los cuatro. Ahora se cierran hacia la palma, cada dedo distinto, con el pulgar cruzado (`_dedos` en `scripts/actuacion.gd`). Para revisarlas: `pruebas/fotos_manos`.
+- **Cuerpo:** el torso sigue a la cabeza con retraso, cambian el peso de lado, mueven los pies, y cuando no hacen nada se soplan las manos, se tocan el cuello, la nariz o el casco. La cara no repite el gesto con la misma fuerza.
+- **Susto:** cada explosión los encoge y les hace parpadear, más cuanto más cerca (`_oir` en `scripts/interprete.gd`).
+- **Bombas:** grabaciones reales en tres distancias: menos de 40 m, de 40 a 220 m y más lejos (`EXPLOSION_MEDIA` en `scripts/sonidos.gd`). Se mezclan con `herramientas/mezclar_bombas.py`. Cambian en todo el juego, también en Longdon.
+- **Valle:** los británicos avanzan agachados y se tiran al piso cuando prende la bengala. La línea `valle_3` pasó a "No sé... Se tiraron al piso."
+- **Pozo:** agachado adentro se veía el cielo por abajo de las piedras del borde, también en Longdon. `herramientas/asentar_parapeto.py` las entierra sin cambiar la altura.
+
+### Cómo está hecha la escena 3 (0.27.0)
+"Comienza el ataque británico. El combate se intensifica."
+- `escenas/el_ataque.tscn` y `scripts/el_ataque.gd`, que hereda de Longdon (`scripts/longdon.gd`): el mismo monte, los mismos británicos y la misma batalla alrededor, pero sin MAG, sin oleadas contadas y sin herido. La escena 2 pasa a esta, y esta a la 4.
+- **A oscuras:** los tres corren a su puesto y Sosa prohíbe tirar. Doce británicos suben agachados sin que se los vea: se oyen los pasos en la turba y las latas del alambre. La bengala los muestra a trece metros. Si Martín tira antes, los descubre y empieza igual, con otra línea.
+- **Beto se queda sin nada:** hay que sacar cargadores del cajón y llevárselos bajo fuego. Se va por adentro de la trinchera. Después se meten por la izquierda.
+- **Ramón deja de tirar:** está sentado contra su piedra, con las manos en el casco y el fusil a un costado. Martín se le agacha enfrente. Ese Ramón es un `Interprete`, como en las escenas 1 y 2; el que pelea es un `Companero`, y se cambian cuando Martín mira para otro lado.
+- **Lo peor:** 62 segundos con británicos por todos lados. A la mitad Ramón vuelve a tirar solo, sin que nadie se lo pida.
+- **El final:** una explosión cae sobre el puesto de Beto. Martín lo llama y no contesta. "Siguen viniendo." La escena no dice si está vivo: se sabe en la 4.
+- Si Martín cae, vuelve a empezar la parte en la que estaba, no toda la escena.
+- **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas (`lq_54` a `lq_76`), que Beto se quede sin municiones, que Ramón se quiebre y vuelva, y el final con Beto sin contestar.
+- Pruebas: `probar_ataque` (la juega entera `pruebas/jugar_ataque.gd`, con teclas simuladas) y `video_ataque`.
+
+### El lugar rehecho: la trinchera (0.28.0)
+Después de probar la 0.27.0, el autor dijo que el lugar, los pozos de los compañeros y las rocas se veían mal, y pidió un lugar más grande, más detallado y con trincheras como las de Malvinas. Las animaciones quedaron como estaban.
+- **La trinchera:** 27 metros en zigzag que unen los cuatro puestos, separados más del doble que antes: Beto en la punta izquierda (x -12), Sosa (-6), Martín (0) y Ramón en la punta derecha (8,3). Tiene 0,86 m de hondo más el parapeto: parado se tira por arriba, agachado no se ve a nadie. Atrás sale un ramal hasta el refugio, techado con palos, chapas, panes de turba y piedras. Martín ya no sale al descubierto: va por adentro hasta Beto y hasta Ramón.
+- **De dónde sale:** crónicas de las posiciones de Longdon (pozos rodeados de piedras apiladas en U, turba que se llena de agua). No copia una posición exacta.
+- `herramientas/generar_trinchera.py` cava la trinchera a partir de una lista de puntos (`FRENTE`, `ATRAS`, `REFUGIO`, `SUBIDA`): de ahí salen el suelo, las paredes, el parapeto y dónde no crece pasto. Las rocas están en `monte_trinchera_rocas.json`.
+- Orden para rehacerlo: `preparar_rocas_longdon.py` (solo si cambian las rocas), `generar_trinchera.py`, `compartir_texturas.py assets/modelos`, importar, `hornear_caminos.gd -- monte_trinchera`. Las texturas que pide son las de `assets/modelos/comunes` y las de Poly Haven, con el nombre que usa el programa.
+- Lo usan las escenas 1, 2 y 3 del capítulo. La misión Longdon y El pozo siguen con el monte anterior.
+- Para mirarlo: `pruebas/fotos_trinchera` (con luz de día o de noche) y `video_ataque` con "llegada" y "corrida".
+
+### Los que atacan y los gritos (0.29.0)
+Después de probar la 0.28.0, el autor dijo que los enemigos estaban "re cerca", que se veían duros y que en esa guerra hubo muchos gritos. Aclaró que los quiere un poco más lejos, "porque estaban en una montaña", y que "cada vez subían más".
+- **La distancia:** la bengala los muestra a unos 18 metros (antes 13), cruzando el alambre y subiendo. Salen de más abajo, a 30 o 38 metros. En cada parte de la escena hay más y llegan más arriba: hasta 16 metros de los pozos al principio, 13 con Beto, 11 con Ramón y 8 al final (`LLEGAN_A` y `SIEMPRE_HAY` en `scripts/el_ataque.gd`).
+- **El cuerpo:** `scripts/punteria.gd` suma respiración, vaivén, la cabeza que busca y un resorte en la espalda que siente cada tiro, cada frenada y cada golpe. Nadie arranca ni frena de golpe, cada uno corre a su ritmo y más o menos agachado, y alguno tropieza. Se cubren encogidos, cambian el cargador y a veces tiran cuerpo a tierra.
+- **Las caídas:** ya no son dos animaciones. `scripts/caida.gd` simula el cuerpo: afloja las rodillas, sigue con la velocidad que traía y se apoya en el suelo y en las piedras. Sin sangre. Cuando queda quieto se congela y no gasta más.
+- **Los gritos:** `scripts/voceria.gd` reparte 35 gritos reales (`herramientas/mezclar_gritos.py`): los que se llaman, los que suben gritando, los que reciben un tiro, los que caen y los nuestros. Más seguido cuantos más suben, y con cada oleada grande gritan muchos a la vez. Mientras vienen en silencio, y mientras Martín le habla a Ramón, no grita nadie. Vale también para la misión Longdon.
+- Para mirarlos de cerca: `pruebas/fotos_enemigos`.
+
+### Los disparos (0.29.1)
+Después de probar la 0.29.0, el autor dijo que los disparos "parecen plástico" y que a los gritos les falta fuerza.
+- **De dónde venía:** el FAL y la MAG del combate eran los del paquete de 24 sonidos, hechos por computadora: casi todo un zumbido grave, sin chasquido ni eco. Ahora salen de grabaciones reales (`herramientas/mezclar_disparos.py`).
+- **Por distancia:** `fal_cerca` hasta 7 metros, con el golpe en el pecho; `fal_ajeno` hasta 150, sin ese empujón y con el rebote de la ladera; `fal_lejos` más allá. Seis tomas distintas de los dos primeros, cuatro de la MAG suelta y una ráfaga armada con doce.
+- **La bala que pasa** es un chasquido seco: va más rápido que el sonido.
+- **Los gritos** van todos emparejados al mismo volumen, se oyen de más lejos y, mientras alguien grita, los tiros bajan apenas (el canal Armas tiene un compresor que escucha a Voces).
+
+### Cómo está hecha la escena 4 (0.30.0)
+"Deberás resistir y cubrir a tus compañeros." El 28 de diciembre el autor pidió "la otra ecena 4". No dijo nada de los disparos, de los gritos ni del final de la escena 3.
+- `escenas/la_defensa.tscn` hereda de `el_ataque.tscn`, y `scripts/la_defensa.gd` de `ElAtaque`. Las partes de la pelea salen de `_partes()`; cada escena pone las suyas, y hasta dónde llegan los británicos y cuántos hay en `llegan_a` y `siempre_hay`.
+- **Nadie contesta:** la explosión con la que terminó la 3 tapó de tierra el puesto de Beto y el tramo de trinchera que llega hasta él (`DERRUMBES`: la tierra se arma al empezar). Sosa decide ir a buscarlo.
+- **Cubrir a Sosa:** cruza arrastrándose por arriba, a la vista de todos. Avanza solo mientras los tiros de Martín pasan cerca de los que suben por la izquierda; si no, se queda pegado al piso y lo pide. No se muere: la historia lo necesita.
+- **La tierra:** Sosa desentierra a Beto con las manos y Martín pelea desde el puesto de él. Si un británico llega a 10 metros, deja de cavar. A la mitad, a Ramón se le vienen por la derecha.
+- **Beto vive**, pero quedó sordo por la explosión. Vuelve lo de dormir tres días, de la escena 1. Se queda sentado al lado de Sosa cargando cargadores.
+- **La última:** 72 segundos, con los cajones vacíos. Cuando a Martín le quedan pocas balas, Beto le tira un cargador: lo que Martín hizo por él en la escena 3. Sosa grita lo de la lámina, "Acá no se rinde nadie".
+- **El final:** los británicos se van ladera abajo, para el fuego y se oye el viento. Aclara apenas (el amanecer es de la escena 7). Martín los nombra uno por uno desde su pozo; Beto tarda, porque no oye. "Todavía eran cuatro." No se juntan: el reencuentro es la escena 5. Desde la 0.31.0 pasa directo a ella.
+- La luz va de noche cerrada a la primera claridad durante la escena (`alba`, de 0 a 1).
+- **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas (`lq_77` a `lq_108`), que Beto viva y quede sordo, y que se nombren al final.
+- Pruebas: `probar_defensa` (la juega `pruebas/jugar_defensa.gd`), `fotos_defensa` y `video_defensa`, que empieza en la parte que se le pida.
+
+### Cómo está hecha la escena 5 (0.31.0)
+"El jugador vuelve a encontrarse con su escuadrón. Cada uno reacciona distinto. Ramón se bloquea emocionalmente y Sosa intenta mantener unido al grupo." El 28 de diciembre, después de la 0.30.0, el autor dijo "esta bien, vamos la ecena". Su texto no trae diálogos.
+- `escenas/los_companeros.tscn` y `scripts/los_companeros.gd`, que hereda de la escena 2: el mismo reparo de la calma, con la pelea encima. El poncho caído, la radio volcada, la lata casi apagada y un cielo gris que todavía no es el amanecer. No hay combate ni música.
+- **Silencio:** a Martín le tiemblan las manos. Sosa los llama y se vuelve caminando.
+- **Cada uno distinto:** Beto habla fuerte porque no se oye y hace chistes; cuando Martín le contesta tampoco lo oímos nosotros, y le lee los labios. Sosa cuenta: cargadores, granadas, tipos. Le dan tres.
+- **Ramón no vino.** Hay que ir por adentro de la trinchera. Está sentado afuera, abrazado al fusil, mirando a los que levantan a los suyos entre la niebla. No contesta. Martín le saca el fusil y se le sienta al lado sin hablar. Recién entonces Ramón dice lo que oyó toda la noche.
+- **La lata:** queda una brasa. Se destapa y se sopla cuatro veces (`SOPLIDOS`) hasta que prende.
+- **Una galleta para cuatro.** Sosa pone reglas para que nadie quede solo. Ramón no come ni contesta, y Sosa lo cubre: "Ramón lo está pensando". Después a Sosa le tiemblan las manos: "Es el frío".
+- **El final:** la radio ordena el repliegue. "Acá puesto tres. Somos cuatro." Ramón: "Yo me quedo." Ahí empieza la escena 6.
+- **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas (`lq_109` a `lq_153`), lo que Ramón vio y oyó, y "Yo me quedo".
+- Pruebas: `probar_companeros` (la juega `pruebas/jugar_companeros.gd`; partes "entera", "espacio" y "lugar") y `fotos_companeros`, que empieza en la parte que se le pida y saca fotos o filma.
+
+### Cómo está hecha la escena 6 (0.32.0)
+"Martín decide cómo acompañar a sus compañeros ante una situación crítica. Lo que elige cambia los diálogos y la relación entre ellos." De la lámina: "Cada decisión puede salvar una vida... o costarla". El 28 de diciembre, después de la 0.31.0, el autor dijo "Sigamos la escena 6". Su texto no trae diálogos.
+- `escenas/la_decision.tscn` y `scripts/la_decision.gd`, que hereda de la escena 5: mismo lugar, misma luz, y sigue de "Yo me quedo".
+- **La situación:** la radio avisa que con la primera luz la artillería propia va a tirar sobre la loma, porque creen que ya no queda nadie. Sosa contesta que son cuatro y no lo oyen. Se va con Beto a buscar por dónde bajar, y deja a Martín con Ramón.
+- **Por qué no baja:** "Uno de esos es mío." Es el que oyó llamar a la madre.
+- **Primera elección, con palabras:** quedarse con él, llevarlo a la rastra o preguntarle por la carta de la escena 1. Cada una es una charla distinta, con otra actuación. Se guarda en `ComoLoAcompano`. Espacio no la saltea.
+- **Segunda elección, con el cuerpo:** caen antes de hora. Beto está lejos, de espaldas, y no oye; Ramón no se mueve. Hay 13 segundos (`HAY_TIEMPO`) para tirar a Beto al suelo o cubrir a Ramón. Si no elige, es Ramón el que cubre a Martín. Se guarda en `AQuienCubrio`.
+- **Después:** Martín busca al otro entre el humo. Lo que dicen depende de las dos elecciones: son siete caminos. Si cubrió a Ramón, Beto vio que corría para el otro lado.
+- **Lo que no cambia:** no se muere ninguno, porque los cuatro siguen en el repliegue y en "14 de junio". Ramón ahora quiere bajar y no puede: le dieron en la pierna, que es como empieza el repliegue. La última explosión desmaya a Martín, y ahí Sosa lo despierta.
+- **En el repliegue** se acuerdan: Beto en el camino (`aviso_`) y Ramón en el descanso (`juntos_`).
+- **Sonido nuevo:** el silbido de la granada que cae (`herramientas/mezclar_silbido.py`).
+- **Escrito por Claude, falta que el autor lo apruebe:** todas las líneas (`lq_154` a `lq_225` y `fin_dec_01` a `fin_dec_11`), las opciones, que tire la artillería propia y que no muera nadie.
+- **0.32.1:** el 28 de diciembre, después de probarla, el autor dijo "Dale un toque más y estaría", sin decir qué. Se tocó lo más flojo: las que caen mientras corre pegan más cerca, dejan cráter y sacuden la vista (`CAEN`); Sosa se agacha y Beto no; se ve a Martín tirar a Beto y el fogonazo antes del negro; la vista se acerca a Ramón mientras habla y él se mueve; y la radio se escucha en las caras de Ramón y Beto. Los diálogos no cambiaron.
+- Pruebas: `probar_decision` (la juega `pruebas/jugar_decision.gd`; una parte por camino) y `fotos_decision`.
+
+### Cómo está hecha la escena 7 (0.33.0)
+"El amanecer. El grupo contempla lo sucedido. Martín encuentra una fotografía familiar en su bolsillo." Y el final que mandó el autor: Martín mira la foto, la cámara se acerca, la voz de la madre («Martín, nunca dejes de aprender»), negro, "CAPÍTULO IV / LA DISTANCIA DE CASA". El 29 de diciembre pidió "Siga en la otra cena 7".
+- `escenas/el_amanecer.tscn` y `scripts/el_amanecer.gd`, que hereda de la escena 6. El mismo lugar, por primera vez con sol: sale enfrente, del otro lado del valle, y les da en la cara. No hay combate.
+- **Despierta:** en primera persona, tirado. Sosa: "Ya está. Pararon."
+- **Lo que quedó:** Martín camina y mira tres cosas, en el orden que quiera: la lata apagada, el pozo, y a Sosa, que ata una cruz con dos tablas de cajón para alguien que no tenía encima nada con el nombre. No se dice quién era.
+- **Los cuatro:** en los mismos lugares y con el mismo encuadre con que empezó el capítulo. Beto vuelve a oír de un lado. Ramón y Beto se acuerdan de lo que Martín eligió en la escena 6 (`am_quedarse_`, `am_rastra_`, `am_carta_`, `am_por_`). "Siempre fuimos cuatro." "No. Éramos más."
+- **La foto:** Sosa les pide que lleven algo con el nombre. Martín busca en el bolsillo (E), la mira y la da vuelta (E). La sacó `herramientas/foto_familia.tscn` con los personajes del capítulo 1 y la gastó `herramientas/revelar_familia.py`.
+- **La foto de Laura (0.33.1):** el autor avisó que faltaba. Es la primera que sale del bolsillo, porque Martín la lleva siempre (capítulo 6). Beto la vio en el capítulo 4 y se acuerda de lo que Martín le contestó (`HabloDeLaura`, líneas `am_laura_`). Después la guarda y encuentra la de la familia.
+- **El final** está aparte, en `_la_voz()`. La música es la del recuerdo de la escena 1.
+- **La cocina de 1976:** la madre dice ahora esa misma línea (`charla_5` en `datos/dialogos.csv`), así lo que Martín recuerda pasó de verdad.
+- **El repliegue** no vuelve a despertar a Martín si viene de acá (`Decisiones.viene_del_amanecer`); desde el menú empieza como siempre.
+- **Escrito por Claude, falta que el autor lo apruebe:** las líneas `lq_226` a `lq_266` y `lq_268` a `lq_273`, la cruz y lo que dice el dorso de la foto. La de la madre es del autor.
+- Dura unos 4 minutos. Pruebas: `probar_amanecer` (la juega `pruebas/jugar_amanecer.gd`) y `fotos_amanecer`.
+
+### Los heridos (0.34.0 y 0.34.1)
+Pedido: "aca te dejo animaciones si te sirven", "se puede usar tambien los imgleses". Después de ver la 0.34.0: "se ve muy duro, debe ser natural". Desde la 0.34.1 son movimientos grabados de personas reales, encadenados en escenas completas: nunca se quedan en una postura suelta esperando la siguiente.
+- `Soldado.quejarse()` hace una atrás de la otra, sin el fusil en las manos; `levantarse()` lo devuelve como estaba. `se_corre()` dice cuánto camina o gatea.
+- **Ingleses:** de los que caen de pie, 4 de cada 10 quedan heridos (hasta 4 a la vez), de cuatro maneras, cada una con su espejo: de espaldas, de rodillas, después de unos pasos agarrándose la panza, o yéndose a gatas cuesta abajo. Se dan vuelta, tratan de levantarse y no pueden. Al final se quedan quietos. Para la batalla cuentan como caídos. Solo donde el suelo es parejo: si no, se desploman como antes.
+- **Ramón en Longdon:** cae de espaldas, se incorpora como puede y queda sentado agarrándose la pierna. Levanta el brazo cuando llama a Martín. Del hombro, renguea, también en el repliegue y en el 14 de junio.
+- **Los compañeros** a los que les dan en su puesto se sientan de espaldas al parapeto y después se levantan.
+- **Escena 6:** Ramón, con la pierna herida, mueve la espalda con el dolor.
+- Pruebas: `probar_longdon -- quedan`, `fotos_enemigos -- <carpeta> herido` y `video_heridos`.
+
+## Tráiler
+
+- Un minuto, todo filmado dentro del juego. Primera mitad tranquila (1976, 1981, la llegada, el pozo) y segunda en la batalla de Longdon; la música es una milonga propia y cada corte cae en un compás.
+- Pasos: `pruebas/trailer_longdon.tscn` filma las tomas de Longdon cuadro por cuadro (usa `pruebas/toma.gd`, que sirve para cualquier escena), `herramientas/componer_trailer.py` hace la música y `herramientas/montar_trailer.py` corta, colorea, pone títulos y mezcla.
+- De ahí salió un arreglo del juego: `scripts/agarre.gd` cierra el pulgar y el índice de los compañeros sobre el fusil. De cerca se veía que no lo tenían.
+- No lleva las voces de la película hasta tener guardada la copia del permiso.

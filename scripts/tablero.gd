@@ -6,7 +6,12 @@ const NOMBRES_VISTA: Array[String] = ["Primera persona", "Desde atrás", "De cos
 
 @export var tirador: Tirador
 
+## La cruz de la mira cuando un tiro llega.
+const ACERTO := Color(1.0, 0.82, 0.5)
+const LO_BAJO := Color(1.0, 0.25, 0.14)
+
 var _marca := 0.0
+var _color_marca := ACERTO
 
 @onready var _arma: Label = $Arma
 @onready var _cartuchos: Label = $Cartuchos
@@ -43,8 +48,9 @@ func avisar(texto: String) -> void:
 	_mostrar(_aviso, texto, 1.6)
 
 
-func acertar(texto: String) -> void:
+func acertar(texto: String, color := ACERTO) -> void:
 	_marca = 1.0
+	_color_marca = color
 	_mostrar(_golpe, texto, 1.4)
 
 
@@ -77,4 +83,4 @@ func _dibujar_reticula() -> void:
 		_reticula.draw_line(centro + hacia * abre, centro + hacia * (abre + 12.0), Color(0.96, 0.94, 0.89, 0.9 * alfa), 2.5, true)
 	if _marca > 0.0:
 		for hacia: Vector2 in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
-			_reticula.draw_line(centro + hacia * 8.0, centro + hacia * 18.0, Color(1.0, 0.82, 0.5, _marca), 3.0, true)
+			_reticula.draw_line(centro + hacia * 8.0, centro + hacia * 18.0, Color(_color_marca, _marca), 3.0, true)

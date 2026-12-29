@@ -55,7 +55,7 @@ func _probar_movimiento() -> void:
 	_revisar("quieto al soltar (%s, %s)" % [_t._soldado.piernas(), _t._soldado.torso()], _rapidez() < 0.05 and _t._soldado.piernas() == "Quieto" and _t._soldado.torso() == "fal_Bajo")
 	_apretar(KEY_SHIFT, true)
 	va = await _andar([KEY_W], 0.9)
-	_revisar("corre a %.1f m/s (%s, %s)" % [va, _t._soldado.piernas(), _t._soldado.torso()], absf(va - 4.0) < 0.1 and _t._soldado.piernas() == "Trotar" and _t._soldado.torso() == "fal_Correr")
+	_revisar("corre a %.1f m/s (%s, %s)" % [va, _t._soldado.piernas(), _t._soldado.torso()], absf(va - 4.0) < 0.1 and _t._soldado.piernas() == "Esprintar" and _t._soldado.torso() == "fal_Correr")
 	_apretar(KEY_SHIFT, false)
 	await _esperar(0.5)
 	va = await _andar([KEY_S], 1.0)
@@ -252,7 +252,8 @@ func _probar_blancos() -> void:
 	_revisar("cuenta los aciertos (%d)" % (_campo.aciertos - antes), _campo.aciertos - antes == 5)
 	await _esperar(4.5)
 	_revisar("las chapas se vuelven a levantar", not (_campo.get_node("Blancos/Blanco11") as Blanco).caido and absf((_campo.get_node("Blancos/Blanco11") as Node3D).rotation.x) < 0.01)
-	_revisar("los efectos no se acumulan (%d nodos)" % _campo.get_node("Efectos").get_child_count(), _campo.get_node("Efectos").get_child_count() < 140)
+	# 164 fijos que se reutilizan, más los sonidos que estén terminando
+	_revisar("los efectos no se acumulan (%d nodos)" % _campo.get_node("Efectos").get_child_count(), _campo.get_node("Efectos").get_child_count() < 190)
 	await _poner_en(Vector3(9.5, 0.6, -20))
 	_t.rotation.y = -PI / 2
 	await _andar([KEY_W], 2.5)

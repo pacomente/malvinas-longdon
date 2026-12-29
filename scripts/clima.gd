@@ -36,9 +36,9 @@ func _armar_garua() -> void:
 	_gota.distance_fade_max_distance = 2.2
 	_gota.albedo_texture = Mancha.redonda([Color(1, 1, 1, 1), Color(1, 1, 1, 0)], [0.0, 1.0])
 	var tira := QuadMesh.new()
-	tira.size = Vector2(0.006, 0.26)
+	tira.size = Vector2(0.007, 0.42)
 	tira.material = _gota
-	_garua.amount = 1500
+	_garua.amount = 2600
 	_garua.lifetime = 1.1
 	_garua.preprocess = 1.1
 	_garua.visibility_aabb = AABB(Vector3(-14, -14, -14), Vector3(28, 28, 28))
@@ -74,7 +74,7 @@ func _armar_bruma() -> void:
 ## De qué color es la bruma, y cuánta luz hay para que se vea la garúa.
 func iluminar(bruma: Color, luz: float) -> void:
 	_bruma.albedo_color = Color(bruma, 0.17)
-	_gota.albedo_color = Color(bruma.lightened(0.45), 0.10 + 0.20 * clampf(luz, 0.0, 1.0))
+	_gota.albedo_color = Color(bruma.lightened(0.45), 0.12 + 0.34 * clampf(luz, 0.0, 1.0))
 
 
 func _process(delta: float) -> void:
