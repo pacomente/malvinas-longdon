@@ -237,6 +237,11 @@ Son capturas de movimiento de personas reales, de la base de Carnegie Mellon: "T
 - Cómo se encadenaron: `herramientas/heridos/LEEME.md`.
 - Las ocho animaciones que trajo el autor en `Soldado_Herido_Malvinas.zip` estuvieron en la 0.34.0 y ya no se usan.
 
+## La distancia de casa (0.35.0)
+- Avión por arriba de las nubes: "Jet fighter flyby over Bardenas Reales Spain", de JoanCalsina, CC0. https://freesound.org/s/851222/
+- Pasos sobre piedra: "Walking over talus on Keno Hill", de SoundsLikeYukon, CC0. https://freesound.org/s/819795/
+- Los dos se mezclan con `herramientas/mezclar_distancia.py`. Lugar, soldados, objetos, viento y radio: los mismos de Longdon y del repliegue.
+
 ## Tráiler (el video, no el juego)
 
 - Música: original, compuesta con herramientas/componer_trailer.py. La guitarra y las cuerdas suenan con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.

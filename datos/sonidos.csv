@@ -35,3 +35,6 @@ grito_dolor,Gritos/dolor_01|Gritos/dolor_02|Gritos/dolor_03|Gritos/dolor_04|Grit
 grito_caida,Gritos/caida_01|Gritos/caida_02|Gritos/caida_03|Gritos/caida_04|Gritos/caida_05|Gritos/caida_06,Voces,4,0.05,18,no,Al que cae. Grabación real
 grito_quejido,Gritos/quejido_01|Gritos/quejido_02|Gritos/quejido_03|Gritos/quejido_04,Voces,-2,0.05,10,no,Un herido entre las piedras. Grabación real
 grito_nuestro,Gritos/nuestro_01|Gritos/nuestro_02|Gritos/nuestro_03|Gritos/nuestro_04|Gritos/nuestro_05|Gritos/nuestro_06|Gritos/nuestro_07,Voces,2,0.04,15,no,Los argentinos. No se entiende lo que dicen. Grabación real
+avion_nubes,Distancia/avion_nubes,Ambiente,-3,0,1,no,Capítulo IV: un avión que no se ve pasa por arriba de las nubes. Grabación real
+pasos_piedra,Distancia/pasos_piedra_01,Ambiente,-8,0,1,no,Capítulo IV: alguien camina sobre las piedras en el negro del principio. Grabación real
+pasos_sosa,Distancia/pasos_piedra_02,Ambiente,-4,0,5,no,Capítulo IV: Sosa se acerca. Grabación real

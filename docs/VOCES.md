@@ -695,3 +695,37 @@ Las escribió Claude y faltan aprobar, menos la de la madre, que es del autor. N
 | `lq_266_martin_tenia_trece_anos` | Martín | Tenía trece años. | Bajo, cansado, sin apuro |
 | `lq_267_mama_martin_nunca_dejes_de_aprender` | Mamá | Martín, nunca dejes de aprender. | Tibia, cerca, sin apuro. **Esta línea es del autor.** Es la misma que dice en la cocina de 1976 |
 | `c1_06_mama_nunca_dejes_de_aprender` | Mamá | Martín, nunca dejes de aprender. | Capítulo 1, en la cocina de 1976, después de que habla el padre. Es la línea del autor que vuelve en la escena 7 |
+
+## Capítulo IV, "La distancia de casa", escena 1 (0.35.0)
+Las seis primeras son del autor. Las demás las escribió Claude y falta que el autor las apruebe.
+
+| Archivo | Quién | Qué dice | Cómo |
+|---|---|---|---|
+| `iv_01_beto_martin_estas_bien` | Beto | Martín... ¿estás bien? | **Del autor.** Bajo, sin fuerza, la mañana después del combate |
+| `iv_02_martin_si_vos` | Martín | Sí. ¿Vos? | **Del autor.** Bajo, sin fuerza, la mañana después del combate |
+| `iv_03_beto_estoy_aca` | Beto | Estoy acá. Eso es lo importante. | **Del autor.** Bajo, sin fuerza, la mañana después del combate |
+| `iv_04_sosa_mantenernos_juntos` | Sosa | Tenemos que mantenernos juntos. Nadie se separa del grupo. | **Del autor.** Firme pero cansado |
+| `iv_05_martin_ramon_que_te_pasa` | Martín | Ramón, ¿qué te pasa? | **Del autor.** Para adentro, mirando lejos |
+| `iv_06_ramon_estoy_pensando` | Ramón | Nada... estoy pensando. | **Del autor.** Para adentro, mirando lejos |
+| `iv_07_beto_un_zumbido` | Beto | Me quedó un zumbido. De este lado nomás. | Bajo, cansado, sin apuro |
+| `iv_08_martin_te_duele` | Martín | ¿Te duele? | Bajo, cansado, sin apuro |
+| `iv_09_beto_como_la_tele` | Beto | No. Es como la tele, cuando termina la programación. | Bajo, cansado, sin apuro |
+| `iv_10_ramon_para_que_lado` | Ramón | ¿Para qué lado queda tu casa? | Bajo, cansado, sin apuro |
+| `iv_11_martin_para_alla_creo` | Martín | Para allá, creo. | Bajo, cansado, sin apuro |
+| `iv_12_ramon_la_mia_tambien` | Ramón | La mía también. | Bajo, cansado, sin apuro |
+| `iv_13_martin_que_hacemos` | Martín | ¿Qué hacemos? | Bajo, cansado, sin apuro |
+| `iv_14_sosa_esperar_la_orden` | Sosa | Esperar la orden. | Bajo, cansado, sin apuro |
+| `iv_15_martin_y_si_no_llega` | Martín | ¿Y si no llega? | Bajo, cansado, sin apuro |
+| `iv_16_sosa_entonces_decido_yo` | Sosa | Entonces decido yo. Pero los cuatro, juntos. | Bajo, cansado, sin apuro |
+| `iv_17_radio_puesto_dos` | Radio | Puesto dos, puesto dos... conteste. | Por radio, con interferencias. Llama a alguien que ya no contesta |
+| `iv_18_radio_si_me_escucha` | Radio | Puesto dos, si me escucha... conteste. | Por radio, con interferencias. Llama a alguien que ya no contesta |
+| `iv_19_martin_no_contesta_nadie` | Martín | No contesta nadie. | Bajo, cansado, sin apuro |
+| `iv_20_martin_hasta_la_manta` | Martín | Dejaron todo. Hasta la manta. | Bajo, cansado, sin apuro |
+| `iv_21_martin_los_puso_a_secar` | Martín | Los puso a secar. | Bajo, cansado, sin apuro |
+| `iv_22_martin_no_volvio_a_buscarlos` | Martín | Y no volvió a buscarlos. | Bajo, cansado, sin apuro |
+| `iv_23_martin_desde_aca_parece_chico` | Martín | Desde acá parece chico. | Bajo, cansado, sin apuro |
+| `iv_24_sosa_vengan_los_tres` | Sosa | Vengan. Los tres. | Llama desde unos metros, sin gritar |
+| `iv_25_sosa_quietos_escuchen` | Sosa | Quietos. Escuchen. | En voz baja, mirando para arriba |
+| `iv_26_beto_es_nuestro` | Beto | ¿Es nuestro? | En voz baja, mirando para arriba |
+| `iv_27_sosa_va_por_arriba` | Sosa | Va por arriba de las nubes. No se ve. | En voz baja, mirando para arriba |
+| `iv_28_ramon_va_para_el_mar` | Ramón | Va para el mar. | En voz baja, mirando para arriba |

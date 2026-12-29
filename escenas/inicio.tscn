@@ -135,6 +135,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Los que quedan, escena 7: el amanecer"
 
+[node name="Distancia" type="Button" parent="Botones"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "La distancia de casa, escena 1: después de la batalla"
+
 [node name="Repliegue" type="Button" parent="Botones"]
 layout_mode = 2
 size_flags_horizontal = 3

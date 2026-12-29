@@ -683,6 +683,315 @@ Pedido: "aca te dejo animaciones si te sirven", "se puede usar tambien los imgle
 - **Escena 6:** Ramón, con la pierna herida, mueve la espalda con el dolor.
 - Pruebas: `probar_longdon -- quedan`, `fotos_enemigos -- <carpeta> herido` y `video_heridos`.
 
+## Malvinas 2.0, capítulo IV: "La distancia de casa" (0.35.0)
+Pedido del 29 de diciembre de 2026. Es un capítulo nuevo, que sigue a "Los que quedan"; no es el capítulo cuatro ("1981") de la primera parte. Se hace de a una escena, y se espera la prueba del autor después de cada una. **Hecha: la escena 1.**
+
+### Las escenas y en qué están
+| Escena | Qué pasa | Estado |
+|---|---|---|
+| 1. Después de la batalla | Los cuatro, a la mañana, y el jugador recorre | Hecha en 0.35.0, espera la prueba del autor |
+| 2. El cielo en guerra | Cinemática de la aviación argentina | Falta. La 1 termina con un avión que no se ve y la cámara subiendo a las nubes |
+| 3. El Atlántico Sur | El HMS Sheffield | Falta |
+| 4. San Carlos | El desembarco británico | Falta |
+| 5. La radio | Sosa busca noticias; Beto y Martín | Falta |
+| 6. El recuerdo | La foto y la cocina de 1976 | Falta |
+| 7. Puerto Argentino | La ciudad, para recorrer | Falta. Hay que verificar el traslado (abajo) |
+| 8. Los que faltan | Martín y Beto; la carta | Falta |
+| 9. La última conversación | Los cuatro, qué van a hacer cuando vuelvan | Falta |
+| 10. La distancia de casa | El pensamiento de Martín y el final | Falta |
+
+### Fechas revisadas
+| Hecho | Fecha | Fuente |
+|---|---|---|
+| Misil Exocet contra el HMS Sheffield, desde aviones Super Étendard de la Armada Argentina que salieron de Río Grande | 4 de mayo de 1982. Se hundió el 10, mientras lo remolcaban | https://en.wikipedia.org/wiki/HMS_Sheffield_(D80) |
+| Desembarco británico en San Carlos | 21 de mayo de 1982 | https://www.royalnavy.mod.uk/news/2021/may/21/20210521-san-carlos |
+| Ataques aéreos argentinos en San Carlos | 21 al 25 de mayo. HMS Ardent alcanzada el 21, HMS Antelope el 23 | https://en.wikipedia.org/wiki/HMS_Antelope_(F170) |
+| Combate de Monte Longdon | noche del 11 al 12 de junio | https://wikiwand.com/en/articles/Battle_of_Mount_Longdon |
+| Rendición en Puerto Argentino | 14 de junio | la misma |
+
+- El Sheffield y San Carlos pasaron **antes** de Longdon. Las escenas 3 y 4 tienen que mostrarse como hechos anteriores, con su fecha en pantalla. Una radio que da esas noticias el 12 de junio no puede presentarlas como nuevas.
+- **Falta verificar para la escena 7:** a qué hora y por qué camino bajaron los del Regimiento 7 a Puerto Argentino la mañana del 12 de junio, y cómo vivían los civiles esos días. Hasta tenerlo, el traslado de los cuatro es ficción y no se escribe como hecho histórico.
+- Entre el combate y la rendición hay solo dos días: las escenas 5 a 10 tienen que entrar entre el 12 y el 14 de junio.
+
+### Cómo está hecha la escena 1
+- Lugar: el principio de la huella que baja de Longdon al pueblo, la misma del repliegue, con piedras nuevas donde se apoyan. `escenas/despues_de_la_batalla.tscn`, `scripts/despues_de_la_batalla.gd`.
+- Empieza en negro con viento, radio y pasos sobre piedra. Tres planos lentos: el valle, una mochila tirada, y la loma con humo y los tres sentados. Después, las líneas del autor.
+- El jugador recupera el control: tiene que hablar con los tres, y puede mirar la radio, la mochila, los borceguíes y el monte. No puede alejarse: "nadie se separa del grupo".
+- Cuando Sosa los llama, Martín se sienta con Beto. Pasa un avión por arriba de las nubes y no se ve. La cámara sube y los deja: ahí empieza la escena 2.
+- Va entre "El amanecer" y "El repliegue". Desde el menú muestra el nombre del capítulo; viniendo del amanecer no lo repite.
+- Sosa camina con movimientos grabados de personas (`scripts/interprete_de_pie.gd`), con la misma cara que cuando está sentado.
+- Sin música.
+- **Escrito por Claude, falta que el autor lo apruebe:** las líneas `iv_07` a `iv_28` (las charlas al recorrer, la radio, los objetos y el avión), el rótulo de la fecha, los objetos y el avión del final.
+
+### El guion completo (del autor, palabra por palabra)
+Esta es la versión completa del capítulo IV, incorporando el cambio de escenario que decidimos: la escena 7 transcurre en Puerto Argentino y no volvemos a repetir otro combate en Monte Longdon.
+
+La campaña combina acción terrestre, aviación, guerra naval, exploración, personajes y acontecimientos históricos.
+
+Época: junio de 1982, con recuerdos de acontecimientos anteriores de la guerra.
+
+Duración objetivo: 40-50 minutos.
+
+Personajes principales: Martín, Beto, Ramón y Sosa.
+
+#### 1. ESCENA — DESPUÉS DE LA BATALLA
+La pantalla comienza en negro.
+
+Se escucha el viento, algunas comunicaciones de radio y pasos sobre las piedras.
+
+La cámara muestra lentamente el paisaje después de los acontecimientos del capítulo III.
+
+Martín está junto a Beto.
+
+BETO: — Martín... ¿estás bien?
+
+MARTÍN: — Sí. ¿Vos?
+
+BETO: — Estoy acá. Eso es lo importante.
+
+Sosa se acerca.
+
+SOSA: — Tenemos que mantenernos juntos. Nadie se separa del grupo.
+
+Ramón permanece sentado, mirando hacia el horizonte.
+
+MARTÍN: — Ramón, ¿qué te pasa?
+
+RAMÓN: — Nada... estoy pensando.
+
+El jugador recupera el control.
+
+Gameplay:
+- Explorar el entorno.
+- Conversar con los compañeros.
+- Observar objetos del escenario.
+- Escuchar comunicaciones ambientales.
+- Activar una secuencia narrativa al reunirse el grupo.
+
+#### 2. ESCENA — EL CIELO EN GUERRA
+La cámara abandona temporalmente a Martín.
+
+Comienza una secuencia cinematográfica sobre la aviación argentina durante la guerra.
+
+Se muestran aeronaves históricas, paisajes del Atlántico Sur y operaciones aéreas, con reconstrucción visual basada en fotografías y documentación histórica.
+
+El jugador presencia el contexto de la guerra desde otra perspectiva.
+
+Audio:
+- Motores de aviación.
+- Comunicaciones de radio.
+- Viento a gran altura.
+- Música cinematográfica original.
+
+La escena termina regresando a Martín, que escucha las noticias por radio.
+
+#### 3. ESCENA — EL ATLÁNTICO SUR
+Una reconstrucción histórica del episodio del HMS Sheffield.
+
+La secuencia presenta el contexto de la acción aeronaval argentina y el posterior impacto sobre el buque británico.
+
+La cámara muestra el mar, las aeronaves, los barcos y las consecuencias del ataque, sin convertirlo en una fantasía ni atribuirle a Martín una participación que no tuvo.
+
+Transición narrativa:
+
+La radio de Martín transmite noticias sobre las operaciones navales.
+
+BETO: — ¿Escuchaste eso?
+
+MARTÍN: — Sí...
+
+SOSA: — La guerra está pasando en todos lados.
+
+#### 4. ESCENA — SAN CARLOS
+Otra secuencia histórica, dedicada al desembarco británico en San Carlos.
+
+La cámara presenta:
+- Buques de transporte.
+- Helicópteros.
+- Aeronaves.
+- Humo sobre el mar.
+- Operaciones de rescate.
+- El movimiento de las fuerzas en la bahía.
+
+La escena debe transmitir la dimensión del conflicto.
+
+Importante: San Carlos ocurrió en mayo de 1982, antes de Monte Longdon. Por eso aparece como reconstrucción de un acontecimiento anterior, no como algo que sucede después del capítulo III.
+
+#### 5. ESCENA — LA RADIO
+Volvemos al campamento.
+
+Martín encuentra a Sosa intentando escuchar una transmisión.
+
+MARTÍN: — ¿Hay noticias?
+
+SOSA: — Pocas. Las comunicaciones no están funcionando bien.
+
+RAMÓN: — ¿Cuándo vamos a saber qué está pasando?
+
+SOSA: — Cuando tengamos información confirmada.
+
+Beto se sienta junto a Martín.
+
+BETO: — ¿Te acordás de lo que me dijiste?
+
+MARTÍN: — ¿Qué cosa?
+
+BETO: — Que cuando volvieras ibas a visitar a tu vieja.
+
+MARTÍN: — Me acuerdo.
+
+El jugador puede explorar el campamento y encontrar una fotografía.
+
+#### 6. ESCENA — EL RECUERDO
+Martín observa la fotografía de su familia.
+
+La pantalla cambia progresivamente de color.
+
+Vuelve a aparecer la casa de 1976.
+
+Su madre prepara el desayuno. Su padre lee el diario.
+
+Se escucha una conversación de aquella mañana.
+
+MADRE: — Martín, no te olvides de llevar tus cosas.
+
+MARTÍN: — ¡Ya voy, mamá!
+
+La cámara vuelve a 1982.
+
+Martín guarda la fotografía.
+
+Esta escena conecta directamente los capítulos II y IV.
+
+#### 7. ESCENA — PUERTO ARGENTINO
+Nuevo escenario
+
+Esta será una de las grandes incorporaciones del capítulo.
+
+Dejamos el paisaje montañoso y pasamos a un entorno urbano.
+
+La secuencia comienza con una transición que explica el desplazamiento del grupo y sitúa la escena en el contexto de los últimos días de la guerra. La cronología y la situación de la unidad deberán verificarse antes de fijar el traslado como hecho histórico.
+
+Diseño del mapa
+- Calles con edificios históricos.
+- Casas con interiores explorables.
+- Zona portuaria.
+- Puestos de comunicaciones.
+- Vehículos militares.
+- Personajes secundarios.
+- Objetos y documentos.
+- Efectos de viento, lluvia y niebla.
+
+Desarrollo narrativo
+
+Martín observa la ciudad.
+
+BETO: — Nunca pensé que terminaríamos acá.
+
+MARTÍN: — Es diferente a lo que imaginaba.
+
+RAMÓN: — ¿Creés que la gente de acá quiere que nos vayamos?
+
+SOSA: — No hagamos suposiciones. Estamos viviendo una situación que ninguno de nosotros eligió.
+
+El jugador puede recorrer el entorno, hablar con personajes secundarios y conocer la vida de la población local durante el conflicto.
+
+Gameplay adicional:
+- Exploración de calles.
+- Interacciones con civiles.
+- Búsqueda de objetos narrativos.
+- Conversaciones opcionales.
+- Cinemáticas ambientales.
+
+#### 8. ESCENA — LOS QUE FALTAN
+Martín y Beto conversan.
+
+MARTÍN: — ¿Te acordás cuando llegamos?
+
+BETO: — Sí. Pensábamos que todo iba a ser diferente.
+
+MARTÍN: — Éramos otros.
+
+BETO: — Seguimos siendo nosotros, Martín.
+
+La cámara muestra los objetos que quedaron en el campamento.
+
+El jugador encuentra una carta escrita por uno de los personajes secundarios.
+
+La historia empieza a mostrar las consecuencias de la guerra sin recurrir a escenas gráficas.
+
+#### 9. ESCENA — LA ÚLTIMA CONVERSACIÓN
+Los cuatro protagonistas se reúnen.
+
+RAMÓN: — ¿Qué van a hacer cuando volvamos?
+
+BETO: — Yo voy a comer hasta no poder más.
+
+MARTÍN: — No cambiás nunca.
+
+SOSA: — Yo voy a descansar. Hace demasiado tiempo que no descanso.
+
+RAMÓN: — Yo quiero ver a mis hermanos.
+
+Martín mira el horizonte.
+
+MARTÍN: — Yo quiero volver a desayunar con mis viejos.
+
+Silencio.
+
+La cámara muestra a los cuatro juntos.
+
+#### 10. ESCENA — LA DISTANCIA DE CASA
+La música original empieza a sonar.
+
+Martín saca la fotografía de su bolsillo.
+
+MARTÍN (PENSAMIENTO):
+
+— A veces uno no entiende cuánto significa su casa hasta que está demasiado lejos de ella.
+
+La cámara se aleja lentamente.
+
+La imagen se oscurece.
+
+FIN DEL CAPÍTULO IV
+
+Continuará en el Capítulo V.
+
+### Lo que hay que producir (del autor)
+**Bocetos de los escenarios.** Estos son los cuatro ambientes principales que necesitamos desarrollar visualmente.
+- Monte Longdon: Rocas, barro, pastizales, niebla y terreno irregular.
+- Puerto Argentino: Calles, casas, edificios, puerto e interiores.
+- Campamento: Radios, mapas, camas, mochilas y equipamiento.
+- Atlántico Sur: Mar dinámico, barcos, nubes, humo y efectos meteorológicos.
+
+**Personajes y animaciones.** Los cuatro personajes tienen que verse y comportarse de manera diferente.
+
+| Personaje | Animaciones necesarias |
+|---|---|
+| Martín | Caminar, correr, mirar, interactuar y expresar emociones |
+| Beto | Conversar, gesticular, sentarse y reaccionar |
+| Ramón | Mirar hacia abajo, caminar, conversar y expresar preocupación |
+| Sosa | Dar indicaciones, hablar por radio y reaccionar al entorno |
+
+Además, necesitamos sincronización labial, movimiento de cabeza, expresiones faciales y animaciones de transición.
+
+**Colores y dirección artística.** 1982 — Guerra. 1976 — Recuerdos. Explosiones y fuego. (El mensaje trajo los títulos sin la lista de colores.)
+
+**Sonido y música.** Necesitamos producir:
+- Voces argentinas naturales y diferenciadas.
+- Radio militar con interferencias.
+- Viento variable según el escenario.
+- Pasos diferentes sobre barro, piedras y superficies interiores.
+- Motores de aviones y barcos.
+- Lluvia y ambiente marítimo.
+- Música original para las escenas emocionales.
+- Audio espacial 3D para las conversaciones.
+
+**Conexión con el Capítulo V: EL FINAL DE UNA GUERRA.** El siguiente capítulo abordará los últimos días del conflicto, la rendición del 14 de junio de 1982 y lo que sucede con los cuatro compañeros.
+
+No adelantaremos sus destinos: queremos que el jugador los descubra durante la campaña.
+
 ## Tráiler
 
 - Un minuto, todo filmado dentro del juego. Primera mitad tranquila (1976, 1981, la llegada, el pozo) y segunda en la batalla de Longdon; la música es una milonga propia y cada corte cae en un compás.

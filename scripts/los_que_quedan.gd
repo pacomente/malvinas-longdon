@@ -64,8 +64,8 @@ var _toldo_giro := Vector3(-0.20, 0.32, -0.20)
 var _fusiles: Array[Node3D] = []
 var _gesto := Gesto.new()
 
-@onready var _aire: Environment = ($Ambiente as WorldEnvironment).environment
-@onready var _luna: DirectionalLight3D = $Luna
+@onready var _aire: Environment = (find_child("Ambiente") as WorldEnvironment).environment
+@onready var _luna := find_child("Luna") as DirectionalLight3D
 
 
 func _ready() -> void:
@@ -317,9 +317,13 @@ func _apoyar_fusiles() -> void:
 
 # --- Los cuatro
 
+## Con qué cuerpo actúa cada uno. En esta escena, todos sentados.
+func _nuevo(_quien: String) -> Interprete:
+	return Interprete.new()
+
 func _sentar() -> void:
 	for datos: Array in GENTE:
-		var i := Interprete.new()
+		var i := _nuevo(datos[0])
 		i.nombre = datos[0]
 		i.name = String(datos[0]).replace("í", "i").replace("ó", "o")
 		i.formas = load("res://assets/modelos/%s.glb" % datos[1])

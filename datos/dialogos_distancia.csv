@@ -1,0 +1,29 @@
+id,personaje,texto,segundos,sigue,voz
+beto_1,Beto,Martín... ¿estás bien?,2.8,,iv_01_beto_martin_estas_bien
+beto_2,Martín,Sí. ¿Vos?,2.2,,iv_02_martin_si_vos
+beto_3,Beto,Estoy acá. Eso es lo importante.,3.4,,iv_03_beto_estoy_aca
+sosa_1,Sosa,Tenemos que mantenernos juntos. Nadie se separa del grupo.,4.6,,iv_04_sosa_mantenernos_juntos
+ramon_1,Martín,"Ramón, ¿qué te pasa?",2.6,,iv_05_martin_ramon_que_te_pasa
+ramon_2,Ramón,Nada... estoy pensando.,3.4,,iv_06_ramon_estoy_pensando
+con_beto_1,Beto,Me quedó un zumbido. De este lado nomás.,3.4,con_beto_2,iv_07_beto_un_zumbido
+con_beto_2,Martín,¿Te duele?,1.8,con_beto_3,iv_08_martin_te_duele
+con_beto_3,Beto,"No. Es como la tele, cuando termina la programación.",3.8,,iv_09_beto_como_la_tele
+con_ramon_1,Ramón,¿Para qué lado queda tu casa?,2.8,con_ramon_2,iv_10_ramon_para_que_lado
+con_ramon_2,Martín,"Para allá, creo.",2.4,con_ramon_3,iv_11_martin_para_alla_creo
+con_ramon_3,Ramón,La mía también.,3.0,,iv_12_ramon_la_mia_tambien
+con_sosa_1,Martín,¿Qué hacemos?,2.0,con_sosa_2,iv_13_martin_que_hacemos
+con_sosa_2,Sosa,Esperar la orden.,2.4,con_sosa_3,iv_14_sosa_esperar_la_orden
+con_sosa_3,Martín,¿Y si no llega?,2.0,con_sosa_4,iv_15_martin_y_si_no_llega
+con_sosa_4,Sosa,"Entonces decido yo. Pero los cuatro, juntos.",3.8,,iv_16_sosa_entonces_decido_yo
+radio_1,Radio,"Puesto dos, puesto dos... conteste.",3.4,radio_2,iv_17_radio_puesto_dos
+radio_2,Radio,"Puesto dos, si me escucha... conteste.",3.6,radio_3,iv_18_radio_si_me_escucha
+radio_3,Martín,No contesta nadie.,2.6,,iv_19_martin_no_contesta_nadie
+mochila_1,Martín,Dejaron todo. Hasta la manta.,3.4,,iv_20_martin_hasta_la_manta
+borcegos_1,Martín,Los puso a secar.,2.6,borcegos_2,iv_21_martin_los_puso_a_secar
+borcegos_2,Martín,Y no volvió a buscarlos.,3.0,,iv_22_martin_no_volvio_a_buscarlos
+monte_1,Martín,Desde acá parece chico.,3.2,,iv_23_martin_desde_aca_parece_chico
+juntarse_1,Sosa,Vengan. Los tres.,2.4,,iv_24_sosa_vengan_los_tres
+avion_1,Sosa,Quietos. Escuchen.,2.6,,iv_25_sosa_quietos_escuchen
+avion_2,Beto,¿Es nuestro?,2.0,,iv_26_beto_es_nuestro
+avion_3,Sosa,Va por arriba de las nubes. No se ve.,3.4,,iv_27_sosa_va_por_arriba
+avion_4,Ramón,Va para el mar.,3.4,,iv_28_ramon_va_para_el_mar

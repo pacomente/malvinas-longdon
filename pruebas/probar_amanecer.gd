@@ -70,7 +70,7 @@ func _entera(como: String, cubrio: String) -> void:
 	_revisar(va + "y la da vuelta", await _hasta(func() -> bool: return _la_hoja() == ElAmanecer.DORSO, 40.0))
 	_revisar(va + "se oye a la madre", await _hasta(func() -> bool: return _dijo("am_mama_1"), 50.0) and _c._musica_de_casa.playing)
 	_revisar(va + "el nombre del capítulo que sigue", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Titulo") as Label).text == ElAmanecer.LO_QUE_VIENE, 30.0) and _c.terminado)
-	_revisar(va + "sigue en el repliegue", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 20.0) and _c._pantalla._siguiente == LosCompaneros.REPLIEGUE and Decisiones.viene_del_amanecer)
+	_revisar(va + "sigue en la distancia de casa", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 20.0) and _c._pantalla._siguiente == ElAmanecer.DESPUES_DE_LA_BATALLA and Decisiones.viene_del_amanecer)
 	print("dura %.0f segundos" % (_tiempo - desde))
 
 
