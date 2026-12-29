@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cd5phdgpku7vf"
-path="res://.godot/imported/skyhawk_T_A4_Pintura_BaseColor.jpg-4de8e780567e55607b8cbda4b752f586.ctex"
+path.s3tc="res://.godot/imported/skyhawk_T_A4_Pintura_BaseColor.jpg-4de8e780567e55607b8cbda4b752f586.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "889e68ca15767c2d03c78edda695964c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/modelos/skyhawk_T_A4_Pintura_BaseColor.jpg"
-dest_files=["res://.godot/imported/skyhawk_T_A4_Pintura_BaseColor.jpg-4de8e780567e55607b8cbda4b752f586.ctex"]
+dest_files=["res://.godot/imported/skyhawk_T_A4_Pintura_BaseColor.jpg-4de8e780567e55607b8cbda4b752f586.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=4096
+detect_3d/compress_to=0
