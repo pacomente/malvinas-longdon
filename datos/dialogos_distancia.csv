@@ -27,3 +27,17 @@ avion_1,Sosa,Quietos. Escuchen.,2.6,,iv_25_sosa_quietos_escuchen
 avion_2,Beto,¿Es nuestro?,2.0,,iv_26_beto_es_nuestro
 avion_3,Sosa,Va por arriba de las nubes. No se ve.,3.4,,iv_27_sosa_va_por_arriba
 avion_4,Ramón,Va para el mar.,3.4,,iv_28_ramon_va_para_el_mar
+cielo_1,Guía,"Escuadrilla, bajamos.",2.6,cielo_2,iv_29_guia_bajamos
+cielo_2,Dos,Dos.,1.2,cielo_3,iv_30_dos_dos
+cielo_3,Tres,Tres.,1.2,cielo_4,iv_31_tres_tres
+cielo_4,Cuatro,Cuatro.,1.6,,iv_32_cuatro_cuatro
+cielo_5,Guía,"Desde acá, nadie habla.",3.0,,iv_33_guia_nadie_habla
+vuelta_1,Dos,"Dos, acá.",2.0,,iv_34_dos_aca
+vuelta_2,Tres,Tres.,1.6,,iv_35_tres_a_la_vuelta
+vuelta_3,Guía,Cuatro.,1.8,,iv_36_guia_cuatro
+vuelta_4,Guía,"Cuatro, contestá.",2.6,,iv_37_guia_cuatro_contesta
+noticias_1,Radio,...continúan las operaciones aéreas sobre las islas...,4.0,,iv_38_radio_continuan_las_operaciones
+noticias_2,Radio,...nuestros aviones regresaron a sus bases...,3.8,,iv_39_radio_regresaron_a_sus_bases
+noticias_3,Beto,¿Todos?,2.0,,iv_40_beto_todos
+noticias_4,Martín,No dijo.,2.4,,iv_41_martin_no_dijo
+noticias_5,Ramón,El de hoy todavía no volvió a pasar.,3.6,,iv_42_ramon_todavia_no_volvio

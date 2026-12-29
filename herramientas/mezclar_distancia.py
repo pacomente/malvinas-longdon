@@ -2,7 +2,7 @@
 Uso: python mezclar_distancia.py <carpeta assets/audio/Distancia>. Necesita ffmpeg.
 El avión pasa por arriba de las nubes: llega sin agudos, crece de a poco y se va."""
 import numpy as np
-from mezcla import R, filtro, guardar, leer, lejos
+from mezcla import R, filtro, fundido, guardar, leer, lejos
 
 x = leer('avion_nubes')[:26 * R]
 x = filtro(filtro(x, 'low', 620), 'high', 45)
@@ -19,3 +19,13 @@ for nombre, desde, dura in (('pasos_piedra_01', 13.0, 8.0), ('pasos_piedra_02', 
     p[:n] *= np.linspace(0, 1, n); p[-n:] *= np.linspace(1, 0, n)
     # Los golpes más fuertes no tapan a los demás
     guardar(nombre, np.tanh(p / np.abs(p).max() * 2.2), .75)
+
+# Escena 2. Adentro del avión: el motor parejo, un bucle sin costura
+a = filtro(filtro(leer('jet_adentro')[4 * R:28 * R], 'high', 40), 'low', 5200)
+n = 3 * R; t = np.linspace(0, np.pi / 2, n)
+bucle = a[n:].copy(); bucle[-n:] = a[-n:] * np.cos(t) + a[:n] * np.sin(t)
+guardar('avion_adentro', np.tanh(bucle / np.abs(bucle).max() * 1.8), .7)
+# Los que pasan rasantes
+p = leer('jet_pasadas')
+for k, desde in ((1, 9.0), (2, 49.0)):
+    guardar(f'avion_rasante_0{k}', fundido(p[int(desde * R):int((desde + 13) * R)], 2.0), .9)

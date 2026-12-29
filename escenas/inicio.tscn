@@ -140,6 +140,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "La distancia de casa, escena 1: después de la batalla"
 
+[node name="Cielo" type="Button" parent="Botones"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "La distancia de casa, escena 2: el cielo en guerra"
+
 [node name="Repliegue" type="Button" parent="Botones"]
 layout_mode = 2
 size_flags_horizontal = 3

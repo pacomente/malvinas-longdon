@@ -242,6 +242,13 @@ Son capturas de movimiento de personas reales, de la base de Carnegie Mellon: "T
 - Pasos sobre piedra: "Walking over talus on Keno Hill", de SoundsLikeYukon, CC0. https://freesound.org/s/819795/
 - Los dos se mezclan con `herramientas/mezclar_distancia.py`. Lugar, soldados, objetos, viento y radio: los mismos de Longdon y del repliegue.
 
+## La distancia de casa, escena 2 (0.36.0)
+- A-4B Skyhawk (assets/modelos/skyhawk.glb): modelo, texturas y pintura del autor del juego. Acá solo se achicaron las texturas.
+- Cabina y motor desde adentro: "G10-07-Constant Jet Noise - Interior", de craigsmith, CC0. https://freesound.org/s/437922/
+- Aviones que pasan cerca: "Fighter jets pass nearby", de PostProdDog, CC0. https://freesound.org/s/581098/
+- Música (assets/sonidos/musica_cielo.ogg y musica_cielo_vuelta.ogg): original, compuesta con herramientas/componer_cielo.py. Suena con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.
+- Nubes y mar: propios (herramientas/generar_nubes.py, shaders/nubes.gdshader y shaders/oceano.gdshader).
+
 ## Tráiler (el video, no el juego)
 
 - Música: original, compuesta con herramientas/componer_trailer.py. La guitarra y las cuerdas suenan con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.

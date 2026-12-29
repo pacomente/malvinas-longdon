@@ -729,3 +729,23 @@ Las seis primeras son del autor. Las demás las escribió Claude y falta que el 
 | `iv_26_beto_es_nuestro` | Beto | ¿Es nuestro? | En voz baja, mirando para arriba |
 | `iv_27_sosa_va_por_arriba` | Sosa | Va por arriba de las nubes. No se ve. | En voz baja, mirando para arriba |
 | `iv_28_ramon_va_para_el_mar` | Ramón | Va para el mar. | En voz baja, mirando para arriba |
+
+## Capítulo IV, "La distancia de casa", escena 2 (0.36.0)
+Las escribió Claude y falta que el autor las apruebe. Los pilotos no representan a personas reales.
+
+| Archivo | Quién | Qué dice | Cómo |
+|---|---|---|---|
+| `iv_29_guia_bajamos` | Guía | Escuadrilla, bajamos. | Por radio, seco, sin emoción |
+| `iv_30_dos_dos` | Dos | Dos. | Por radio, seco, sin emoción |
+| `iv_31_tres_tres` | Tres | Tres. | Por radio, seco, sin emoción |
+| `iv_32_cuatro_cuatro` | Cuatro | Cuatro. | Por radio, seco, sin emoción |
+| `iv_33_guia_nadie_habla` | Guía | Desde acá, nadie habla. | Por radio, seco, sin emoción |
+| `iv_34_dos_aca` | Dos | Dos, acá. | Por radio, seco; con un silencio antes |
+| `iv_35_tres_a_la_vuelta` | Tres | Tres. | Por radio, seco; con un silencio antes |
+| `iv_36_guia_cuatro` | Guía | Cuatro. | Por radio, seco; con un silencio antes |
+| `iv_37_guia_cuatro_contesta` | Guía | Cuatro, contestá. | Por radio, seco; con un silencio antes |
+| `iv_38_radio_continuan_las_operaciones` | Radio | ...continúan las operaciones aéreas sobre las islas... | Locutor, con ruido encima |
+| `iv_39_radio_regresaron_a_sus_bases` | Radio | ...nuestros aviones regresaron a sus bases... | Locutor, con ruido encima |
+| `iv_40_beto_todos` | Beto | ¿Todos? | En voz baja |
+| `iv_41_martin_no_dijo` | Martín | No dijo. | En voz baja |
+| `iv_42_ramon_todavia_no_volvio` | Ramón | El de hoy todavía no volvió a pasar. | En voz baja |

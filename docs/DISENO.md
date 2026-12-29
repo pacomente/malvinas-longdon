@@ -683,15 +683,15 @@ Pedido: "aca te dejo animaciones si te sirven", "se puede usar tambien los imgle
 - **Escena 6:** Ramón, con la pierna herida, mueve la espalda con el dolor.
 - Pruebas: `probar_longdon -- quedan`, `fotos_enemigos -- <carpeta> herido` y `video_heridos`.
 
-## Malvinas 2.0, capítulo IV: "La distancia de casa" (0.35.0)
-Pedido del 29 de diciembre de 2026. Es un capítulo nuevo, que sigue a "Los que quedan"; no es el capítulo cuatro ("1981") de la primera parte. Se hace de a una escena, y se espera la prueba del autor después de cada una. **Hecha: la escena 1.**
+## Malvinas 2.0, capítulo IV: "La distancia de casa" (0.36.0)
+Pedido del 29 de diciembre de 2026. Es un capítulo nuevo, que sigue a "Los que quedan"; no es el capítulo cuatro ("1981") de la primera parte. Se hace de a una escena, y se espera la prueba del autor después de cada una. **Hechas: las escenas 1 y 2.**
 
 ### Las escenas y en qué están
 | Escena | Qué pasa | Estado |
 |---|---|---|
-| 1. Después de la batalla | Los cuatro, a la mañana, y el jugador recorre | Hecha en 0.35.0, espera la prueba del autor |
-| 2. El cielo en guerra | Cinemática de la aviación argentina | Falta. La 1 termina con un avión que no se ve y la cámara subiendo a las nubes |
-| 3. El Atlántico Sur | El HMS Sheffield | Falta |
+| 1. Después de la batalla | Los cuatro, a la mañana, y el jugador recorre | Hecha en 0.35.0. El autor dijo de seguir |
+| 2. El cielo en guerra | Cinemática de la aviación argentina | Hecha en 0.36.0, espera la prueba del autor |
+| 3. El Atlántico Sur | El HMS Sheffield | Falta. El autor manda los modelos de los buques |
 | 4. San Carlos | El desembarco británico | Falta |
 | 5. La radio | Sosa busca noticias; Beto y Martín | Falta |
 | 6. El recuerdo | La foto y la cocina de 1976 | Falta |
@@ -722,6 +722,24 @@ Pedido del 29 de diciembre de 2026. Es un capítulo nuevo, que sigue a "Los que 
 - Sosa camina con movimientos grabados de personas (`scripts/interprete_de_pie.gd`), con la misma cara que cuando está sentado.
 - Sin música.
 - **Escrito por Claude, falta que el autor lo apruebe:** las líneas `iv_07` a `iv_28` (las charlas al recorrer, la radio, los objetos y el avión), el rótulo de la fecha, los objetos y el avión del final.
+
+### Cómo está hecha la escena 2
+Dura casi tres minutos y va de la escena 1 al repliegue. `escenas/el_cielo_en_guerra.tscn`, `scripts/el_cielo_en_guerra.gd` (hereda de la escena 1) y `scripts/vuelo.gd` (el cielo, el mar y los aviones).
+- **La ida (73 s, sin cortes de música):** cuatro A-4B salen de adentro de una nube, bajan por el manto y quedan a trece metros de las olas. Los planos caen con la música, que se corta en seco. Nunca se ve un ataque ni un buque: eso es de las escenas 3 y 4.
+- **El silencio:** negro y radio. Contestan dos y tres; el cuatro no contesta.
+- **La vuelta:** al atardecer vuelven tres, y el lugar del cuarto queda vacío. No se cuenta qué le pasó.
+- **Martín:** la tarde del 12 de junio. El jugador sube el volumen de la radio, y los cuatro escuchan las noticias. Terminan mirando un cielo sin aviones.
+- El avión es el modelo del autor. Los cuatro llevan la misma matrícula (C-251), así que ningún plano muestra dos matrículas legibles a la vez.
+- Las nubes son un volumen (`shaders/nubes.gdshader`) y el mar son olas con espuma (`shaders/oceano.gdshader`). **No se midió la velocidad en una placa de video real.**
+- **Escrito por Claude, falta que el autor lo apruebe:** las líneas `iv_29` a `iv_42`, los carteles, que falte un avión a la vuelta y la música. Lo que dice la radio de Martín es ficción, no un comunicado real.
+
+| Hecho que aparece | Fuente |
+|---|---|
+| El Grupo 5 de Caza voló con A-4B desde Río Gallegos, con reabastecimiento en vuelo | https://skyhawk.org/node/275 |
+| Los ataques se hacían muy bajo, sobre las olas | https://theaviationist.com/2012/05/25/hms-broadsword |
+| Murieron 55 integrantes de la Fuerza Aérea Argentina | https://www.argentina.gob.ar/node/313573 |
+
+- **Sin confirmar:** desde qué fecha llevaron los aviones las franjas amarillas que tiene el modelo.
 
 ### El guion completo (del autor, palabra por palabra)
 Esta es la versión completa del capítulo IV, incorporando el cambio de escenario que decidimos: la escena 7 transcurre en Puerto Argentino y no volvemos a repetir otro combate en Monte Longdon.

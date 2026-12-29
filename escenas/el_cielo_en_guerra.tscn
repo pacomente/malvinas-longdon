@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/el_cielo_en_guerra.gd" id="capitulo"]
+[ext_resource type="PackedScene" path="res://escenas/paisaje_huella.tscn" id="paisaje"]
+[ext_resource type="PackedScene" path="res://assets/modelos/camion.glb" id="camion"]
+[ext_resource type="Script" path="res://scripts/humareda.gd" id="humareda"]
+[ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="jugador"]
+[ext_resource type="PackedScene" path="res://escenas/pantalla.tscn" id="pantalla"]
+[ext_resource type="Script" path="res://scripts/dialogo.gd" id="dialogo"]
+
+[node name="ElCieloEnGuerra" type="Node3D"]
+script = ExtResource("capitulo")
+
+[node name="Paisaje" parent="." instance=ExtResource("paisaje")]
+
+[node name="Camion" parent="." instance=ExtResource("camion")]
+transform = Transform3D(0.78, -0.2, 0.59, 0.1, 0.976, 0.2, -0.62, -0.09, 0.78, -6.5, -7.35, -96)
+
+[node name="Humo1" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, -32, -395)
+script = ExtResource("humareda")
+alto = 110.0
+ancho = 16.0
+
+[node name="Humo2" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, -32, -420)
+script = ExtResource("humareda")
+alto = 90.0
+ancho = 12.0
+
+[node name="Humo3" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, -32, -380)
+script = ExtResource("humareda")
+alto = 70.0
+ancho = 10.0
+
+[node name="Humo4" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -32, -452)
+script = ExtResource("humareda")
+alto = 60.0
+ancho = 9.0
+
+[node name="HumoCamion" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, -6.6, -96)
+script = ExtResource("humareda")
+alto = 22.0
+ancho = 2.4
+
+[node name="Jugador" parent="." instance=ExtResource("jugador")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+altura_ojos = 1.5
+
+[node name="Dialogo" type="Node" parent="."]
+script = ExtResource("dialogo")
+archivo = "res://datos/dialogos_distancia.csv"
+
+[node name="Reloj" type="Timer" parent="Dialogo"]
+one_shot = true
+
+[node name="CamaraGuion" type="Camera3D" parent="."]
+fov = 58.0
+near = 0.03
+far = 2500.0
+
+[node name="Pantalla" parent="." instance=ExtResource("pantalla")]

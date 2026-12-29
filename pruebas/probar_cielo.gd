@@ -1,0 +1,90 @@
+extends Prueba
+## "La distancia de casa", escena 2, con teclas simuladas: de punta a punta, adelantando con Espacio y entrando desde la escena 1.
+## godot --headless --fixed-fps 60 --path . res://pruebas/probar_cielo.tscn [-- entera | espacio | cadena]
+
+const ESCENA := "res://escenas/el_cielo_en_guerra.tscn"
+const TODAS: Array[String] = ["entera", "espacio", "cadena"]
+
+var _c: ElCieloEnGuerra
+var _bot := JugarCielo.new()
+var _dichas: Array[Array] = []
+var _tiempo := 0.0
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_bot)
+	var pide := OS.get_cmdline_user_args()
+	for parte in TODAS:
+		if pide.is_empty() or parte in pide:
+			await call("_" + parte)
+	terminar()
+
+
+func _process(delta: float) -> void:
+	_tiempo += delta
+
+
+func _empezar() -> void:
+	Decisiones.viene_del_amanecer = true
+	_abrir(ESCENA)
+	_c = _escena as ElCieloEnGuerra
+	_bot.c = _c
+	_dichas.clear()
+	_c._dialogo.linea.connect(func(quien: String, texto: String) -> void:
+		if texto != "":
+			_dichas.append([quien, texto]))
+
+
+func _dijo(id: String) -> bool:
+	var fila: Dictionary = _c._dialogo.tabla.filas(id)[0]
+	return _dichas.has([fila["personaje"], fila["texto"]])
+
+
+func _ambiente() -> Environment:
+	return (_c.find_child("Ambiente") as WorldEnvironment).environment
+
+
+func _entera() -> void:
+	_empezar()
+	var desde := _tiempo
+	await _esperar(8.0)
+	_revisar("arriba: el cielo puesto, el suelo escondido", _ambiente() == _c._vuelo.aire and not _c._gente["Martín"].is_visible_in_tree() and not _jugador.libre)
+	var visibles := func() -> int: return range(4).filter(func(i: int) -> bool: return _c._vuelo.avion(i).is_visible_in_tree()).size()
+	_revisar("salen cuatro aviones", visibles.call() == 4)
+	_revisar("bajan hasta las olas", await _hasta(func() -> bool: return _dijo("cielo_5") and _c._vuelo.altura < 14.0, 60.0))
+	_revisar("la música se corta y queda negro", await _hasta(func() -> bool: return _c.trecho == ElCieloEnGuerra.Trecho.SILENCIO, 40.0) and not _c._orquesta.playing and (_c.get_node("Pantalla/Telon") as ColorRect).color.a > 0.99)
+	print("  a los %.1f segundos" % (_tiempo - desde))
+	_revisar("vuelven tres", await _hasta(func() -> bool: return _c.trecho == ElCieloEnGuerra.Trecho.VUELTA, 40.0) and visibles.call() == 3)
+	_revisar("Martín puede moverse", await _hasta(func() -> bool: return _jugador.libre, 60.0))
+	_revisar("abajo: el aire de la tierra y la gente, y el cielo ya no está", _ambiente() != null and _ambiente() == _c._aire_de_abajo and not is_instance_valid(_c._vuelo) and _c._gente["Beto"].is_visible_in_tree() and _c._radio.is_visible_in_tree())
+	_revisar("está parado en el suelo", absf(_jugador.global_position.y - _c.suelo_en(_jugador.global_position.x, _jugador.global_position.z)) < 0.6)
+	_revisar("escucha las noticias", await _hasta(func() -> bool: return _dijo("noticias_5"), 60.0))
+	_revisar("termina y sigue en el repliegue", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 30.0) and _c.terminado and _c._pantalla._siguiente == LosCompaneros.REPLIEGUE and Decisiones.viene_del_amanecer)
+	var faltan := Array(_c._dialogo.tabla.ids()).filter(func(id: String) -> bool: return (id.begins_with("cielo_") or id.begins_with("vuelta_") or id.begins_with("noticias_")) and not _dijo(id))
+	_revisar("se dijeron todas las líneas de la escena %s" % [faltan], faltan.is_empty())
+	_revisar("y ninguna de la escena 1", _dichas.size() == 14)
+	print("dura %.0f segundos" % (_tiempo - desde))
+
+
+func _espacio() -> void:
+	_empezar()
+	var desde := _tiempo
+	while not _c.terminado and _tiempo - desde < 150.0:
+		await _esperar(0.8)
+		if not _jugador.libre:
+			await _tecla(KEY_SPACE)
+	_revisar("adelantando llega al final (%.0f s)" % (_tiempo - desde), _c.terminado and _ambiente() == _c._aire_de_abajo and not is_instance_valid(_c._vuelo))
+
+
+## La escena 1 lleva a esta.
+func _cadena() -> void:
+	_revisar("la escena 1 sigue en esta, y existe", DespuesDeLaBatalla.EL_CIELO == ESCENA and ResourceLoader.exists(ESCENA))
+
+
+func _hasta(que: Callable, segundos: float) -> bool:
+	for i in int(segundos * 10.0):
+		if que.call():
+			return true
+		await _esperar(0.1)
+	return que.call()

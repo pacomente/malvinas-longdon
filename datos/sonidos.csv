@@ -38,3 +38,5 @@ grito_nuestro,Gritos/nuestro_01|Gritos/nuestro_02|Gritos/nuestro_03|Gritos/nuest
 avion_nubes,Distancia/avion_nubes,Ambiente,-3,0,1,no,Capítulo IV: un avión que no se ve pasa por arriba de las nubes. Grabación real
 pasos_piedra,Distancia/pasos_piedra_01,Ambiente,-8,0,1,no,Capítulo IV: alguien camina sobre las piedras en el negro del principio. Grabación real
 pasos_sosa,Distancia/pasos_piedra_02,Ambiente,-4,0,5,no,Capítulo IV: Sosa se acerca. Grabación real
+avion_adentro,Distancia/avion_adentro,Ambiente,-9,0,1,si,"Capítulo IV: el motor de un avión a reacción, de adentro. Grabación real"
+avion_rasante,Distancia/avion_rasante_01|Distancia/avion_rasante_02,Ambiente,0,0,1,no,Capítulo IV: aviones a reacción que pasan muy bajo. Grabación real

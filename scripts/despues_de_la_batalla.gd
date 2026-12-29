@@ -6,6 +6,7 @@ extends LosCompaneros
 enum Tiempo { PAISAJE, JUNTOS, RECORRER, AVION, FIN }
 
 const EL_CAPITULO := "Capítulo IV\nLA DISTANCIA DE CASA"
+const EL_CIELO := "res://escenas/el_cielo_en_guerra.tscn"
 const CUANDO := "12 de junio de 1982, a la mañana"
 ## Dónde está cada uno (x, z) y hacia dónde mira.
 const ESTAN := {
@@ -89,6 +90,10 @@ func _dar_luz() -> void:
 	_aire.adjustment_saturation = 0.66
 
 
+func _lugar_de_la_radio() -> Vector2:
+	return RADIO
+
+
 func _armar_lugar() -> void:
 	var rocas := (load("res://assets/escaneados/rocas.glb") as PackedScene).instantiate()
 	for p in RESPALDOS:
@@ -111,7 +116,8 @@ func _armar_lugar() -> void:
 		cuerpo.position = _piso(p[1], p[2], 1.0)
 	rocas.free()
 	_poner_radio()
-	_radio.position = _piso(RADIO.x, RADIO.y, -0.005)
+	var donde := _lugar_de_la_radio()
+	_radio.position = _piso(donde.x, donde.y, -0.005)
 	_radio.rotation = Vector3(-0.05, 0.55, 0.04)
 	_tubo_en_el_suelo = _radio.global_transform * Transform3D(Basis.from_euler(Vector3(1.50, 0.35, 0.0)), Vector3(0.05, 0.0, 0.30))
 	_tubo_en_el_suelo.origin.y = suelo_en(_tubo_en_el_suelo.origin.x, _tubo_en_el_suelo.origin.z) + 0.04
@@ -522,8 +528,7 @@ func _fin() -> void:
 	await _pantalla.cerrar_telon(3.0 if not _apurado else 0.2)
 	terminado = true
 	await _esperar(1.4)
-	Decisiones.viene_del_amanecer = true
-	_pantalla.mostrar_final("Seguir: el repliegue", REPLIEGUE)
+	_pantalla.mostrar_final("Seguir: el cielo en guerra", EL_CIELO)
 
 
 func _los_cuatro_de_atras() -> void:
