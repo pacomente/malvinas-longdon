@@ -5,13 +5,16 @@ extends Node3D
 const PIERNAS: Array[String] = ["Quieto", "Caminar", "CaminarAtras", "Trotar", "Esprintar", "Lateral", "LateralDerecha", "Agachado", "AgachadoCaminar", "AgachadoAtras", "Tierra", "Arrastrarse", "ArrastrarseAtras", "HeridoDelHombro"]
 const AL_REVES := {"CaminarAtras": "Caminar", "LateralDerecha": "Lateral", "AgachadoAtras": "AgachadoCaminar", "ArrastrarseAtras": "Arrastrarse"}
 const TORSOS: Array[String] = ["Apuntar", "Bajo", "Correr", "Recargar", "Tierra", "TierraRecargar", "Arrastrar", "Golpe", "DelHombro"]
-const DE_UNA_VEZ: Array[String] = ["Recargar", "TierraRecargar", "Golpe", "CaerAtras", "CaerAdelante", "HeridoCae", "HeridoPideAyuda", "HeridoSeQueda"]
+const DE_UNA_VEZ: Array[String] = ["Recargar", "TierraRecargar", "Golpe", "CaerAtras", "CaerAdelante", "HeridoDeEspaldas", "HeridoDeRodillas", "HeridoQueSeVa", "HeridoALosPasos", "HeridoDeEspaldas2", "HeridoDeRodillas2", "HeridoQueSeVa2", "HeridoALosPasos2", "HeridoCae", "HeridoSeSienta", "HeridoSeLevanta", "HeridoPideAyuda"]
 ## De cuerpo entero. No los tienen todos los modelos.
-const CAIDAS: Array[String] = ["CaerAtras", "CaerAdelante", "Herido", "HeridoCae", "HeridoDeCostado", "HeridoBocaArriba", "HeridoPideAyuda", "HeridoSeQueda", "HeridoSeArrastra", "HeridoSentado"]
-## Los heridos: las trajo el autor, y herramientas/calzar_heridos.gd las pasó a este esqueleto.
+const CAIDAS: Array[String] = ["CaerAtras", "CaerAdelante", "Herido", "HeridoDeEspaldas", "HeridoDeRodillas", "HeridoQueSeVa", "HeridoALosPasos", "HeridoDeEspaldas2", "HeridoDeRodillas2", "HeridoQueSeVa2", "HeridoALosPasos2", "HeridoCae", "HeridoSeSienta", "HeridoSeLevanta", "HeridoPideAyuda", "HeridoSentado"]
+## Los heridos: son movimientos grabados de personas reales, encadenados por herramientas/heridos y pasados a este esqueleto por herramientas/calzar_heridos.gd.
 const HERIDOS: AnimationLibrary = preload("res://assets/animaciones/heridos.res")
 ## Segundos que tarda en pasar de una postura de herido a otra.
-const SE_ACOMODA := 0.55
+const SE_ACOMODA := 0.45
+## Y del cuerpo entero al golpe.
+const LE_DAN := 0.18
+const SE_REPONE := 0.7
 
 ## Movimientos que no vienen en todos los modelos. El esqueleto es el mismo, así que se los prestan.
 const PRESTADAS := {"Esprintar": ["res://assets/modelos/carrera.glb", "Correr"], "CaerAtras": ["res://assets/modelos/britanico.glb", "CaerAtras"], "CaerAdelante": ["res://assets/modelos/britanico.glb", "CaerAdelante"]}
@@ -19,10 +22,11 @@ const PRESTADAS := {"Esprintar": ["res://assets/modelos/carrera.glb", "Correr"],
 ## La que lleva en las manos al empezar.
 @export var arma_inicial := "fal"
 
-## Lo que hace un herido, una cosa atrás de la otra: [animación, segundos]. En la última se queda.
+## Lo que hace un herido, una cosa atrás de la otra: [animación] entera, o [animación, segundos]. En la última se queda.
 var _penas: Array = []
 var _pena := ""
 var _pena_falta := 0.0
+var _pena_va := 0.0
 ## Lo que tenía en las manos, y lo que le movía el cuerpo, antes de que lo hirieran.
 var _tenia := ""
 var _apagados: Array[SkeletonModifier3D] = []
@@ -212,10 +216,27 @@ func quieto() -> bool:
 func _que_sigue() -> void:
 	var va: Array = _penas.pop_front()
 	var mezcla: AnimationNodeTransition = (_arbol.tree_root as AnimationNodeBlendTree).get_node("cuerpo")
-	mezcla.xfade_time = 0.25 if va[0] == "HeridoCae" else SE_ACOMODA
+	mezcla.xfade_time = LE_DAN if _pena == "" and va[0] != "HeridoSentado" else SE_ACOMODA
 	_pena = va[0]
-	_pena_falta = va[1]
+	_pena_falta = va[1] if va.size() > 1 else HERIDOS.get_animation(_pena).length - (0.0 if _penas.is_empty() else SE_ACOMODA)
+	_pena_va = 0.0
 	caer(_pena)
+
+
+## Cuánto se corre el cuerpo en este paso, en el mundo: los pasos que da antes de caer, o gateando.
+func se_corre(delta: float) -> Vector3:
+	var va: PackedVector2Array = HERIDOS.get_animation(_pena).get_meta("anda", PackedVector2Array()) if _pena != "" else PackedVector2Array()
+	var antes := _pena_va
+	_pena_va += delta
+	if va.is_empty():
+		return Vector3.ZERO
+	var d := _anda(va, _pena_va) - _anda(va, antes)
+	return global_basis.orthonormalized() * Vector3(d.x, 0, d.y)
+
+
+func _anda(va: PackedVector2Array, t: float) -> Vector2:
+	var c := clampf(t * 30.0, 0.0, va.size() - 1.001)
+	return va[int(c)].lerp(va[int(c) + 1], c - floorf(c))
 
 
 func _process(delta: float) -> void:
@@ -235,6 +256,7 @@ func levantarse() -> void:
 			m.active = true
 		_apagados.clear()
 		poner_arma(_tenia)
+		((_arbol.tree_root as AnimationNodeBlendTree).get_node("cuerpo") as AnimationNodeTransition).xfade_time = SE_REPONE
 	_arbol.set("parameters/cuerpo/transition_request", "Vivo")
 
 

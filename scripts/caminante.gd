@@ -8,7 +8,7 @@ signal llego
 enum Modo { QUIETO, VA, SENTADO, DEL_HOMBRO }
 
 ## Metros por segundo a los que cada animación pisa sin patinar.
-const PASO := {"Caminar": 1.15, "Trotar": 2.9, "AgachadoCaminar": 0.93, "Marcha": 1.1, "Correr": 2.9, "HeridoDelHombro": 0.54}
+const PASO := {"Caminar": 1.15, "Trotar": 2.9, "AgachadoCaminar": 0.93, "Marcha": 1.1, "Correr": 2.9, "HeridoDelHombro": 0.44}
 const CORRE_DESDE := 2.2
 const SUELO := 4
 ## A la izquierda de Martín y apenas adelante, para que se lo vea de reojo.

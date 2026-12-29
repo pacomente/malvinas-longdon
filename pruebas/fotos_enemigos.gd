@@ -108,7 +108,7 @@ func _tomar(cual: String, ojo: Camera3D) -> void:
 				await get_tree().physics_frame
 			for b in estan:
 				ataque_a(b)
-			estan[0]._soldado.quejarse([["HeridoCae", 2.8], ["HeridoDeCostado", 2.0], ["HeridoSeArrastra", 12.0]])
+			estan[0]._soldado.quejarse([["HeridoQueSeVa"]])
 			cada = 60
 		"corre":
 			for b in estan:

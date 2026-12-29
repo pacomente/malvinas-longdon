@@ -35,10 +35,10 @@ const QUEDA_HERIDO := 0.4
 const HERIDOS_A_LA_VEZ := 4
 ## Hasta qué inclinación del suelo se lo puede dejar tirado: en una piedra parada quedaría en el aire.
 const LADERA := 0.86
-## Qué se le oye en cada momento.
-const SE_OYE := {"HeridoDeCostado": &"grito_quejido", "HeridoPideAyuda": &"grito_dolor"}
-## Metros por segundo que avanza arrastrándose.
-const SE_ARRASTRA := 0.29
+## Las maneras de quedar herido, y cuántas veces de cada diez. Cada una tiene su espejo.
+const MANERAS := {"HeridoDeEspaldas": 3, "HeridoDeRodillas": 2, "HeridoQueSeVa": 3, "HeridoALosPasos": 2}
+## Cada cuánto se queja.
+const SE_QUEJA := Vector2(2.5, 6.0)
 ## Metros que puede errar a 30 m: al empezar a tirar y cuando ya afinó.
 const ERROR := Vector2(1.5, 0.62)
 const TIROS_PARA_AFINAR := 6.0
@@ -67,7 +67,8 @@ var _recargando := 0.0
 var _agachado_al_correr := randf_range(0.05, 0.42)
 var _asoma := randf_range(0.08, 0.2) * (1.0 if randf() < 0.5 else -1.0)
 var _asustado := 0.0
-var _pena := ""
+var _quejido := 1.0
+var _hace := 0.0
 
 
 func _init() -> void:
@@ -314,33 +315,38 @@ func _de_pie() -> bool:
 	return estado == Estado.CORRE or (estado == Estado.ASOMADO and _parado_para_tirar and not _en_tierra)
 
 
-## Cae de rodillas, se retuerce, y después trata de volverse o levanta la mano para que lo vengan a buscar. Al final se queda quieto.
-func _quedar_herido() -> void:
+## Cae de espaldas, de rodillas o después de unos pasos; se da vuelta, trata de levantarse y no puede, o se va gateando. Al final se queda quieto.
+func _quedar_herido(manera := "") -> void:
 	_quejandose.append(self)
 	_soltar_el_fusil()
-	var penas := [["HeridoCae", 2.8], ["HeridoDeCostado", randf_range(3.5, 8.0)]]
-	if randf() < 0.5:
-		penas += [["HeridoSeArrastra", randf_range(8.0, 15.0)], ["HeridoDeCostado", randf_range(3.0, 6.0)]]
-	else:
-		penas += [["HeridoBocaArriba", randf_range(2.0, 5.0)], ["HeridoPideAyuda", 4.6], ["HeridoBocaArriba", randf_range(2.0, 6.0)], ["HeridoSeQueda", 4.6]]
-	_soldado.quejarse(penas)
+	if manera == "":
+		var bolsa: Array[String] = []
+		for m: String in MANERAS:
+			for i in MANERAS[m]:
+				bolsa.append(m)
+		manera = bolsa.pick_random() + ("2" if randf() < 0.5 else "")
+	_soldado.quejarse([[manera]])
 
 
 func _aguantar(delta: float) -> void:
 	_va = move_toward(_va, 0.0, delta * FRENA)
 	global_position -= global_basis.z * _va * delta
-	if _soldado.pena() == "HeridoSeArrastra":
-		# Cuesta abajo, por donde vino
-		var abajo := ataque.pendiente_en(global_position) * Vector3(1, 0, 1)
-		var vuelve := ((global_position - ataque.blanco()) * Vector3(1, 0, 1)).normalized() + abajo * 2.0
-		_girar(vuelve, delta, 0.9)
-		var sigue := global_position - global_basis.z * SE_ARRASTRA * delta
-		if absf(ataque.suelo_en(sigue - global_basis.z * 0.9) - ataque.suelo_en(sigue)) < 0.45:
+	_hace += delta
+	var paso := _soldado.se_corre(delta)
+	paso.y = 0.0
+	var largo := paso.length()
+	if largo > 0.0:
+		if _soldado.pena().begins_with("HeridoQueSeVa") and _hace > 3.0:
+			# Gatea cuesta abajo, por donde vino. Dobla solo mientras avanza
+			var abajo := ataque.pendiente_en(global_position) * Vector3(1, 0, 1)
+			_girar(((global_position - ataque.blanco()) * Vector3(1, 0, 1)).normalized() + abajo * 2.0, delta, largo / delta * 2.6)
+		var sigue := global_position + paso
+		if absf(ataque.suelo_en(sigue + paso / largo * 0.8) - ataque.suelo_en(sigue)) < 0.4:
 			global_position = sigue
-	if _soldado.pena() != _pena:
-		_pena = _soldado.pena()
-		if _pena in SE_OYE:
-			ataque.voces.gritar(self, SE_OYE[_pena])
+	_quejido -= delta
+	if _quejido <= 0.0 and not _soldado.quieto():
+		_quejido = randf_range(SE_QUEJA.x, SE_QUEJA.y)
+		ataque.voces.gritar(self, &"grito_dolor" if _hace < 3.0 else &"grito_quejido")
 	_pisar_el_suelo(delta)
 	_apoyar_en_la_ladera(delta)
 	if _soldado.quieto():

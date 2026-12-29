@@ -231,8 +231,11 @@ Las carpas y las lomas del horizonte (lomas.glb) son propias: herramientas/gener
 - Foto de la familia y su dorso (assets/texturas/foto_familia.jpg y foto_familia_dorso.jpg): propias, sacadas dentro del juego con herramientas/foto_familia.tscn y reveladas con herramientas/revelar_familia.py. La letra del dorso es Cedarville Cursive, de Kimberly Geswein, licencia SIL OFL 1.1.
 - Los movimientos chicos del cuerpo salen de la biblioteca Microsoft Rocketbox (MIT) que ya usa el juego. Rocas, telas y sonidos: los mismos de Longdon y del pozo.
 
-## Animaciones de heridos (0.34.0, assets/animaciones/heridos.res)
-Las trajo el autor el 29 de diciembre de 2026 en `Soldado_Herido_Malvinas.zip`: ocho animaciones hechas en Blender (`A_Soldado_*`). El archivo no dice quién las hizo ni con qué licencia: **falta que el autor lo confirme antes de publicar el juego.** `herramientas/calzar_heridos.gd` las pasó al esqueleto de nuestros soldados. El soldado y las texturas que venían con ellas no se usan ni están en el repo.
+## Movimientos de los heridos (0.34.1, assets/animaciones/heridos.res)
+Son capturas de movimiento de personas reales, de la base de Carnegie Mellon: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." Se puede usar, copiar y modificar, también en juegos que se vendan; lo que no se puede es revender la base (https://mocap.cs.cmu.edu/faqs.php).
+- Capturas: 90_18, 111_12, 111_21, 111_03, 113_08, 139_16, 140_08, 77_18, 77_20, 82_05, 91_24 y 91_26, sacadas de https://huggingface.co/datasets/codepawl/cmu-mocap-glb (mismos términos).
+- Cómo se encadenaron: `herramientas/heridos/LEEME.md`.
+- Las ocho animaciones que trajo el autor en `Soldado_Herido_Malvinas.zip` estuvieron en la 0.34.0 y ya no se usan.
 
 ## Tráiler (el video, no el juego)
 

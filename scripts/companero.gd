@@ -22,6 +22,8 @@ const TRAZADOR := 3
 const COLOR_TRAZADORA := Color(1.0, 2.2, 0.9, 0.7)
 const REPONE := 6.0
 const SEGUNDOS_HERIDO := 9.0
+## Lo que tarda en volver a ponerse de pie.
+const SE_LEVANTA := 2.0
 ## Cuánto de cada tiro les hace daño: si cayeran seguido, Martín se quedaría solo.
 const AGUANTE := 0.2
 ## Con qué probabilidad se tira al suelo cuando le pegan cerca: si fuera siempre, no contestaría nunca.
@@ -187,13 +189,13 @@ func desplomarse() -> void:
 	_apoyado_en = null
 	var estaba_de_pie := corriendo()
 	_pasar_a(Estado.CAIDO)
-	_soldado.quejarse([["HeridoCae", 2.8], ["HeridoDeCostado", 3.2], ["HeridoSentado", 0.0]] if estaba_de_pie else [["HeridoSentado", 0.0]])
+	_soldado.quejarse([["HeridoCae"], ["HeridoSentado", 0.0]] if estaba_de_pie else [["HeridoSentado", 0.0]])
 
 
 ## Tirado, levanta el brazo para que lo vean, y vuelve a agarrarse la pierna.
 func pedir_ayuda() -> void:
 	if estado == Estado.CAIDO and not _apoyado_en and _soldado.quieto():
-		_soldado.quejarse([["HeridoBocaArriba", 0.7], ["HeridoPideAyuda", 4.6], ["HeridoSentado", 0.0]])
+		_soldado.quejarse([["HeridoPideAyuda"], ["HeridoSentado", 0.0]])
 
 
 func apoyarse_en(quien: Combatiente) -> void:
@@ -209,7 +211,7 @@ func _acompanar(delta: float) -> void:
 	global_position = _apoyado_en.global_position + base * AL_HOMBRO
 	rotation = Vector3(0.0, _apoyado_en.rotation.y, -0.16)
 	var rapidez := Vector2(_apoyado_en.velocity.x, _apoyado_en.velocity.z).length()
-	_soldado.mover("HeridoDelHombro" if rapidez > 0.15 else "Quieto", clampf(rapidez / 0.54, 0.6, 2.0))
+	_soldado.mover("HeridoDelHombro" if rapidez > 0.15 else "Quieto", clampf(rapidez / 0.44, 0.6, 2.0))
 	_soldado.apuntar_a(move_toward(0.0, -0.35, delta * 60.0))
 
 
@@ -263,6 +265,8 @@ func _physics_process(delta: float) -> void:
 		if _herido > 0.0:
 			_soldado.rotation.y = lerp_angle(_soldado.rotation.y, 0.0, 1.0 - exp(-6.0 * delta))
 			_pisar_el_suelo(delta)
+			if _herido < SE_LEVANTA and _soldado.pena() == "HeridoSentado":
+				_soldado.quejarse([["HeridoSeLevanta"]])
 			return
 		_soldado.levantarse()
 		_soldado.rotation.y = PI
@@ -377,7 +381,7 @@ func herir(cuanto: float) -> void:
 		vida = VIDA * 0.5
 		_herido = SEGUNDOS_HERIDO
 		if estado == Estado.CUBIERTO and not _mag:
-			_soldado.quejarse([["HeridoSentado", 0.0]])
+			_soldado.quejarse([["HeridoSeSienta"], ["HeridoSentado", 0.0]])
 		grita.emit(self, "herido")
 
 

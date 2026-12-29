@@ -277,7 +277,7 @@ func _quedan_heridos() -> void:
 	for i in caidos.size():
 		corrio = maxf(corrio, caidos[i].global_position.distance_to(estaban[i]))
 	print("   ", visto.keys(), " se arrastró ", corrio)
-	_revisar("8. se retuercen y después se quedan quietos (%.0f s)" % segundos, visto.has("HeridoCae") and visto.has("HeridoDeCostado") and segundos < 45.0)
+	_revisar("8. se retuercen y después se quedan quietos (%.0f s)" % segundos, visto.keys().all(func(p: String) -> bool: return p.trim_suffix("2") in Britanico.MANERAS) and segundos > 10.0 and segundos < 45.0)
 	_revisar("8. siguen apoyados en el suelo", caidos.all(func(b: Britanico) -> bool: return absf(b.global_position.y - a.suelo_en(b.global_position)) < 0.1))
 
 

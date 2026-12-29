@@ -47,7 +47,7 @@ func _ready() -> void:
 
 
 func _ingleses(a: Ataque) -> void:
-	var penas := [[["HeridoCae", 2.8], ["HeridoDeCostado", 2.0], ["HeridoSeArrastra", 20.0]], [["HeridoCae", 2.8], ["HeridoDeCostado", 1.2], ["HeridoBocaArriba", 1.2], ["HeridoPideAyuda", 4.6], ["HeridoBocaArriba", 9.0]]]
+	var maneras: PackedStringArray = (OS.get_environment("MANERAS") if OS.has_environment("MANERAS") else "HeridoQueSeVa,HeridoDeEspaldas2").split(",")
 	var medio := Vector3.ZERO
 	for i in 2:
 		var b := Britanico.new()
@@ -64,8 +64,7 @@ func _ingleses(a: Ataque) -> void:
 		b._espera = 99.0
 		get_tree().create_timer(1.2 + i * 0.7).timeout.connect(func() -> void:
 			b.estado = Infante.Estado.CAIDO
-			b._quedar_herido()
-			b._soldado.quejarse(penas[i])
+			b._quedar_herido(maneras[i])
 			for malla: MeshInstance3D in b._soldado.find_children("*", "MeshInstance3D", true, false):
 				malla.material_overlay = null)
 	_mirar(medio, Vector3(1.8, 1.4, -4.4), 0.45)
@@ -88,7 +87,7 @@ func _ramon(parte: String) -> void:
 		Input.parse_input_event(tecla)
 	else:
 		ramon._pasar_a(Infante.Estado.CORRE)
-		ramon._soldado.quejarse([["HeridoCae", 2.8], ["HeridoDeCostado", 1.2], ["HeridoBocaArriba", 0.7], ["HeridoPideAyuda", 4.6], ["HeridoSentado", 0.0]])
+		ramon._soldado.quejarse([["HeridoCae"], ["HeridoSentado", 1.5], ["HeridoPideAyuda"], ["HeridoSentado", 0.0]])
 		ramon.estado = Infante.Estado.CAIDO
 	_mirar(ramon.global_position, Vector3(2.0, 1.2, -3.4), 0.5)
 	if parte == "hombro":
