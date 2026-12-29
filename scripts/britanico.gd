@@ -30,6 +30,15 @@ const OJOS_EN_TIERRA := 0.36
 const TROPIEZA := 0.10
 ## Los primeros tiros de cada uno siempre pasan de largo: dan tiempo a reaccionar.
 const ERRADOS := 2
+## De los que caen de pie, cuántos quedan heridos y no muertos, y cuántos puede haber quejándose a la vez.
+const QUEDA_HERIDO := 0.4
+const HERIDOS_A_LA_VEZ := 4
+## Hasta qué inclinación del suelo se lo puede dejar tirado: en una piedra parada quedaría en el aire.
+const LADERA := 0.86
+## Qué se le oye en cada momento.
+const SE_OYE := {"HeridoDeCostado": &"grito_quejido", "HeridoPideAyuda": &"grito_dolor"}
+## Metros por segundo que avanza arrastrándose.
+const SE_ARRASTRA := 0.29
 ## Metros que puede errar a 30 m: al empezar a tirar y cuando ya afinó.
 const ERROR := Vector2(1.5, 0.62)
 const TIROS_PARA_AFINAR := 6.0
@@ -47,6 +56,7 @@ var fijo := false
 var objetivo: CharacterBody3D
 
 static var _contorno: ShaderMaterial
+static var _quejandose: Array[Britanico] = []
 
 var _tirados := 0
 var _parado_para_tirar := true
@@ -57,6 +67,7 @@ var _recargando := 0.0
 var _agachado_al_correr := randf_range(0.05, 0.42)
 var _asoma := randf_range(0.08, 0.2) * (1.0 if randf() < 0.5 else -1.0)
 var _asustado := 0.0
+var _pena := ""
 
 
 func _init() -> void:
@@ -81,6 +92,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not vivo():
+		if _soldado.pena() != "":
+			_aguantar(delta)
 		return
 	if fijo:
 		_girar(_blanco() - global_position, delta, 5.0)
@@ -264,9 +277,89 @@ func cubrirse() -> void:
 func _caer(empuje: Vector3) -> void:
 	if estado == Estado.ASOMADO:
 		ataque.soltar_turno(self)
-	_desplomar(empuje)
+	var herido_ := _puede_quedar_herido()
+	if not herido_:
+		_desplomar(empuje)
 	estado = Estado.CAIDO
+	if herido_:
+		_quedar_herido()
 	collision_layer = 0
 	for malla: MeshInstance3D in _soldado.find_children("*", "MeshInstance3D", true, false):
 		malla.material_overlay = null
 	cayo.emit(self)
+
+
+# --- El que queda herido
+
+## Para la batalla es lo mismo que caer: ya no pelea ni cuenta. Pero sigue ahí.
+func _puede_quedar_herido() -> bool:
+	_quejandose.assign(_quejandose.filter(func(b: Variant) -> bool: return is_instance_valid(b) and b._soldado.pena() != ""))
+	return not fijo and _de_pie() and _quejandose.size() < HERIDOS_A_LA_VEZ and randf() < QUEDA_HERIDO and _entra_acostado(global_position)
+
+
+## Hay suelo parejo para un cuerpo tirado: ni arriba de una piedra ni contra ella.
+func _entra_acostado(donde: Vector3) -> bool:
+	var normal := ataque.pendiente_en(donde)
+	if normal.y < LADERA:
+		return false
+	var alto := ataque.suelo_en(donde)
+	for i in 6:
+		var d := Vector3.FORWARD.rotated(Vector3.UP, i * TAU / 6.0) * 0.85
+		if absf(ataque.suelo_en(donde + d) - (alto - (normal.x * d.x + normal.z * d.z) / normal.y)) > 0.16:
+			return false
+	return true
+
+
+func _de_pie() -> bool:
+	return estado == Estado.CORRE or (estado == Estado.ASOMADO and _parado_para_tirar and not _en_tierra)
+
+
+## Cae de rodillas, se retuerce, y después trata de volverse o levanta la mano para que lo vengan a buscar. Al final se queda quieto.
+func _quedar_herido() -> void:
+	_quejandose.append(self)
+	_soltar_el_fusil()
+	var penas := [["HeridoCae", 2.8], ["HeridoDeCostado", randf_range(3.5, 8.0)]]
+	if randf() < 0.5:
+		penas += [["HeridoSeArrastra", randf_range(8.0, 15.0)], ["HeridoDeCostado", randf_range(3.0, 6.0)]]
+	else:
+		penas += [["HeridoBocaArriba", randf_range(2.0, 5.0)], ["HeridoPideAyuda", 4.6], ["HeridoBocaArriba", randf_range(2.0, 6.0)], ["HeridoSeQueda", 4.6]]
+	_soldado.quejarse(penas)
+
+
+func _aguantar(delta: float) -> void:
+	_va = move_toward(_va, 0.0, delta * FRENA)
+	global_position -= global_basis.z * _va * delta
+	if _soldado.pena() == "HeridoSeArrastra":
+		# Cuesta abajo, por donde vino
+		var abajo := ataque.pendiente_en(global_position) * Vector3(1, 0, 1)
+		var vuelve := ((global_position - ataque.blanco()) * Vector3(1, 0, 1)).normalized() + abajo * 2.0
+		_girar(vuelve, delta, 0.9)
+		var sigue := global_position - global_basis.z * SE_ARRASTRA * delta
+		if absf(ataque.suelo_en(sigue - global_basis.z * 0.9) - ataque.suelo_en(sigue)) < 0.45:
+			global_position = sigue
+	if _soldado.pena() != _pena:
+		_pena = _soldado.pena()
+		if _pena in SE_OYE:
+			ataque.voces.gritar(self, SE_OYE[_pena])
+	_pisar_el_suelo(delta)
+	_apoyar_en_la_ladera(delta)
+	if _soldado.quieto():
+		_quedarse_quieto()
+
+
+func _quedarse_quieto() -> void:
+	set_physics_process(false)
+	await get_tree().create_timer(5.0, false).timeout
+	_soldado.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+## El fusil se le cae al lado.
+func _soltar_el_fusil() -> void:
+	var fusil := (preload("res://assets/modelos/fusil.glb") as PackedScene).instantiate() as Node3D
+	add_child(fusil)
+	fusil.top_level = true
+	var en := global_position + global_basis.x * randf_range(0.5, 0.75) - global_basis.z * randf_range(0.0, 0.5)
+	en.y = ataque.suelo_en(en) + 0.05
+	var caido := Basis(Quaternion(Vector3.UP, ataque.pendiente_en(en))) * Basis(Vector3.UP, randf() * TAU) * Basis(Vector3.BACK, PI / 2.0)
+	fusil.global_transform = Transform3D(global_basis * fusil.basis, global_position + Vector3.UP * 1.1)
+	create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN).tween_property(fusil, "global_transform", Transform3D(caido, en), 0.4)

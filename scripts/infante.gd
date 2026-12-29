@@ -139,6 +139,13 @@ func _desplomar(empuje: Vector3) -> void:
 		set_physics_process(false))
 
 
+## Inclina el cuerpo de un herido para que quede apoyado en la ladera.
+func _apoyar_en_la_ladera(delta: float) -> void:
+	var arriba := (global_basis.inverse() * ataque.pendiente_en(global_position)).normalized()
+	var meta := Basis(Quaternion(Vector3.UP, arriba)) * Basis(Vector3.UP, PI)
+	_soldado.basis = _soldado.basis.orthonormalized().slerp(meta, 1.0 - exp(-4.0 * delta))
+
+
 func _poner_alto(alto: float) -> void:
 	(_forma.shape as CapsuleShape3D).height = alto
 	_forma.position.y = alto / 2.0

@@ -827,7 +827,11 @@ func _agarrarse_la_pierna() -> void:
 	ramon.cuerpo.pie_l = Vector3(0.16, 0.085, 0.66)
 	ramon.cuerpo.pie_r = Vector3(-0.17, 0.09, 0.40)
 	ramon.cuerpo.asentar()
-	ramon.cuerpo.vida = 0.6
+	ramon.cuerpo.vida = 0.9
+	# El dolor le mueve la espalda: es el movimiento de un herido que se agarra la pierna
+	if not ramon.cuerpo.actor.has_animation_library("heridos"):
+		ramon.cuerpo.actor.add_animation_library("heridos", Soldado.HERIDOS)
+	ramon.cuerpo.movimiento = "heridos/HeridoSentado"
 	ramon.cara.gesto = "Miedo"
 	ramon.cara.fuerza = 0.8
 	var b := ramon.global_basis

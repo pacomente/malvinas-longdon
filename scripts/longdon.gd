@@ -493,6 +493,7 @@ func _rescatar() -> void:
 		await _esperar(CADA_LLAMADO)
 		if is_instance_valid(este) and paso == Paso.RESCATE and not _martin.lleva and not _dialogo.activo():
 			_gritos.charlar("llama_1")
+			_ramon.pedir_ayuda()
 
 
 func _levantar_a_ramon() -> void:

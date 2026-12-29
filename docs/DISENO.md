@@ -674,6 +674,15 @@ Después de probar la 0.29.0, el autor dijo que los disparos "parecen plástico"
 - **Escrito por Claude, falta que el autor lo apruebe:** las líneas `lq_226` a `lq_266` y `lq_268` a `lq_273`, la cruz y lo que dice el dorso de la foto. La de la madre es del autor.
 - Dura unos 4 minutos. Pruebas: `probar_amanecer` (la juega `pruebas/jugar_amanecer.gd`) y `fotos_amanecer`.
 
+### Los heridos (0.34.0)
+Con las ocho animaciones que trajo el autor ("aca te dejo animaciones si te sirven", "se puede usar tambien los imgleses").
+- `Soldado.quejarse()` hace una atrás de la otra, sin el fusil en las manos; `levantarse()` lo devuelve como estaba.
+- **Ingleses:** de los que caen de pie, 4 de cada 10 quedan heridos (hasta 4 a la vez): caen de rodillas, se retuercen, y se arrastran cuesta abajo o levantan la mano. Al final se quedan quietos. Para la batalla cuentan como caídos. Solo donde el suelo es parejo: si no, se desploman como antes.
+- **Ramón en Longdon:** cae, se retuerce, se agarra la pierna, y levanta el brazo cuando llama a Martín. Del hombro, renguea, también en el repliegue y en el 14 de junio.
+- **Los compañeros** a los que les dan en su puesto se sientan de espaldas al parapeto hasta que se les pasa.
+- **Escena 6:** Ramón, con la pierna herida, mueve la espalda con el dolor.
+- Pruebas: `probar_longdon -- quedan`, `fotos_enemigos -- <carpeta> herido` y `video_heridos`.
+
 ## Tráiler
 
 - Un minuto, todo filmado dentro del juego. Primera mitad tranquila (1976, 1981, la llegada, el pozo) y segunda en la batalla de Longdon; la música es una milonga propia y cada corte cae en un compás.

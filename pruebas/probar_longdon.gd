@@ -9,7 +9,7 @@ var _t: Combatiente
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	seed(3)
-	var partes := {"comienzo": _comienzo, "companeros": _companeros, "fusil": _fusil, "oleadas": _oleadas, "herido": _herido, "granada": _granada, "rescate": _rescate, "mag": _mag}
+	var partes := {"comienzo": _comienzo, "companeros": _companeros, "fusil": _fusil, "oleadas": _oleadas, "herido": _herido, "granada": _granada, "rescate": _rescate, "quedan": _quedan_heridos, "mag": _mag}
 	var pedidas := OS.get_cmdline_user_args()
 	for parte: String in partes:
 		if pedidas.is_empty() or parte in pedidas:
@@ -240,6 +240,45 @@ func _oleadas() -> void:
 	_revisar("2. rodean por los dos lados", visto["izquierda"] and visto["derecha"])
 	_revisar("2. se acercan sin meterse en el pozo (%.1f m)" % visto["cerca"], visto["cerca"] > 6.0 and visto["cerca"] < 22.0)
 	_revisar("2. quedaron apoyados en el suelo", a.todos.all(func(b: Britanico) -> bool: return absf(b.global_position.y - a.suelo_en(b.global_position)) < 0.1))
+
+
+## Los ingleses que quedan heridos: no pelean ni cuentan, se arrastran o piden ayuda, y al final se quedan quietos.
+func _quedan_heridos() -> void:
+	seed(4)
+	_t.invulnerable = true
+	var a := _m._ataque
+	a.limpiar()
+	_m._mandar_oleada()
+	await _esperar(5.0)
+	var eran := a.vivos.size()
+	var caidos: Array[Britanico] = []
+	var visto := {}
+	for b: Britanico in a.vivos.duplicate():
+		if caidos.size() < 3 and b._entra_acostado(b.global_position):
+			b.estado = Britanico.Estado.CORRE
+			var iba := b._puede_quedar_herido()
+			while not iba:
+				iba = b._puede_quedar_herido()
+			b.estado = Britanico.Estado.CAIDO
+			b.collision_layer = 0
+			b._quedar_herido()
+			b.cayo.emit(b)
+			caidos.append(b)
+	_revisar("8. quedan heridos y no cuentan (%d de %d)" % [caidos.size(), eran], caidos.size() == 3 and a.vivos.size() == eran - 3 and caidos.all(func(b: Britanico) -> bool: return not b.vivo()))
+	a.set_physics_process(false)
+	var estaban := caidos.map(func(b: Britanico) -> Vector3: return b.global_position)
+	var segundos := 0.0
+	while segundos < 45.0 and not caidos.all(func(b: Britanico) -> bool: return b._soldado.quieto()):
+		await _esperar(0.25)
+		segundos += 0.25
+		for b in caidos:
+			visto[b._soldado.pena()] = true
+	var corrio := 0.0
+	for i in caidos.size():
+		corrio = maxf(corrio, caidos[i].global_position.distance_to(estaban[i]))
+	print("   ", visto.keys(), " se arrastró ", corrio)
+	_revisar("8. se retuercen y después se quedan quietos (%.0f s)" % segundos, visto.has("HeridoCae") and visto.has("HeridoDeCostado") and segundos < 45.0)
+	_revisar("8. siguen apoyados en el suelo", caidos.all(func(b: Britanico) -> bool: return absf(b.global_position.y - a.suelo_en(b.global_position)) < 0.1))
 
 
 func _herido() -> void:

@@ -1,6 +1,6 @@
 extends Node3D
 ## Tira de cuadros de cómo se mueven los británicos, en un llano vacío y de día, para mirarlos de cerca.
-## godot --path . --fixed-fps 60 res://pruebas/fotos_enemigos.tscn -- <carpeta> [caida corre cubierto pega]
+## godot --path . --fixed-fps 60 res://pruebas/fotos_enemigos.tscn -- <carpeta> [caida corre cubierto pega herido]
 
 const CUADROS := 12
 
@@ -66,6 +66,12 @@ func _ready() -> void:
 	OS.kill(OS.get_process_id())
 
 
+## Lo deja herido sin sortearlo.
+func ataque_a(b: Britanico) -> void:
+	b.estado = Britanico.Estado.CAIDO
+	b._quedar_herido()
+
+
 func _tomar(cual: String, ojo: Camera3D) -> void:
 	var estan: Array[Britanico] = []
 	for i in 3:
@@ -93,6 +99,17 @@ func _tomar(cual: String, ojo: Camera3D) -> void:
 			for b in estan:
 				b.lastimar(200.0, Vector3(0.5, 1, 14))
 			cada = 9
+		"herido":
+			for b in estan:
+				b._pasar_a(Britanico.Estado.ASOMADO)
+			estan[0].correr_por(PackedVector3Array([estan[0].global_position + Vector3(0, 0, 9)]))
+			estan[0].global_position.z -= 1.5
+			for i in 30:
+				await get_tree().physics_frame
+			for b in estan:
+				ataque_a(b)
+			estan[0]._soldado.quejarse([["HeridoCae", 2.8], ["HeridoDeCostado", 2.0], ["HeridoSeArrastra", 12.0]])
+			cada = 60
 		"corre":
 			for b in estan:
 				b.global_position.z = -3.0

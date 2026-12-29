@@ -231,6 +231,9 @@ Las carpas y las lomas del horizonte (lomas.glb) son propias: herramientas/gener
 - Foto de la familia y su dorso (assets/texturas/foto_familia.jpg y foto_familia_dorso.jpg): propias, sacadas dentro del juego con herramientas/foto_familia.tscn y reveladas con herramientas/revelar_familia.py. La letra del dorso es Cedarville Cursive, de Kimberly Geswein, licencia SIL OFL 1.1.
 - Los movimientos chicos del cuerpo salen de la biblioteca Microsoft Rocketbox (MIT) que ya usa el juego. Rocas, telas y sonidos: los mismos de Longdon y del pozo.
 
+## Animaciones de heridos (0.34.0, assets/animaciones/heridos.res)
+Las trajo el autor el 29 de diciembre de 2026 en `Soldado_Herido_Malvinas.zip`: ocho animaciones hechas en Blender (`A_Soldado_*`). El archivo no dice quién las hizo ni con qué licencia: **falta que el autor lo confirme antes de publicar el juego.** `herramientas/calzar_heridos.gd` las pasó al esqueleto de nuestros soldados. El soldado y las texturas que venían con ellas no se usan ni están en el repo.
+
 ## Tráiler (el video, no el juego)
 
 - Música: original, compuesta con herramientas/componer_trailer.py. La guitarra y las cuerdas suenan con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.

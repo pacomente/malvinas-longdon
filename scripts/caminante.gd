@@ -8,7 +8,7 @@ signal llego
 enum Modo { QUIETO, VA, SENTADO, DEL_HOMBRO }
 
 ## Metros por segundo a los que cada animación pisa sin patinar.
-const PASO := {"Caminar": 1.15, "Trotar": 2.9, "AgachadoCaminar": 0.93, "Marcha": 1.1, "Correr": 2.9}
+const PASO := {"Caminar": 1.15, "Trotar": 2.9, "AgachadoCaminar": 0.93, "Marcha": 1.1, "Correr": 2.9, "HeridoDelHombro": 0.54}
 const CORRE_DESDE := 2.2
 const SUELO := 4
 ## A la izquierda de Martín y apenas adelante, para que se lo vea de reojo.
@@ -220,7 +220,7 @@ func sentarse() -> void:
 	_de_quien = null
 	rotation = Vector3(0.0, rotation.y, 0.0)
 	if _soldado:
-		_soldado.caer("Herido")
+		_soldado.quejarse([["HeridoSentado", 0.0]])
 	else:
 		_animar("Sentado", 0.4)
 		_animador.seek(randf() * 3.0)
@@ -277,7 +277,7 @@ func _acompanar() -> void:
 	global_position = _de_quien.global_position + _de_quien.global_basis * AL_HOMBRO
 	rotation = Vector3(0.0, _de_quien.rotation.y, INCLINADO)
 	var rapidez := Vector2(_de_quien.velocity.x, _de_quien.velocity.z).length()
-	_soldado.mover("Caminar" if rapidez > 0.15 else "Quieto", clampf(rapidez / PASO["Caminar"], 0.5, 1.5))
+	_soldado.mover("HeridoDelHombro" if rapidez > 0.15 else "Quieto", clampf(rapidez / PASO["HeridoDelHombro"], 0.6, 2.0))
 
 
 func _girar(hacia: Vector3, delta: float) -> void:

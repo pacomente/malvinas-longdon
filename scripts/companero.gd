@@ -185,12 +185,21 @@ func _dar_cinta(delta: float) -> void:
 ## Queda tirado en el suelo hasta que alguien lo levante.
 func desplomarse() -> void:
 	_apoyado_en = null
+	var estaba_de_pie := corriendo()
 	_pasar_a(Estado.CAIDO)
+	_soldado.quejarse([["HeridoCae", 2.8], ["HeridoDeCostado", 3.2], ["HeridoSentado", 0.0]] if estaba_de_pie else [["HeridoSentado", 0.0]])
+
+
+## Tirado, levanta el brazo para que lo vean, y vuelve a agarrarse la pierna.
+func pedir_ayuda() -> void:
+	if estado == Estado.CAIDO and not _apoyado_en and _soldado.quieto():
+		_soldado.quejarse([["HeridoBocaArriba", 0.7], ["HeridoPideAyuda", 4.6], ["HeridoSentado", 0.0]])
 
 
 func apoyarse_en(quien: Combatiente) -> void:
 	_apoyado_en = quien
 	collision_layer = 0
+	_soldado.rotation = Vector3(0, PI, 0)
 	_soldado.levantarse()
 	_soldado.posar("l1a1_DelHombro")
 
@@ -200,14 +209,20 @@ func _acompanar(delta: float) -> void:
 	global_position = _apoyado_en.global_position + base * AL_HOMBRO
 	rotation = Vector3(0.0, _apoyado_en.rotation.y, -0.16)
 	var rapidez := Vector2(_apoyado_en.velocity.x, _apoyado_en.velocity.z).length()
-	_soldado.mover("Caminar" if rapidez > 0.15 else "Quieto", clampf(rapidez / 1.1, 0.5, 1.5))
+	_soldado.mover("HeridoDelHombro" if rapidez > 0.15 else "Quieto", clampf(rapidez / 0.54, 0.6, 2.0))
 	_soldado.apuntar_a(move_toward(0.0, -0.35, delta * 60.0))
+
+
+## Le pegaron en su puesto: está sentado, agarrándose la pierna, hasta que se le pasa.
+func _se_queja() -> bool:
+	return estado == Estado.CUBIERTO and _soldado.pena() != ""
 
 
 ## Como nuevo, para volver a empezar la oleada.
 func reponer() -> void:
 	_apoyado_en = null
 	rotation = Vector3.ZERO
+	_soldado.rotation = Vector3(0, PI, 0)
 	_soldado.levantarse()
 	vida = VIDA
 	_herido = 0.0
@@ -243,6 +258,16 @@ func _physics_process(delta: float) -> void:
 	_herido = maxf(0.0, _herido - delta)
 	if not herido():
 		vida = minf(VIDA, vida + REPONE * delta)
+	if _se_queja():
+		# Se deja caer contra la tierra, de espaldas a los tiros
+		if _herido > 0.0:
+			_soldado.rotation.y = lerp_angle(_soldado.rotation.y, 0.0, 1.0 - exp(-6.0 * delta))
+			_pisar_el_suelo(delta)
+			return
+		_soldado.levantarse()
+		_soldado.rotation.y = PI
+	elif estado == Estado.CAIDO:
+		_apoyar_en_la_ladera(delta)
 	match estado:
 		Estado.CORRE:
 			_correr(delta)
@@ -311,7 +336,7 @@ func _pasar_a(nuevo: Estado) -> void:
 	collision_layer = CAPA if vivo() else 0
 	match estado:
 		Estado.CAIDO:
-			_soldado.caer("Herido")
+			pass
 		Estado.CORRE:
 			_recargando = 0.0
 			_soldado.mover("Esprintar", RAPIDEZ / PASO["Esprintar"])
@@ -351,6 +376,8 @@ func herir(cuanto: float) -> void:
 	elif vida <= 0.0:
 		vida = VIDA * 0.5
 		_herido = SEGUNDOS_HERIDO
+		if estado == Estado.CUBIERTO and not _mag:
+			_soldado.quejarse([["HeridoSentado", 0.0]])
 		grita.emit(self, "herido")
 
 

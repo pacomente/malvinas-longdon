@@ -2,18 +2,30 @@ class_name Soldado
 extends Node3D
 ## El soldado visto de afuera. Las piernas y el torso se animan por separado, así puede caminar y recargar a la vez.
 
-const PIERNAS: Array[String] = ["Quieto", "Caminar", "CaminarAtras", "Trotar", "Esprintar", "Lateral", "LateralDerecha", "Agachado", "AgachadoCaminar", "AgachadoAtras", "Tierra", "Arrastrarse", "ArrastrarseAtras"]
+const PIERNAS: Array[String] = ["Quieto", "Caminar", "CaminarAtras", "Trotar", "Esprintar", "Lateral", "LateralDerecha", "Agachado", "AgachadoCaminar", "AgachadoAtras", "Tierra", "Arrastrarse", "ArrastrarseAtras", "HeridoDelHombro"]
 const AL_REVES := {"CaminarAtras": "Caminar", "LateralDerecha": "Lateral", "AgachadoAtras": "AgachadoCaminar", "ArrastrarseAtras": "Arrastrarse"}
 const TORSOS: Array[String] = ["Apuntar", "Bajo", "Correr", "Recargar", "Tierra", "TierraRecargar", "Arrastrar", "Golpe", "DelHombro"]
-const DE_UNA_VEZ: Array[String] = ["Recargar", "TierraRecargar", "Golpe", "CaerAtras", "CaerAdelante"]
+const DE_UNA_VEZ: Array[String] = ["Recargar", "TierraRecargar", "Golpe", "CaerAtras", "CaerAdelante", "HeridoCae", "HeridoPideAyuda", "HeridoSeQueda"]
 ## De cuerpo entero. No los tienen todos los modelos.
-const CAIDAS: Array[String] = ["CaerAtras", "CaerAdelante", "Herido"]
+const CAIDAS: Array[String] = ["CaerAtras", "CaerAdelante", "Herido", "HeridoCae", "HeridoDeCostado", "HeridoBocaArriba", "HeridoPideAyuda", "HeridoSeQueda", "HeridoSeArrastra", "HeridoSentado"]
+## Los heridos: las trajo el autor, y herramientas/calzar_heridos.gd las pasó a este esqueleto.
+const HERIDOS: AnimationLibrary = preload("res://assets/animaciones/heridos.res")
+## Segundos que tarda en pasar de una postura de herido a otra.
+const SE_ACOMODA := 0.55
 
 ## Movimientos que no vienen en todos los modelos. El esqueleto es el mismo, así que se los prestan.
 const PRESTADAS := {"Esprintar": ["res://assets/modelos/carrera.glb", "Correr"], "CaerAtras": ["res://assets/modelos/britanico.glb", "CaerAtras"], "CaerAdelante": ["res://assets/modelos/britanico.glb", "CaerAdelante"]}
 
 ## La que lleva en las manos al empezar.
 @export var arma_inicial := "fal"
+
+## Lo que hace un herido, una cosa atrás de la otra: [animación, segundos]. En la última se queda.
+var _penas: Array = []
+var _pena := ""
+var _pena_falta := 0.0
+## Lo que tenía en las manos, y lo que le movía el cuerpo, antes de que lo hirieran.
+var _tenia := ""
+var _apagados: Array[SkeletonModifier3D] = []
 
 static var _prestamos := {}
 
@@ -48,6 +60,9 @@ func _ready() -> void:
 	for falta: String in PRESTADAS:
 		if not _reproductor.has_animation(falta):
 			_reproductor.get_animation_library("").add_animation(falta, _prestada(PRESTADAS[falta][0], PRESTADAS[falta][1]))
+	for nombre in HERIDOS.get_animation_list():
+		if not _reproductor.has_animation(nombre):
+			_reproductor.get_animation_library("").add_animation(nombre, HERIDOS.get_animation(nombre))
 	for nombre in _reproductor.get_animation_list():
 		if DE_UNA_VEZ.all(func(corte: String) -> bool: return not nombre.ends_with(corte)):
 			_reproductor.get_animation(nombre).loop_mode = Animation.LOOP_LINEAR
@@ -170,7 +185,56 @@ func caer(nombre: String) -> void:
 	_arbol.set("parameters/cuerpo/transition_request", nombre)
 
 
+## Herido: hace esas cosas en orden, sin el fusil en las manos. La última se queda.
+func quejarse(penas: Array) -> void:
+	_penas = penas.duplicate()
+	if _pena == "":
+		_tenia = _arma
+		for m in _esqueleto.get_children():
+			if (m is Punteria or m is Agarre or m is ManosA) and (m as SkeletonModifier3D).active:
+				_apagados.append(m)
+				(m as SkeletonModifier3D).active = false
+	poner_arma("nada")
+	_que_sigue()
+	set_process(true)
+
+
+## Qué postura de herido tiene, o "" si está entero.
+func pena() -> String:
+	return _pena
+
+
+## Ya hizo todo lo que tenía para hacer.
+func quieto() -> bool:
+	return _penas.is_empty() and _pena_falta <= 0.0
+
+
+func _que_sigue() -> void:
+	var va: Array = _penas.pop_front()
+	var mezcla: AnimationNodeTransition = (_arbol.tree_root as AnimationNodeBlendTree).get_node("cuerpo")
+	mezcla.xfade_time = 0.25 if va[0] == "HeridoCae" else SE_ACOMODA
+	_pena = va[0]
+	_pena_falta = va[1]
+	caer(_pena)
+
+
+func _process(delta: float) -> void:
+	if _pena == "":
+		set_process(false)
+		return
+	_pena_falta = maxf(0.0, _pena_falta - delta)
+	if _pena_falta <= 0.0 and not _penas.is_empty():
+		_que_sigue()
+
+
 func levantarse() -> void:
+	if _pena != "":
+		_pena = ""
+		_penas.clear()
+		for m in _apagados:
+			m.active = true
+		_apagados.clear()
+		poner_arma(_tenia)
 	_arbol.set("parameters/cuerpo/transition_request", "Vivo")
 
 
