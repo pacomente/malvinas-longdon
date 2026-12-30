@@ -138,7 +138,8 @@ func _la_ida() -> void:
 	_volar_a(1240.0, 7.6, Tween.TRANS_QUAD)
 	_cine.plano(Vector3(-26, 9, -46), Vector3(9, -2, 14), 40.0, _vuelo, 8.0, Vector3(-30, 12, -30), Vector3(8, -3, 10))
 	await _hasta_el(36.4)
-	# Y de golpe, el mar
+	# Y de golpe, el mar y las islas a la derecha
+	_vuelo.acercar_islas(6500.0, -100.0)
 	_vuelo.sacudida = 1.9
 	_volar_a(RASANTE + 4.0, 10.6)
 	_cine.plano(Vector3(-6, 7.5, 60), Vector3(9, -9, -60), 48.0, _vuelo, 11.0, Vector3(-3, 6.0, 52), Vector3(11, -1, -60))
@@ -198,6 +199,7 @@ func _la_vuelta() -> void:
 	if _baja:
 		_baja.kill()
 	_vuelo.altura = 2130.0
+	_vuelo.alejar_islas()
 	_vuelo.inclina = Vector3.ZERO
 	_vuelo.sacudida = 0.8
 	_vuelo.faltan(3)
@@ -226,8 +228,10 @@ func _con_martin() -> void:
 	Sonidos.parar(&"avion_adentro", 0.5)
 	_bajar_a_tierra()
 	_apurado = false
-	_paisaje.iluminar(0.70, 0.42, 0.50, Color(0.96, 0.90, 0.82), Color(0.44, 0.47, 0.48))
-	_aire.fog_density = 0.0060
+	# La luz baja de la tarde, que le saca color al pasto y a la turba
+	_paisaje.iluminar(0.95, 0.60, 1.15, Color(1.0, 0.85, 0.64), Color(0.50, 0.55, 0.60))
+	_aire.fog_density = 0.0036
+	_aire.adjustment_saturation = 0.92
 	_sosa().poner_en(SOSA_ESPERA, _horizonte.position)
 	_asentar_a_todos()
 	Sonidos.bucle(&"viento_suave", 2.0)

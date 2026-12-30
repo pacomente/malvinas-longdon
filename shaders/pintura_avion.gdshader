@@ -1,0 +1,83 @@
+shader_type spatial;
+// La pintura del Skyhawk después de meses de sal, sol y combustible. Usa las texturas del autor y les suma lo que da el uso:
+// chapas de distinto tono, remaches, mugre corrida por el viento, hollín en la cola y metal pelado en los bordes de ataque.
+// En el modelo la trompa mira a +X.
+
+uniform sampler2D pintura : source_color, filter_linear_mipmap_anisotropic;
+uniform sampler2D orm : filter_linear_mipmap_anisotropic;
+uniform sampler2D relieve : hint_normal, filter_linear_mipmap_anisotropic;
+uniform sampler2D ruido : filter_linear_mipmap_anisotropic, repeat_enable;
+/// Sin textura (tanques y bomba): un solo color.
+uniform bool lisa = false;
+uniform vec4 tono : source_color = vec4(1.0);
+uniform float gastado = 1.0;
+/// Para que los cuatro no sean iguales.
+instance uniform float cual = 0.0;
+
+varying vec3 p;
+varying vec3 nm;
+
+float azar(vec2 q) {
+	return fract(sin(dot(q, vec2(127.1, 311.7)) + cual * 3.7) * 43758.5453);
+}
+
+void vertex() {
+	p = VERTEX;
+	nm = NORMAL;
+}
+
+void fragment() {
+	vec3 n = normalize(nm);
+	vec3 a = abs(n);
+	// Se proyecta sobre la cara que más mira: arriba o costado
+	bool plana = a.y > a.z;
+	vec2 q = plana ? p.xz : p.xy + vec2(0.0, 9.0);
+	vec3 c = lisa ? tono.rgb : texture(pintura, UV).rgb;
+	vec3 o = lisa ? vec3(1.0, 0.45, 0.0) : texture(orm, UV).rgb;
+	if (!lisa) {
+		// Tierra más ocre y verde más oliva; insignias y panza quedan como están
+		float pardo = smoothstep(0.02, 0.08, c.r - c.b) * (1.0 - smoothstep(0.30, 0.45, c.r));
+		float verde = smoothstep(0.004, 0.016, c.g - c.r) * (1.0 - smoothstep(0.08, 0.16, c.b));
+		c *= mix(vec3(1.0), vec3(1.10, 1.12, 1.02), pardo * (1.0 - verde));
+		c *= mix(vec3(1.0), vec3(1.24, 1.16, 1.00), verde);
+	}
+	// Cada chapa envejeció distinto
+	vec2 chapa = vec2(floor(q.x / 0.92 + floor(q.y / 0.55) * 0.37), floor(q.y / 0.55));
+	float t = azar(chapa);
+	c *= 1.0 + (t - 0.5) * 0.22 * gastado;
+	// El sol come lo que mira para arriba
+	float manchas = texture(ruido, q * 0.21 + cual * 0.13).r;
+	float cielo = smoothstep(0.3, 1.0, n.y);
+	c = mix(c, vec3(dot(c, vec3(0.33))) * vec3(1.45, 1.38, 1.22), cielo * smoothstep(0.42, 0.75, manchas) * 0.30 * gastado);
+	// Mugre corrida hacia atrás
+	float corre = texture(ruido, vec2(p.x * 0.055, q.y * 0.95) + cual * 0.31).r;
+	float corre_fina = texture(ruido, vec2(p.x * 0.11, q.y * 3.1) + 0.4).r;
+	float mugre = smoothstep(0.50, 0.78, corre * 0.6 + corre_fina * 0.4) * (0.45 + 0.55 * smoothstep(0.2, -0.8, n.y));
+	c = mix(c, c * vec3(0.42, 0.38, 0.34), mugre * 0.75 * gastado);
+	// Hollín de la tobera y de los cañones
+	float hollin = lisa ? 0.0 : smoothstep(-3.6, -5.6, p.x) * smoothstep(1.5, 0.2, p.y) * smoothstep(1.3, 0.2, abs(p.z));
+	float canon = lisa ? 0.0 : smoothstep(2.4, 1.7, p.x) * smoothstep(-1.6, 0.8, p.x) * smoothstep(0.38, 0.0, abs(p.y + 0.32)) * smoothstep(1.1, 0.6, abs(p.z));
+	float humo = clamp((hollin * 0.9 + canon * 0.55) * (0.45 + 0.9 * corre_fina), 0.0, 0.88) * gastado;
+	c = mix(c, vec3(0.018, 0.016, 0.014), humo);
+	// Metal pelado donde pega el aire
+	float pela = texture(ruido, q * 1.9 + 0.2).r;
+	float filo = smoothstep(0.55, 0.90, n.x) * smoothstep(0.47, 0.56, pela) * gastado;
+	float salta = smoothstep(0.70, 0.74, texture(ruido, q * vec2(0.55, 1.6) + cual * 0.7).r) * smoothstep(0.58, 0.70, texture(ruido, q * 0.13 + 0.6).r) * 0.45 * gastado;
+	float metal = clamp(filo * 0.85 + salta * 0.8, 0.0, 1.0) * (1.0 - humo);
+	c = mix(c, vec3(0.36, 0.36, 0.34), metal);
+	// Remaches, solo de cerca
+	vec2 paso = vec2(0.045, 0.275);
+	vec2 r = (fract(q / paso) - 0.5) * paso;
+	float grueso = max(fwidth(q.x), fwidth(q.y));
+	float remache = smoothstep(0.0075, 0.0045, length(r)) * (1.0 - smoothstep(0.003, 0.010, grueso));
+	c *= 1.0 - remache * 0.38;
+	ALBEDO = c;
+	AO = o.r;
+	ROUGHNESS = clamp(mix(o.g * 0.92 + (t - 0.5) * 0.14 + mugre * 0.18 - 0.06, 0.34, metal) + humo * 0.3, 0.25, 0.95);
+	METALLIC = max(o.b, metal * 0.85);
+	SPECULAR = 0.5;
+	if (!lisa) {
+		NORMAL_MAP = texture(relieve, UV).rgb;
+		NORMAL_MAP_DEPTH = 1.5;
+	}
+}

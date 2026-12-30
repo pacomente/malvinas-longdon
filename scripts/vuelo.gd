@@ -6,6 +6,12 @@ extends Node3D
 const AVION: PackedScene = preload("res://assets/modelos/skyhawk.glb")
 const NUBES: Texture2D = preload("res://assets/texturas/nubes_volumen.png")
 const REBANADAS := 64
+const ISLAS_ALTURA: Texture2D = preload("res://assets/texturas/islas_altura.png")
+const ISLAS_COLOR: Texture2D = preload("res://assets/texturas/islas_color.jpg")
+const ISLAS_RELIEVE: Texture2D = preload("res://assets/texturas/islas_relieve.jpg")
+## Metros tierra adentro y a lo largo, y cuántos puntos tiene en cada sentido.
+const ISLAS_MIDEN := Vector2(8000, 20000)
+const ISLAS_PUNTOS := Vector2i(256, 640)
 ## Lugar de cada uno: guía, dos, tres y cuatro.
 const LUGARES: Array[Vector3] = [Vector3(0, 0, 0), Vector3(-17, -1.5, 16), Vector3(19, 1.0, 18), Vector3(37, 2.0, 37)]
 const BASE := 900.0
@@ -32,12 +38,20 @@ var _sol := DirectionalLight3D.new()
 var _agua := MeshInstance3D.new()
 var _manto := MeshInstance3D.new()
 var _atardece := 0.0
+## Material del modelo -> el que se pone en el juego.
+var _pinturas: Dictionary[String, Material] = {}
+var _islas := MeshInstance3D.new()
+var _tierra := ShaderMaterial.new()
+## Dónde quedan las islas en el mundo que corre.
+var _donde_islas := Vector3.ZERO
 
 
 func _ready() -> void:
 	_ruido.frequency = 0.16
+	_armar_pinturas()
 	_armar_cielo()
 	_armar_mar()
+	_armar_islas()
 	_armar_nubes()
 	for i in LUGARES.size():
 		_aviones.append(_poner_avion(i))
@@ -60,10 +74,10 @@ func atardecer(cuanto: float) -> void:
 	_atardece = cuanto
 	var hacia := Vector3(-0.66, 0.50, -0.35).lerp(Vector3(0.72, 0.13, -0.68), cuanto).normalized()
 	_sol.look_at_from_position(hacia, Vector3.ZERO)
-	_sol.light_color = Color(1.0, 0.95, 0.88).lerp(Color(1.0, 0.70, 0.46), cuanto)
+	_sol.light_color = Color(1.0, 0.95, 0.88).lerp(Color(1.0, 0.60, 0.33), cuanto)
 	_nubes.set_shader_parameter("hacia_el_sol", hacia)
-	_nubes.set_shader_parameter("luz", Color(1.0, 0.95, 0.88).lerp(Color(0.86, 0.60, 0.42), cuanto))
-	_nubes.set_shader_parameter("sombra", Color(0.38, 0.46, 0.57).lerp(Color(0.15, 0.19, 0.29), cuanto))
+	_nubes.set_shader_parameter("luz", Color(1.0, 0.94, 0.85).lerp(Color(1.0, 0.60, 0.36), cuanto))
+	_nubes.set_shader_parameter("sombra", Color(0.44, 0.52, 0.64).lerp(Color(0.22, 0.29, 0.50), cuanto))
 
 
 ## Los que siguen volando. A la vuelta falta uno.
@@ -75,7 +89,9 @@ func _armar_cielo() -> void:
 	aire.background_mode = Environment.BG_SKY
 	aire.sky = Sky.new()
 	aire.sky.sky_material = _cielo
-	aire.sky.radiance_size = Sky.RADIANCE_SIZE_128
+	# El cielo cambia al bajar, y los reflejos tienen que cambiar con él
+	aire.sky.radiance_size = Sky.RADIANCE_SIZE_256
+	aire.sky.process_mode = Sky.PROCESS_MODE_REALTIME
 	_cielo.sky_curve = 0.09
 	_cielo.ground_curve = 0.03
 	_cielo.sun_angle_max = 9.0
@@ -90,7 +106,7 @@ func _armar_cielo() -> void:
 	aire.fog_mode = Environment.FOG_MODE_EXPONENTIAL
 	aire.adjustment_enabled = true
 	aire.adjustment_contrast = 1.06
-	aire.adjustment_saturation = 0.78
+	aire.adjustment_saturation = 1.05
 	_sol.shadow_enabled = true
 	_sol.directional_shadow_max_distance = 140.0
 	_sol.light_angular_distance = 0.5
@@ -150,6 +166,35 @@ static func _textura(frecuencia: float, octavas: int, relieve: bool) -> NoiseTex
 	return t
 
 
+## La costa, a la derecha. La forma la levanta el sombreador, que lee las alturas de la textura.
+func _armar_islas() -> void:
+	var plano := PlaneMesh.new()
+	plano.size = ISLAS_MIDEN
+	plano.subdivide_width = ISLAS_PUNTOS.x - 2
+	plano.subdivide_depth = ISLAS_PUNTOS.y - 2
+	plano.custom_aabb = AABB(Vector3(-ISLAS_MIDEN.x * 0.5, -60, -ISLAS_MIDEN.y * 0.5), Vector3(ISLAS_MIDEN.x, 600, ISLAS_MIDEN.y))
+	_tierra.shader = load("res://shaders/islas.gdshader")
+	_tierra.set_shader_parameter("alturas", ISLAS_ALTURA)
+	_tierra.set_shader_parameter("color", ISLAS_COLOR)
+	_tierra.set_shader_parameter("relieve", ISLAS_RELIEVE)
+	_tierra.set_shader_parameter("ruido", _textura(0.010, 5, false))
+	_islas.mesh = plano
+	_islas.material_override = _tierra
+	_islas.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_islas.hide()
+	add_child(_islas)
+
+
+## Pone la costa a la derecha: la punta que viene queda a esos metros por delante, y el mar libre hasta esos metros al costado.
+func acercar_islas(adelante: float, al_costado: float) -> void:
+	_donde_islas = Vector3(al_costado + ISLAS_MIDEN.x * 0.5, 0, _avance.z - adelante)
+	_islas.show()
+
+
+func alejar_islas() -> void:
+	_islas.hide()
+
+
 func _armar_nubes() -> void:
 	var hoja := NUBES.get_image()
 	if hoja.is_compressed():
@@ -187,7 +232,75 @@ func _poner_avion(cual: int) -> Node3D:
 	animador.seek(cual * 1.3)
 	for m: MeshInstance3D in modelo.find_children("*", "MeshInstance3D", true, false):
 		m.extra_cull_margin = 4.0
+		m.set_instance_shader_parameter("cual", float(cual))
+		for i in m.mesh.get_surface_count():
+			var suyo := m.mesh.surface_get_material(i).resource_name
+			if _pinturas.has(suyo):
+				m.set_surface_override_material(i, _pinturas[suyo])
+	_poner_piloto(modelo)
 	return todo
+
+
+func _armar_pinturas() -> void:
+	var ruido := _textura(0.014, 5, false)
+	var del_autor := {}
+	var muestra := AVION.instantiate()
+	for m: MeshInstance3D in muestra.find_children("*", "MeshInstance3D", true, false):
+		for i in m.mesh.get_surface_count():
+			del_autor[m.mesh.surface_get_material(i).resource_name] = m.mesh.surface_get_material(i)
+	muestra.free()
+	var suyo: BaseMaterial3D = del_autor["M_A4_Pintura"]
+	var pintura := ShaderMaterial.new()
+	pintura.shader = load("res://shaders/pintura_avion.gdshader")
+	pintura.set_shader_parameter("ruido", ruido)
+	pintura.set_shader_parameter("pintura", suyo.albedo_texture)
+	pintura.set_shader_parameter("orm", suyo.roughness_texture)
+	pintura.set_shader_parameter("relieve", suyo.normal_texture)
+	_pinturas["M_A4_Pintura"] = pintura
+	for datos: Array in [["M_A4_Tanque", Color(0.60, 0.65, 0.66), 0.9], ["M_A4_Bomba", Color(0.27, 0.28, 0.17), 0.7]]:
+		var lisa := ShaderMaterial.new()
+		lisa.shader = pintura.shader
+		lisa.set_shader_parameter("ruido", ruido)
+		lisa.set_shader_parameter("lisa", true)
+		lisa.set_shader_parameter("tono", datos[1])
+		lisa.set_shader_parameter("gastado", datos[2])
+		_pinturas[datos[0]] = lisa
+	var vidrio := ShaderMaterial.new()
+	vidrio.shader = load("res://shaders/vidrio_cabina.gdshader")
+	vidrio.render_priority = 2
+	_pinturas["M_A4_Vidrio"] = vidrio
+	for datos: Array in [["M_A4_Luz_Roja", Color(1.0, 0.10, 0.06)], ["M_A4_Luz_Verde", Color(0.10, 1.0, 0.35)]]:
+		var luz: BaseMaterial3D = del_autor[datos[0]].duplicate()
+		luz.emission_enabled = true
+		luz.emission = datos[1]
+		luz.emission_energy_multiplier = 3.0
+		_pinturas[datos[0]] = luz
+
+
+## El modelo trae el casco; acá van la visera, la máscara de oxígeno, el torso y los brazos.
+func _poner_piloto(modelo: Node3D) -> void:
+	for datos: Array in [
+			[Vector3(2.088, 0.815, 0), Vector3(0.112, 0.070, 0.105), Color(0.02, 0.022, 0.025), 0.08, 0.0],
+			[Vector3(2.150, 0.745, 0), Vector3(0.060, 0.055, 0.050), Color(0.10, 0.11, 0.10), 0.7, 0.0],
+			[Vector3(2.00, 0.46, 0), Vector3(0.155, 0.25, 0.225), Color(0.23, 0.25, 0.15), 0.9, 0.0],
+			[Vector3(2.10, 0.47, 0), Vector3(0.10, 0.17, 0.15), Color(0.48, 0.24, 0.10), 0.85, 0.0],
+			[Vector3(2.16, 0.40, 0.21), Vector3(0.21, 0.065, 0.065), Color(0.23, 0.25, 0.15), 0.9, -0.3],
+			[Vector3(2.16, 0.40, -0.21), Vector3(0.21, 0.065, 0.065), Color(0.23, 0.25, 0.15), 0.9, -0.3]]:
+		var parte := MeshInstance3D.new()
+		var bola := SphereMesh.new()
+		bola.radius = 1.0
+		bola.height = 2.0
+		bola.radial_segments = 24
+		bola.rings = 14
+		var tela := StandardMaterial3D.new()
+		tela.albedo_color = datos[2]
+		tela.roughness = datos[3]
+		bola.material = tela
+		parte.mesh = bola
+		parte.position = datos[0]
+		parte.scale = datos[1]
+		parte.rotation.z = datos[4]
+		modelo.add_child(parte)
 
 
 func _process(delta: float) -> void:
@@ -199,6 +312,8 @@ func _process(delta: float) -> void:
 	_agua.global_position = Vector3(ojo.x, global_position.y - altura, ojo.z)
 	_agua.visible = altura < TECHO
 	_mar.set_shader_parameter("avance", _avance)
+	_islas.position = Vector3(_donde_islas.x, -altura, _donde_islas.z - _avance.z)
+	_tierra.set_shader_parameter("avance", _avance)
 	_manto.global_position = ojo
 	_nubes.set_shader_parameter("base", BASE - altura)
 	_nubes.set_shader_parameter("techo", TECHO - altura)
@@ -218,18 +333,19 @@ func _process(delta: float) -> void:
 func _iluminar(ojo: float) -> void:
 	var arriba := smoothstep(BASE - 60.0, TECHO, ojo)
 	var tarde := _atardece
-	var alto := Color(0.20, 0.33, 0.52).lerp(Color(0.17, 0.21, 0.36), tarde)
-	var borde := Color(0.66, 0.76, 0.85).lerp(Color(0.60, 0.49, 0.42), tarde)
-	var gris := Color(0.44, 0.49, 0.53)
+	var alto := Color(0.10, 0.26, 0.55).lerp(Color(0.10, 0.20, 0.46), tarde)
+	var borde := Color(0.58, 0.74, 0.90).lerp(Color(0.88, 0.56, 0.42), tarde)
+	var gris := Color(0.40, 0.51, 0.62)
 	_cielo.sky_top_color = (gris * 0.80).lerp(alto, arriba)
 	_cielo.sky_horizon_color = (gris * 1.12).lerp(borde, arriba)
 	_cielo.ground_horizon_color = _cielo.sky_horizon_color
-	_cielo.ground_bottom_color = Color(0.20, 0.25, 0.28).lerp(borde * 0.8, arriba)
-	_sol.light_energy = lerpf(0.10, 1.75 - 0.5 * tarde, arriba)
+	_cielo.ground_bottom_color = Color(0.20, 0.25, 0.28).lerp(Color(0.26, 0.37, 0.50).lerp(Color(0.26, 0.27, 0.40), tarde), arriba)
+	_sol.light_energy = lerpf(1.15, 1.75 - 0.4 * tarde, arriba)
 	aire.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	aire.ambient_light_energy = lerpf(0.9, 0.85, arriba)
 	aire.fog_light_color = _cielo.sky_horizon_color
-	aire.fog_density = lerpf(lerpf(0.00040, 0.00010, clampf(ojo / BASE, 0.0, 1.0)), 0.00001, arriba)
+	aire.fog_density = lerpf(lerpf(0.00010, 0.00005, clampf(ojo / BASE, 0.0, 1.0)), 0.00001, arriba)
 	aire.fog_sky_affect = lerpf(0.35, 0.0, arriba)
-	_nubes.set_shader_parameter("lejos", _cielo.sky_horizon_color)
-	_nubes.set_shader_parameter("fuerza", lerpf(0.62, 1.0, arriba))
+	_nubes.set_shader_parameter("lejos", _cielo.sky_horizon_color.lerp(Color(0.80, 0.85, 0.90).lerp(Color(0.42, 0.44, 0.60), tarde), lerpf(0.22, 0.62, tarde) * arriba))
+	_nubes.set_shader_parameter("cubre", lerpf(0.565, 0.62, arriba))
+	_nubes.set_shader_parameter("fuerza", lerpf(0.80, 1.0, arriba))

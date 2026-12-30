@@ -4,8 +4,8 @@ uniform sampler2D olas : hint_normal, filter_linear_mipmap_anisotropic, repeat_e
 uniform sampler2D ruido : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec3 avance = vec3(0.0);
 uniform float alto = 1.0;
-uniform vec3 agua : source_color = vec3(0.055, 0.085, 0.095);
-uniform vec3 claro : source_color = vec3(0.12, 0.20, 0.20);
+uniform vec3 agua : source_color = vec3(0.030, 0.105, 0.150);
+uniform vec3 claro : source_color = vec3(0.080, 0.290, 0.310);
 uniform vec3 espuma : source_color = vec3(0.72, 0.76, 0.77);
 
 varying vec2 punto;
@@ -48,6 +48,9 @@ void fragment() {
 	float e = smoothstep(0.60, 0.80, veta + cresta * 0.075 + (grande - 0.5) * 0.35);
 	e *= mix(0.55, 1.0, cerca);
 	ALBEDO = mix(mix(agua, claro, smoothstep(-0.5, 2.6, cresta) * 0.8), espuma, e * 0.8);
+	// Manchones de sol y de sombra de nube
+	float sombra = smoothstep(0.42, 0.60, texture(ruido, p * 0.00011).r);
+	ALBEDO *= mix(0.55, 1.15, sombra);
+	SPECULAR = mix(0.30, 0.5, sombra);
 	ROUGHNESS = mix(mix(0.30, 0.17, cerca), 0.85, e);
-	SPECULAR = 0.5;
 }
