@@ -1014,6 +1014,9 @@ No adelantaremos sus destinos: queremos que el jugador los descubra durante la c
 
 ## Tráiler
 
+- **Tráiler del avance (30 de diciembre de 2026), pedido del autor:** "un tráiler de todo el juego que hicimos hasta ahora", "el tráiler es cómo va el avance del juego", sin voces. Título del autor: MALVINAS, la historia de un soldado conscripto. Dura 1:51 y va de la cocina de 1976 a los aviones. No muestra el repliegue ni el 14 de junio, para no adelantar el final. Los carteles los escribió Claude.
+- `pruebas/limpio.tscn` corre cualquier escena de filmación y guarda los cuadros sin subtítulos ni carteles.
+- El primero (26 de diciembre) duraba un minuto y terminaba en la batalla; sus archivos están en el historial.
 - Un minuto, todo filmado dentro del juego. Primera mitad tranquila (1976, 1981, la llegada, el pozo) y segunda en la batalla de Longdon; la música es una milonga propia y cada corte cae en un compás.
 - Pasos: `pruebas/trailer_longdon.tscn` filma las tomas de Longdon cuadro por cuadro (usa `pruebas/toma.gd`, que sirve para cualquier escena), `herramientas/componer_trailer.py` hace la música y `herramientas/montar_trailer.py` corta, colorea, pone títulos y mezcla.
 - De ahí salió un arreglo del juego: `scripts/agarre.gd` cierra el pulgar y el índice de los compañeros sobre el fusil. De cerca se veía que no lo tenían.

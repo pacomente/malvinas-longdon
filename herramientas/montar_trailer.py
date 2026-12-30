@@ -12,20 +12,24 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = RAIZ + '
 cuadro = lambda c: round(c * COMPAS * FPS)
 
 # compás donde entra, donde sale, toma, primer cuadro
-PLANO = [(.25, 1.75, 'radio', 4), (1.75, 2.5, 'camion', 2), (2.5, 3.5, 'foto', 0), (3.5, 4.5, 'edificio', 0), (4.5, 5.5, 'bahia', 0), (5.5, 6.5, 'formacion', 0), (8, 9.45, 'espera', 2),
-         (11, 11.5, 'cresta', 0), (11.5, 12.5, 'ancho', 2), (12.5, 13, 'sosa', 0), (13, 13.5, 'pasto', 0), (13.5, 14, 'beto', 4), (14, 15, 'corre', 0), (15, 15.5, 'vienen', 0), (15.5, 16, 'pelea_1', 0),
-         (16, 17, 'mag', 0), (17, 17.5, 'pelea_1', 36), (17.5, 18.5, 'hombro', 0), (18.5, 19, 'pelea_2', 0), (19, 20.05, 'final', 6)]
-APARECE = {'radio': 14, 'espera': 14}; SE_VA = {'formacion': 8, 'espera': 12, 'final': 22}
-GOLPE = {11: 1., 14: .45, 16: .5, 18.5: .5}  # compases en los que la cámara se sacude y entra un destello
+PLANO = [(.25, 1.25, 'qz_1', 2), (1.25, 2, 'qz_2', 4), (2, 2.75, 'camion_0', 2), (2.75, 3.75, 'laura_0', 8), (3.75, 4.5, 'zapato_0', 6), (4.5, 6, 'calle_0', 4), (6, 7, 'corte_0', 4), (7, 7.75, 'nfoto_0', 6),
+         (8, 9, 'edif_0', 4), (9, 10, 'forma_0', 8), (11, 12, 'qu_0', 4), (12, 12.5, 'qu_1', 2), (12.5, 13, 'qu_2', 2), (13, 13.95, 'qz_0', 0),
+         (15, 15.5, 'pasto', 0), (15.5, 16.5, 'ancho', 2), (16.5, 17, 'sosa', 0), (17, 17.5, 'beto', 4), (17.5, 18.5, 'corre', 0), (18.5, 19.5, 'defe', 4), (19.5, 20, 'pelea_1', 0), (20, 20.6, 'mag', 0), (20.6, 21.5, 'hombro', 0), (21.5, 22, 'pelea_2', 0), (22, 22.5, 'pelea_1', 36), (22.5, 23.2, 'final', 4),
+         (23.2, 24, 'grupo_0', 4), (24, 25.25, 'cuatro_0', 4), (25.25, 26.25, 'foto_0', 2), (26.25, 27, 'paisaje_0', 4),
+         (27, 28.25, 'ida_0', 0), (28.25, 29.25, 'ida_1', 4), (29.25, 30, 'ida_2', 6), (30, 31, 'ida_3', 4), (31, 31.75, 'ida_4', 4), (31.75, 32.5, 'ida_5', 6), (32.5, 33.75, 'vuelta_0', 4), (33.75, 34.25, 'martin_0', 2), (34.25, 35.3, 'martin_1', 2)]
+APARECE = {'qz_1': 14, 'edif_0': 10, 'qu_0': 14, 'grupo_0': 10}; SE_VA = {'nfoto_0': 10, 'forma_0': 8, 'qz_0': 14, 'final': 14, 'martin_1': 26}
+GOLPE = {15: 1., 17.5: .45, 20: .5, 21.5: .5}  # compases en los que la cámara se sacude y entra un destello
 # compás, dura, renglones (texto, tamaño, peso, espacio entre letras, claridad), dónde (alto y, si no va al medio, ancho, de 0 a 1)
-TEXTOS = [(.6, .8, [('La Plata, 1976', 60, 700, 4, 1.), ('Martín tiene trece años', 44, 500, 1, .85)], .80), (2.6, .82, [('1981', 60, 700, 4, 1.), ('Le toca la colimba', 44, 500, 1, .85)], .74, .79),
-          (3.62, 1.7, [('Abril de 1982', 60, 700, 4, 1.), ('Islas Malvinas', 44, 500, 1, .85)], .80), (6.72, 1.1, [('Lo mandaron sin saber nada.', 70, 500, 2, 1.)], .5),
-          (8.12, .5, [('Martín... ¿Dormís?', 46, 500, .5, .95)], .86), (8.7, .7, [('No. Con este frío no puedo.', 46, 500, .5, .95)], .86),
-          (9.72, 1.05, [('MONTE LONGDON', 96, 700, 20, 1.), ('Noche del 11 de junio de 1982', 46, 500, 2, .75)], .5),
-          (20.0, 2.05, [('MALVINAS', 190, 700, 44, 1.)], .47), (20.75, 1.3, [('La historia de un soldado conscripto', 50, 500, 3, .8)], .66),
-          (22.2, 1.15, [('Personajes y diálogos de ficción, inspirados en la guerra de 1982.', 38, 500, 1, .75), ('Juego en desarrollo', 38, 500, 1, .5), (' ', 20, 500, 1, .1),
+F = lambda a, b: [(a, 60, 700, 4, 1.), (b, 44, 500, 1, .85)]
+TEXTOS = [(.6, .8, F('La Plata, 1976', 'Martín tiene trece años'), .80), (2.85, .8, F('1977', 'Laura vive al lado'), .80), (4.65, 1.1, F('1978', 'El barrio festeja'), .80), (6.1, .8, F('1981', 'Le toca la colimba'), .80),
+          (8.12, 1.5, F('Abril de 1982', 'Islas Malvinas'), .80), (10.12, .8, [('Lo mandaron sin saber nada.', 70, 500, 2, 1.)], .5),
+          (14.1, .85, [('MONTE LONGDON', 96, 700, 20, 1.), ('Noche del 11 de junio de 1982', 46, 500, 2, .75)], .5),
+          (24.15, 1., F('12 de junio, al amanecer', 'Los que quedan'), .16), (27.15, 1., F('El cielo en guerra', 'Lo último que hicimos'), .80),
+          (36.0, 2.1, [('MALVINAS', 190, 700, 44, 1.)], .47), (36.7, 1.4, [('La historia de un soldado conscripto', 50, 500, 3, .8)], .66),
+          (38.25, .95, [('Así viene el juego', 64, 700, 3, 1.), ('En desarrollo. Diciembre de 2026', 42, 500, 1, .7)], .5),
+          (39.35, 1.15, [('Personajes y diálogos de ficción, inspirados en la guerra de 1982.', 38, 500, 1, .75), (' ', 20, 500, 1, .1),
                       ('Bombo legüero: CarlosCarty (CC BY 4.0). Fusil L1A1: user77, DJMaesen y Apeture_Aerospace (CC BY-SA 4.0)', 26, 500, .5, .42)], .5)]
-FIN = 23.45; TOTAL = cuadro(FIN)
+FIN = 40.7; TOTAL = cuadro(FIN)
 rng = np.random.default_rng(7)
 
 fuentes = {}
@@ -51,8 +55,8 @@ GRANO = [np.clip(rng.normal(0, 3.2, (FRANJA, ANCHO, 1)), -12, 12).astype('int16'
 t = np.arange(256) / 255.; s = t * t * (3 - 2 * t); base = t * .72 + s * .28  # un poco más de contraste
 def curva(sombra, luz): return (np.clip(base * luz + sombra * (1 - base) ** 3 * (base > .004), 0, 1) * 255).astype('uint8')
 FRIO = np.stack((curva(-.006, 1.), curva(.002, 1.), curva(.014, 1.02))); CALIDO = np.stack((curva(.012, 1.04), curva(.004, 1.), curva(-.004, .94)))
-CASA = {'radio', 'camion'}
-ACERCA = {'foto': (1.22, .43, .86)}  # cuánto se acerca y a qué punto del cuadro
+CASA = {'qz_1', 'qz_2', 'laura_0', 'calle_0', 'cuatro_0', 'foto_0'}
+ACERCA = {'edif_0': (1., .5, .8), 'corte_0': (1., .5, .3), 'ida_1': (1., .5, .35), 'forma_0': (1., .5, .75), 'qu_0': (1., .5, .62), 'qu_1': (1., .5, .6), 'qu_2': (1., .5, .7), 'qz_0': (1., .5, .5), 'cuatro_0': (1., .5, .9), 'nfoto_0': (1.22, .43, .86), 'zapato_0': (1.15, .5, .6)}  # cuánto se acerca y a qué punto del cuadro
 
 
 def imagen(toma, n, tiembla):
@@ -100,27 +104,34 @@ def suena(ruta, compas, db, dura=None, entra=.01, sale=.05, lado=0., desde=0.):
     if i < 0: x = x[-i:]; i = 0
     x = x[:N - i]; e = np.ones(len(x)); n = max(1, int(entra * FS)); e[:n] = np.linspace(0, 1, n)[:len(e)]; n = min(len(x), max(1, int(sale * FS))); e[-n:] *= np.linspace(1, 0, n)
     efectos[i:i + len(x)] += x * e[:, None] * 10 ** (db / 20) * np.array((min(1, 1 - lado), min(1, 1 + lado)))
-SUBE_MUSICA = lambda c: np.interp(c, (0, 9, 10.5, 12), (1.9, 1.9, 1., 1.))  # la guitarra sola va más arriba que la batalla
+SUBE_MUSICA = lambda c: np.interp(c, (0, 13, 14.5, 23, 23.3, 26.6, 27, 35, 35.3), (1.9, 1.9, 1., 1., 1.8, 1.8, 1.15, 1.15, 1.5))  # la guitarra sola va más arriba que la batalla
 S = A + 'sonidos/'; U = A + 'audio/'; C = COMPAS
-suena(U + 'Ambiente/radio_estatica_loop.wav', 0, -20, 1.5 * C, .8, .3); suena(S + 'reloj.wav', 0, -10, 1.5 * C, .5, .2); suena(S + 'camion.wav', 1.6, -17, .95 * C, .3, .4); suena(S + 'noche_cuadra.wav', 2.5, -10, C, .1, .2)
-suena(U + 'Ambiente/viento_suave_loop.wav', 3.5, -12, 3.2 * C, .3, 1.2)
-for k in range(14): suena(S + f'paso_vereda_{k % 5 + 1}.wav', 3.5 + k / 7, -8 + rng.uniform(-3, 2), lado=rng.uniform(-.5, .5))
-suena(U + 'Ambiente/viento_fuerte_loop.wav', 7.9, -15, 2.4 * C, .8, .8); suena(U + 'Frio/respira_temblando_loop.wav', 8, -13, 1.45 * C, .3, .5); suena(U + 'Combate/explosion_lejos_01.wav', 8.55, -17, sale=1); suena(U + 'Combate/explosion_lejos.wav', 9.5, -11, 1.1 * C, .02, .8, .3)
-ruido = GOLPES + '/'; pico = int(np.abs(leer(ruido + 'sube.wav')).max(1).argmax()) / FS; suena(ruido + 'sube.wav', 11 - pico / C, -8, pico)
-suena(U + 'Ambiente/batalla_lejana_loop.wav', 11, -15, 8 * C, .05, .1); suena(ruido + 'golpe.wav', 11, -5, sale=1); suena(ruido + 'golpe_2.wav', 14, -11); suena(ruido + 'golpe_2.wav', 16, -11); suena(ruido + 'golpe_2.wav', 18.5, -10)
-for k, r, db, l in ((11, 'explosion_cerca_01', -5, 0), (11.13, 'explosion_cerca_02', -8, -.3), (11.97, 'explosion_cerca_01', -10, .2), (13.13, 'explosion_cerca_02', -11, .3), (14.18, 'explosion_cerca_01', -8, .4), (15.15, 'explosion_cerca_02', -10, -.3), (16.3, 'explosion_cerca_01', -11, -.2), (17.83, 'explosion_cerca_02', -8, .3)): suena(U + f'Combate/{r}.wav', k, db, 2.6, .003, 1.4, l)
-suena(U + 'Combate/tierra_cayendo.wav', 11.3, -14); suena(U + 'Frio/gritos_lejos.wav', 11.4, -18, 6 * C, .5, .5); suena(S + 'jadeo.wav', 14, -13, C, .05, .1); suena(S + 'jadeo.wav', 17.5, -13, C, .05, .1)
-for k in (11.8, 12.3, 13.3, 14.4, 14.8, 15.3, 17.7, 18.2): suena(U + f'Combate/bala_silba_0{int(k * 10) % 3 + 1}.wav', k, -14, lado=rng.choice((-.7, .7)))
+D = U + 'Distancia/'; ruido = GOLPES + '/'
+suena(U + 'Ambiente/radio_estatica_loop.wav', 0, -20, 1.9 * C, .8, .3); suena(S + 'reloj.wav', 0, -10, 1.9 * C, .5, .2); suena(S + 'camion.wav', 1.85, -15, .95 * C, .3, .4)
+suena(S + 'tarde.wav', 2.75, -16, 1.7 * C, .1, .3); suena(S + 'bandera.wav', 4.5, -10, 1.5 * C, .05, .3); suena(S + 'bombos.wav', 4.5, -17, 1.5 * C, .1, .3)
+suena(S + 'maquina.wav', 6, -17, C, .1, .15); suena(S + 'noche_cuadra.wav', 7, -10, .8 * C, .1, .3)
+suena(U + 'Ambiente/viento_suave_loop.wav', 7.9, -12, 2.4 * C, .3, 1.)
+for k in range(9): suena(S + f'paso_vereda_{k % 5 + 1}.wav', 8 + k / 7, -8 + rng.uniform(-3, 2), lado=rng.uniform(-.5, .5))
+suena(U + 'Ambiente/viento_fuerte_loop.wav', 10.9, -15, 3.6 * C, .8, .8); suena(U + 'Combate/explosion_lejos_01.wav', 12.45, -17, sale=1); suena(U + 'Combate/explosion_lejos_02.wav', 13.6, -12, 1.1 * C, .02, .8, .3)
+pico = int(np.abs(leer(ruido + 'sube.wav')).max(1).argmax()) / FS; suena(ruido + 'sube.wav', 15 - pico / C, -8, pico)
+suena(U + 'Ambiente/batalla_lejana_loop.wav', 15, -15, 8 * C, .05, .1); suena(ruido + 'golpe.wav', 15, -5, sale=1)
+for k in (17.5, 20, 21.5): suena(ruido + 'golpe_2.wav', k, -11)
+for k, r, db, l in ((15, 'explosion_cerca_01', -5, 0), (15.97, 'explosion_cerca_02', -8, -.2), (17.18, 'explosion_media_01', -12, .3), (17.68, 'explosion_cerca_01', -8, .4), (18.85, 'explosion_cerca_03', -7, -.4), (20.3, 'explosion_media_02', -11, -.2), (20.93, 'explosion_cerca_02', -8, .3)): suena(U + f'Combate/{r}.wav', k, db, 2.6, .003, 1.4, l)
+suena(U + 'Combate/tierra_cayendo.wav', 15.3, -14); suena(U + 'Combate/tierra_cayendo.wav', 19, -14); suena(S + 'jadeo.wav', 17.5, -13, C, .05, .1); suena(S + 'jadeo.wav', 20.6, -13, .9 * C, .05, .1)
+for k in (15.8, 16.3, 17.3, 17.9, 18.3, 19.3, 20.8, 21.2): suena(U + f'Combate/bala_silba_0{int(k * 10) % 3 + 1}.wav', k, -14, lado=rng.choice((-.7, .7)))
+suena(U + 'Ambiente/viento_suave_loop.wav', 22.8, -17, 4.3 * C, .8, .6); suena(U + 'Combate/explosion_lejos_03.wav', 26.4, -20, sale=1)
+suena(D + 'avion_nubes.wav', 26.7, -9, 1.7 * C, .6, .3, desde=8.); suena(D + 'avion_adentro.wav', 28.25, -14, 1 * C, .1, .2); suena(D + 'avion_nubes.wav', 29.2, -8, 1 * C, .1, .3, desde=9.)
+suena(D + 'avion_rasante_01.wav', 30, -5, 1.2 * C, .1, .6, desde=4.); suena(D + 'avion_rasante_02.wav', 31, -4, 1.7 * C, .1, .8, desde=4.2); suena(D + 'avion_nubes.wav', 32.4, -14, 1.5 * C, .4, .8, desde=10.); suena(ruido + 'golpe_2.wav', 27, -10)
 tiros = 0  # Los tiros propios caen en el cuadro en que se enciende el fogonazo
 for a, b, n, d in PLANO:
-    if n not in ('sosa', 'beto', 'pelea_1', 'pelea_2', 'mag'): continue
+    if n not in ('sosa', 'beto', 'pelea_1', 'pelea_2', 'mag', 'defe'): continue
     ultimo = -9
     for i in range(cuadro(a), cuadro(b)):
         if brillo[i] > brillo.get(i - 1, 99) * 1.10 + 1 and i - ultimo >= 2: suena(U + ('Combate/mag_tiro_01.wav' if n == 'mag' else f'Combate/fal_cerca_0{i % 3 + 1}.wav'), i / FPS / C, -12 if n == 'mag' else -9); ultimo = i; tiros = tiros + 1
-suena(U + 'Combate/zumbido_oido.wav', 19, -27, 1.4 * C, .02, 1.5); suena(U + 'Ambiente/viento_suave_loop.wav', 19, -21, 4.4 * C, .6, 2.); suena(ruido + 'golpe.wav', 20, -7, sale=1.5)
+suena(U + 'Combate/zumbido_oido.wav', 22, -27, 1.4 * C, .02, 1.5); suena(U + 'Ambiente/viento_suave_loop.wav', 33.7, -17, 5 * C, .6, 2.5); suena(ruido + 'golpe.wav', 36, -6, sale=1.5)
 musica = leer(MUSICA)[:N]; musica = np.pad(musica, ((0, N - len(musica)), (0, 0)))
 nivel = lambda x, a, b: 20 * np.log10(np.sqrt(np.mean(x[int(a * C * FS):int(b * C * FS)] ** 2)) + 1e-6)
-for a, b, que in ((0, 1.5, 'cocina'), (1.75, 2.5, 'camión'), (2.5, 3.5, 'foto'), (3.5, 6.5, 'llegada'), (8, 9.5, 'pozo'), (11, 19, 'batalla'), (19, 23, 'final')): print(f'{que}: música {nivel(musica, a, b):.0f} dB, sonidos {nivel(efectos, a, b):.0f} dB')
+for a, b, que in ((0, 2, 'cocina'), (4.5, 6, 'calle'), (8, 10, 'llegada'), (11, 14, 'pozo'), (15, 22, 'batalla'), (23, 27, 'amanecer'), (27, 33.7, 'aviones'), (36, 40, 'final')): print(f'{que}: música {nivel(musica, a, b):.0f} dB, sonidos {nivel(efectos, a, b):.0f} dB')
 mezcla = musica * SUBE_MUSICA(np.arange(N) / FS / C)[:, None] + efectos
 sf.write('/tmp/tr_mezcla.wav', mezcla * .4, FS, subtype='FLOAT')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/tr_video.mp4', '-i', '/tmp/tr_mezcla.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-maxrate', '7M', '-bufsize', '14M', '-pix_fmt', 'yuv420p', '-af', 'volume=6.5dB,alimiter=limit=.75:attack=3:release=120:level=false,aresample=48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', SALIDA], check=True)
