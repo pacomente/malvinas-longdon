@@ -247,7 +247,6 @@ Son capturas de movimiento de personas reales, de la base de Carnegie Mellon: "T
 - Cabina y motor desde adentro: "G10-07-Constant Jet Noise - Interior", de craigsmith, CC0. https://freesound.org/s/437922/
 - Aviones que pasan cerca: "Fighter jets pass nearby", de PostProdDog, CC0. https://freesound.org/s/581098/
 - Música (assets/sonidos/musica_cielo.ogg y musica_cielo_vuelta.ogg): original, compuesta con herramientas/componer_cielo.py. Suena con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.
-- Voces de la escuadrilla (assets/voces/iv_29 a iv_33): audio entregado por el autor el 30 de diciembre de 2026, separado en frases con herramientas/separar_escuadrilla.py. Falta anotar quién lo grabó o con qué se hizo.
 - Islas (assets/texturas/islas_*): propias, hechas con herramientas/generar_islas.py. Son un paisaje inventado, no un mapa.
 - Pintura gastada, vidrio y piloto del Skyhawk: propios, encima del modelo del autor (shaders/pintura_avion.gdshader, shaders/vidrio_cabina.gdshader).
 - Nubes y mar: propios (herramientas/generar_nubes.py, shaders/nubes.gdshader y shaders/oceano.gdshader).
