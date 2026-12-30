@@ -64,6 +64,8 @@ func _subir() -> void:
 	ambiente.environment = _vuelo.aire
 	_cine.far = 30000.0
 	(_cine.attributes as CameraAttributesPractical).dof_blur_amount = 0.0
+	# En estas escenas se lee sobre negro: los subtítulos van adelante del telón
+	$Pantalla.move_child($Pantalla/Subtitulo, $Pantalla/Telon.get_index())
 	_orquesta.bus = &"Musica" if AudioServer.get_bus_index(&"Musica") >= 0 else &"Master"
 	add_child(_orquesta)
 	add_child(_aviadores)

@@ -58,6 +58,8 @@ func _entera() -> void:
 		_revisar("se oye la radio del ataque", await _hasta(func() -> bool: return _c._aviadores.playing, 20.0))
 	_revisar("la música se corta y queda negro", await _hasta(func() -> bool: return _c.trecho == ElCieloEnGuerra.Trecho.SILENCIO, 40.0) and not _c._orquesta.playing and not _c._aviadores.playing and (_c.get_node("Pantalla/Telon") as ColorRect).color.a > 0.99)
 	print("  a los %.1f segundos" % (_tiempo - desde))
+	await _hasta(func() -> bool: return _dijo("vuelta_4"), 40.0)
+	_revisar("los subtítulos se leen sobre negro", _c.get_node("Pantalla/Subtitulo").get_index() > _c.get_node("Pantalla/Telon").get_index() and (_c.get_node("Pantalla/Subtitulo") as Control).is_visible_in_tree())
 	_revisar("vuelven tres", await _hasta(func() -> bool: return _c.trecho == ElCieloEnGuerra.Trecho.VUELTA, 40.0) and visibles.call() == 3)
 	_revisar("Martín puede moverse", await _hasta(func() -> bool: return _jugador.libre, 60.0))
 	_revisar("abajo: el aire de la tierra y la gente, y el cielo ya no está", _ambiente() != null and _ambiente() == _c._aire_de_abajo and not is_instance_valid(_c._vuelo) and _c._gente["Beto"].is_visible_in_tree() and _c._radio.is_visible_in_tree())

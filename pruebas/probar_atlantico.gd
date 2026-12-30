@@ -49,6 +49,8 @@ func _entera() -> void:
 	_empezar()
 	var desde := _tiempo
 	const P := ElAtlanticoSur.Pasaje
+	await _esperar(5.0)
+	_revisar("los subtítulos se leen sobre negro", _c.get_node("Pantalla/Subtitulo").get_index() > _c.get_node("Pantalla/Telon").get_index() and (_c.get_node("Pantalla/Subtitulo") as Control).is_visible_in_tree())
 	await _llega(P.AVIONES, 30.0)
 	await _esperar(3.0)
 	var mar := _c._mar
