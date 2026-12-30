@@ -117,7 +117,7 @@ def letras(nombre, texto, alto, donde, giro, mat):
 # De costado: el texto se lee parado desde afuera
 babor = Matrix(((-1, 0, 0), (0, 0, 1), (0, 1, 0))); estribor = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))
 for s, giro in ((1, babor), (-1, estribor)):
-    letras('Armada', 'ARMADA', .46, Vector((-3.75, s * .690, .22)), giro, 'SE_Blanco')
+    letras('Armada', 'ARMADA', .46, Vector((-3.45, s * .690, .22)), giro, 'SE_Blanco')
     for numero in ('202', '203'):
         letras('Num%s_%d' % (numero, s > 0), '3-A-' + numero, .30, Vector((4.95, s * .475, -.17)), giro @ Matrix.Rotation(0, 3, 'Z'), 'SE_Blanco')
     # La bandera en el timón

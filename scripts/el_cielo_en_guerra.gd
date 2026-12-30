@@ -1,9 +1,10 @@
 class_name ElCieloEnGuerra
 extends DespuesDeLaBatalla
 ## Capítulo IV, escena 2, "El cielo en guerra". La cámara deja a Martín y sube: cuatro A-4B cruzan el Atlántico, bajan hasta las olas y a la vuelta falta uno.
+## El jugador maneja uno de los cuatro: baja, cruza un valle bajo fuego y ataca un buque.
 ## Termina con Martín, que escucha las noticias por la radio. La secuencia la pidió el autor; las líneas y los carteles los escribió Claude.
 
-enum Trecho { IDA, SILENCIO, VUELTA, MARTIN, NOTICIAS, FIN }
+enum Trecho { IDA, VUELO, SILENCIO, VUELTA, MARTIN, NOTICIAS, FIN }
 
 const DONDE := "El Atlántico Sur, 1982"
 const QUIENES := "A-4B Skyhawk del Grupo 5 de Caza. Salían de Río Gallegos."
@@ -11,12 +12,19 @@ const CUANTOS := "En la guerra murieron 55 integrantes de la Fuerza Aérea Argen
 const TARDE := "12 de junio de 1982, a la tarde"
 const MUSICA_IDA: AudioStream = preload("res://assets/sonidos/musica_cielo.ogg")
 const MUSICA_VUELTA: AudioStream = preload("res://assets/sonidos/musica_cielo_vuelta.ogg")
-const RASANTE := 13.0
 const EL_ATLANTICO := "res://escenas/el_atlantico_sur.tscn"
 ## Radios de aviones de 1982, entregadas por el autor. No están en el repositorio: si faltan, la escena va sin ellas.
 const AVIADORES := "res://assets/audio/Aviadores/%s.ogg"
-## Dura lo mismo que la música, que se corta en seco.
-const DURA_LA_IDA := 73.3
+const SE_OYE_A := -5.0
+const FRAGATA: PackedScene = preload("res://assets/modelos/antelope.glb")
+## Cuando vuela el jugador, los otros tres van adelante para que se vean.
+const JUEGAN: Array[Vector3] = [Vector3(0, 0, 0), Vector3(-24, 1.0, -42), Vector3(26, 2.0, -58), Vector3(50, 3.0, -30)]
+## La mitad del largo de las islas, y el camino por los valles: un punto cada 500 m, de la entrada a la salida.
+const LARGO := 10000.0
+const VALLE: Array[float] = [-2368, -2367, -2338, -2148, -1735, -1265, -911, -675, -347, -9, 77, -56, -75, 181, 436, 556, 661, 783, 952, 1061, 1058, 862, 493, 15, -456, -781, -892, -892, -1030, -1389, -1866, -2338, -2650, -2737, -2744, -2745, -2745, -2745, -2745, -2745, -2745]
+## A cuántos metros del suelo empieza a verlo el radar, y cuántos golpes aguanta.
+const LO_VEN_BAJO := 110.0
+const AGUANTA := 8
 
 var trecho := Trecho.IDA
 
@@ -29,10 +37,21 @@ var _oir_noticias := Gesto.new()
 ## Lo que va de la ida, para que los planos caigan con la música.
 var _va := 0.0
 var _baja: Tween
+var _piloto: Pilotaje
+var _fuego: Antiaerea
+## Hasta qué paso del vuelo llegó, cuánto lo vieron, cuántas veces le dieron y por qué perdió.
+var _paso := 0
+var _visto := 0.0
+var _golpes := 0
+## Por dónde quedó la grabación larga.
+var _va_la_radio := 0.0
+var _en_casa := false
+var _perdio := ""
 
 
 func _contar() -> void:
 	await _la_ida()
+	await _el_vuelo_bajo()
 	await _el_silencio()
 	await _la_vuelta()
 	await _con_martin()
@@ -105,12 +124,19 @@ func _hasta_el(segundo: float) -> void:
 		await get_tree().process_frame
 
 
-func _se_oye(cual: String, volumen: float) -> void:
+func _se_oye(cual: String, volumen: float, desde := 0.0) -> void:
 	if _apurado or not ResourceLoader.exists(AVIADORES % cual):
 		return
+	_anotar_la_radio()
 	_aviadores.stream = load(AVIADORES % cual)
 	_aviadores.volume_db = volumen
-	_aviadores.play()
+	_aviadores.play(desde)
+
+
+## Por dónde va la grabación larga, para seguirla después.
+func _anotar_la_radio() -> void:
+	if _aviadores.playing and _aviadores.stream == load(AVIADORES % "halcones"):
+		_va_la_radio = _aviadores.get_playback_position()
 
 
 func _la_ida() -> void:
@@ -132,7 +158,7 @@ func _la_ida() -> void:
 	_volar_a(2150.0, 7.0)
 	_pantalla.mostrar_mensaje("Espacio: adelantar", 3.0)
 	await _pantalla.abrir_telon(2.4 if not _apurado else 0.1)
-	_se_oye("arriba", -6.0)
+	_se_oye("halcones", SE_OYE_A)
 	await _hasta_el(5.2)
 	_subtitular(DONDE)
 	await _hasta_el(9.4)
@@ -150,51 +176,232 @@ func _la_ida() -> void:
 	_cine.plano(Vector3(-4.9, 1.9, -6.6), Vector3(0.0, 0.75, -2.3), 32.0, _vuelo, 11.0, Vector3(-4.2, 1.8, -5.2))
 	_cine.ir_con(_vuelo.avion(0), Vector3.ZERO)
 	await _hasta_el(20.0)
-	_aviadores.stop()
 	await _decir("cielo_1")
 	await _hasta_el(29.4)
-	_se_oye("bajada", -4.5)
-	# Bajan: uno atrás del otro, adentro del manto
+	# Bajan: uno atrás del otro
 	_cine.pulso = 1.8
 	_inclinar(Vector3(-0.17, 0, 0.16), 2.2)
-	_volar_a(1240.0, 7.6, Tween.TRANS_QUAD)
-	_cine.plano(Vector3(-26, 9, -46), Vector3(9, -2, 14), 40.0, _vuelo, 8.0, Vector3(-30, 12, -30), Vector3(8, -3, 10))
-	await _hasta_el(36.4)
-	# Y de golpe, el mar y las islas a la derecha
-	_vuelo.acercar_islas(6500.0, -100.0)
-	_vuelo.sacudida = 1.9
-	_volar_a(RASANTE + 4.0, 10.6)
-	_cine.plano(Vector3(-6, 7.5, 60), Vector3(9, -9, -60), 48.0, _vuelo, 11.0, Vector3(-3, 6.0, 52), Vector3(11, -1, -60))
-	await _hasta_el(43.4)
-	_inclinar(Vector3.ZERO, 3.4)
-	await _hasta_el(47.4)
-	# Rasantes
-	_volar_a(RASANTE, 2.0)
-	_cine.pulso = 2.2
-	_cine.plano(Vector3(-40, -5.4, -9), Vector3(12, 0.5, 7), 36.0, _vuelo, 9.0, Vector3(-34, -6.4, -3), Vector3(12, 0.5, 9))
-	await _hasta_el(49.4)
-	_aviadores.stop()
-	await _decir("cielo_5")
-	await _hasta_el(55.0)
-	# Hasta que atacan no habla nadie
-	_cine.pulso = 1.2
-	_cine.plano(Vector3(-13, -4.0, -120), Vector3(13, 0, 10), 17.0, _vuelo, 7.0, Vector3(-11, -4.6, -100))
-	await _hasta_el(58.8)
-	_se_oye("ataque", 0.0)
-	create_tween().tween_property(_orquesta, "volume_db", -9.0, 1.2)
-	await _hasta_el(61.0)
-	# Le pasan por arriba
-	if not _apurado:
-		Sonidos.tocar(&"avion_rasante")
-	_cine.pulso = 2.6
-	_cine.plano(Vector3(6, -8.2, -135), Vector3(7, 0.5, 0), 38.0, _vuelo, 4.6, Vector3(6, -7.6, 58), Vector3(9, 1.5, 0))
-	_cine.pasar_de_largo()
-	await _hasta_el(65.6)
-	_cine.pulso = 1.8
-	# Otro tramo de costa: acá la tierra se mete en el camino
-	_vuelo.acercar_islas(5200.0, 350.0)
-	_cine.plano(Vector3(4, 5.0, 58), Vector3(10, 1.0, -80), 38.0, _vuelo, 9.0, Vector3(4, 4.0, 74), Vector3(11, 2.0, -80), 30.0)
-	await _hasta_el(DURA_LA_IDA)
+	_volar_a(1990.0, 5.0, Tween.TRANS_QUAD)
+	_cine.plano(Vector3(-26, 9, -46), Vector3(9, -2, 14), 40.0, _vuelo, 6.0, Vector3(-30, 12, -30), Vector3(8, -3, 10))
+	await _hasta_el(33.4)
+	await _pantalla.cerrar_telon(0.3 if not _apurado else 0.05)
+
+
+# --- Vuela el jugador: la bajada, la costa, el valle y la bahía
+
+func _el_vuelo_bajo() -> void:
+	trecho = Trecho.VUELO
+	_apurado = false
+	_subtitular("")
+	if _baja:
+		_baja.kill()
+	# El que adelantó la película también escucha la grabación
+	if not _aviadores.playing:
+		_se_oye("halcones", SE_OYE_A)
+	create_tween().tween_property(_orquesta, "volume_db", -60.0, 30.0).set_ease(Tween.EASE_IN)
+	Sonidos.bucle(&"viento_fuerte", 0.6)
+	Sonidos.bucle(&"avion_adentro", 0.6)
+	_cine.cerrar_franjas(false)
+	_armar_piloto()
+	_piloto.crucero = Vector2(195.0, 240.0)
+	_piloto.suelo = _vuelo.tierra
+	_vuelo.lugares = JUEGAN
+	_vuelo.sacudida = 1.0
+	_fuego = Antiaerea.new(_vuelo)
+	_fuego.suelo = _vuelo.tierra
+	_vuelo.add_child(_fuego)
+	_fuego.le_dieron.connect(_al_que_le_dan)
+	# La entrada del valle queda adelante, a un minuto de vuelo
+	_vuelo.poner_islas(_vuelo.lugar() + Vector3(-_ruta(LARGO), 0, -13500.0 - LARGO))
+	await _jugar_vuelo("Mouse o W A S D: manejar el avión     Shift: más motor")
+	_pantalla.mostrar_objetivo("")
+	($Pantalla/Telon as ColorRect).color.a = 1.0
+	_fuego.queue_free()
+	_vuelo.quitar_buques()
+	_dejar_el_avion()
+	_vuelo.lugares = Vuelo.LUGARES
+
+
+func _armar_piloto() -> void:
+	_piloto = Pilotaje.new(_vuelo)
+	add_child(_piloto)
+	_piloto.se_estrello.connect(func() -> void:
+		if _perdio == "":
+			_perdio = "Tocaste el agua." if _vuelo.tierra(_vuelo.lugar()) <= 0.0 else "Pegaste contra el suelo.")
+	# Las películas de prueba empiezan más adelante
+	_paso = get_meta("paso", 0)
+
+
+func _dejar_el_avion() -> void:
+	_piloto.terminar()
+	_piloto.queue_free()
+	_cine.cerrar_franjas(true, true)
+	_cine.make_current()
+
+
+## Vuela hasta terminar. Si pierde, vuelve al último paso que alcanzó.
+func _jugar_vuelo(ayuda: String) -> void:
+	while true:
+		_perdio = ""
+		_visto = 0.0
+		_golpes = 0
+		_piloto.tablero.dano = 0.0
+		_poner_en_vuelo()
+		_pantalla.mostrar_mensaje(ayuda, 7.0)
+		await _pantalla.abrir_telon(0.6)
+		if await _volar():
+			return
+		_piloto.activo = false
+		_pantalla.mostrar_objetivo("")
+		_pantalla.mostrar_mensaje(_perdio + " Probá de nuevo.", 2.4)
+		await _pantalla.cerrar_telon(0.9)
+		await _esperar(1.0)
+
+
+## Sigue volando hasta que se cumpla. Falso si en el medio perdió.
+func _mientras(que: Callable) -> bool:
+	while _perdio == "":
+		await get_tree().process_frame
+		_vigilar(get_process_delta_time())
+		if _perdio == "" and que.call():
+			return true
+	return false
+
+
+## Volar alto llena la barra; volar bajo la vacía.
+func _lo_ven(alto: float, limite: float, rapido: float, delta: float) -> void:
+	_visto = clampf(_visto + (rapido if alto > limite else -0.16) * delta, 0.0, 1.0)
+	_piloto.tablero.visto = _visto
+	if _visto >= 1.0:
+		_perdio = "Te vio el radar del buque."
+
+
+func _quiere_tirar() -> bool:
+	return Input.is_action_just_pressed("disparar") or Input.is_action_just_pressed("interactuar") or _piloto.get_meta("tira", false)
+
+
+## Por dónde va el valle: cuánto a la derecha del centro de las islas, según lo que falta para el otro lado.
+static func _ruta(z: float) -> float:
+	var u := clampf((LARGO - z) / 500.0, 0.0, VALLE.size() - 1.001)
+	return lerpf(VALLE[int(u)], VALLE[int(u) + 1], fposmod(u, 1.0))
+
+
+## Dónde está respecto de las islas: x a la derecha del valle, z lo que falta.
+func _en_la_ruta() -> Vector2:
+	var p := _vuelo.lugar() - _vuelo.en_las_islas(0, 0)
+	return Vector2(p.x - _ruta(p.z), p.z)
+
+
+func _poner_en_vuelo() -> void:
+	_fuego.limpiar()
+	_vuelo.quitar_buques()
+	_piloto.tablero.limite = 0.0
+	if _paso > 0:
+		var z: float = [0.0, LARGO + 1200.0, 2300.0, -LARGO + 300.0][_paso]
+		var p := _vuelo.en_las_islas(_ruta(z), z)
+		p.y = _vuelo.tierra(p) + 60.0
+		_vuelo.llevar(p)
+		var sigue := _ruta(z - 700.0) - _ruta(z)
+		_vuelo.rumbo = -atan2(sigue, 700.0)
+	else:
+		_vuelo.altura = 1990.0
+		_vuelo.rumbo = 0.0
+		_vuelo.llevar(_vuelo.en_las_islas(_ruta(LARGO), LARGO + 13500.0) + Vector3(0, 1990.0, 0))
+	_piloto.empezar(0)
+
+
+func _vigilar(delta: float) -> void:
+	var t := _piloto.tablero
+	var va := _en_la_ruta()
+	if _paso > 0:
+		_lo_ven(_piloto.sobre_el_suelo(), LO_VEN_BAJO, 0.09, delta)
+	# La flecha señala hacia donde sigue el valle
+	var adelanta := 1500.0
+	var meta_ := Vector3(_ruta(va.y - adelanta) - _ruta(va.y) - va.x, 0, -adelanta)
+	var falta := wrapf(atan2(meta_.x, -meta_.z) + _vuelo.rumbo, -PI, PI)
+	t.volver = falta if absf(falta) > 0.30 and _paso < 3 else null
+	if absf(va.x) > 3300.0:
+		_perdio = "Te alejaste de la escuadrilla."
+
+
+func _volar() -> bool:
+	if _paso == 0:
+		_pantalla.mostrar_objetivo("Bajá hasta las olas, por adentro de las nubes")
+		if not await _mientras(func() -> bool: return _vuelo.altura < 60.0):
+			return false
+		_piloto.tablero.limite = LO_VEN_BAJO
+		_dialogo.empezar("cielo_5")
+		_pantalla.mostrar_objetivo("Seguí hacia las islas, pegado al agua")
+		if not await _mientras(func() -> bool: return _en_la_ruta().y < LARGO + 1200.0):
+			return false
+		_paso = 1
+	_piloto.tablero.limite = LO_VEN_BAJO
+	if _paso == 1:
+		_pantalla.mostrar_objetivo("Metete por el valle, sin subir")
+		if not await _mientras(func() -> bool: return _en_la_ruta().y < 2300.0):
+			return false
+		_paso = 2
+	if _paso == 2:
+		# A la mitad del valle los esperan
+		for z: float in [600.0, -1300.0, -3100.0, -5200.0, -7400.0]:
+			var p := _vuelo.en_las_islas(_ruta(z) + (420.0 if int(z) % 400 == 0 else -380.0), z)
+			_fuego.bocas.append(p + Vector3.UP * (_vuelo.tierra(p) + 3.0))
+		_fuego.error = 58.0
+		_fuego.cada = 0.75
+		_fuego.tira = true
+		_pantalla.mostrar_objetivo("Les tiran: no vueles derecho")
+		if not await _mientras(func() -> bool: return _en_la_ruta().y < -LARGO + 300.0):
+			return false
+		_paso = 3
+	return await _la_bahia()
+
+
+## Tres buques, y uno en el camino. Nadie sabe qué pasó después de soltar.
+func _la_bahia() -> bool:
+	_fuego.limpiar()
+	# Al que llegó con lo justo se le perdona la mitad
+	_golpes = _golpes / 2
+	_piloto.tablero.dano = _golpes / float(AGUANTA)
+	var cerca := _vuelo.en_las_islas(_ruta(-LARGO) + 120.0, -LARGO - 4600.0)
+	_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca, -PI * 0.5 + 0.35)
+	_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(-1100, 0, -1500), -PI * 0.5 - 0.3)
+	_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(1500, 0, -2300), PI * 0.5)
+	_fuego.bocas = [cerca + Vector3(-34, 14, 0), cerca + Vector3(30, 14, 0), cerca + Vector3(-1100, 14, -1500), cerca + Vector3(1500, 14, -2300)] as Array[Vector3]
+	_fuego.error = 48.0
+	_fuego.cada = 0.6
+	_fuego.tira = true
+	_pantalla.mostrar_objetivo("Pasale por arriba al buque y soltá las bombas")
+	var dijo := [false, false]
+	return await _mientras(func() -> bool:
+		var va := cerca - _vuelo.lugar()
+		var lejos := Vector2(va.x, va.z).length()
+		var falta := wrapf(atan2(va.x, -va.z) + _vuelo.rumbo, -PI, PI)
+		_piloto.tablero.volver = falta if absf(falta) > 0.16 and lejos > 500.0 else null
+		if lejos < 3000.0 and not dijo[1]:
+			dijo[1] = true
+			_se_oye("ataque", 0.0)
+		if lejos < 1000.0 and not dijo[0]:
+			dijo[0] = true
+			_pantalla.mostrar_mensaje("Clic o E: soltar las bombas", 3.0)
+		if absf(va.z) < 14.0 and absf(va.x) < 60.0 and _vuelo.altura < 22.0:
+			_perdio = "Chocaste contra el buque."
+		elif va.z > 150.0:
+			_perdio = "Te pasaste."
+		var justo := lejos < 520.0 and lejos * absf(sin(falta)) < 75.0
+		if _quiere_tirar():
+			if justo:
+				_piloto.sacudir(0.7)
+				return true
+			_pantalla.mostrar_mensaje("Todavía estás lejos" if lejos >= 520.0 else "Apuntale al buque", 1.2)
+		return false)
+
+
+func _al_que_le_dan() -> void:
+	_golpes += 1
+	_piloto.sacudir(1.0)
+	_piloto.tablero.dano = _golpes / float(AGUANTA)
+	if _golpes >= AGUANTA and _perdio == "":
+		_perdio = "Te derribaron."
 
 
 ## Negro, y la radio. El que falta no contesta.
@@ -202,6 +409,8 @@ func _el_silencio() -> void:
 	trecho = Trecho.SILENCIO
 	($Pantalla/Telon as ColorRect).color.a = 1.0
 	_orquesta.stop()
+	# La grabación larga se calla acá y sigue a la vuelta, donde había quedado
+	_anotar_la_radio()
 	_aviadores.stop()
 	Sonidos.parar(&"avion_adentro", 0.15)
 	Sonidos.parar(&"viento_fuerte", 0.4)
@@ -241,14 +450,51 @@ func _la_vuelta() -> void:
 		Sonidos.bucle(&"viento_suave", 3.0)
 		Sonidos.bucle(&"avion_adentro", 6.0)
 	await _pantalla.abrir_telon(3.0 if not _apurado else 0.1)
+	if _va_la_radio > 0.0:
+		_se_oye("halcones", SE_OYE_A - 3.0, _va_la_radio)
 	await _pausa(7.0)
 	_subtitular(CUANTOS)
 	await _pausa(7.5)
 	_subtitular("")
 	await _pausa(3.0)
+	if not _apurado:
+		await _volver_a_casa()
 	Sonidos.parar(&"avion_adentro", 4.0)
 	await _pantalla.cerrar_telon(3.4 if not _apurado else 0.1)
 	await _pausa(1.2)
+
+
+## El jugador trae el avión de vuelta, sin que nadie le tire, mientras dura lo que falta de la grabación.
+func _volver_a_casa() -> void:
+	await _pantalla.cerrar_telon(0.5)
+	_cine.cerrar_franjas(false)
+	_armar_piloto()
+	_piloto.crucero = Vector2(180.0, 215.0)
+	_vuelo.lugares = JUEGAN
+	_vuelo.altura = 1900.0
+	_piloto.empezar(0)
+	_perdio = ""
+	await _pantalla.abrir_telon(0.8)
+	_pantalla.mostrar_objetivo("Volvé a casa")
+	_pantalla.mostrar_mensaje("Espacio: adelantar", 4.0)
+	_en_casa = false
+	var va := 0.0
+	while not _en_casa and _perdio == "" and (va < 24.0 or (_aviadores.playing and va < 110.0)):
+		await get_tree().process_frame
+		va += get_process_delta_time()
+	_pantalla.mostrar_objetivo("")
+	await _pantalla.cerrar_telon(2.5 if not _en_casa else 0.2)
+	_aviadores.stop()
+	_dejar_el_avion()
+	_vuelo.lugares = Vuelo.LUGARES
+
+
+func _unhandled_input(evento: InputEvent) -> void:
+	if is_instance_valid(_piloto) and _piloto.activo:
+		if trecho == Trecho.VUELTA and evento.is_action_pressed("saltar"):
+			_en_casa = true
+		return
+	super(evento)
 
 
 # --- Martín y la radio

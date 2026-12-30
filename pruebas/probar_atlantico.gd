@@ -58,8 +58,8 @@ func _entera() -> void:
 	_revisar("vienen dos aviones, con el misil colgado", vuelan.call() == 2 and mar.colgado(0).is_visible_in_tree() and not mar.barco.visible)
 	_revisar("y Martín no está ni se puede mover", not _c._gente["Martín"].is_visible_in_tree() and not _jugador.libre)
 	_revisar("el buque navega, con estela y sin humo", await _llega(P.BUQUE, 60.0) and mar.barco.is_visible_in_tree() and mar.deja_estela == 1.0 and mar.ardor == 0.0 and vuelan.call() == 0)
-	await _llega(P.LANZAMIENTO, 60.0)
-	_revisar("el misil se suelta del ala", await _hasta(func() -> bool: return mar.misil.is_visible_in_tree() and not mar.colgado(0).visible, 20.0))
+	await _vuela()
+	_revisar("el misil se suelta del ala", await _hasta(func() -> bool: return mar.misil.is_visible_in_tree() and not mar.colgado(0).visible, 90.0))
 	_revisar("y va solo sobre el agua", await _llega(P.MISIL, 30.0) and mar.misil.is_visible_in_tree() and vuelan.call() == 0 and mar.altura < 10.0)
 	await _llega(P.GOLPE, 30.0)
 	_revisar("pega: el misil desaparece y empieza el humo", await _hasta(func() -> bool: return mar.ardor > 0.0, 20.0) and not mar.misil.visible)
@@ -73,10 +73,45 @@ func _entera() -> void:
 	print("dura %.0f segundos" % (_tiempo - desde))
 
 
+## El vuelo del jugador: primero lo pierde de dos maneras y después lo termina.
+func _vuela() -> void:
+	const P := ElAtlanticoSur.Pasaje
+	var mar := _c._mar
+	_revisar("el jugador maneja el avión", await _llega(P.VUELO, 60.0) and await _hasta(func() -> bool: return is_instance_valid(_c._piloto) and _c._piloto.activo, 5.0))
+	await _esperar(1.0)
+	var rumbo := mar.rumbo
+	_apretar(KEY_D, true)
+	await _esperar(1.5)
+	_apretar(KEY_D, false)
+	_revisar("con D dobla a la derecha", mar.rumbo < rumbo - 0.1)
+	_apretar(KEY_W, true)
+	await _esperar(2.0)
+	_revisar("con W sube", mar.altura > 60.0)
+	_revisar("si vuela alto lo ve el radar", await _hasta(func() -> bool: return _c._perdio.contains("radar"), 20.0))
+	_apretar(KEY_W, false)
+	_revisar("y vuelve a intentar", await _hasta(func() -> bool: return _c._perdio == "" and _c._piloto.activo, 10.0) and mar.altura < 40.0)
+	_apretar(KEY_S, true)
+	_revisar("si insiste en bajar toca el agua", await _hasta(func() -> bool: return _c._perdio.contains("agua"), 20.0))
+	_apretar(KEY_S, false)
+	await _hasta(func() -> bool: return _c._perdio == "" and _c._piloto.activo, 10.0)
+	_pilotar()
+	_revisar("encuentra el buque en la segunda subida", await _hasta(func() -> bool: return _c._paso == 3, 120.0))
+
+
+func _pilotar() -> void:
+	var bot := BotVuelo.new()
+	bot.piloto = _c._piloto
+	bot.escena = _c
+	bot.name = "Bot"
+	_c._piloto.add_child(bot)
+
+
 func _espacio() -> void:
 	_empezar()
 	var desde := _tiempo
-	while not _c.terminado and _tiempo - desde < 150.0:
+	while not _c.terminado and _tiempo - desde < 300.0:
+		if is_instance_valid(_c._piloto) and _c._piloto.get_node_or_null("Bot") == null:
+			_pilotar()
 		await _esperar(0.8)
 		await _tecla(KEY_SPACE)
 	_revisar("adelantando llega al final (%.0f s)" % (_tiempo - desde), _c.terminado and _ambiente() == _c._aire_de_abajo and not is_instance_valid(_c._vuelo))

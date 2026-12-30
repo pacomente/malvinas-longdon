@@ -11,6 +11,8 @@ const MATRICULAS: Array[String] = ["202", "203"]
 const QUEMADO := Vector2(20.0, 11.0)
 
 var barco := Node3D.new()
+## El buque quieto en un lugar del mundo que corre, para cuando vuela el jugador. Infinito: lo ubica poner_barco.
+var adonde := Vector3.INF
 var misil := Node3D.new()
 
 var _animador: AnimationPlayer
@@ -20,6 +22,7 @@ var _golpe := Node3D.new()
 var _fuego := OmniLight3D.new()
 var _humos: Array[Humareda] = []
 var _llama := MeshInstance3D.new()
+var _llamas: Array[GPUParticles3D] = []
 var _fuego_misil := MeshInstance3D.new()
 var _luz_misil := OmniLight3D.new()
 var _rastro := GPUParticles3D.new()
@@ -158,6 +161,9 @@ func arder(cuanto: float) -> void:
 	_arde = cuanto
 	for h in _humos:
 		h.amount_ratio = clampf(cuanto, 0.05, 1.0)
+	for f in _llamas:
+		f.amount_ratio = clampf(cuanto, 0.05, 1.0)
+		f.emitting = cuanto > 0.15
 
 
 ## El instante: un fogonazo corto, la nube que sale del casco y el humo que empieza.
@@ -229,6 +235,10 @@ func _marcar() -> void:
 	_llama.mesh = cuadro
 	_golpe.add_child(_llama)
 	_llama.position = Vector3(0, 0.1, 0.25)
+	# Las llamas: en el agujero, y arriba, donde el fuego llegó a la cubierta
+	for datos: Array in [[Vector3(0, 0.5, 0.3), Vector3(2.0, 0.5, 0.3), 5.0, 16], [Vector3(-6, 8.2, -5.0), Vector3(3.5, 0.4, 2.0), 6.5, 18], [Vector3(6, 8.6, -5.5), Vector3(2.5, 0.4, 2.0), 5.0, 14]]:
+		_llamas.append(_fogata(datos[0], datos[1], datos[2], datos[3]))
+	_llamas.append(_chispas())
 	for datos: Array in [[Vector3(0, 2.2, 0.6), 150.0, 9.0, Color(0.10, 0.096, 0.093, 0.40)], [Vector3(-7, 9.0, -6.0), 190.0, 13.0, Color(0.13, 0.125, 0.12, 0.34)], [Vector3(6, 9.5, -5.0), 170.0, 10.0, Color(0.24, 0.235, 0.23, 0.26)]]:
 		var h := Humareda.new()
 		h.alto = datos[1]
@@ -241,6 +251,79 @@ func _marcar() -> void:
 		h.amount = 200
 		((h.draw_pass_1 as QuadMesh).material as StandardMaterial3D).render_priority = 2
 		_humos.append(h)
+
+
+## Llamas que suben y se deshacen, con la hoja de fuego simulado.
+func _fogata(donde: Vector3, ancho: Vector3, tamano: float, cuantas: int) -> GPUParticles3D:
+	var p := GPUParticles3D.new()
+	p.amount = cuantas
+	p.lifetime = 1.3
+	p.preprocess = 1.3
+	var m := ParticleProcessMaterial.new()
+	m.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	m.emission_box_extents = ancho
+	m.direction = Vector3(0.25, 1.0, 0.1)
+	m.spread = 12.0
+	m.initial_velocity_min = 2.0
+	m.initial_velocity_max = 5.5
+	m.gravity = Vector3(2.5, 2.0, 0.8)
+	m.angle_max = 360.0
+	m.scale_min = 0.5
+	m.scale_max = 1.1
+	m.scale_curve = Humareda._curva([Vector2(0, 0.45), Vector2(0.3, 1.0), Vector2(1, 0.7)] as Array[Vector2])
+	m.alpha_curve = Humareda._curva([Vector2(0, 0.0), Vector2(0.12, 1.0), Vector2(0.6, 0.7), Vector2(1, 0.0)] as Array[Vector2])
+	m.color = Color(1.7, 1.15, 0.75, 0.95)
+	m.anim_speed_min = 0.5
+	m.anim_speed_max = 0.7
+	m.anim_offset_max = 0.15
+	p.process_material = m
+	var mat := Mancha.animado(Mancha.FUEGO, false)
+	mat.render_priority = 3
+	var papel := QuadMesh.new()
+	papel.size = Vector2.ONE * tamano
+	papel.material = mat
+	p.draw_pass_1 = papel
+	p.visibility_aabb = AABB(Vector3(-20, -8, -20), Vector3(40, 40, 40))
+	_golpe.add_child(p)
+	p.position = donde
+	return p
+
+
+## Brasas que se lleva el viento.
+func _chispas() -> GPUParticles3D:
+	var p := GPUParticles3D.new()
+	p.amount = 70
+	p.lifetime = 3.0
+	p.preprocess = 3.0
+	var m := ParticleProcessMaterial.new()
+	m.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	m.emission_box_extents = Vector3(7, 4, 2)
+	m.direction = Vector3(0.4, 1.0, 0.2)
+	m.spread = 28.0
+	m.initial_velocity_min = 4.0
+	m.initial_velocity_max = 11.0
+	m.gravity = Vector3(3.0, 0.6, 1.0)
+	m.turbulence_enabled = true
+	m.turbulence_noise_strength = 2.0
+	m.scale_min = 0.5
+	m.scale_max = 1.2
+	m.alpha_curve = Humareda._curva([Vector2(0, 1.0), Vector2(0.6, 0.8), Vector2(1, 0.0)] as Array[Vector2])
+	m.color = Color(3.0, 1.2, 0.35, 1.0)
+	p.process_material = m
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.vertex_color_use_as_albedo = true
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	mat.render_priority = 3
+	var papel := QuadMesh.new()
+	papel.size = Vector2.ONE * 0.16
+	papel.material = mat
+	p.draw_pass_1 = papel
+	p.visibility_aabb = AABB(Vector3(-40, -8, -40), Vector3(90, 60, 90))
+	_golpe.add_child(p)
+	p.position = Vector3(0, 5.0, 0.5)
+	return p
 
 
 ## Ya venía quemándose de antes: el humo aparece hecho.
@@ -360,6 +443,8 @@ func _process(delta: float) -> void:
 	super(delta)
 	if not barco.is_inside_tree():
 		return
+	if adonde.is_finite():
+		barco.position = adonde - lugar()
 	barco.position.y = -altura
 	_mar.set_shader_parameter("buque", Vector2(barco.global_position.x, barco.global_position.z))
 	var hacia := barco.global_basis * Vector3.FORWARD
@@ -372,9 +457,41 @@ func _process(delta: float) -> void:
 	_luz_misil.light_energy = 5.0 * titila
 
 
-## Con el cielo cubierto, al atardecer queda una franja cálida sobre el horizonte.
+## De día, el sol bajo de mayo adelante y a la izquierda, metido entre las nubes.
+func atardecer(cuanto: float) -> void:
+	super(cuanto)
+	if cuanto > 0.0:
+		return
+	var hacia := Vector3(-0.42, 0.30, -0.86).normalized()
+	_sol.look_at_from_position(hacia, Vector3.ZERO)
+	_sol.light_color = Color(1.0, 0.86, 0.66)
+	_nubes.set_shader_parameter("hacia_el_sol", hacia)
+	_nubes.set_shader_parameter("luz", Color(1.0, 0.88, 0.70))
+	_nubes.set_shader_parameter("sombra", Color(0.34, 0.42, 0.55))
+	_mar.set_shader_parameter("sol", hacia)
+	_mar.set_shader_parameter("sol_color", _sol.light_color)
+
+
+## De día hay claros con cielo azul. Al atardecer queda una franja cálida sobre el horizonte.
 func _iluminar(ojo: float) -> void:
 	super(ojo)
+	if _atardece <= 0.0:
+		_cielo.sky_top_color = Color(0.13, 0.31, 0.56)
+		_cielo.sky_horizon_color = Color(0.64, 0.73, 0.79)
+		_cielo.ground_horizon_color = _cielo.sky_horizon_color
+		_sol.light_energy = 2.1
+		aire.fog_light_color = Color(0.62, 0.68, 0.71)
+		aire.fog_sun_scatter = 0.22
+		aire.fog_density = 0.00008
+		aire.adjustment_saturation = 1.24
+		aire.adjustment_contrast = 1.10
+		_nubes.set_shader_parameter("lejos", Color(0.70, 0.73, 0.74))
+		_nubes.set_shader_parameter("cubre", 0.505)
+		_nubes.set_shader_parameter("fuerza", 1.05)
+	else:
+		aire.fog_sun_scatter = 0.0
+		aire.adjustment_saturation = 1.18
+		aire.adjustment_contrast = 1.08
 	var t := _atardece * (1.0 - smoothstep(BASE - 60.0, TECHO, ojo))
 	if t <= 0.0:
 		return

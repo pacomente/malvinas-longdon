@@ -2,9 +2,9 @@ extends Node
 ## Recorre "El cielo en guerra" y saca una foto cada tantos segundos, jugándola sola. Lo que no se fotografía no se dibuja.
 ## Fotos: godot --path . --fixed-fps 16 res://pruebas/fotos_cielo.tscn -- <carpeta> <desde> <hasta> <cada cuántos segundos>
 ## Película, con sonido: agregar --write-movie x.avi y no pasar el último número.
-## PARTE=ida (o silencio, vuelta, martin) empieza ahí; los segundos se cuentan desde que empieza la parte.
+## PARTE=ida (o vuelo, silencio, vuelta, martin) empieza ahí; los segundos se cuentan desde que empieza la parte.
 
-const PARTES := {"ida": 0, "silencio": 1, "vuelta": 2, "martin": 3}
+const PARTES := {"ida": 0, "vuelo": 1, "silencio": 2, "vuelta": 3, "martin": 4}
 
 var CUADROS := int(OS.get_environment("CUADROS")) if OS.has_environment("CUADROS") else 16
 
@@ -22,6 +22,8 @@ func _ready() -> void:
 	var c := (load("res://escenas/el_cielo_en_guerra.tscn") as PackedScene).instantiate() as ElCieloEnGuerra
 	var cual := OS.get_environment("PARTE") if OS.has_environment("PARTE") else "ida"
 	c.set_meta("quieto", true)
+	if OS.has_environment("PASO"):
+		c.set_meta("paso", int(OS.get_environment("PASO")))
 	add_child(c)
 	c._dialogo.linea.connect(func(quien: String, texto: String) -> void:
 		if texto != "":
@@ -33,9 +35,11 @@ func _ready() -> void:
 	_desde(c, PARTES[cual])
 	var t := 0.0
 	var i := 0
+	# TRAMOS=10-18,40-52: dibuja solo esos segundos
+	var tramos := Array(OS.get_environment("TRAMOS").split(",", false)).map(func(x: String) -> PackedFloat64Array: return x.split_floats("-"))
 	var va := -1
 	while t < hasta and not c.terminado:
-		var filma := t >= desde
+		var filma := t >= desde and (tramos.is_empty() or tramos.any(func(x: PackedFloat64Array) -> bool: return t >= x[0] and t < x[1]))
 		var toca := cada > 0.0 and fposmod(desde - t, cada) < 0.5 / CUADROS
 		var cerca := cada > 0.0 and fposmod(desde - t, cada) < 6.5 / CUADROS
 		get_viewport().disable_3d = not (filma if cada <= 0.0 else t >= desde - 7.0 / CUADROS and cerca)
@@ -63,6 +67,6 @@ func _desde(c: ElCieloEnGuerra, cual: int) -> void:
 	c._cine.cerrar_franjas(true, true)
 	if cual > 0:
 		c._subir()
-	var pasos: Array[Callable] = [c._la_ida, c._el_silencio, c._la_vuelta, c._con_martin, c._las_noticias, c._fin]
+	var pasos: Array[Callable] = [c._la_ida, c._el_vuelo_bajo, c._el_silencio, c._la_vuelta, c._con_martin, c._las_noticias, c._fin]
 	for i in range(cual, pasos.size()):
 		await pasos[i].call()

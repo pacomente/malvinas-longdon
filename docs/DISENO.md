@@ -690,8 +690,8 @@ Pedido del 29 de diciembre de 2026. Es un capítulo nuevo, que sigue a "Los que 
 | Escena | Qué pasa | Estado |
 |---|---|---|
 | 1. Después de la batalla | Los cuatro, a la mañana, y el jugador recorre | Hecha en 0.35.0. El autor dijo de seguir |
-| 2. El cielo en guerra | Cinemática de la aviación argentina | Hecha en 0.36.0. En 0.37.0 suma los audios de pilotos del autor |
-| 3. El Atlántico Sur | El HMS Sheffield | Hecha en 0.37.0, espera la prueba del autor |
+| 2. El cielo en guerra | Cinemática de la aviación argentina | Hecha en 0.36.0. En 0.37.0 suma los audios de pilotos del autor. **Se juega desde la 0.38.0**, espera la prueba del autor |
+| 3. El Atlántico Sur | El HMS Sheffield | Hecha en 0.37.0. **Se juega desde la 0.38.0**, espera la prueba del autor |
 | 4. San Carlos | El desembarco británico | Falta |
 | 5. La radio | Sosa busca noticias; Beto y Martín | Falta |
 | 6. El recuerdo | La foto y la cocina de 1976 | Falta |
@@ -723,9 +723,22 @@ Pedido del 29 de diciembre de 2026. Es un capítulo nuevo, que sigue a "Los que 
 - Sin música.
 - **Escrito por Claude, falta que el autor lo apruebe:** las líneas `iv_07` a `iv_28` (las charlas al recorrer, la radio, los objetos y el avión), el rótulo de la fecha, los objetos y el avión del final.
 
+### Desde la 0.38.0, las escenas se juegan
+Pedido del autor (30 de diciembre): "sino sería re aburrido que siempre estén mirando nada más, debe tener acción". Vale para todas las escenas que faltan: la película queda solo entre las partes jugables.
+- **Escena 2, el jugador maneja un A-4B** (el modelo del autor), con sus tres compañeros al lado: baja por las nubes hasta el agua, entra a un valle de las islas, lo cruza mientras le tiran, ataca un buque en una bahía y vuelve a casa con los que quedan.
+- **Escena 3, el jugador maneja un Super Étendard**: vuela a menos de 40 metros para que el radar del buque no lo vea, sube dos veces a más de 70 para buscar con su radar, pone la señal en el medio y suelta el misil. Después sigue la película. El jugador no es Martín, que no participó.
+- **Controles:** mouse o W A S D para manejar, Shift para más motor, clic o E para tirar, Espacio para adelantar.
+- **Si falla:** si se estrella o lo derriban, vuelve a empezar esa parte. En el valle y en la bahía aguanta ocho golpes.
+- **Los audios de los pilotos van enteros en la escena 2:** el largo empieza con el vuelo y termina en la vuelta; el corto suena en el ataque.
+- **Los buques de la bahía** son el modelo HMS Antelope del autor. No se nombran ni se ve hundirse a ninguno: San Carlos, con su fecha, es la escena 4.
+- **Simplificado:** las distancias y los tiempos están muy acortados, y el radar es mucho más simple que el real. El valle y la bahía son inventados.
+- **Escrito por Claude, falta que el autor lo apruebe:** el ataque en la bahía, los objetivos y los avisos en pantalla.
+- **Código:** `scripts/pilotaje.gd` (el mando y la cámara), `scripts/tablero_vuelo.gd` (altura, radar y daño), `scripts/antiaerea.gd` (los disparos desde tierra y desde los buques). `pruebas/bot_vuelo.gd` maneja solo en las pruebas.
+- **No se probó** con una persona al mando, ni la velocidad en una placa de video real.
+
 ### Cómo está hecha la escena 2
 Dura casi tres minutos y va de la escena 1 al repliegue. `escenas/el_cielo_en_guerra.tscn`, `scripts/el_cielo_en_guerra.gd` (hereda de la escena 1) y `scripts/vuelo.gd` (el cielo, el mar y los aviones).
-- **La ida (73 s, sin cortes de música):** cuatro A-4B salen de adentro de una nube, bajan por el manto y quedan a trece metros de las olas. Los planos caen con la música, que se corta en seco. Nunca se ve un ataque ni un buque: eso es de las escenas 3 y 4.
+- **La ida (73 s, sin cortes de música):** cuatro A-4B salen de adentro de una nube, bajan por el manto y quedan a trece metros de las olas. Los planos caen con la música, que se corta en seco. Hasta la 0.37.0 no se veía ningún ataque; desde la 0.38.0 la bajada, el valle y la bahía se juegan.
 - **El silencio:** negro y radio. Contestan dos y tres; el cuatro no contesta.
 - **La vuelta:** al atardecer vuelven tres, y el lugar del cuarto queda vacío. No se cuenta qué le pasó.
 - **Martín:** la tarde del 12 de junio. El jugador sube el volumen de la radio, y los cuatro escuchan las noticias. Terminan mirando un cielo sin aviones.

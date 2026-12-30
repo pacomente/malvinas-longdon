@@ -52,16 +52,14 @@ func _entera() -> void:
 	_revisar("arriba: el cielo puesto, el suelo escondido", _ambiente() == _c._vuelo.aire and not _c._gente["Martín"].is_visible_in_tree() and not _jugador.libre)
 	var visibles := func() -> int: return range(4).filter(func(i: int) -> bool: return _c._vuelo.avion(i).is_visible_in_tree()).size()
 	_revisar("salen cuatro aviones", visibles.call() == 4)
-	_revisar("bajan hasta las olas", await _hasta(func() -> bool: return _dijo("cielo_5") and _c._vuelo.altura < 14.0, 60.0))
-	if ResourceLoader.exists(ElCieloEnGuerra.AVIADORES % "ataque"):
-		_revisar("nadie habla por la radio hasta el ataque", not _c._aviadores.playing)
-		_revisar("se oye la radio del ataque", await _hasta(func() -> bool: return _c._aviadores.playing, 20.0))
-	_revisar("la música se corta y queda negro", await _hasta(func() -> bool: return _c.trecho == ElCieloEnGuerra.Trecho.SILENCIO, 40.0) and not _c._orquesta.playing and not _c._aviadores.playing and (_c.get_node("Pantalla/Telon") as ColorRect).color.a > 0.99)
+	await _vuela()
+	_revisar("la música se corta y queda negro", await _hasta(func() -> bool: return _c.trecho == ElCieloEnGuerra.Trecho.SILENCIO, 330.0) and not _c._orquesta.playing and not _c._aviadores.playing and (_c.get_node("Pantalla/Telon") as ColorRect).color.a > 0.99)
 	print("  a los %.1f segundos" % (_tiempo - desde))
 	await _hasta(func() -> bool: return _dijo("vuelta_4"), 40.0)
 	_revisar("los subtítulos se leen sobre negro", _c.get_node("Pantalla/Subtitulo").get_index() > _c.get_node("Pantalla/Telon").get_index() and (_c.get_node("Pantalla/Subtitulo") as Control).is_visible_in_tree())
 	_revisar("vuelven tres", await _hasta(func() -> bool: return _c.trecho == ElCieloEnGuerra.Trecho.VUELTA, 40.0) and visibles.call() == 3)
-	_revisar("Martín puede moverse", await _hasta(func() -> bool: return _jugador.libre, 60.0))
+	_revisar("a la vuelta maneja el jugador", await _hasta(func() -> bool: return _volando(), 60.0) and visibles.call() == 3 and _se_ve_objetivo("Volvé a casa") or await _hasta(func() -> bool: return _se_ve_objetivo("Volvé a casa"), 3.0))
+	_revisar("Martín puede moverse", await _hasta(func() -> bool: return _jugador.libre, 170.0))
 	_revisar("abajo: el aire de la tierra y la gente, y el cielo ya no está", _ambiente() != null and _ambiente() == _c._aire_de_abajo and not is_instance_valid(_c._vuelo) and _c._gente["Beto"].is_visible_in_tree() and _c._radio.is_visible_in_tree())
 	_revisar("está parado en el suelo", absf(_jugador.global_position.y - _c.suelo_en(_jugador.global_position.x, _jugador.global_position.z)) < 0.6)
 	_revisar("escucha las noticias", await _hasta(func() -> bool: return _dijo("noticias_5"), 60.0))
@@ -72,12 +70,46 @@ func _entera() -> void:
 	print("dura %.0f segundos" % (_tiempo - desde))
 
 
+func _volando() -> bool:
+	return is_instance_valid(_c._piloto) and _c._piloto.activo
+
+
+## El vuelo del jugador: teclas, las maneras de perder y el recorrido entero.
+func _vuela() -> void:
+	_bot.anda = false
+	_revisar("el jugador maneja el avión, arriba de las nubes", await _hasta(func() -> bool: return _volando(), 60.0) and _c._vuelo.altura > 1700.0)
+	if ResourceLoader.exists(ElCieloEnGuerra.AVIADORES % "halcones"):
+		_revisar("se oye la grabación larga", _c._aviadores.playing and _c._aviadores.stream.get_length() > 290.0)
+	await _esperar(1.0)
+	var rumbo := _c._vuelo.rumbo
+	_apretar(KEY_A, true)
+	await _esperar(1.0)
+	_apretar(KEY_A, false)
+	_revisar("con A dobla a la izquierda", _c._vuelo.rumbo > rumbo + 0.05)
+	var alto := _c._vuelo.altura
+	_apretar(KEY_S, true)
+	await _esperar(2.0)
+	_apretar(KEY_S, false)
+	_revisar("con S baja", _c._vuelo.altura < alto - 60.0)
+	_c._perdio = "Prueba."
+	_revisar("si pierde, vuelve a empezar", await _hasta(func() -> bool: return _c._perdio == "" and _volando(), 10.0) and _c._vuelo.altura > 1700.0)
+	_bot.anda = true
+	_revisar("baja hasta las olas y avisan que nadie habla", await _hasta(func() -> bool: return _dijo("cielo_5") and _c._vuelo.altura < 60.0, 60.0))
+	_revisar("entra al valle", await _hasta(func() -> bool: return _c._paso == 1 and _c._vuelo.tierra(_c._vuelo.lugar()) > 20.0, 90.0) and _c._piloto.sobre_el_suelo() > 3.0)
+	_revisar("los compañeros no se meten en la tierra", range(4).all(func(i: int) -> bool:
+		var p := _c._vuelo.lugar() + _c._vuelo.avion(i).position
+		return p.y > _c._vuelo.tierra(p) + 2.0))
+	_revisar("les tiran", await _hasta(func() -> bool: return _c._fuego.tira and _c._fuego._tiros.size() > 5, 60.0))
+	_revisar("el que recibe un golpe queda dañado", await _hasta(func() -> bool: return _c._golpes > 0, 90.0) and _c._piloto.tablero.dano > 0.0)
+	_revisar("sale a la bahía, con tres buques", await _hasta(func() -> bool: return _c._paso == 3 and _c._vuelo._buques.size() == 3, 200.0))
+
+
 func _espacio() -> void:
 	_empezar()
 	var desde := _tiempo
-	while not _c.terminado and _tiempo - desde < 150.0:
+	while not _c.terminado and _tiempo - desde < 500.0:
 		await _esperar(0.8)
-		if not _jugador.libre:
+		if not _jugador.libre and (not _volando() or _c.trecho == ElCieloEnGuerra.Trecho.VUELTA):
 			await _tecla(KEY_SPACE)
 	_revisar("adelantando llega al final (%.0f s)" % (_tiempo - desde), _c.terminado and _ambiente() == _c._aire_de_abajo and not is_instance_valid(_c._vuelo))
 

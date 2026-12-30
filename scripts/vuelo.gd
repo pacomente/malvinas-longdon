@@ -29,8 +29,15 @@ var sacudida := 1.0
 ## Hacia dónde se inclina toda la escuadrilla: x cabeceo, z rolido.
 var inclina := Vector3.ZERO
 var aire := Environment.new()
+## El avión que maneja el jugador, que se queda en el origen. -1: los lleva la escena.
+var mio := -1
+## Para dónde vuela el mundo que corre (0 = -Z), y el cabeceo (x) y el rolido (z) del avión del jugador.
+var rumbo := 0.0
+var giro := Vector3.ZERO
 
 var _aviones: Array[Node3D] = []
+## De cada compañero: rumbo, altura y rolido que trae. Copia al jugador con demora.
+var _traen: Array[Vector3] = []
 var _avance := Vector3.ZERO
 var _tiempo := 0.0
 var _ruido := FastNoiseLite.new()
@@ -47,6 +54,8 @@ var _islas := MeshInstance3D.new()
 var _tierra := ShaderMaterial.new()
 ## Dónde quedan las islas en el mundo que corre.
 var _donde_islas := Vector3.ZERO
+var _alturas: Image
+var _buques: Array[Node3D] = []
 
 
 func _ready() -> void:
@@ -79,6 +88,8 @@ func atardecer(cuanto: float) -> void:
 	_sol.look_at_from_position(hacia, Vector3.ZERO)
 	_sol.light_color = Color(1.0, 0.95, 0.88).lerp(Color(1.0, 0.60, 0.33), cuanto)
 	_nubes.set_shader_parameter("hacia_el_sol", hacia)
+	_mar.set_shader_parameter("sol", hacia)
+	_mar.set_shader_parameter("sol_color", _sol.light_color)
 	_nubes.set_shader_parameter("luz", Color(1.0, 0.94, 0.85).lerp(Color(1.0, 0.60, 0.36), cuanto))
 	_nubes.set_shader_parameter("sombra", Color(0.44, 0.52, 0.64).lerp(Color(0.22, 0.29, 0.50), cuanto))
 
@@ -109,7 +120,7 @@ func _armar_cielo() -> void:
 	aire.fog_mode = Environment.FOG_MODE_EXPONENTIAL
 	aire.adjustment_enabled = true
 	aire.adjustment_contrast = 1.06
-	aire.adjustment_saturation = 1.05
+	aire.adjustment_saturation = 1.14
 	_sol.shadow_enabled = true
 	_sol.directional_shadow_max_distance = 140.0
 	_sol.light_angular_distance = 0.5
@@ -180,6 +191,8 @@ func _armar_islas() -> void:
 	_tierra.set_shader_parameter("alturas", ISLAS_ALTURA)
 	_tierra.set_shader_parameter("color", ISLAS_COLOR)
 	_tierra.set_shader_parameter("relieve", ISLAS_RELIEVE)
+	_tierra.set_shader_parameter("pasto", load("res://assets/texturas/withered_grass_diff.jpg"))
+	_tierra.set_shader_parameter("piedra", load("res://assets/texturas/rock_boulder_dry_diff.jpg"))
 	_tierra.set_shader_parameter("ruido", _textura(0.010, 5, false))
 	_islas.mesh = plano
 	_islas.material_override = _tierra
@@ -188,10 +201,65 @@ func _armar_islas() -> void:
 	add_child(_islas)
 
 
+## La altura de la tierra en ese punto del mundo que corre, en metros sobre el mar. Fuera de las islas, 0.
+func tierra(p: Vector3) -> float:
+	if not _islas.visible:
+		return 0.0
+	if _alturas == null:
+		_alturas = ISLAS_ALTURA.get_image()
+		if _alturas.is_compressed():
+			_alturas.decompress()
+	var u := Vector2((p.x - _donde_islas.x) / ISLAS_MIDEN.x + 0.5, (p.z - _donde_islas.z) / ISLAS_MIDEN.y + 0.5) * Vector2(_alturas.get_size() - Vector2i.ONE)
+	if u.x < 0.0 or u.y < 0.0 or u.x >= _alturas.get_width() - 1 or u.y >= _alturas.get_height() - 1:
+		return 0.0
+	var i := Vector2i(u)
+	var f := u - Vector2(i)
+	return maxf(0.0, lerpf(lerpf(_alto(i), _alto(i + Vector2i(1, 0)), f.x), lerpf(_alto(i + Vector2i(0, 1)), _alto(i + Vector2i(1, 1)), f.x), f.y))
+
+
+## Lo mismo que hace shaders/islas.gdshader con cada vértice.
+func _alto(i: Vector2i) -> float:
+	var c := _alturas.get_pixelv(i)
+	return -40.0 + (roundf(c.r * 255.0) * 256.0 + roundf(c.g * 255.0)) / 65535.0 * 680.0
+
+
+## Un lugar de las islas (x a la derecha, z hacia atrás, desde el centro) en el mundo que corre.
+func en_las_islas(x: float, z: float) -> Vector3:
+	return Vector3(_donde_islas.x + x, 0.0, _donde_islas.z + z)
+
+
 ## Pone la costa a la derecha: la punta que viene queda a esos metros por delante, y el mar libre hasta esos metros al costado.
 func acercar_islas(adelante: float, al_costado: float) -> void:
 	_donde_islas = Vector3(al_costado + ISLAS_MIDEN.x * 0.5, 0, _avance.z - adelante)
 	_islas.show()
+
+
+## El centro de las islas, en el mundo que corre.
+func poner_islas(centro: Vector3) -> void:
+	_donde_islas = centro
+	_islas.show()
+
+
+## Un buque que navega en un lugar del mundo que corre, con la proa hacia ese rumbo (0 = -Z).
+func agregar_buque(modelo: PackedScene, animacion: String, donde: Vector3, hacia: float) -> Node3D:
+	var b := Node3D.new()
+	add_child(b)
+	var m := modelo.instantiate() as Node3D
+	m.rotation.y = PI * 0.5
+	b.add_child(m)
+	(m.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer).play(animacion)
+	for parte: MeshInstance3D in m.find_children("*", "MeshInstance3D", true, false):
+		parte.extra_cull_margin = 30.0
+	b.rotation.y = hacia
+	b.set_meta("donde", donde)
+	_buques.append(b)
+	return b
+
+
+func quitar_buques() -> void:
+	for b in _buques:
+		b.queue_free()
+	_buques.clear()
 
 
 func alejar_islas() -> void:
@@ -308,15 +376,23 @@ func _poner_piloto(modelo: Node3D) -> void:
 
 func _process(delta: float) -> void:
 	_tiempo += delta
-	_avance += Vector3(0, 0, -rapidez * delta)
+	_avance += adelante() * rapidez * delta
 	_avance.y = altura
 	var camara := get_viewport().get_camera_3d()
 	var ojo := camara.global_position if camara else Vector3.ZERO
 	_agua.global_position = Vector3(ojo.x, global_position.y - altura, ojo.z)
 	_agua.visible = altura < TECHO
 	_mar.set_shader_parameter("avance", _avance)
-	_islas.position = Vector3(_donde_islas.x, -altura, _donde_islas.z - _avance.z)
+	_islas.position = Vector3(_donde_islas.x - _avance.x, -altura, _donde_islas.z - _avance.z)
 	_tierra.set_shader_parameter("avance", _avance)
+	for b in _buques:
+		b.position = (b.get_meta("donde") as Vector3) - _avance
+	if not _buques.is_empty():
+		var primero := _buques[0]
+		var proa := primero.basis * Vector3.FORWARD
+		_mar.set_shader_parameter("buque", Vector2(primero.global_position.x, primero.global_position.z))
+		_mar.set_shader_parameter("proa", Vector2(proa.x, proa.z).normalized())
+	_mar.set_shader_parameter("estela", 0.0 if _buques.is_empty() else 1.0)
 	_manto.global_position = ojo
 	_nubes.set_shader_parameter("base", BASE - altura)
 	_nubes.set_shader_parameter("techo", TECHO - altura)
@@ -330,6 +406,50 @@ func _process(delta: float) -> void:
 		var rolido := (_ruido.get_noise_2d(_tiempo + 1.2, s) - _ruido.get_noise_2d(_tiempo - 0.2, s)) * -0.42
 		var tiembla := Vector3(_ruido.get_noise_2d(_tiempo * 7.0, s + 40.0), 0, _ruido.get_noise_2d(_tiempo * 6.0, s + 60.0)) * 0.012 * m
 		_aviones[i].rotation = inclina + Vector3(_ruido.get_noise_2d(_tiempo, s + 9.0) * 0.03, 0, rolido) + tiembla
+		if mio >= 0:
+			_formar(i, va * (0.5 + 0.5 * m), rolido, tiembla, delta)
+
+
+func adelante() -> Vector3:
+	return Basis(Vector3.UP, rumbo) * Vector3.FORWARD
+
+
+## Dónde está el avión del jugador en el mundo que corre.
+func lugar() -> Vector3:
+	return _avance
+
+
+func llevar(p: Vector3) -> void:
+	_avance = p
+	altura = p.y
+
+
+## Empieza o termina de manejar el jugador.
+func pilotear(cual: int) -> void:
+	mio = cual
+	_traen.clear()
+	for i in lugares.size():
+		_traen.append(Vector3(rumbo, altura, 0.0))
+
+
+## El del jugador hace lo que le piden; los otros lo acompañan, cada uno con su demora.
+func _formar(i: int, va: Vector3, rolido: float, tiembla: Vector3, delta: float) -> void:
+	if i == mio:
+		_aviones[i].position = va * 0.12
+		_aviones[i].basis = Basis(Vector3.UP, rumbo) * Basis.from_euler(giro + tiembla)
+		return
+	var trae := _traen[i]
+	var antes := trae.x
+	trae.x = lerp_angle(trae.x, rumbo, 1.0 - exp(-1.5 * delta))
+	# Ninguno se lleva la tierra por delante
+	var suyo := _avance + Basis(Vector3.UP, trae.x) * lugares[i]
+	var piso := maxf(tierra(suyo), tierra(suyo + adelante() * rapidez * 0.7)) + 9.0
+	trae.y = maxf(lerpf(clampf(trae.y, altura - 30.0, altura + 30.0), maxf(altura, piso), 1.0 - exp(-2.4 * delta)), tierra(suyo) + 6.0)
+	var dobla := angle_difference(antes, trae.x) / maxf(delta, 0.001)
+	trae.z = lerpf(trae.z, clampf(dobla * 3.2, -1.1, 1.1), 1.0 - exp(-3.0 * delta))
+	_traen[i] = trae
+	_aviones[i].position = Basis(Vector3.UP, trae.x) * (lugares[i] + va) + Vector3(0, trae.y - altura, 0)
+	_aviones[i].basis = Basis(Vector3.UP, trae.x) * Basis.from_euler(Vector3(clampf((altura - trae.y) * 0.012, -0.25, 0.25), 0, trae.z + rolido) + tiembla)
 
 
 ## Arriba hay sol; adentro de la nube, un gris parejo; abajo, la luz apagada de un día cubierto.
@@ -338,17 +458,17 @@ func _iluminar(ojo: float) -> void:
 	var tarde := _atardece
 	var alto := Color(0.10, 0.26, 0.55).lerp(Color(0.10, 0.20, 0.46), tarde)
 	var borde := Color(0.58, 0.74, 0.90).lerp(Color(0.88, 0.56, 0.42), tarde)
-	var gris := Color(0.40, 0.51, 0.62)
+	var gris := Color(0.36, 0.52, 0.70)
 	_cielo.sky_top_color = (gris * 0.80).lerp(alto, arriba)
-	_cielo.sky_horizon_color = (gris * 1.12).lerp(borde, arriba)
+	_cielo.sky_horizon_color = Color(0.60, 0.69, 0.76).lerp(borde, arriba)
 	_cielo.ground_horizon_color = _cielo.sky_horizon_color
 	_cielo.ground_bottom_color = Color(0.20, 0.25, 0.28).lerp(Color(0.26, 0.37, 0.50).lerp(Color(0.26, 0.27, 0.40), tarde), arriba)
-	_sol.light_energy = lerpf(1.15, 1.75 - 0.4 * tarde, arriba)
+	_sol.light_energy = lerpf(1.95, 1.75 - 0.4 * tarde, arriba)
 	aire.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	aire.ambient_light_energy = lerpf(0.9, 0.85, arriba)
 	aire.fog_light_color = _cielo.sky_horizon_color
 	aire.fog_density = lerpf(lerpf(0.00010, 0.00005, clampf(ojo / BASE, 0.0, 1.0)), 0.00001, arriba)
 	aire.fog_sky_affect = lerpf(0.35, 0.0, arriba)
 	_nubes.set_shader_parameter("lejos", _cielo.sky_horizon_color.lerp(Color(0.80, 0.85, 0.90).lerp(Color(0.42, 0.44, 0.60), tarde), lerpf(0.22, 0.62, tarde) * arriba))
-	_nubes.set_shader_parameter("cubre", lerpf(0.565, 0.62, arriba))
-	_nubes.set_shader_parameter("fuerza", lerpf(0.80, 1.0, arriba))
+	_nubes.set_shader_parameter("cubre", lerpf(0.520, 0.62, arriba))
+	_nubes.set_shader_parameter("fuerza", lerpf(0.98, 1.0, arriba))

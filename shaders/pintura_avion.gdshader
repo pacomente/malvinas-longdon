@@ -53,6 +53,12 @@ void fragment() {
 	vec2 chapa = vec2(floor(q.x / 0.92 + floor(q.y / 0.55) * 0.37), floor(q.y / 0.55));
 	float t = azar(chapa);
 	c *= 1.0 + (t - 0.5) * 0.22 * gastado;
+	// Las juntas entre chapas
+	vec2 borde = vec2(fract(q.x / 0.92 + floor(q.y / 0.55) * 0.37) * 0.92, fract(q.y / 0.55) * 0.55);
+	float raya = min(min(borde.x, 0.92 - borde.x), min(borde.y, 0.55 - borde.y));
+	float ve = fwidth(q.x) + fwidth(q.y);
+	float junta = smoothstep(0.004 + ve * 0.7, 0.002, raya) * (1.0 - smoothstep(0.012, 0.05, ve));
+	c *= 1.0 - junta * 0.45;
 	// El sol come lo que mira para arriba
 	float manchas = texture(ruido, q * 0.21 + cual * 0.13).r;
 	float cielo = smoothstep(0.3, 1.0, n.y);
