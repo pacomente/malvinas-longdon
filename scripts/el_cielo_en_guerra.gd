@@ -12,6 +12,8 @@ const TARDE := "12 de junio de 1982, a la tarde"
 const MUSICA_IDA: AudioStream = preload("res://assets/sonidos/musica_cielo.ogg")
 const MUSICA_VUELTA: AudioStream = preload("res://assets/sonidos/musica_cielo_vuelta.ogg")
 const RASANTE := 13.0
+## Radios de aviones de 1982, entregadas por el autor. No están en el repositorio: si faltan, la escena va sin ellas.
+const AVIADORES := "res://assets/audio/Aviadores/%s.ogg"
 ## Dura lo mismo que la música, que se corta en seco.
 const DURA_LA_IDA := 73.3
 
@@ -19,6 +21,7 @@ var trecho := Trecho.IDA
 
 var _vuelo: Vuelo
 var _orquesta := AudioStreamPlayer.new()
+var _aviadores := AudioStreamPlayer.new()
 var _escondidos: Array[Node3D] = []
 var _aire_de_abajo: Environment
 var _oir_noticias := Gesto.new()
@@ -62,6 +65,7 @@ func _subir() -> void:
 	(_cine.attributes as CameraAttributesPractical).dof_blur_amount = 0.0
 	_orquesta.bus = &"Musica" if AudioServer.get_bus_index(&"Musica") >= 0 else &"Master"
 	add_child(_orquesta)
+	add_child(_aviadores)
 
 
 func _bajar_a_tierra() -> void:
@@ -94,6 +98,14 @@ func _hasta_el(segundo: float) -> void:
 		await get_tree().process_frame
 
 
+func _se_oye(cual: String, volumen: float) -> void:
+	if _apurado or not ResourceLoader.exists(AVIADORES % cual):
+		return
+	_aviadores.stream = load(AVIADORES % cual)
+	_aviadores.volume_db = volumen
+	_aviadores.play()
+
+
 func _la_ida() -> void:
 	trecho = Trecho.IDA
 	_cine.cerrar_franjas(true, true)
@@ -113,6 +125,7 @@ func _la_ida() -> void:
 	_volar_a(2150.0, 7.0)
 	_pantalla.mostrar_mensaje("Espacio: adelantar", 3.0)
 	await _pantalla.abrir_telon(2.4 if not _apurado else 0.1)
+	_se_oye("arriba", -6.0)
 	await _hasta_el(5.2)
 	_subtitular(DONDE)
 	await _hasta_el(9.4)
@@ -130,8 +143,10 @@ func _la_ida() -> void:
 	_cine.plano(Vector3(-4.9, 1.9, -6.6), Vector3(0.0, 0.75, -2.3), 32.0, _vuelo, 11.0, Vector3(-4.2, 1.8, -5.2))
 	_cine.ir_con(_vuelo.avion(0), Vector3.ZERO)
 	await _hasta_el(20.0)
+	_aviadores.stop()
 	await _decir("cielo_1")
 	await _hasta_el(29.4)
+	_se_oye("bajada", -4.5)
 	# Bajan: uno atrás del otro, adentro del manto
 	_cine.pulso = 1.8
 	_inclinar(Vector3(-0.17, 0, 0.16), 2.2)
@@ -151,10 +166,15 @@ func _la_ida() -> void:
 	_cine.pulso = 2.2
 	_cine.plano(Vector3(-40, -5.4, -9), Vector3(12, 0.5, 7), 36.0, _vuelo, 9.0, Vector3(-34, -6.4, -3), Vector3(12, 0.5, 9))
 	await _hasta_el(49.4)
+	_aviadores.stop()
 	await _decir("cielo_5")
 	await _hasta_el(55.0)
+	# Hasta que atacan no habla nadie
 	_cine.pulso = 1.2
 	_cine.plano(Vector3(-13, -4.0, -120), Vector3(13, 0, 10), 17.0, _vuelo, 7.0, Vector3(-11, -4.6, -100))
+	await _hasta_el(58.8)
+	_se_oye("ataque", 0.0)
+	create_tween().tween_property(_orquesta, "volume_db", -9.0, 1.2)
 	await _hasta_el(61.0)
 	# Le pasan por arriba
 	if not _apurado:
@@ -175,6 +195,7 @@ func _el_silencio() -> void:
 	trecho = Trecho.SILENCIO
 	($Pantalla/Telon as ColorRect).color.a = 1.0
 	_orquesta.stop()
+	_aviadores.stop()
 	Sonidos.parar(&"avion_adentro", 0.15)
 	Sonidos.parar(&"viento_fuerte", 0.4)
 	await _pausa(2.6)

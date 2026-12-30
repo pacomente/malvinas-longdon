@@ -53,7 +53,10 @@ func _entera() -> void:
 	var visibles := func() -> int: return range(4).filter(func(i: int) -> bool: return _c._vuelo.avion(i).is_visible_in_tree()).size()
 	_revisar("salen cuatro aviones", visibles.call() == 4)
 	_revisar("bajan hasta las olas", await _hasta(func() -> bool: return _dijo("cielo_5") and _c._vuelo.altura < 14.0, 60.0))
-	_revisar("la música se corta y queda negro", await _hasta(func() -> bool: return _c.trecho == ElCieloEnGuerra.Trecho.SILENCIO, 40.0) and not _c._orquesta.playing and (_c.get_node("Pantalla/Telon") as ColorRect).color.a > 0.99)
+	if ResourceLoader.exists(ElCieloEnGuerra.AVIADORES % "ataque"):
+		_revisar("nadie habla por la radio hasta el ataque", not _c._aviadores.playing)
+		_revisar("se oye la radio del ataque", await _hasta(func() -> bool: return _c._aviadores.playing, 20.0))
+	_revisar("la música se corta y queda negro", await _hasta(func() -> bool: return _c.trecho == ElCieloEnGuerra.Trecho.SILENCIO, 40.0) and not _c._orquesta.playing and not _c._aviadores.playing and (_c.get_node("Pantalla/Telon") as ColorRect).color.a > 0.99)
 	print("  a los %.1f segundos" % (_tiempo - desde))
 	_revisar("vuelven tres", await _hasta(func() -> bool: return _c.trecho == ElCieloEnGuerra.Trecho.VUELTA, 40.0) and visibles.call() == 3)
 	_revisar("Martín puede moverse", await _hasta(func() -> bool: return _jugador.libre, 60.0))
