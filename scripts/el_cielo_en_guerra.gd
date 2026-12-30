@@ -25,6 +25,8 @@ var _oir_noticias := Gesto.new()
 ## Lo que va de la ida, para que los planos caigan con la música.
 var _va := 0.0
 var _baja: Tween
+## El volumen del ambiente de siempre, para devolverlo aunque se salga en medio de una frase.
+@onready var _ambiente_normal := AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Ambiente"))
 
 
 func _contar() -> void:
@@ -88,6 +90,28 @@ func _inclinar(cuanto: Vector3, segundos: float) -> void:
 	create_tween().tween_property(_vuelo, "inclina", cuanto, segundos).set_trans(Tween.TRANS_SINE)
 
 
+func _exit_tree() -> void:
+	super()
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(&"Ambiente"), _ambiente_normal)
+
+
+## Mientras hablan por radio, la música y el motor les dejan lugar.
+func _por_radio(id: String) -> void:
+	var ambiente := AudioServer.get_bus_index(&"Ambiente")
+	var antes := _ambiente_normal
+	var bajar := create_tween().set_parallel()
+	bajar.tween_property(_orquesta, "volume_db", -11.0, 0.35)
+	bajar.tween_method(func(db: float) -> void: AudioServer.set_bus_volume_db(ambiente, db), antes, antes - 5.0, 0.35)
+	await _decir(id)
+	bajar.kill()
+	if _apurado:
+		AudioServer.set_bus_volume_db(ambiente, antes)
+		return
+	var subir := create_tween().set_parallel()
+	subir.tween_property(_orquesta, "volume_db", -5.0, 0.8)
+	subir.tween_method(func(db: float) -> void: AudioServer.set_bus_volume_db(ambiente, db), antes - 5.0, antes, 0.8)
+
+
 ## Espera hasta ese segundo de la música.
 func _hasta_el(segundo: float) -> void:
 	while _va < segundo and not _apurado:
@@ -130,7 +154,7 @@ func _la_ida() -> void:
 	_cine.plano(Vector3(-4.9, 1.9, -6.6), Vector3(0.0, 0.75, -2.3), 32.0, _vuelo, 11.0, Vector3(-4.2, 1.8, -5.2))
 	_cine.ir_con(_vuelo.avion(0), Vector3.ZERO)
 	await _hasta_el(20.0)
-	await _decir("cielo_1")
+	await _por_radio("cielo_1")
 	await _hasta_el(29.4)
 	# Bajan: uno atrás del otro, adentro del manto
 	_cine.pulso = 1.8
@@ -151,7 +175,7 @@ func _la_ida() -> void:
 	_cine.pulso = 2.2
 	_cine.plano(Vector3(-40, -5.4, -9), Vector3(12, 0.5, 7), 36.0, _vuelo, 9.0, Vector3(-34, -6.4, -3), Vector3(12, 0.5, 9))
 	await _hasta_el(49.4)
-	await _decir("cielo_5")
+	await _por_radio("cielo_5")
 	await _hasta_el(55.0)
 	_cine.pulso = 1.2
 	_cine.plano(Vector3(-13, -4.0, -120), Vector3(13, 0, 10), 17.0, _vuelo, 7.0, Vector3(-11, -4.6, -100))

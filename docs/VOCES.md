@@ -731,7 +731,7 @@ Las seis primeras son del autor. Las demás las escribió Claude y falta que el 
 | `iv_28_ramon_va_para_el_mar` | Ramón | Va para el mar. | En voz baja, mirando para arriba |
 
 ## Capítulo IV, "La distancia de casa", escena 2 (0.36.0)
-Las escribió Claude y falta que el autor las apruebe. Los pilotos no representan a personas reales.
+Las escribió Claude y falta que el autor las apruebe. Los pilotos no representan a personas reales. **Ya están en el juego (0.36.3): `iv_29` a `iv_33`.** Faltan `iv_34` a `iv_42`.
 
 | Archivo | Quién | Qué dice | Cómo |
 |---|---|---|---|
