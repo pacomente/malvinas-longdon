@@ -731,6 +731,7 @@ Dura casi tres minutos y va de la escena 1 al repliegue. `escenas/el_cielo_en_gu
 - **Martín:** la tarde del 12 de junio. El jugador sube el volumen de la radio, y los cuatro escuchan las noticias. Terminan mirando un cielo sin aviones.
 - El avión es el modelo del autor. Los cuatro llevan la misma matrícula (C-251), así que ningún plano muestra dos matrículas legibles a la vez.
 - **0.36.1 y 0.36.2, pedido del autor ("falta más aspecto realismo y colores", "los aviones", "colores en el cielo", "y la isla también"):** los aviones tienen pintura gastada, hollín, metal pelado, vidrio y piloto; el cielo, el mar y el atardecer tienen más color; al bajar aparecen las islas a la derecha, con cerros, pasto, turba, piedra y playas; y la tarde de Martín tiene luz baja y cálida. Las islas son inventadas: no copian un lugar exacto.
+- **0.36.3, voces de la escuadrilla:** el autor entregó el audio de la radio de la ida (`iv_29` a `iv_33`). Mientras hablan, bajan la música y el motor. Faltan las grabaciones de `iv_34` a `iv_42`.
 - Las nubes son un volumen (`shaders/nubes.gdshader`) y el mar son olas con espuma (`shaders/oceano.gdshader`). **No se midió la velocidad en una placa de video real.**
 - **Escrito por Claude, falta que el autor lo apruebe:** las líneas `iv_29` a `iv_42`, los carteles, que falte un avión a la vuelta y la música. Lo que dice la radio de Martín es ficción, no un comunicado real.
 
