@@ -115,7 +115,7 @@ func _los_aviones() -> void:
 	await _pausa(0.8)
 	# Desde atrás: el mar vacío adelante
 	_cine.pulso = 2.0
-	_cine.plano(Vector3(13, 3.8, 46), Vector3(12, -1.5, -80), 44.0, _vuelo, 6.0, Vector3(13, 3.2, 38))
+	_cine.plano(Vector3(13.5, 4.4, 74), Vector3(13.5, -2.5, -80), 40.0, _vuelo, 6.0, Vector3(13.5, 3.6, 64))
 	await _pausa(5.4)
 
 
@@ -139,7 +139,9 @@ func _el_buque() -> void:
 	_cine.plano(Vector3(-22, 17.0, -32), Vector3(0, 19.0, -4), 32.0, _vuelo, 7.0, Vector3(-20, 18.5, -27), Vector3(0, 20.5, -3))
 	await _pausa(4.6)
 	# La popa, la bandera y la estela que queda atrás
-	_cine.plano(Vector3(-9.0, 11.5, 26), Vector3(3, 4.0, 90), 46.0, _vuelo, 7.0, Vector3(-8.5, 11.5, 29))
+	var popa := Vector3(-8.8, 13.6, 27)
+	_cine.plano(popa, Vector3(3, 5.0, 90), 46.0, _vuelo, 7.0, Vector3(-8.4, 13.4, 29))
+	_cine.ir_con(_mar.en_cubierta(Vector3(-popa.z, popa.y, popa.x)), popa)
 	await _pausa(4.8)
 
 
@@ -154,7 +156,7 @@ func _el_lanzamiento() -> void:
 	_mar.sacudida = 1.4
 	_cine.pulso = 1.6
 	# Suben para que el radar vea
-	_cine.plano(Vector3(-30, -7, 34), Vector3(10, 4, -14), 42.0, _vuelo, 7.0, Vector3(-28, -13, 30), Vector3(10, 3, -14))
+	_cine.plano(Vector3(-34, -7, 38), Vector3(18, 2, -8), 44.0, _vuelo, 7.0, Vector3(-32, -13, 34), Vector3(18, 1, -8))
 	_inclinar(Vector3(0.16, 0, 0), 1.4)
 	_volar_a(70.0, 4.6)
 	await _pausa(2.8)
@@ -162,7 +164,7 @@ func _el_lanzamiento() -> void:
 	await _pausa(2.0)
 	# Debajo del ala derecha
 	_cine.pulso = 1.2
-	_cine.plano(Vector3(8.4, -2.6, -7.4), Vector3(1.6, -0.9, 0.4), 40.0, _vuelo, 7.0, Vector3(8.8, -2.9, -4.8), Vector3(1.8, -1.3, -0.4))
+	_cine.plano(Vector3(9.6, -3.4, -9.6), Vector3(1.6, -1.9, 0.2), 46.0, _vuelo, 5.0, Vector3(10.4, -4.0, -8.4), Vector3(1.8, -3.0, -1.0))
 	_volar_a(46.0, 5.0)
 	await _pausa(1.8)
 	if not _apurado:
