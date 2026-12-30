@@ -19,6 +19,8 @@ var activo := false
 var mando := Vector2.ZERO
 ## Lo usan las pruebas: si no es nulo, maneja esto y no el teclado.
 var mando_fijo: Variant = null
+## Si no es 0, el avión va solo a esa altura y derecho.
+var sostiene := 0.0
 ## Con cuánta velocidad vuela sin tocar nada, y con todo el motor.
 var crucero := Vector2(215.0, 262.0)
 ## A cuántos metros sobre el mar está el suelo en ese punto del mundo. Sin tierra, 0.
@@ -79,6 +81,10 @@ func terminar() -> void:
 	_capa.hide()
 
 
+func ver_tablero(si: bool) -> void:
+	_capa.visible = si
+
+
 func sacudir(cuanto: float) -> void:
 	_sacude = maxf(_sacude, cuanto * (1.0 if Opciones.balanceo else 0.25))
 
@@ -95,6 +101,8 @@ func _unhandled_input(evento: InputEvent) -> void:
 
 
 func _pide() -> Vector2:
+	if sostiene > 0.0:
+		return Vector2(0.0, clampf((sostiene - vuelo.altura) * 0.07 - vuelo.giro.x * 2.5, -1.0, 1.0))
 	if mando_fijo != null:
 		return mando_fijo
 	var teclas := Input.get_vector("izquierda", "derecha", "atras", "adelante")

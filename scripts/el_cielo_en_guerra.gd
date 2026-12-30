@@ -25,6 +25,8 @@ const VALLE: Array[float] = [-2368, -2367, -2338, -2148, -1735, -1265, -911, -67
 ## A cuántos metros del suelo empieza a verlo el radar, y cuántos golpes aguanta.
 const LO_VEN_BAJO := 110.0
 const AGUANTA := 8
+## A qué altura pasa por arriba del buque después de soltar.
+const PASA_A := 34.0
 
 var trecho := Trecho.IDA
 
@@ -372,7 +374,7 @@ func _la_bahia() -> bool:
 	_fuego.tira = true
 	_pantalla.mostrar_objetivo("Pasale por arriba al buque y soltá las bombas")
 	var dijo := [false, false]
-	return await _mientras(func() -> bool:
+	var solto := await _mientras(func() -> bool:
 		var va := cerca - _vuelo.lugar()
 		var lejos := Vector2(va.x, va.z).length()
 		var falta := wrapf(atan2(va.x, -va.z) + _vuelo.rumbo, -PI, PI)
@@ -394,6 +396,60 @@ func _la_bahia() -> bool:
 				return true
 			_pantalla.mostrar_mensaje("Todavía estás lejos" if lejos >= 520.0 else "Apuntale al buque", 1.2)
 		return false)
+	if solto:
+		await _soltar_y_pasar(cerca)
+	return solto
+
+
+## Las bombas caen, el avión pasa por arriba de los mástiles y el golpe se ve atrás.
+func _soltar_y_pasar(buque: Vector3) -> void:
+	_pantalla.mostrar_objetivo("")
+	_piloto.tablero.volver = null
+	_piloto.sostiene = PASA_A
+	Sonidos.tocar(&"mag_cerrojo")
+	var bombas: Array[Node3D] = []
+	var cuerpo := CapsuleMesh.new()
+	cuerpo.radius = 0.24
+	cuerpo.height = 2.6
+	var pintura := StandardMaterial3D.new()
+	pintura.albedo_color = Color(0.17, 0.18, 0.12)
+	cuerpo.material = pintura
+	var van := _vuelo.adelante() * _vuelo.rapidez
+	var desde := _vuelo.lugar() + Vector3.DOWN * 1.6
+	for lado: float in [-1.2, 1.2]:
+		var b := MeshInstance3D.new()
+		b.mesh = cuerpo
+		b.set_meta("lado", _vuelo.adelante().cross(Vector3.UP) * lado)
+		_vuelo.add_child(b)
+		bombas.append(b)
+	var t := 0.0
+	while (buque - _vuelo.lugar()).dot(_vuelo.adelante()) > -55.0 and t < 6.0:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+		var p := desde + van * t + Vector3.DOWN * 4.9 * t * t
+		for b in bombas:
+			b.visible = p.y > 0.0
+			b.position = p + (b.get_meta("lado") as Vector3) - _vuelo.lugar()
+			b.basis = Basis.looking_at(van + Vector3.DOWN * 9.8 * t) * Basis(Vector3.RIGHT, PI * 0.5)
+	for b in bombas:
+		b.queue_free()
+	# De frente al avión: atrás queda el buque
+	var ojo := Camera3D.new()
+	ojo.near = 0.3
+	ojo.far = 30000.0
+	ojo.fov = 34.0
+	_vuelo.add_child(ojo)
+	var a := _vuelo.adelante()
+	ojo.position = a * 30.0 + a.cross(Vector3.UP) * 7.5 + Vector3.UP * 2.5
+	ojo.look_at(ojo.global_position - a * 100.0 + Vector3.DOWN * 9.0)
+	ojo.make_current()
+	_piloto.ver_tablero(false)
+	await _esperar(0.35)
+	_fuego.estallar(buque + Vector3.UP * 6.0, a)
+	Sonidos.tocar(&"golpe_buque")
+	_piloto.sostiene = PASA_A + 35.0
+	await _esperar(2.9)
+	ojo.queue_free()
 
 
 func _al_que_le_dan() -> void:

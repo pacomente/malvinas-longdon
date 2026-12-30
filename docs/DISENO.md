@@ -730,8 +730,9 @@ Pedido del autor (30 de diciembre): "sino sería re aburrido que siempre estén 
 - **Controles:** mouse o W A S D para manejar, Shift para más motor, clic o E para tirar, Espacio para adelantar.
 - **Si falla:** si se estrella o lo derriban, vuelve a empezar esa parte. En el valle y en la bahía aguanta ocho golpes.
 - **Los audios de los pilotos van enteros en la escena 2:** el largo empieza con el vuelo y termina en la vuelta; el corto suena en el ataque.
-- **Los buques de la bahía** son el modelo HMS Antelope del autor. No se nombran ni se ve hundirse a ninguno: San Carlos, con su fecha, es la escena 4.
+- **Los buques de la bahía** son el modelo HMS Antelope del autor. No se nombran ni se ve hundirse a ninguno, aunque en la toma de atrás se llega a leer el número pintado, F170. San Carlos, con su fecha, es la escena 4: ahí hay que ver si este buque lleva otro número.
 - **Simplificado:** las distancias y los tiempos están muy acortados, y el radar es mucho más simple que el real. El valle y la bahía son inventados.
+- **Al soltar las bombas:** el avión pasa solo por arriba de los mástiles y la cámara muestra el golpe atrás. Después, el negro y la radio.
 - **Escrito por Claude, falta que el autor lo apruebe:** el ataque en la bahía, los objetivos y los avisos en pantalla.
 - **Código:** `scripts/pilotaje.gd` (el mando y la cámara), `scripts/tablero_vuelo.gd` (altura, radar y daño), `scripts/antiaerea.gd` (los disparos desde tierra y desde los buques). `pruebas/bot_vuelo.gd` maneja solo en las pruebas.
 - **No se probó** con una persona al mando, ni la velocidad en una placa de video real.

@@ -40,6 +40,10 @@ var _falta_sonido := 0.0
 var _turno := 0
 
 
+var _del_golpe: Array[GPUParticles3D] = []
+var _donde_golpe := Vector3.ZERO
+
+
 func _init(de: Vuelo) -> void:
 	vuelo = de
 
@@ -110,6 +114,8 @@ func _process(delta: float) -> void:
 	for i in BOLAS:
 		_bolas[i].position = _donde_bola[i] - yo
 		_luces[i].light_energy = move_toward(_luces[i].light_energy, 0.0, 160.0 * delta)
+	for f in _del_golpe:
+		f.position = _donde_golpe - yo
 	for i in CHORROS:
 		_chorros[i].position = _donde_chorro[i] - yo
 
@@ -162,6 +168,28 @@ func _revienta(p: Vector3, yo: Vector3) -> void:
 		_salpica(p)
 	if lejos < LASTIMA:
 		le_dieron.emit()
+
+
+## Las bombas del jugador: agua, fuego y humo negro pegados al casco.
+func estallar(p: Vector3, hacia: Vector3) -> void:
+	var lado := hacia.cross(Vector3.UP)
+	for d: Vector2 in [Vector2(-24, 16), Vector2(4, 24), Vector2(27, 15), Vector2(12, 40)]:
+		_salpica(p + lado * d.x + hacia * d.y)
+		_chorros[posmod(_chorro - 1, CHORROS)].scale = Vector3.ONE * 2.4
+	for f: GPUParticles3D in [
+		_de_una(Mancha.FUEGO, false, 12, 1.1, 22.0, Vector3.UP, 60.0, Vector2(4, 16), Vector3(0, 4, 0), Color(1.0, 0.9, 0.8, 1.0)),
+		_de_una(Mancha.HUMO, true, 46, 7.0, 34.0, Vector3.UP, 20.0, Vector2(3, 30), Vector3(1.0, 1.5, 0.3), Color(0.17, 0.16, 0.15, 0.95)),
+		_de_una(Mancha.HUMO, true, 22, 6.0, 26.0, Vector3.UP, 75.0, Vector2(3, 12), Vector3(1.0, 1.0, 0.3), Color(0.23, 0.22, 0.21, 0.9))]:
+		(f.process_material as ParticleProcessMaterial).emission_sphere_radius = 6.0
+		_del_golpe.append(f)
+		f.restart()
+	_donde_golpe = p
+	var l := OmniLight3D.new()
+	l.light_color = Color(1.0, 0.6, 0.28)
+	l.omni_range = 260.0
+	l.light_energy = 60.0
+	_del_golpe[0].add_child(l)
+	create_tween().tween_property(l, "light_energy", 0.0, 0.9)
 
 
 func _salpica(p: Vector3) -> void:
