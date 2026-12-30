@@ -40,3 +40,8 @@ pasos_piedra,Distancia/pasos_piedra_01,Ambiente,-8,0,1,no,Capítulo IV: alguien 
 pasos_sosa,Distancia/pasos_piedra_02,Ambiente,-4,0,5,no,Capítulo IV: Sosa se acerca. Grabación real
 avion_adentro,Distancia/avion_adentro,Ambiente,-9,0,1,si,"Capítulo IV: el motor de un avión a reacción, de adentro. Grabación real"
 avion_rasante,Distancia/avion_rasante_01|Distancia/avion_rasante_02,Ambiente,0,0,1,no,Capítulo IV: aviones a reacción que pasan muy bajo. Grabación real
+buque_navega,Distancia/buque_navega,Ambiente,-8,0,1,si,"Capítulo IV, escena 3: el agua contra el casco y la máquina"
+mar_abierto,Distancia/mar_abierto,Ambiente,-9,0,1,si,"Capítulo IV, escena 3: el mar, sin nadie"
+misil_sale,Distancia/misil_sale,Ambiente,-1,0,1,no,"Capítulo IV, escena 3: prende el motor del misil"
+misil_vuela,Distancia/misil_vuela,Ambiente,-6,0,1,si,"Capítulo IV, escena 3: el misil sobre las olas"
+golpe_buque,Distancia/golpe_buque,Explosiones,2,0,1,no,"Capítulo IV, escena 3: el golpe en el casco, oído de lejos. Hecho por computadora"

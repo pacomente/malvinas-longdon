@@ -749,3 +749,7 @@ Las escribió Claude y falta que el autor las apruebe. Los pilotos no representa
 | `iv_40_beto_todos` | Beto | ¿Todos? | En voz baja |
 | `iv_41_martin_no_dijo` | Martín | No dijo. | En voz baja |
 | `iv_42_ramon_todavia_no_volvio` | Ramón | El de hoy todavía no volvió a pasar. | En voz baja |
+| `iv_43_radio_operaciones_navales` | Radio | ...operaciones navales en el Atlántico Sur... | Locutor, tapado por la estática |
+| `iv_44_beto_escuchaste_eso` | Beto | ¿Escuchaste eso? | En voz baja |
+| `iv_45_martin_si` | Martín | Sí... | En voz baja |
+| `iv_46_sosa_en_todos_lados` | Sosa | La guerra está pasando en todos lados. | Cansado |

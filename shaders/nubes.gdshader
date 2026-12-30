@@ -89,5 +89,9 @@ void fragment() {
 	}
 	float alfa = 1.0 - pasa;
 	ALBEDO = suma / max(alfa, 0.0001) * fuerza;
+	// Vistas de abajo, se pierden en el horizonte sin dejar un borde
+	if (ojo.y < base) {
+		alfa *= 1.0 - smoothstep(9000.0, 38000.0, desde);
+	}
 	ALPHA = alfa;
 }

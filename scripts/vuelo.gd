@@ -19,6 +19,9 @@ const TECHO := 1650.0
 ## Metros por segundo.
 const RAPIDEZ := 215.0
 
+## Cuánto corre el mundo por debajo, y quiénes vuelan.
+var rapidez := RAPIDEZ
+var lugares: Array[Vector3] = LUGARES
 ## A cuánto vuelan, en metros sobre el mar.
 var altura := 2150.0
 ## Cuánto cabecean y se hamacan. Más abajo, más sacudido.
@@ -53,7 +56,7 @@ func _ready() -> void:
 	_armar_mar()
 	_armar_islas()
 	_armar_nubes()
-	for i in LUGARES.size():
+	for i in lugares.size():
 		_aviones.append(_poner_avion(i))
 	atardecer(0.0)
 	_process(0.0)
@@ -305,7 +308,7 @@ func _poner_piloto(modelo: Node3D) -> void:
 
 func _process(delta: float) -> void:
 	_tiempo += delta
-	_avance += Vector3(0, 0, -RAPIDEZ * delta)
+	_avance += Vector3(0, 0, -rapidez * delta)
 	_avance.y = altura
 	var camara := get_viewport().get_camera_3d()
 	var ojo := camara.global_position if camara else Vector3.ZERO
@@ -323,7 +326,7 @@ func _process(delta: float) -> void:
 		var s := i * 31.7
 		var m := sacudida
 		var va := Vector3(_ruido.get_noise_2d(_tiempo, s), _ruido.get_noise_2d(_tiempo, s + 9.0) * 0.7, _ruido.get_noise_2d(_tiempo * 0.6, s + 18.0) * 1.4) * 1.7
-		_aviones[i].position = LUGARES[i] + va * (0.5 + 0.5 * m)
+		_aviones[i].position = lugares[i] + va * (0.5 + 0.5 * m)
 		var rolido := (_ruido.get_noise_2d(_tiempo + 1.2, s) - _ruido.get_noise_2d(_tiempo - 0.2, s)) * -0.42
 		var tiembla := Vector3(_ruido.get_noise_2d(_tiempo * 7.0, s + 40.0), 0, _ruido.get_noise_2d(_tiempo * 6.0, s + 60.0)) * 0.012 * m
 		_aviones[i].rotation = inclina + Vector3(_ruido.get_noise_2d(_tiempo, s + 9.0) * 0.03, 0, rolido) + tiembla

@@ -12,6 +12,7 @@ const TARDE := "12 de junio de 1982, a la tarde"
 const MUSICA_IDA: AudioStream = preload("res://assets/sonidos/musica_cielo.ogg")
 const MUSICA_VUELTA: AudioStream = preload("res://assets/sonidos/musica_cielo_vuelta.ogg")
 const RASANTE := 13.0
+const EL_ATLANTICO := "res://escenas/el_atlantico_sur.tscn"
 ## Radios de aviones de 1982, entregadas por el autor. No están en el repositorio: si faltan, la escena va sin ellas.
 const AVIADORES := "res://assets/audio/Aviadores/%s.ogg"
 ## Dura lo mismo que la música, que se corta en seco.
@@ -52,7 +53,7 @@ func _lugar_de_la_radio() -> Vector2:
 # --- El cielo
 
 func _subir() -> void:
-	_vuelo = Vuelo.new()
+	_vuelo = _nuevo_vuelo()
 	add_child(_vuelo)
 	for n in get_children():
 		if n is Node3D and n != _vuelo and n != _cine and (n as Node3D).visible:
@@ -66,6 +67,10 @@ func _subir() -> void:
 	_orquesta.bus = &"Musica" if AudioServer.get_bus_index(&"Musica") >= 0 else &"Master"
 	add_child(_orquesta)
 	add_child(_aviadores)
+
+
+func _nuevo_vuelo() -> Vuelo:
+	return Vuelo.new()
 
 
 func _bajar_a_tierra() -> void:
@@ -251,10 +256,7 @@ func _con_martin() -> void:
 	Sonidos.parar(&"avion_adentro", 0.5)
 	_bajar_a_tierra()
 	_apurado = false
-	# La luz baja de la tarde, que le saca color al pasto y a la turba
-	_paisaje.iluminar(0.95, 0.60, 1.15, Color(1.0, 0.85, 0.64), Color(0.50, 0.55, 0.60))
-	_aire.fog_density = 0.0036
-	_aire.adjustment_saturation = 0.92
+	_luz_de_la_tarde()
 	_sosa().poner_en(SOSA_ESPERA, _horizonte.position)
 	_asentar_a_todos()
 	Sonidos.bucle(&"viento_suave", 2.0)
@@ -278,6 +280,13 @@ func _con_martin() -> void:
 	_pantalla.mostrar_objetivo("Escuchá las noticias por la radio")
 	_poner_gesto(_oir_noticias, "Subir el volumen", _radio.position + Vector3.UP * 0.18, Vector3(0.6, 0.6, 0.6))
 	await _hacer(_oir_noticias)
+
+
+## La luz baja de la tarde, que le saca color al pasto y a la turba.
+func _luz_de_la_tarde() -> void:
+	_paisaje.iluminar(0.95, 0.60, 1.15, Color(1.0, 0.85, 0.64), Color(0.50, 0.55, 0.60))
+	_aire.fog_density = 0.0036
+	_aire.adjustment_saturation = 0.92
 
 
 func _las_noticias() -> void:
@@ -335,5 +344,4 @@ func _fin() -> void:
 	_orquesta.stop()
 	terminado = true
 	await _esperar(1.4)
-	Decisiones.viene_del_amanecer = true
-	_pantalla.mostrar_final("Seguir: el repliegue", REPLIEGUE)
+	_pantalla.mostrar_final("Seguir: el Atlántico Sur", EL_ATLANTICO)

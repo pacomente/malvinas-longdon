@@ -63,7 +63,7 @@ func _entera() -> void:
 	_revisar("abajo: el aire de la tierra y la gente, y el cielo ya no está", _ambiente() != null and _ambiente() == _c._aire_de_abajo and not is_instance_valid(_c._vuelo) and _c._gente["Beto"].is_visible_in_tree() and _c._radio.is_visible_in_tree())
 	_revisar("está parado en el suelo", absf(_jugador.global_position.y - _c.suelo_en(_jugador.global_position.x, _jugador.global_position.z)) < 0.6)
 	_revisar("escucha las noticias", await _hasta(func() -> bool: return _dijo("noticias_5"), 60.0))
-	_revisar("termina y sigue en el repliegue", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 30.0) and _c.terminado and _c._pantalla._siguiente == LosCompaneros.REPLIEGUE and Decisiones.viene_del_amanecer)
+	_revisar("termina y sigue en el Atlántico Sur", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 30.0) and _c.terminado and _c._pantalla._siguiente == ElCieloEnGuerra.EL_ATLANTICO)
 	var faltan := Array(_c._dialogo.tabla.ids()).filter(func(id: String) -> bool: return (id.begins_with("cielo_") or id.begins_with("vuelta_") or id.begins_with("noticias_")) and not _dijo(id))
 	_revisar("se dijeron todas las líneas de la escena %s" % [faltan], faltan.is_empty())
 	_revisar("y ninguna de la escena 1", _dichas.size() == 14)

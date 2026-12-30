@@ -684,14 +684,14 @@ Pedido: "aca te dejo animaciones si te sirven", "se puede usar tambien los imgle
 - Pruebas: `probar_longdon -- quedan`, `fotos_enemigos -- <carpeta> herido` y `video_heridos`.
 
 ## Malvinas 2.0, capítulo IV: "La distancia de casa" (0.36.0)
-Pedido del 29 de diciembre de 2026. Es un capítulo nuevo, que sigue a "Los que quedan"; no es el capítulo cuatro ("1981") de la primera parte. Se hace de a una escena, y se espera la prueba del autor después de cada una. **Hechas: las escenas 1 y 2.**
+Pedido del 29 de diciembre de 2026. Es un capítulo nuevo, que sigue a "Los que quedan"; no es el capítulo cuatro ("1981") de la primera parte. Se hace de a una escena, y se espera la prueba del autor después de cada una. **Hechas: las escenas 1, 2 y 3.**
 
 ### Las escenas y en qué están
 | Escena | Qué pasa | Estado |
 |---|---|---|
 | 1. Después de la batalla | Los cuatro, a la mañana, y el jugador recorre | Hecha en 0.35.0. El autor dijo de seguir |
-| 2. El cielo en guerra | Cinemática de la aviación argentina | Hecha en 0.36.0, espera la prueba del autor |
-| 3. El Atlántico Sur | El HMS Sheffield | Falta. El autor manda los modelos de los buques |
+| 2. El cielo en guerra | Cinemática de la aviación argentina | Hecha en 0.36.0. En 0.37.0 suma los audios de pilotos del autor |
+| 3. El Atlántico Sur | El HMS Sheffield | Hecha en 0.37.0, espera la prueba del autor |
 | 4. San Carlos | El desembarco británico | Falta |
 | 5. La radio | Sosa busca noticias; Beto y Martín | Falta |
 | 6. El recuerdo | La foto y la cocina de 1976 | Falta |
@@ -732,7 +732,19 @@ Dura casi tres minutos y va de la escena 1 al repliegue. `escenas/el_cielo_en_gu
 - El avión es el modelo del autor. Los cuatro llevan la misma matrícula (C-251), así que ningún plano muestra dos matrículas legibles a la vez.
 - **0.36.1 y 0.36.2, pedido del autor ("falta más aspecto realismo y colores", "los aviones", "colores en el cielo", "y la isla también"):** los aviones tienen pintura gastada, hollín, metal pelado, vidrio y piloto; el cielo, el mar y el atardecer tienen más color; al bajar aparecen las islas a la derecha, con cerros, pasto, turba, piedra y playas; y la tarde de Martín tiene luz baja y cálida. Las islas son inventadas: no copian un lugar exacto.
 - **Voces de la escuadrilla:** se probaron en la 0.36.3 con un audio del autor y no le gustaron ("sin voces, no me gustó", 30 de diciembre). La escena queda sin voces, solo con subtítulos.
+- **Audios de pilotos (0.37.0):** dos audios de 1982 que entregó el autor suenan de fondo arriba de las nubes, en la bajada y, fuerte, en el ataque. Entre "Desde acá, nadie habla" y el ataque no se oye nada. No están en el repositorio, que es público: se arman con `herramientas/traer_aviadores.sh`. Falta saber quién dio el permiso.
 - Las nubes son un volumen (`shaders/nubes.gdshader`) y el mar son olas con espuma (`shaders/oceano.gdshader`). **No se midió la velocidad en una placa de video real.**
+
+### Cómo está hecha la escena 3
+Dura casi tres minutos y medio y va de la escena 2 al repliegue. `escenas/el_atlantico_sur.tscn`, `scripts/el_atlantico_sur.gd` (hereda de la escena 2) y `scripts/mar_de_guerra.gd` (el mar, los aviones, el buque y el misil; hereda de `vuelo.gd`).
+- **Es algo que ya pasó.** Empieza en negro con el hundimiento del ARA General Belgrano (2 de mayo, 323 muertos) y la fecha: 4 de mayo de 1982, treinta y nueve días antes de la tarde de Martín. Martín no participa.
+- **Qué se ve:** dos Super Étendard pegados al agua; el Sheffield navegando; los aviones suben, uno suelta el misil y se van; el misil sobre las olas; una luz en el horizonte vista desde la cubierta; el golpe de lejos, con el sonido que llega después; el fuego; la tarde; el buque escorado; y el mismo mar, vacío.
+- **Tono:** sin música y sin festejo. No se ven heridos. Los muertos de los dos lados se nombran.
+- **La radio:** los cuatro, y las tres líneas del autor palabra por palabra.
+- **Simplificado:** los dos aviones tiraron un misil cada uno; acá se ve uno. El vuelo duró mucho más. El lugar exacto del agujero es el del modelo del autor, a estribor y al medio.
+- **Escrito por Claude, falta que el autor lo apruebe:** los carteles, la frase de la radio (`iv_43`) y el orden de las tomas.
+- Fuentes: [Armada Argentina](https://www.argentina.gob.ar/node/375532) (los aviones y Río Grande), [Belgrano](https://www.argentina.gob.ar/node/254433), [Parlamento británico](https://api.parliament.uk/historic-hansard/written-answers/2000/nov/10/falklands-war) (20 muertos), [Wikipedia](https://en.wikipedia.org/wiki/HMS_Sheffield_(D80)) (se hundió el 10 de mayo).
+- Pruebas: `probar_atlantico` (entera, espacio, cadena), `fotos_atlantico` y `ver_mar`.
 - **Escrito por Claude, falta que el autor lo apruebe:** las líneas `iv_29` a `iv_42`, los carteles, que falte un avión a la vuelta y la música. Lo que dice la radio de Martín es ficción, no un comunicado real.
 
 | Hecho que aparece | Fuente |

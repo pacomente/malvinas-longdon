@@ -10,6 +10,9 @@ uniform sampler2D ruido : filter_linear_mipmap_anisotropic, repeat_enable;
 /// Sin textura (tanques y bomba): un solo color.
 uniform bool lisa = false;
 uniform vec4 tono : source_color = vec4(1.0);
+/// Lisa pero de dos colores: oscura arriba y clara abajo.
+uniform bool dos_tonos = false;
+uniform vec4 tono_abajo : source_color = vec4(1.0);
 uniform float gastado = 1.0;
 /// Para que los cuatro no sean iguales.
 instance uniform float cual = 0.0;
@@ -33,6 +36,11 @@ void fragment() {
 	bool plana = a.y > a.z;
 	vec2 q = plana ? p.xz : p.xy + vec2(0.0, 9.0);
 	vec3 c = lisa ? tono.rgb : texture(pintura, UV).rgb;
+	if (dos_tonos) {
+		float corte = -0.30 + 0.09 * sin(p.x * 0.9) + 0.05 * (texture(ruido, vec2(p.x * 0.07, 0.3)).r - 0.5);
+		float baja = abs(p.z) > 1.05 ? smoothstep(0.05, -0.05, n.y) : max(smoothstep(corte + 0.02, corte - 0.02, p.y), smoothstep(-0.80, -0.90, n.y));
+		c = mix(tono.rgb, tono_abajo.rgb, p.y > 0.9 && abs(p.z) < 1.9 && p.x < -4.0 && n.y < -0.5 ? 1.0 : baja);
+	}
 	vec3 o = lisa ? vec3(1.0, 0.45, 0.0) : texture(orm, UV).rgb;
 	if (!lisa) {
 		// Tierra más ocre y verde más oliva; insignias y panza quedan como están
