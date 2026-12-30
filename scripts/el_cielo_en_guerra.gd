@@ -164,6 +164,8 @@ func _la_ida() -> void:
 	_cine.pasar_de_largo()
 	await _hasta_el(65.6)
 	_cine.pulso = 1.8
+	# Otro tramo de costa: acá la tierra se mete en el camino
+	_vuelo.acercar_islas(5200.0, 350.0)
 	_cine.plano(Vector3(4, 5.0, 58), Vector3(10, 1.0, -80), 38.0, _vuelo, 9.0, Vector3(4, 4.0, 74), Vector3(11, 2.0, -80), 30.0)
 	await _hasta_el(DURA_LA_IDA)
 
