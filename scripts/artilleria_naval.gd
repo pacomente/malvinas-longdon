@@ -98,7 +98,8 @@ func _process(delta: float) -> void:
 		_fogon.scale = Vector3.ONE * clampf(lejos / 500.0, 1.0, 3.5)
 		_luz.light_energy = 40.0
 		_humo.restart()
-		Sonidos.tocar_en(&"explosion_lejos", buque.position.limit_length(500.0))
+		RuidosVuelo.de_lejos(&"canon_buque", buque.position, 1.8)
+		antiaerea.pique_en_el_agua(buque.position + vuelo.lugar())
 	if misiles > 0.0:
 		_falta_misil -= delta
 		if _falta_misil <= 0.0 and lejos > 900.0 and lejos < 3600.0:

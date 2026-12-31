@@ -29,6 +29,9 @@ var crucero := Vector2(215.0, 262.0)
 ## A cuántos metros sobre el mar está el suelo en ese punto del mundo. Sin tierra, 0.
 var suelo := Callable()
 
+## Cuántas veces pesa lo que pesa.
+var carga := 1.0
+
 var _raton := Vector2.ZERO
 var _camara := Camera3D.new()
 var _capa := CanvasLayer.new()
@@ -43,6 +46,7 @@ var _cabina: Cabina
 ## Cómo estaba la imagen antes de volar.
 var _habia_taa := false
 var _cabeza := Vector3.ZERO
+var ruidos: RuidosVuelo
 
 
 func _init(de: Vuelo) -> void:
@@ -75,6 +79,12 @@ func empezar(cual: int) -> void:
 	activo = true
 	_capa.show()
 	_camara.make_current()
+	if ruidos == null:
+		ruidos = RuidosVuelo.new()
+		ruidos.vuelo = vuelo
+		ruidos.tablero = tablero
+		ruidos.crucero = crucero
+		add_child(ruidos)
 	_nitido(true)
 	mirar_desde(adentro)
 	_ver(1.0)
@@ -83,6 +93,9 @@ func empezar(cual: int) -> void:
 func terminar() -> void:
 	activo = false
 	_nitido(false)
+	if ruidos:
+		ruidos.queue_free()
+		ruidos = null
 	if _cabina:
 		vuelo.vaciar_cabina(vuelo.mio, false)
 		_cabina.queue_free()
@@ -116,6 +129,8 @@ func mirar_desde(cabina: bool) -> void:
 		_cabina.visible = cabina
 		_cabina.instrumentos.render_target_update_mode = SubViewport.UPDATE_ALWAYS if cabina else SubViewport.UPDATE_DISABLED
 		vuelo.vaciar_cabina(vuelo.mio, cabina)
+	if ruidos:
+		ruidos.adentro = cabina
 	_camara.near = 0.06 if cabina else 0.3
 	tablero.en_cabina = cabina
 
@@ -167,6 +182,7 @@ func _process(delta: float) -> void:
 	if trepa < 0.0 and alto < 26.0:
 		trepa *= lerpf(0.10, 1.0, smoothstep(5.0, 26.0, alto))
 	trepa = maxf(trepa, _loma_adelante() * (1.0 - 0.6 * maxf(-mando.y, 0.0)))
+	var antes := g.x
 	g.x = lerpf(g.x, trepa, 1.0 - exp(-3.4 * delta))
 	g.z = lerpf(g.z, -mando.x * LADEA, 1.0 - exp(-3.6 * delta))
 	vuelo.giro = g
@@ -175,6 +191,11 @@ func _process(delta: float) -> void:
 	vuelo.rapidez = move_toward(vuelo.rapidez, motor, 22.0 * delta)
 	vuelo.altura = minf(vuelo.altura + sin(g.x) * vuelo.rapidez * delta, 2400.0)
 	alto = sobre_el_suelo()
+	# Las fuerzas G: lo que tira la trompa más lo que aprieta el viraje
+	var tira := (g.x - antes) / maxf(delta, 0.001) * vuelo.rapidez / 9.8 * 0.5 + 1.0 / maxf(cos(g.z), 0.35)
+	carga = lerpf(carga, clampf(tira, -2.0, 8.0), 1.0 - exp(-4.0 * delta))
+	ruidos.carga = carga
+	ruidos.alto = alto
 	vuelo.sacudida = lerpf(2.0, 0.7, smoothstep(8.0, 200.0, alto))
 	if alto < PISO:
 		sacudir(1.0)

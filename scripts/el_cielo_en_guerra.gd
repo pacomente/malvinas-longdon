@@ -31,6 +31,7 @@ const PASA_A := 34.0
 var trecho := Trecho.IDA
 
 var _vuelo: Vuelo
+var _cosas: Bahia
 var _orquesta := AudioStreamPlayer.new()
 var _aviadores := AudioStreamPlayer.new()
 var _escondidos: Array[Node3D] = []
@@ -223,6 +224,8 @@ func _el_vuelo_bajo() -> void:
 	_pantalla.mostrar_objetivo("")
 	($Pantalla/Telon as ColorRect).color.a = 1.0
 	_fuego.queue_free()
+	if is_instance_valid(_cosas):
+		_cosas.queue_free()
 	_vuelo.quitar_buques()
 	_vuelo.quitar_costas()
 	_vuelo.despoblar()
@@ -246,6 +249,7 @@ func _ver_nitido(si: bool) -> void:
 	var m := ($Pantalla/Pelicula as ColorRect).material as ShaderMaterial
 	m.set_shader_parameter("nitidez", 0.55 if si else 0.0)
 	m.set_shader_parameter("borde", 0.20 if si else 0.42)
+	m.set_shader_parameter("grano", 0.018 if si else 0.035)
 	m.set_shader_parameter("gotas", 0.0)
 
 
@@ -297,7 +301,10 @@ func _mojar(delta: float) -> void:
 	var sobre_agua := _piloto.vuelo.tierra(_piloto.vuelo.lugar()) <= 0.0
 	var quiere := (1.0 - smoothstep(9.0, 30.0, _piloto.vuelo.altura)) if sobre_agua else 0.0
 	_mojado = lerpf(_mojado, quiere, 1.0 - exp(-0.8 * delta))
-	(($Pantalla/Pelicula as ColorRect).material as ShaderMaterial).set_shader_parameter("gotas", _mojado)
+	var m := ($Pantalla/Pelicula as ColorRect).material as ShaderMaterial
+	m.set_shader_parameter("gotas", _mojado)
+	# En un viraje muy apretado se va la sangre de la cabeza: los bordes se cierran
+	m.set_shader_parameter("borde", 0.20 + 0.75 * smoothstep(2.6, 6.0, absf(_piloto.carga)))
 
 
 ## Volar alto llena la barra; volar bajo la vacía.
@@ -379,6 +386,8 @@ func _volar() -> bool:
 		for z: float in [600.0, -1300.0, -3100.0, -5200.0, -7400.0]:
 			var p := _vuelo.en_las_islas(_ruta(z) + (420.0 if int(z) % 400 == 0 else -380.0), z)
 			_fuego.bocas.append(p + Vector3.UP * (_vuelo.tierra(p) + 3.0))
+		_fuego.armar_puestos()
+		var falta_pique := [1.5]
 		_fuego.error = 58.0
 		_fuego.cada = 0.75
 		_fuego.tira = true
@@ -387,6 +396,10 @@ func _volar() -> bool:
 		var faltan := [-900.0, -5600.0]
 		if not await _mientras(func() -> bool:
 			var z := _en_la_ruta().y
+			falta_pique[0] -= get_process_delta_time()
+			if falta_pique[0] <= 0.0:
+				falta_pique[0] = randf_range(1.6, 3.4)
+				_fuego.pique_en_tierra()
 			if not faltan.is_empty() and z < faltan[0]:
 				faltan.pop_front()
 				var p := _vuelo.en_las_islas(_ruta(z - 1500.0) + 260.0, z - 1500.0)
@@ -415,6 +428,10 @@ func _la_bahia() -> bool:
 	_vuelo.estelas.dano = _piloto.tablero.dano
 	var cerca := _vuelo.en_las_islas(_ruta(-LARGO) + 120.0, -LARGO - 4600.0)
 	_poner_bahia(cerca)
+	if is_instance_valid(_cosas):
+		_cosas.queue_free()
+	_cosas = Bahia.new(_vuelo, cerca)
+	_vuelo.add_child(_cosas)
 	var flota: Array[Node3D] = [
 		_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca, -PI * 0.5 + 0.35),
 		_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(-1100, 0, -1500), -PI * 0.5 - 0.3),
@@ -469,7 +486,7 @@ func _soltar_y_pasar(buque: Vector3) -> void:
 	_pantalla.mostrar_objetivo("")
 	_piloto.tablero.volver = null
 	_piloto.sostiene = PASA_A
-	Sonidos.tocar(&"mag_cerrojo")
+	Sonidos.tocar(&"suelta_bombas")
 	var bombas: Array[Node3D] = []
 	var cuerpo := CapsuleMesh.new()
 	cuerpo.radius = 0.24
@@ -510,6 +527,7 @@ func _soltar_y_pasar(buque: Vector3) -> void:
 	_piloto.ver_tablero(false)
 	await _esperar(0.35)
 	_fuego.estallar(buque + Vector3.UP * 6.0, a)
+	Sonidos.tocar(&"explosion_buque")
 	Sonidos.tocar(&"golpe_buque")
 	_piloto.sostiene = PASA_A + 35.0
 	await _esperar(1.7)
@@ -518,6 +536,7 @@ func _soltar_y_pasar(buque: Vector3) -> void:
 	var aca := buque - a * 190.0 - a.cross(Vector3.UP) * 165.0
 	aca.y = 9.0
 	ojo.fov = 44.0
+	Sonidos.tocar(&"avion_pasa")
 	var va := 0.0
 	while va < 4.6:
 		ojo.position = aca + Vector3(0, sin(va * 1.1) * 0.5, 0) + a * va * 3.0 - _vuelo.lugar()
@@ -531,6 +550,7 @@ func _soltar_y_pasar(buque: Vector3) -> void:
 func _al_que_le_dan() -> void:
 	_golpes += 1
 	_piloto.sacudir(1.0)
+	_piloto.ruidos.le_dieron()
 	_piloto.tablero.dano = _golpes / float(AGUANTA)
 	_vuelo.estelas.dano = _piloto.tablero.dano
 	if _golpes >= AGUANTA and _perdio == "":

@@ -105,12 +105,30 @@ func _vuela() -> void:
 	_revisar("los compañeros no se meten en la tierra", range(4).all(func(i: int) -> bool:
 		var p := _c._vuelo.lugar() + _c._vuelo.avion(i).position
 		return p.y > _c._vuelo.tierra(p) + 2.0))
+	var filtro := AudioServer.get_bus_effect(AudioServer.get_bus_index(RuidosVuelo.CANAL), 0) as AudioEffectLowPassFilter
+	_revisar("desde la cabina, lo de afuera llega apagado", filtro.cutoff_hz < 4000.0 and Sonidos.sonando(&"respira_mascara"))
+	await _tecla(KEY_V)
+	_revisar("y desde afuera se oye entero", filtro.cutoff_hz > 15000.0)
+	await _tecla(KEY_V)
 	var misiles := [0]
+	var oidos := {}
 	_c._fuego.sale_misil.connect(func() -> void: misiles[0] += 1)
+	get_tree().node_added.connect(func(n: Node) -> void:
+		if n is AudioStreamPlayer3D or n is AudioStreamPlayer:
+			_anotar.call_deferred(n, oidos))
 	_revisar("les tiran", await _hasta(func() -> bool: return _c._fuego.tira and _c._fuego._tiros.size() > 5, 60.0))
 	_revisar("el que recibe un golpe queda dañado", await _hasta(func() -> bool: return _c._golpes > 0, 90.0) and _c._piloto.tablero.dano > 0.0)
 	_revisar("sale a la bahía, con tres buques", await _hasta(func() -> bool: return _c._paso == 3 and _c._vuelo._buques.size() == 3, 200.0))
 	_revisar("en el valle le tiraron dos misiles", misiles[0] >= 2)
+	_revisar("en la bahía hay lanchas y un helicóptero", is_instance_valid(_c._cosas) and _c._cosas._lanchas.size() >= 6 and _c._cosas._heli.is_visible_in_tree())
+	var faltan := ["misil_tiran", "misil_motor", "misil_revienta", "canon_aa"].filter(func(x: String) -> bool: return not oidos.has(x))
+	_revisar("se oyen el misil y los cañones %s" % [faltan], faltan.is_empty())
+
+
+## Apunta qué sonido es, por el nombre del archivo.
+func _anotar(n: Node, oidos: Dictionary) -> void:
+	if is_instance_valid(n) and n.get("stream") != null:
+		oidos[(n.get("stream") as Resource).resource_path.get_file().get_basename().rstrip("_0123456789")] = true
 
 
 func _espacio() -> void:

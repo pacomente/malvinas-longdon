@@ -49,6 +49,7 @@ func _ready() -> void:
 		else:
 			await RenderingServer.frame_post_draw
 		if filma and toca:
+			_que_hay()
 			get_viewport().get_texture().get_image().save_jpg("%s/%s_%06.1f.jpg" % [args[0], cual, t], 0.93)
 		if c.trecho != va:
 			va = c.trecho
@@ -61,6 +62,18 @@ func _ready() -> void:
 		return
 	# Cerrar bien tarda minutos con el dibujo por software
 	OS.kill(OS.get_process_id())
+
+
+## QUE=x,y dice qué cosas se dibujan cerca de ese punto de la foto.
+func _que_hay() -> void:
+	if not OS.has_environment("QUE"):
+		return
+	var en := OS.get_environment("QUE").split_floats(",")
+	var ojo := get_viewport().get_camera_3d()
+	for n: Node in find_children("*", "GeometryInstance3D", true, false):
+		var g := n as GeometryInstance3D
+		if g.is_visible_in_tree() and not ojo.is_position_behind(g.global_position) and ojo.unproject_position(g.global_position).distance_to(Vector2(en[0], en[1])) < 60.0:
+			print("AHI ", get_path_to(g), " ", g.global_position.round(), " ", g.scale)
 
 
 func _desde(c: ElCieloEnGuerra, cual: int) -> void:

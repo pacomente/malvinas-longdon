@@ -256,6 +256,29 @@ Son capturas de movimiento de personas reales, de la base de Carnegie Mellon: "T
 - Pintura gastada, vidrio y piloto del Skyhawk: propios, encima del modelo del autor (shaders/pintura_avion.gdshader, shaders/vidrio_cabina.gdshader).
 - Nubes y mar: propios (herramientas/generar_nubes.py, shaders/nubes.gdshader y shaders/oceano.gdshader).
 - Matas, alambrados, ovejas, estancias, gaviotas, chaparrones y estelas (0.39.0): propios, hechos por código (scripts/paisaje.gd, scripts/aves.gd, scripts/estelas.gd). Las piedras del valle son los mismos escaneos de Poly Haven que ya usa Longdon.
+- **Sonidos del vuelo (0.41.0, assets/audio/Vuelo)**, grabaciones CC0 1.0 de freesound.org (licencia vista en la página de cada una), cortadas y mezcladas con herramientas/mezclar_vuelo.py. Los recortes de partida están en herramientas/sonidos_base:
+  - El misil que sale: "M142 HIMARS Rocket Launch 8", de qubodup. https://freesound.org/s/854476/
+  - El motor del misil: "Rocket Launch Boost and Burning", de TheLittleCrow. https://freesound.org/s/774245/
+  - La turbina desde afuera: "Afterburner", de JSK_Productions. https://freesound.org/s/829068/
+  - Aviones que pasan: "Jet Plane 6", de clif_creates. https://freesound.org/s/251962/
+  - El estampido del misil que pasa: "G08-18-Aircraft-Sonic Boom", de craigsmith. https://freesound.org/s/437881/
+  - Explosiones: "massive explosion", de Hugofski. https://freesound.org/s/177556/
+  - Explosiones con pedazos: "S17-28 Large explosion with debris", de craigsmith. https://freesound.org/s/674899/
+  - Cañones antiaéreos: "Autocannon Three Shot Burst", de qubodup. https://freesound.org/s/854186/
+  - Cañones de los buques: "Navy Battleship Soundscape", de qubodup. https://freesound.org/s/162365/
+  - Cañones de los buques: "Howitzer", de qubodup. https://freesound.org/s/161343/
+  - Balas que pasan: "Bullet Fly By with Ricochet", de harrisonlace. https://freesound.org/s/886465/
+  - Balas que pasan: "Bullet Crack", de morganpurkis. https://freesound.org/s/386854/
+  - Golpes en el fuselaje: "Hard metal impact", de ronnyver. https://freesound.org/s/488589/
+  - Golpes en el fuselaje: "S31-15 Shooting gallery", de craigsmith. https://freesound.org/s/675951/
+  - El vidrio que se raja: "Hard Glass Impact", de deleted_user_3656686. https://freesound.org/s/418194/
+  - Columnas de agua: "Big Water Splash", de qubodup. https://freesound.org/s/442773/
+  - La turbina desde afuera: "Jet Fighter Views", de qubodup. https://freesound.org/s/162445/
+  - La chapa que vibra: "Metal Locker Low Rattle", de IENBA. https://freesound.org/s/849833/
+  - La respiración del piloto: "Heavy Breathing", de DataJuggler. https://freesound.org/s/750258/
+  - El aviso del misil: "Missile Lock Warning", de Qvantor. https://freesound.org/s/882940/
+  - El helicóptero: "Helicopter Fly By", de altfuture. https://freesound.org/s/175000/
+- Cañones en tierra, lanchas, helicóptero y espejos de la 0.41.0 (scripts/puesto.gd, bahia.gd, shaders/espejo.gdshader): propios, hechos por código.
 
 ## Tráiler (el video, no el juego)
 

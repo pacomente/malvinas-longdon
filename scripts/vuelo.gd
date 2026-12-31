@@ -546,6 +546,7 @@ func vaciar_cabina(cual: int, si: bool) -> void:
 		if m.is_in_group(&"piloto_de_afuera"):
 			m.visible = not si
 			continue
+		m.set_instance_shader_parameter("de_adentro", 1.0 if si else 0.0)
 		for i in m.mesh.get_surface_count():
 			var suyo := m.mesh.surface_get_material(i)
 			if suyo and suyo.resource_name in de_la_cabina:

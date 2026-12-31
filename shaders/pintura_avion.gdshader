@@ -16,6 +16,8 @@ uniform vec4 tono_abajo : source_color = vec4(1.0);
 uniform float gastado = 1.0;
 /// Para que los cuatro no sean iguales.
 instance uniform float cual = 0.0;
+/// 1 en el avión que se mira desde los ojos del piloto: los marcos, por dentro, van pintados de oscuro.
+instance uniform float de_adentro = 0.0;
 
 varying vec3 p;
 varying vec3 nm;
@@ -85,6 +87,13 @@ void fragment() {
 	float grueso = max(fwidth(q.x), fwidth(q.y));
 	float remache = smoothstep(0.0075, 0.0045, length(r)) * (1.0 - smoothstep(0.003, 0.010, grueso));
 	c *= 1.0 - remache * 0.38;
+	// Por dentro, los marcos: pintura mate verde oscura, gastada en los cantos
+	float marco = de_adentro * (1.0 - smoothstep(1.25, 1.75, length(VERTEX)));
+	vec3 oscuro = mix(vec3(0.030, 0.036, 0.028), vec3(0.052, 0.060, 0.046), manchas) * (0.8 + 0.4 * pela);
+	oscuro = mix(oscuro, vec3(0.13, 0.13, 0.115), smoothstep(0.66, 0.70, pela) * smoothstep(0.60, 0.68, corre_fina) * 0.4);
+	c = mix(c, oscuro * (1.0 - remache * 0.5), marco);
+	metal *= 1.0 - marco;
+	humo = mix(humo, 1.0, marco);
 	ALBEDO = c;
 	AO = o.r;
 	ROUGHNESS = clamp(mix(o.g * 0.92 + (t - 0.5) * 0.14 + mugre * 0.18 - 0.06, 0.34, metal) + humo * 0.3, 0.25, 0.95);
@@ -92,6 +101,6 @@ void fragment() {
 	SPECULAR = 0.5;
 	if (!lisa) {
 		NORMAL_MAP = texture(relieve, UV).rgb;
-		NORMAL_MAP_DEPTH = 1.5;
+		NORMAL_MAP_DEPTH = 1.5 * (1.0 - marco);
 	}
 }

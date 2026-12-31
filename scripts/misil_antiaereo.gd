@@ -20,9 +20,12 @@ var sigue := true
 
 var _tiempo := 0.0
 var _cerca := INF
+var _antes := -1.0
 var _rastro: Rastros
 var _cuerpo := Node3D.new()
 var _listo := false
+var _motor: AudioStreamPlayer3D
+var _paso := false
 
 
 func _init(de: Vuelo, desde: Vector3, hacia: Vector3) -> void:
@@ -56,7 +59,7 @@ func _ready() -> void:
 		a.rotation.z = gira * PI * 0.5
 		_cuerpo.add_child(a)
 	var fuego := QuadMesh.new()
-	fuego.size = Vector2.ONE * 6.0
+	fuego.size = Vector2.ONE * 3.2
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -65,7 +68,7 @@ func _ready() -> void:
 	m.billboard_keep_scale = true
 	m.render_priority = 3
 	m.disable_fog = true
-	m.albedo_color = Color(5.0, 4.0, 2.8)
+	m.albedo_color = Color(5.0, 3.0, 1.4)
 	m.albedo_texture = Mancha.resplandor()
 	fuego.material = m
 	var f := MeshInstance3D.new()
@@ -73,7 +76,11 @@ func _ready() -> void:
 	f.mesh = fuego
 	f.position.z = 1.1
 	_cuerpo.add_child(f)
-	Sonidos.tocar_en(&"explosion_media", (donde - vuelo.lugar()).limit_length(400.0))
+	RuidosVuelo.de_lejos(&"misil_tiran", (donde - vuelo.lugar()).limit_length(900.0), 0.5)
+	_motor = RuidosVuelo.en(&"misil_motor", Vector3.ZERO)
+	_motor.reparent(self, false)
+	_motor.position = Vector3.ZERO
+	_motor.volume_db = -30.0
 	_poner()
 
 
@@ -82,7 +89,7 @@ func _poner() -> void:
 	if va.length() > 0.1:
 		_cuerpo.basis = Basis.looking_at(va, Vector3.UP if absf(va.normalized().y) < 0.95 else Vector3.RIGHT)
 	# De lejos el fuego tiene que verse
-	(_cuerpo.get_node("Fuego") as Node3D).scale = Vector3.ONE * clampf(position.length() / 260.0, 0.7, 6.0) * randf_range(0.8, 1.2)
+	(_cuerpo.get_node("Fuego") as Node3D).scale = Vector3.ONE * clampf(position.length() / 140.0, 0.4, 11.0) * randf_range(0.8, 1.2)
 
 
 func _process(delta: float) -> void:
@@ -117,6 +124,7 @@ func _process(delta: float) -> void:
 	lejos = donde.distance_to(yo)
 	var se_va := lejos > _cerca + 6.0
 	_cerca = minf(_cerca, lejos)
+	_oirse(lejos, delta)
 	var piso := float(suelo.call(donde)) if suelo.is_valid() else 0.0
 	if lejos < REVIENTA:
 		_terminar(true)
@@ -124,9 +132,21 @@ func _process(delta: float) -> void:
 		_terminar(false)
 
 
+## El motor se oye más agudo mientras se acerca. Un instante antes de cruzarse suena el zumbido de la pasada.
+func _oirse(lejos: float, delta: float) -> void:
+	var viene := (_antes - lejos) / maxf(delta, 0.001) if _antes > 0.0 else 0.0
+	_antes = lejos
+	_motor.volume_db = move_toward(_motor.volume_db, 4.0, 60.0 * delta)
+	_motor.pitch_scale = lerpf(_motor.pitch_scale, clampf(340.0 / maxf(340.0 - viene * 0.55, 150.0), 0.62, 1.75), 1.0 - exp(-10.0 * delta))
+	if not _paso and viene > 60.0 and lejos < viene * 0.75:
+		_paso = true
+		RuidosVuelo.en(&"misil_pasa", position.limit_length(60.0))
+
+
 func _terminar(le_dio: bool) -> void:
 	_listo = true
 	_cuerpo.hide()
+	_motor.queue_free()
 	if le_dio:
 		pego.emit()
 	else:

@@ -39,11 +39,17 @@ var _falta_tiro := 0.0
 var _falta_granada := 0.8
 var _falta_sonido := 0.0
 var _turno := 0
+var _callan := 0.0
 
 
 var _misiles: Array = []
 var _estallidos: Array = []
 var _fogonazos: Array[MeshInstance3D] = []
+## Los cañones que se ven en tierra, por lugar.
+var _puestos: Dictionary[Vector3, PuestoAntiaereo] = {}
+var _tierras: Array[GPUParticles3D] = []
+var _donde_tierra: Array[Vector3] = []
+var _tierra := 0
 
 
 func _init(de: Vuelo) -> void:
@@ -76,9 +82,22 @@ func _ready() -> void:
 		l.light_energy = 0.0
 		_bolas[i].add_child(l)
 		_luces.append(l)
+	for i in 8:
+		_tierras.append(_de_una(Mancha.HUMO, true, 18, 2.6, 7.0, Vector3.UP, 26.0, Vector2(6, 19), Vector3(1.5, -9, 0.5), Color(0.23, 0.17, 0.11, 0.92)))
+		_donde_tierra.append(Vector3.ZERO)
 	for i in CHORROS:
 		_chorros.append(_columna())
 		_donde_chorro.append(Vector3.ZERO)
+
+
+## Pone un cañón con su gente en cada boca que esté en tierra.
+func armar_puestos() -> void:
+	for b in bocas:
+		if _piso(b) > 0.0 and not _puestos.has(b):
+			var p := PuestoAntiaereo.new(vuelo, Vector3(b.x, _piso(b) - 0.1, b.z))
+			add_child(p)
+			p.armar_polvo(self)
+			_puestos[b] = p
 
 
 ## Hay uno en el aire que todavía lo sigue.
@@ -117,6 +136,9 @@ func limpiar() -> void:
 			e.queue_free()
 	_estallidos.clear()
 	bocas.clear()
+	for p: PuestoAntiaereo in _puestos.values():
+		p.queue_free()
+	_puestos.clear()
 	_tiros.clear()
 	_granadas.clear()
 	_malla.multimesh.visible_instance_count = 0
@@ -151,6 +173,7 @@ func _process(delta: float) -> void:
 	for f in _fogonazos:
 		f.position = (f.get_meta("donde") as Vector3) - vuelo.lugar()
 		f.scale = (f.scale * exp(-22.0 * delta)).max(Vector3.ONE * 0.001)
+	_callan -= delta
 	var yo := vuelo.lugar()
 	if tira and not bocas.is_empty():
 		_tirar(yo, delta)
@@ -163,6 +186,14 @@ func _process(delta: float) -> void:
 			t.queda = 0.0
 			if _piso(t.p) <= 0.0 and t.p.distance_to(yo) < 700.0:
 				_salpica(t.p)
+			elif _piso(t.p) > 0.0 and t.p.distance_to(yo) < 900.0:
+				levantar_tierra(t.p, 0.45)
+		# La que pasa pegada, zumba
+		if not t.has("paso") and t.p.distance_squared_to(yo) < 45.0 * 45.0:
+			t.paso = true
+			if _callan <= 0.0:
+				_callan = 0.14
+				RuidosVuelo.en(&"zumba", t.p - yo)
 		if t.queda > 0.0 and va < TRAZADORAS:
 			var v: Vector3 = t.v.normalized()
 			_malla.multimesh.set_instance_transform(va, Transform3D(Basis.looking_at(v, Vector3.UP if absf(v.y) < 0.95 else Vector3.RIGHT).scaled_local(_grosor((t.p - yo).length())), t.p - yo))
@@ -177,6 +208,8 @@ func _process(delta: float) -> void:
 	for i in BOLAS:
 		_bolas[i].position = _donde_bola[i] - yo
 		_luces[i].light_energy = move_toward(_luces[i].light_energy, 0.0, 160.0 * delta)
+	for i in _tierras.size():
+		_tierras[i].position = _donde_tierra[i] - yo
 	for i in CHORROS:
 		_chorros[i].position = _donde_chorro[i] - yo
 
@@ -208,12 +241,14 @@ func _tirar(yo: Vector3, delta: float) -> void:
 		var tarda := b.distance_to(yo) / RAPIDAS
 		var hacia := yo + corre * tarda + Vector3(randfn(0, 22), randfn(6, 14) + 4.9 * tarda * tarda, randfn(0, 22))
 		_fogonazo(cual, b)
+		if _puestos.has(b):
+			_puestos[b].tiro()
 		_tiros.append({"p": b, "v": (hacia - b).normalized() * RAPIDAS, "queda": tarda * 1.7 + 0.5})
 	_falta_sonido -= delta
 	if _falta_sonido <= 0.0:
-		_falta_sonido = randf_range(0.5, 1.1)
+		_falta_sonido = randf_range(0.35, 0.9)
 		var b: Vector3 = cerca.pick_random()
-		Sonidos.tocar_en(&"explosion_lejos", (b - yo).limit_length(500.0))
+		RuidosVuelo.de_lejos(&"canon_aa", b - yo, 1.6)
 	_falta_granada -= delta
 	if _falta_granada <= 0.0:
 		_falta_granada = cada * randf_range(0.6, 1.4)
@@ -230,7 +265,7 @@ func _revienta(p: Vector3, yo: Vector3, lastima := true) -> void:
 	_luces[_bola].light_energy = 30.0
 	_bola = (_bola + 1) % BOLAS
 	var lejos := p.distance_to(yo)
-	Sonidos.tocar_en(&"explosion_media", p - yo)
+	RuidosVuelo.en(&"misil_revienta" if lejos < 90.0 else &"explosion_media", p - yo)
 	Sonidos.temblo.emit(0.5 * (1.0 - smoothstep(20.0, 160.0, lejos)))
 	if p.y < 26.0 and _piso(p) <= 0.0:
 		_salpica(p)
@@ -255,9 +290,47 @@ func explotar(p: Vector3, mide := 1.0, arde := false) -> Estallido:
 	return e
 
 
+## La tierra y las piedras que vuelan donde pega algo.
+func levantar_tierra(p: Vector3, mide := 1.0) -> void:
+	_donde_tierra[_tierra] = Vector3(p.x, _piso(p), p.z)
+	_tierras[_tierra].position = _donde_tierra[_tierra] - vuelo.lugar()
+	_tierras[_tierra].scale = Vector3.ONE * mide
+	_tierras[_tierra].restart()
+	_tierra = (_tierra + 1) % _tierras.size()
+
+
+## Un proyectil grande que se quedó corto: pega en la ladera, adelante.
+func pique_en_tierra() -> void:
+	var lado := vuelo.adelante().cross(Vector3.UP)
+	var p := vuelo.lugar() + vuelo.adelante() * randf_range(260.0, 480.0) + lado * randf_range(50.0, 150.0) * (1.0 if randf() < 0.5 else -1.0)
+	if _piso(p) <= 0.0:
+		return
+	p.y = _piso(p) + 3.0
+	levantar_tierra(p, 2.4)
+	explotar(p, 0.22)
+	RuidosVuelo.de_lejos(&"explosion_media", p - vuelo.lugar())
+
+
+## Lo que tira el cañón del buque: cae cerca del avión y levanta una columna de agua.
+func pique_en_el_agua(desde: Vector3) -> void:
+	var tarda := clampf(desde.distance_to(vuelo.lugar()) / 800.0, 0.4, 3.0)
+	await get_tree().create_timer(tarda, false).timeout
+	if not tira:
+		return
+	var lado := vuelo.adelante().cross(Vector3.UP)
+	var p := vuelo.lugar() + vuelo.adelante() * randf_range(230.0, 420.0) + lado * randf_range(45.0, 130.0) * (1.0 if randf() < 0.5 else -1.0)
+	if _piso(p) > 0.0:
+		return
+	for k in 3:
+		_salpica(p + Vector3(randf_range(-7, 7), 0, randf_range(-7, 7)))
+		_chorros[posmod(_chorro - 1, CHORROS)].scale = Vector3.ONE * randf_range(1.6, 2.6)
+	RuidosVuelo.de_lejos(&"agua_salta", p - vuelo.lugar())
+
+
 func _salpica(p: Vector3) -> void:
 	_donde_chorro[_chorro] = Vector3(p.x, 0.0, p.z)
 	_chorros[_chorro].position = _donde_chorro[_chorro] - vuelo.lugar()
+	_chorros[_chorro].scale = Vector3.ONE
 	_chorros[_chorro].restart()
 	_chorro = (_chorro + 1) % CHORROS
 

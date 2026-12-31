@@ -134,8 +134,8 @@ func _mata(s: SurfaceTool, donde: Vector3, hojas: int, alto: float, abre: float)
 		var lado := Vector3(-sale.z, 0, sale.x) * _azar.randf_range(0.045, 0.085)
 		var va := _azar.randf_range(0.25, 1.0) * abre
 		var punta := sale * va + Vector3.UP * alto * (1.15 - va * 0.55) * _azar.randf_range(0.8, 1.1)
-		var n := (sale * 0.5 + Vector3.UP).normalized()
-		for v: Array in [[-lado * 1.5, 0.42], [lado * 1.5, 0.42], [punta, 1.12]]:
+		var n := (sale * 0.15 + Vector3.UP).normalized()
+		for v: Array in [[-lado * 1.5, 0.62], [lado * 1.5, 0.62], [punta, 1.45]]:
 			s.set_normal(n)
 			s.set_color(Color(paja.r * v[1], paja.g * v[1], paja.b * v[1]))
 			s.add_vertex(donde + v[0])

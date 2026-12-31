@@ -42,7 +42,7 @@ vec3 doble(sampler2D t, vec2 q, float chico, float grande) {
 float capas(vec2 q, float y) {
 	vec2 r = mat2(vec2(0.913, -0.408), vec2(0.408, 0.913)) * q;
 	r.x += y * 0.7;
-	r += (vec2(texture(ruido, q * 0.0043).r, texture(ruido, q.yx * 0.0051).r) - 0.5) * vec2(26.0, 60.0);
+	r += (vec2(texture(ruido, q * 0.0043).r, texture(ruido, q.yx * 0.0051).r) - 0.5) * vec2(11.0, 20.0);
 	return texture(ruido, r * vec2(0.026, 0.0052)).r * 0.45 + texture(ruido, r * vec2(0.071, 0.017) + 0.3).r * 0.30 + texture(ruido, r * vec2(0.19, 0.055) + 0.6).r * 0.25;
 }
 
@@ -52,6 +52,7 @@ void fragment() {
 	float n2 = texture(ruido, q * 0.0071).r;
 	float n3 = texture(ruido, q.yx * 0.031 + punto.y * 0.013).r;
 	float n4 = texture(ruido, q * 0.13).r;
+	float n3b0 = texture(ruido, q * 0.023 + 0.7).r;
 	float lejos = length(VERTEX);
 	float de_cerca = 1.0 - smoothstep(300.0, 2400.0, lejos);
 	float al_lado = 1.0 - smoothstep(60.0, 500.0, lejos);
@@ -68,7 +69,7 @@ void fragment() {
 	float cap = capas(q, punto.y);
 	float parado = smoothstep(0.86, 0.72, rel.z + (n3 - 0.5) * 0.16);
 	float de_mapa = smoothstep(0.050, 0.016, max(c.r, c.g) - c.b) * smoothstep(0.05, 0.12, gris);
-	float asoma = smoothstep(0.605, 0.665, cap + (0.93 - rel.z) * 0.34 + (n2 - 0.5) * 0.22 + (n4 - 0.5) * 0.10 - 0.05 * (1.0 - smoothstep(60.0, 240.0, punto.y)));
+	float asoma = smoothstep(0.605, 0.665, cap + (0.93 - rel.z) * 0.34 + (n2 - 0.5) * 0.22 + (n4 - 0.5) * 0.10 - 0.085 * (1.0 - smoothstep(70.0, 220.0, punto.y)));
 	float roca = clamp(max(max(parado, asoma), de_mapa * smoothstep(0.40, 0.56, cap * 0.6 + n3 * 0.4)), 0.0, 1.0);
 	// El pasto
 	vec3 p1 = doble(pasto, q, 0.105, 0.0231) / vec3(0.43, 0.31, 0.20);
@@ -82,16 +83,32 @@ void fragment() {
 	suelo *= mix(vec3(1.0), vec3(1.04, 0.70, 0.50), smoothstep(0.56, 0.66, n2 * 0.7 + n4 * 0.3) * 0.65);
 	suelo *= mix(vec3(1.0), vec3(0.74, 0.92, 0.52), smoothstep(0.56, 0.68, n1 * 0.6 + n3 * 0.4) * 0.5);
 	// La cuarcita: gris clara, partida en capas, con líquenes y grietas oscuras
-	vec3 p2 = doble(piedra, q + punto.y * vec2(0.6, 0.4), 0.071, 0.0163);
+	// En la pared la piedra se mira de frente: desde arriba saldría estirada
+	float pared = smoothstep(0.90, 0.66, rel.z);
+	float de_costado = smoothstep(0.35, 0.65, abs(rel.x) / max(abs(rel.x) + abs(rel.y), 0.001));
+	vec2 cara_x = vec2(q.y, -punto.y * 1.25);
+	vec2 cara_z = vec2(q.x, -punto.y * 1.25);
+	vec3 p2 = doble(piedra, q, 0.071, 0.0163);
+	vec3 p3 = mix(doble(piedra, cara_z, 0.052, 0.0141), doble(piedra, cara_x, 0.052, 0.0141), de_costado);
+	p2 = mix(p2, p3, pared);
+	// Repisas y rajaduras de la pared
+	float largo = mix(q.x, q.y, de_costado) + (n3 - 0.5) * 34.0 + (n2 - 0.5) * 90.0;
+	float sube = punto.y + (n3b0 - 0.5) * 30.0 + (n2 - 0.5) * 60.0;
+	float repisa = texture(ruido, vec2(largo * 0.0055, sube * 0.019 + largo * 0.006)).r * 0.6 + texture(ruido, vec2(largo * 0.031, sube * 0.052 + largo * 0.02)).r * 0.4;
+	float raja = texture(ruido, vec2(largo * 0.019 + sube * 0.009, sube * 0.0085)).r;
+	cap = mix(cap, repisa, pared * 0.85);
 	float brillo_piedra = clamp(dot(p2, vec3(0.333)) / 0.35, 0.3, 2.0);
 	vec3 pena = mix(vec3(0.150, 0.152, 0.150), vec3(0.330, 0.325, 0.305), smoothstep(0.34, 0.68, cap * 0.7 + n3 * 0.3));
 	pena *= mix(1.0, brillo_piedra, 0.75 * de_cerca);
-	pena *= mix(0.50, 1.0, smoothstep(0.34, 0.46, cap));
+	pena *= mix(mix(0.50, 0.72, pared), 1.0, smoothstep(0.34, 0.46, cap));
+	pena *= mix(1.0, mix(0.62, 1.0, smoothstep(0.30, 0.44, raja)), pared);
+	// Pasto y musgo agarrados a las repisas
+	pena = mix(pena, c * 1.1, pared * smoothstep(0.52, 0.62, repisa * 0.6 + n4 * 0.4) * 0.75);
 	pena = mix(pena, pena * vec3(1.12, 1.05, 0.72), smoothstep(0.55, 0.68, n4) * 0.6);
 	c = mix(suelo, pena, roca);
 	// Los charcos de la turba, en lo llano
-	float charco = smoothstep(0.988, 0.997, rel.z) * smoothstep(0.30, 0.27, n3 * 0.5 + n2 * 0.5) * smoothstep(3.0, 9.0, punto.y);
-	c = mix(c, vec3(0.022, 0.026, 0.030), charco);
+	float charco = smoothstep(0.988, 0.997, rel.z) * smoothstep(0.330, 0.312, n2 * 0.84 + n3 * 0.16) * smoothstep(3.0, 9.0, punto.y);
+	c = mix(c, vec3(0.040, 0.036, 0.028), charco);
 	// Mojado donde rompe el mar
 	float orilla = 1.0 - smoothstep(0.6, 3.5, punto.y + (n3 - 0.5) * 2.0);
 	c *= mix(1.0, 0.45, orilla);
@@ -99,17 +116,17 @@ void fragment() {
 	float nube = smoothstep(0.40, 0.58, texture(ruido, q * 0.00019 + TIME * 0.0012 + 0.31).r);
 	float sol = mix(1.0, hoja.b, con_sombra);
 	float da = sol * mix(0.42, 1.0, nube);
-	c *= mix(vec3(0.40, 0.48, 0.64), vec3(1.42, 1.32, 1.14), da);
+	c *= mix(vec3(0.80, 0.72, 0.64), vec3(1.42, 1.32, 1.14), da);
 	ALBEDO = c;
 	vec3 n = rel;
 	float e = 0.004;
 	float n3b = texture(ruido, q * 0.031).r;
 	vec2 g = vec2(texture(ruido, q * 0.0071 + vec2(e, 0.0)).r, texture(ruido, q * 0.0071 + vec2(0.0, e)).r) - n2;
 	vec2 g2 = vec2(texture(ruido, q * 0.031 + vec2(e, 0.0)).r, texture(ruido, q * 0.031 + vec2(0.0, e)).r) - n3b;
-	vec2 g3 = vec2(capas(q + vec2(1.6, 0.0), punto.y), capas(q + vec2(0.0, 1.6), punto.y)) - cap;
-	n.xy -= g * 3.0 + g2 * 3.0 * de_cerca + g3 * 1.9 * roca * mix(0.35, 1.0, de_cerca);
+	vec2 g3 = vec2(capas(q + vec2(1.6, 0.0), punto.y), capas(q + vec2(0.0, 1.6), punto.y)) - capas(q, punto.y);
+	n.xy -= g * 3.0 + g2 * 3.0 * de_cerca + g3 * 1.9 * roca * (1.0 - pared * 0.9) * mix(0.35, 1.0, de_cerca);
 	vec3 r1 = texture(pasto_relieve, q * 0.105).rgb * 2.0 - 1.0;
-	vec3 r2 = texture(piedra_relieve, (q + punto.y * vec2(0.6, 0.4)) * 0.071).rgb * 2.0 - 1.0;
+	vec3 r2 = mix(texture(piedra_relieve, q * 0.071).rgb, texture(piedra_relieve, mix(cara_z, cara_x, step(0.5, de_costado)) * 0.052).rgb, pared) * 2.0 - 1.0;
 	n.xy += mix(r1.xy * 0.55, r2.xy * 0.95, roca) * de_cerca;
 	n = mix(n, vec3(0.0, 0.0, 1.0), charco);
 	NORMAL = normalize((VIEW_MATRIX * vec4(MODEL_NORMAL_MATRIX * normalize(vec3(n.x, max(n.z, 0.05), n.y)), 0.0)).xyz);

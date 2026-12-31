@@ -737,6 +737,18 @@ Pedido del autor (30 de diciembre): "sino sería re aburrido que siempre estén 
 - **Código:** `scripts/pilotaje.gd` (el mando y la cámara), `scripts/tablero_vuelo.gd` (altura, radar y daño), `scripts/antiaerea.gd` (los disparos desde tierra y desde los buques). `pruebas/bot_vuelo.gd` maneja solo en las pruebas.
 - **No se probó** con una persona al mando, ni la velocidad en una placa de video real.
 
+### Que se escuche y se vea real (0.41.0)
+Pedido del autor después de la 0.40.0: "sigue faltando más realismo, más gráficos, más detalles que se noten, más cosas como el ruido del misil, cualquier cosa es el ruido".
+- **El misil:** se oye salir (tarda lo que tarda el sonido en llegar), el motor cambia de tono según se acerca o se aleja, y al pasar pegado hay un chasquido y un zumbido. Al explotar cerca, tiembla todo (`scripts/misil_antiaereo.gd`).
+- **El avión:** la turbina y el viento cambian con la velocidad, la altura y las fuerzas G. La chapa vibra, el piloto respira en la máscara más agitado cuando lo corren, y cada golpe suena en el fuselaje y en el vidrio. Desde la cabina, lo de afuera llega apagado; con V se oye entero (`scripts/ruidos_vuelo.gd`).
+- **La batalla:** cañones antiaéreos, balas que pasan zumbando, cañones de los buques y columnas de agua, con grabaciones reales (`herramientas/mezclar_vuelo.py`).
+- **La cabina:** marcos oscuros y gastados, espejos que reflejan, el vidrio se raja con los golpes, chispas y una luz roja.
+- **El valle:** los que tiran se ven: cañones dobles que apuntan, bolsas de arena, gente, carpa y cajones (`scripts/puesto.gd`). La tierra vuela donde pegan. Las paredes de los cerros son de piedra con repisas y rajaduras.
+- **La bahía:** lanchas de desembarco con gente y estela, un helicóptero con una carga colgando y humo en la costa (`scripts/bahia.gd`).
+- **Ojo:** muchas piezas nuevas en un mismo cuadro trabaron a Godot (quedaba congelado al entrar a la bahía). Por eso `PuestoAntiaereo.juntar` las une en una malla. Después de agregar cosas hay que probar con el dibujo prendido; sin dibujo no aparece.
+- **Decidido por Claude, falta que el autor lo apruebe:** las lanchas, el helicóptero, los puestos y el aviso sonoro del misil. El aviso es del juego: no está comprobado que el A-4B tuviera uno.
+- **Sin probar:** la mezcla de oído y la velocidad en una placa de video real.
+
 ### Más realismo en las escenas 2 y 3 (0.40.0)
 Pedido del autor después de la 0.39.0: "Más realismo, más gráficos, más detalles que se noten, más cosas, necesito que se hagan bien las cosas".
 - **La cabina:** el vuelo empieza desde los ojos del piloto y con V se pasa a la vista de afuera; queda la que eligió el jugador (`scripts/cabina.gd`, `scripts/instrumentos.gd`). Los relojes muestran lo que hace el avión de verdad: velocidad, altura, horizonte, rumbo, trepada, fuerzas G, vueltas y temperatura, más luces de aviso. La mira se ve enfocada a lo lejos. La palanca, el acelerador y las manos se mueven con el mando. La armó Claude: los modelos de los aviones traen el interior vacío. No copia el tablero real de cada avión.

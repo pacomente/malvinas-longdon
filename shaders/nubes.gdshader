@@ -100,8 +100,8 @@ void fragment() {
 	vec4 todo = vec4(suma, 1.0 - pasa);
 	// Contra el borde de algo no se promedia: saldría serruchado
 	vec2 falta = (0.5 - par) * step(fwidth(d), 0.00002);
-	todo += dFdx(todo) * falta.x;
-	todo += dFdy(todo) * falta.y * (dFdy(FRAGCOORD.y) > 0.0 ? 1.0 : -1.0);
+	todo += dFdxFine(todo) * falta.x;
+	todo += dFdyFine(todo) * falta.y * (dFdy(FRAGCOORD.y) > 0.0 ? 1.0 : -1.0);
 	todo = max(todo, vec4(0.0));
 	suma = todo.rgb;
 	float alfa = min(todo.a, 1.0);

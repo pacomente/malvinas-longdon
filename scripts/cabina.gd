@@ -17,6 +17,11 @@ var _acelerador := Node3D.new()
 var _vidrio := ShaderMaterial.new()
 var _antes := Vector3.ZERO
 var _carga := 1.0
+var _dano_antes := 0.0
+var _espejos: Array[ShaderMaterial] = []
+var _aviso := OmniLight3D.new()
+var _chispas: GPUParticles3D
+var _corrido := 0.0
 
 
 func _ready() -> void:
@@ -39,6 +44,14 @@ func _ready() -> void:
 	claridad.light_specular = 0.2
 	add_child(claridad)
 	claridad.position = Vector3(0, 0.12, 0.05)
+	_aviso.light_color = Color(1.0, 0.10, 0.04)
+	_aviso.light_energy = 0.0
+	_aviso.omni_range = 1.3
+	add_child(_aviso)
+	_aviso.position = Vector3(0.12, -0.20, -0.45)
+	_chispas = _saltan_chispas()
+	add_child(_chispas)
+	_chispas.position = Vector3(0.10, -0.30, -0.62)
 	for m: VisualInstance3D in find_children("*", "VisualInstance3D", true, false):
 		m.layers |= 2
 
@@ -63,6 +76,50 @@ func seguir(vuelo: Vuelo, mando: Vector2, sobre_el_piso: float, crucero: Vector2
 	_palanca.rotation = _palanca.rotation.lerp(Vector3(mando.y * 0.20, 0, -mando.x * 0.26), 1.0 - exp(-9.0 * delta))
 	_acelerador.rotation.x = lerpf(_acelerador.rotation.x, remap(vuelo.rapidez, crucero.x, crucero.y, 0.25, -0.35), 1.0 - exp(-4.0 * delta))
 	_vidrio.set_shader_parameter("hacia_el_sol", vuelo._sol.global_basis.z)
+	_vidrio.set_shader_parameter("dano", i.dano)
+	_corrido = fposmod(_corrido + vuelo.rapidez * delta, 100000.0)
+	for e in _espejos:
+		e.set_shader_parameter("avion", vuelo.avion(vuelo.mio).global_basis.orthonormalized())
+		e.set_shader_parameter("corrido", _corrido)
+		e.set_shader_parameter("dano", i.dano)
+		e.set_shader_parameter("alto", maxf(sobre_el_piso, 4.0))
+		e.set_shader_parameter("mar", 0.0 if vuelo.tierra(vuelo.lugar()) > 0.0 else 1.0)
+	# La luz roja del aviso tiñe toda la cabina
+	var late := 0.5 + 0.5 * sin(i.tiempo * 16.0)
+	_aviso.light_energy = (0.55 * late) if i.misil else (0.10 * late if i.dano > 0.5 else 0.0)
+	if i.dano > _dano_antes:
+		_chispas.restart()
+	_dano_antes = i.dano
+
+
+## Cuando le dan, salta un manojo de chispas del tablero.
+func _saltan_chispas() -> GPUParticles3D:
+	var p := GPUParticles3D.new()
+	p.one_shot = true
+	p.emitting = false
+	p.amount = 46
+	p.lifetime = 0.7
+	p.explosiveness = 0.9
+	p.local_coords = true
+	var m := ParticleProcessMaterial.new()
+	m.direction = Vector3(-0.6, 0.8, 0.25)
+	m.spread = 55.0
+	m.initial_velocity_min = 0.5
+	m.initial_velocity_max = 2.2
+	m.gravity = Vector3(0, -4.0, 0)
+	m.particle_flag_align_y = true
+	m.color = Color(6.0, 3.4, 1.2)
+	m.scale_min = 0.4
+	p.process_material = m
+	var luz := StandardMaterial3D.new()
+	luz.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	luz.vertex_color_use_as_albedo = true
+	luz.disable_fog = true
+	var palo := _caja(Vector3(0.0007, 0.0065, 0.0007))
+	palo.material = luz
+	p.draw_pass_1 = palo
+	p.visibility_aabb = AABB(Vector3.ONE * -2.0, Vector3.ONE * 4.0)
+	return p
 
 
 static func _mate(c: Color, aspero := 0.8, metal := 0.0) -> StandardMaterial3D:
@@ -270,7 +327,14 @@ func _marcos() -> void:
 		_poner(_barra(PackedVector3Array([Vector3(s * 0.392, -0.215, -0.62), Vector3(s * 0.33, -0.235, -0.95), Vector3(s * 0.24, -0.25, -1.16)]), 0.030, 0.030), m, Vector3.ZERO)
 	for s: float in [-1.0, 1.0]:
 		_poner(_caja(Vector3(0.085, 0.040, 0.010)), m, Vector3(s * 0.165, 0.092, -0.535), Vector3(0.25, -s * 0.35, -s * 0.35))
-		_poner(_caja(Vector3(0.076, 0.032, 0.003)), _mate(Color(0.75, 0.80, 0.84), 0.06, 1.0), Vector3(s * 0.163, 0.091, -0.529), Vector3(0.25, -s * 0.35, -s * 0.35))
+		var espejo := QuadMesh.new()
+		espejo.size = Vector2(0.076, 0.032)
+		var e := ShaderMaterial.new()
+		e.shader = load("res://shaders/espejo.gdshader")
+		e.set_shader_parameter("ruido", Vuelo._textura(0.02, 4, false))
+		e.set_shader_parameter("lado", s)
+		_espejos.append(e)
+		_poner(espejo, e, Vector3(s * 0.1625, 0.0905, -0.5272), Vector3(0.25, -s * 0.35, -s * 0.35))
 	if not con_marcos:
 		return
 	# Remaches en el arco
