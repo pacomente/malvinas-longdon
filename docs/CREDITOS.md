@@ -254,6 +254,7 @@ Son capturas de movimiento de personas reales, de la base de Carnegie Mellon: "T
 - Islas (assets/texturas/islas_*): propias, hechas con herramientas/generar_islas.py. Son un paisaje inventado, no un mapa.
 - Pintura gastada, vidrio y piloto del Skyhawk: propios, encima del modelo del autor (shaders/pintura_avion.gdshader, shaders/vidrio_cabina.gdshader).
 - Nubes y mar: propios (herramientas/generar_nubes.py, shaders/nubes.gdshader y shaders/oceano.gdshader).
+- Matas, alambrados, ovejas, estancias, gaviotas, chaparrones y estelas (0.39.0): propios, hechos por código (scripts/paisaje.gd, scripts/aves.gd, scripts/estelas.gd). Las piedras del valle son los mismos escaneos de Poly Haven que ya usa Longdon.
 
 ## Tráiler (el video, no el juego)
 

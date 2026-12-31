@@ -165,6 +165,7 @@ func _el_vuelo() -> void:
 	_cine.cerrar_franjas(false)
 	_armar_piloto()
 	_piloto.tablero.con_radar = true
+	_mar.animar(4)
 	_piloto.tablero.limite = LO_VEN
 	await _jugar_vuelo("Mouse o W A S D: manejar el avión     Shift: más motor")
 	_pantalla.mostrar_objetivo("")
@@ -172,6 +173,7 @@ func _el_vuelo() -> void:
 	_dejar_el_avion()
 	_mar.lugares = MarDeGuerra.DOS
 	_mar.adonde = Vector3.INF
+	_mar.despoblar()
 	_mar.misil.hide()
 
 

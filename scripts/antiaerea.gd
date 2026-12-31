@@ -42,6 +42,7 @@ var _turno := 0
 
 var _del_golpe: Array[GPUParticles3D] = []
 var _donde_golpe := Vector3.ZERO
+var _fogonazos: Array[MeshInstance3D] = []
 
 
 func _init(de: Vuelo) -> void:
@@ -50,10 +51,10 @@ func _init(de: Vuelo) -> void:
 
 func _ready() -> void:
 	var caja := BoxMesh.new()
-	caja.size = Vector3(0.17, 0.17, 12.0)
+	caja.size = Vector3(0.10, 0.10, 7.0)
 	var luz := StandardMaterial3D.new()
 	luz.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	luz.albedo_color = Color(4.0, 1.5, 0.5)
+	luz.albedo_color = Color(4.2, 2.7, 1.25)
 	luz.disable_fog = true
 	caja.material = luz
 	var varios := MultiMesh.new()
@@ -87,7 +88,35 @@ func limpiar() -> void:
 	_malla.multimesh.visible_instance_count = 0
 
 
+## La llamarada de la boca que acaba de tirar.
+func _fogonazo(cual: int, b: Vector3) -> void:
+	while _fogonazos.size() <= cual:
+		var f := MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = Vector2.ONE * 7.0
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		m.billboard_keep_scale = true
+		m.render_priority = 2
+		m.albedo_color = Color(4.0, 3.4, 2.6)
+		m.albedo_texture = Mancha.resplandor()
+		q.material = m
+		f.mesh = q
+		f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		f.set_meta("donde", b)
+		add_child(f)
+		_fogonazos.append(f)
+	_fogonazos[cual].set_meta("donde", b)
+	_fogonazos[cual].scale = Vector3.ONE * randf_range(0.7, 1.5) * clampf(b.distance_to(vuelo.lugar()) / 500.0, 0.6, 2.5)
+
+
 func _process(delta: float) -> void:
+	for f in _fogonazos:
+		f.position = (f.get_meta("donde") as Vector3) - vuelo.lugar()
+		f.scale = (f.scale * exp(-22.0 * delta)).max(Vector3.ONE * 0.001)
 	var yo := vuelo.lugar()
 	if tira and not bocas.is_empty():
 		_tirar(yo, delta)
@@ -102,7 +131,7 @@ func _process(delta: float) -> void:
 				_salpica(t.p)
 		if t.queda > 0.0 and va < TRAZADORAS:
 			var v: Vector3 = t.v.normalized()
-			_malla.multimesh.set_instance_transform(va, Transform3D(Basis.looking_at(v, Vector3.UP if absf(v.y) < 0.95 else Vector3.RIGHT), t.p - yo))
+			_malla.multimesh.set_instance_transform(va, Transform3D(Basis.looking_at(v, Vector3.UP if absf(v.y) < 0.95 else Vector3.RIGHT).scaled_local(_grosor((t.p - yo).length())), t.p - yo))
 			va += 1
 	_malla.multimesh.visible_instance_count = va
 	_tiros = _tiros.filter(func(t: Dictionary) -> bool: return t.queda > 0.0)
@@ -118,6 +147,12 @@ func _process(delta: float) -> void:
 		f.position = _donde_golpe - yo
 	for i in CHORROS:
 		_chorros[i].position = _donde_chorro[i] - yo
+
+
+## De lejos se ven porque brillan; de cerca son finitas.
+static func _grosor(lejos: float) -> Vector3:
+	var g := clampf(lejos / 130.0, 0.6, 5.0)
+	return Vector3(g, g, clampf(lejos / 160.0, 0.35, 1.7))
 
 
 func _piso(p: Vector3) -> float:
@@ -140,6 +175,7 @@ func _tirar(yo: Vector3, delta: float) -> void:
 		var b: Vector3 = cerca[cual]
 		var tarda := b.distance_to(yo) / RAPIDAS
 		var hacia := yo + corre * tarda + Vector3(randfn(0, 22), randfn(6, 14) + 4.9 * tarda * tarda, randfn(0, 22))
+		_fogonazo(cual, b)
 		_tiros.append({"p": b, "v": (hacia - b).normalized() * RAPIDAS, "queda": tarda * 1.7 + 0.5})
 	_falta_sonido -= delta
 	if _falta_sonido <= 0.0:
@@ -201,7 +237,7 @@ func _salpica(p: Vector3) -> void:
 
 ## La nube negra que queda en el aire después del fogonazo.
 func _nube() -> GPUParticles3D:
-	return _de_una(Mancha.HUMO, true, 7, 3.4, 13.0, Vector3.UP, 180.0, Vector2(2, 7), Vector3(1.5, 0.3, 0.5), Color(0.13, 0.125, 0.12, 0.9))
+	return _de_una(null, true, 16, 4.2, 9.5, Vector3.UP, 180.0, Vector2(1.5, 9), Vector3(1.5, 0.3, 0.5), Color(0.10, 0.097, 0.094, 0.95))
 
 
 ## El agua que levanta lo que cae.

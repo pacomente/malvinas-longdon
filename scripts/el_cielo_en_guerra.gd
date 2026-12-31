@@ -49,6 +49,7 @@ var _golpes := 0
 var _va_la_radio := 0.0
 var _en_casa := false
 var _perdio := ""
+var _mojado := 0.0
 
 
 func _contar() -> void:
@@ -215,11 +216,14 @@ func _el_vuelo_bajo() -> void:
 	_fuego.le_dieron.connect(_al_que_le_dan)
 	# La entrada del valle queda adelante, a un minuto de vuelo
 	_vuelo.poner_islas(_vuelo.lugar() + Vector3(-_ruta(LARGO), 0, -13500.0 - LARGO))
+	_vuelo.poblar(_ruta)
 	await _jugar_vuelo("Mouse o W A S D: manejar el avión     Shift: más motor")
 	_pantalla.mostrar_objetivo("")
 	($Pantalla/Telon as ColorRect).color.a = 1.0
 	_fuego.queue_free()
 	_vuelo.quitar_buques()
+	_vuelo.quitar_costas()
+	_vuelo.despoblar()
 	_dejar_el_avion()
 	_vuelo.lugares = Vuelo.LUGARES
 
@@ -232,11 +236,23 @@ func _armar_piloto() -> void:
 			_perdio = "Tocaste el agua." if _vuelo.tierra(_vuelo.lugar()) <= 0.0 else "Pegaste contra el suelo.")
 	# Las películas de prueba empiezan más adelante
 	_paso = get_meta("paso", 0)
+	_ver_nitido(true)
+
+
+## Volando, la imagen va más nítida y con los bordes menos oscuros que en la película.
+func _ver_nitido(si: bool) -> void:
+	var m := ($Pantalla/Pelicula as ColorRect).material as ShaderMaterial
+	m.set_shader_parameter("nitidez", 0.55 if si else 0.0)
+	m.set_shader_parameter("borde", 0.20 if si else 0.42)
+	m.set_shader_parameter("gotas", 0.0)
 
 
 func _dejar_el_avion() -> void:
 	_piloto.terminar()
 	_piloto.queue_free()
+	_vuelo.estelas.dano = 0.0
+	_vuelo.estelas.limpiar()
+	_ver_nitido(false)
 	_cine.cerrar_franjas(true, true)
 	_cine.make_current()
 
@@ -248,6 +264,8 @@ func _jugar_vuelo(ayuda: String) -> void:
 		_visto = 0.0
 		_golpes = 0
 		_piloto.tablero.dano = 0.0
+		_vuelo.estelas.dano = 0.0
+		_vuelo.estelas.limpiar()
 		_poner_en_vuelo()
 		_pantalla.mostrar_mensaje(ayuda, 7.0)
 		await _pantalla.abrir_telon(0.6)
@@ -265,9 +283,18 @@ func _mientras(que: Callable) -> bool:
 	while _perdio == "":
 		await get_tree().process_frame
 		_vigilar(get_process_delta_time())
+		_mojar(get_process_delta_time())
 		if _perdio == "" and que.call():
 			return true
 	return false
+
+
+## A ras del agua, la espuma que vuela salpica el vidrio.
+func _mojar(delta: float) -> void:
+	var sobre_agua := _piloto.vuelo.tierra(_piloto.vuelo.lugar()) <= 0.0
+	var quiere := (1.0 - smoothstep(9.0, 30.0, _piloto.vuelo.altura)) if sobre_agua else 0.0
+	_mojado = lerpf(_mojado, quiere, 1.0 - exp(-0.8 * delta))
+	(($Pantalla/Pelicula as ColorRect).material as ShaderMaterial).set_shader_parameter("gotas", _mojado)
 
 
 ## Volar alto llena la barra; volar bajo la vacía.
@@ -358,13 +385,24 @@ func _volar() -> bool:
 	return await _la_bahia()
 
 
+## Cerros a los dos lados y al fondo: un estrecho inventado, de unos cinco kilómetros de ancho.
+func _poner_bahia(cerca: Vector3) -> void:
+	if not _vuelo._costas.is_empty():
+		return
+	_vuelo.agregar_costa(cerca + Vector3(5100, 0, -5600), 0.0)
+	_vuelo.agregar_costa(cerca + Vector3(-5300, 0, -5200), PI)
+	_vuelo.agregar_costa(cerca + Vector3(600, 0, -9300), PI * 0.5)
+
+
 ## Tres buques, y uno en el camino. Nadie sabe qué pasó después de soltar.
 func _la_bahia() -> bool:
 	_fuego.limpiar()
 	# Al que llegó con lo justo se le perdona la mitad
 	_golpes = _golpes / 2
 	_piloto.tablero.dano = _golpes / float(AGUANTA)
+	_vuelo.estelas.dano = _piloto.tablero.dano
 	var cerca := _vuelo.en_las_islas(_ruta(-LARGO) + 120.0, -LARGO - 4600.0)
+	_poner_bahia(cerca)
 	_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca, -PI * 0.5 + 0.35)
 	_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(-1100, 0, -1500), -PI * 0.5 - 0.3)
 	_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(1500, 0, -2300), PI * 0.5)
@@ -456,6 +494,7 @@ func _al_que_le_dan() -> void:
 	_golpes += 1
 	_piloto.sacudir(1.0)
 	_piloto.tablero.dano = _golpes / float(AGUANTA)
+	_vuelo.estelas.dano = _piloto.tablero.dano
 	if _golpes >= AGUANTA and _perdio == "":
 		_perdio = "Te derribaron."
 

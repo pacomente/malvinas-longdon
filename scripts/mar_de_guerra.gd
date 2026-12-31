@@ -38,6 +38,8 @@ var deja_estela := 0.0
 
 func _init() -> void:
 	lugares = DOS
+	boca = Vector3(0.03, 6.75, 0.38)
+	punta = Vector3(4.75, 0.05, 2.6)
 
 
 func _ready() -> void:
@@ -56,7 +58,7 @@ func _armar_pinturas() -> void:
 		lisa.set_shader_parameter("ruido", ruido)
 		lisa.set_shader_parameter("lisa", true)
 		lisa.set_shader_parameter("dos_tonos", datos[1])
-		lisa.set_shader_parameter("tono", Color(0.17, 0.235, 0.30) if datos[1] else Color(0.62, 0.66, 0.67))
+		lisa.set_shader_parameter("tono", Color(0.235, 0.32, 0.41) if datos[1] else Color(0.62, 0.66, 0.67))
 		lisa.set_shader_parameter("tono_abajo", Color(0.62, 0.66, 0.67))
 		lisa.set_shader_parameter("gastado", datos[2])
 		_pinturas[datos[0]] = lisa
@@ -476,17 +478,18 @@ func atardecer(cuanto: float) -> void:
 func _iluminar(ojo: float) -> void:
 	super(ojo)
 	if _atardece <= 0.0:
-		_cielo.sky_top_color = Color(0.13, 0.31, 0.56)
+		_cielo.sky_top_color = Color(0.10, 0.31, 0.64)
 		_cielo.sky_horizon_color = Color(0.64, 0.73, 0.79)
 		_cielo.ground_horizon_color = _cielo.sky_horizon_color
 		_sol.light_energy = 2.1
 		aire.fog_light_color = Color(0.62, 0.68, 0.71)
 		aire.fog_sun_scatter = 0.22
+		aire.ambient_light_energy = 1.25
 		aire.fog_density = 0.00008
 		aire.adjustment_saturation = 1.24
 		aire.adjustment_contrast = 1.10
 		_nubes.set_shader_parameter("lejos", Color(0.70, 0.73, 0.74))
-		_nubes.set_shader_parameter("cubre", 0.505)
+		_nubes.set_shader_parameter("cubre", 0.490)
 		_nubes.set_shader_parameter("fuerza", 1.05)
 	else:
 		aire.fog_sun_scatter = 0.0

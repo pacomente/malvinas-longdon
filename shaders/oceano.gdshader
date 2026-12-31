@@ -58,10 +58,14 @@ void fragment() {
 	NORMAL_MAP_DEPTH = 1.45;
 	// La espuma: rota en las crestas, y en hilos largos que estira el viento
 	float grande = texture(ruido, p * 0.0023).r;
-	float media = texture(ruido, p * vec2(0.012, 0.030)).r;
+	// Dos medidas que no coinciden, y una girada: de arriba no se ve ninguna trama
+	vec2 pg = mat2(vec2(0.80, 0.60), vec2(-0.60, 0.80)) * p;
+	float de_arriba = smoothstep(90.0, 420.0, CAMERA_POSITION_WORLD.y + avance.y);
+	float media = mix(texture(ruido, p * vec2(0.012, 0.030)).r, texture(ruido, pg * vec2(0.0083, 0.0191)).r, 0.5);
+	media = 0.5 + (media - 0.5) * 1.35;
 	float fina = texture(ruido, p * vec2(0.061, 0.11)).r;
 	float encaje = texture(ruido, p * 0.21 + a.xy * 0.05).r * 0.55 + texture(ruido, p * 0.53).r * 0.45;
-	float rompe = smoothstep(0.60, 0.86, media * 0.6 + fina * 0.4 + cresta * 0.085 + (grande - 0.5) * 0.40);
+	float rompe = smoothstep(0.60, 0.86, media * 0.6 + fina * 0.4 + cresta * 0.085 + (grande - 0.5) * 0.40 + (texture(ruido, pg * 0.00071).r - 0.5) * 0.5 * de_arriba - 0.05 * de_arriba);
 	// De cerca se ve que está hecha de burbujas y agujeros
 	float calada = smoothstep(0.62 - rompe * 0.50, 0.80 - rompe * 0.42, encaje);
 	float e = mix(rompe, rompe * calada * 1.25, alado);
@@ -94,6 +98,7 @@ void fragment() {
 	float sombra = smoothstep(0.40, 0.60, texture(ruido, p * 0.00011).r);
 	EMISSION = claro * sol_color * fino * fino * (0.10 + 0.40 * contra) * (1.0 - e) * mix(0.3, 1.0, sombra) * cerca * brillo;
 	ALBEDO *= mix(0.60, 1.20, sombra);
-	SPECULAR = mix(0.34, 0.62, sombra);
+	ALBEDO *= mix(1.0, 1.15, sombra);
+	SPECULAR = mix(0.34, 0.66, sombra);
 	ROUGHNESS = mix(mix(0.27, 0.13, cerca), 0.85, e);
 }

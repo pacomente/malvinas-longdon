@@ -737,6 +737,15 @@ Pedido del autor (30 de diciembre): "sino sería re aburrido que siempre estén 
 - **Código:** `scripts/pilotaje.gd` (el mando y la cámara), `scripts/tablero_vuelo.gd` (altura, radar y daño), `scripts/antiaerea.gd` (los disparos desde tierra y desde los buques). `pruebas/bot_vuelo.gd` maneja solo en las pruebas.
 - **No se probó** con una persona al mando, ni la velocidad en una placa de video real.
 
+### Más detalle en las escenas 2 y 3 (0.39.0)
+Pedido del autor después de la 0.38.0: "falta más mejoras, mejorar más gráfico, detalles más".
+- **El valle:** el suelo tiene pasto, turba y piedra nítidos de cerca (`shaders/islas.gdshader`), y arriba hay matas, piedras sueltas, ríos de piedra, peñascos, alambrados, ovejas y tres estancias (`scripts/paisaje.gd`). Todo es inventado y sale siempre igual.
+- **La bahía:** costa y cerros a los dos lados y al fondo, con el mismo relieve de las islas girado (`Vuelo.agregar_costa`).
+- **Los aviones:** humo del motor, vapor en las puntas de las alas al doblar y humo negro según el daño (`scripts/estelas.gd`); la tobera brilla y el aire caliente tiembla. Una luz de relleno que solo toca a los aviones evita que sean una sombra a contraluz.
+- **El aire:** cielo más azul, sombras de nubes en el suelo y el agua, chaparrones lejos en la escena 3 y gaviotas (`scripts/aves.gd`). A ras del agua, el vidrio se salpica.
+- **El fuego:** trazadoras finas, fogonazos en las bocas y nubes negras más tupidas.
+- **Sin probar:** la velocidad en una placa de video real. Lo más pesado son las matas y las nubes.
+
 ### Cómo está hecha la escena 2
 Dura casi tres minutos y va de la escena 1 al repliegue. `escenas/el_cielo_en_guerra.tscn`, `scripts/el_cielo_en_guerra.gd` (hereda de la escena 1) y `scripts/vuelo.gd` (el cielo, el mar y los aviones).
 - **La ida (73 s, sin cortes de música):** cuatro A-4B salen de adentro de una nube, bajan por el manto y quedan a trece metros de las olas. Los planos caen con la música, que se corta en seco. Hasta la 0.37.0 no se veía ningún ataque; desde la 0.38.0 la bajada, el valle y la bahía se juegan.
