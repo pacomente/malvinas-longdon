@@ -9,6 +9,7 @@ const PARTES := {"ida": 0, "vuelo": 1, "silencio": 2, "vuelta": 3, "martin": 4}
 var CUADROS := int(OS.get_environment("CUADROS")) if OS.has_environment("CUADROS") else 16
 
 var _bot := JugarCielo.new()
+var _antes := 0
 
 
 func _ready() -> void:
@@ -48,12 +49,17 @@ func _ready() -> void:
 			await get_tree().process_frame
 		else:
 			await RenderingServer.frame_post_draw
+			if OS.has_environment("MIDE") and not get_viewport().disable_3d:
+				print("CUADRO %.2f %d ms" % [t, Time.get_ticks_msec() - _antes])
+			_antes = Time.get_ticks_msec()
 		if filma and toca:
 			_que_hay()
 			get_viewport().get_texture().get_image().save_jpg("%s/%s_%06.1f.jpg" % [args[0], cual, t], 0.93)
 		if c.trecho != va:
 			va = c.trecho
 			print("%.1f %s" % [t, ElCieloEnGuerra.Trecho.keys()[va]])
+		if OS.has_environment("OIR") and i % (CUADROS / 2) == 0:
+			_que_suena(t)
 		i += 1
 		t = i / float(CUADROS)
 	print("listo %.1f" % t)
@@ -62,6 +68,25 @@ func _ready() -> void:
 		return
 	# Cerrar bien tarda minutos con el dibujo por software
 	OS.kill(OS.get_process_id())
+
+
+## OIR=1 dice cada medio segundo qué suena y a cuántos decibeles llega (sin contar lo fuerte que esté grabado).
+func _que_suena(t: float) -> void:
+	var va: Dictionary[String, float] = {}
+	var cuantos: Dictionary[String, int] = {}
+	for n: Node in get_tree().root.find_children("*", "", true, false):
+		if not (n is AudioStreamPlayer or n is AudioStreamPlayer3D) or not n.playing or n.stream == null:
+			continue
+		var db: float = n.volume_db
+		if n is AudioStreamPlayer3D:
+			var d: float = (n as Node3D).global_position.distance_to(get_viewport().get_camera_3d().global_position)
+			db = minf(db - 20.0 * log(maxf(d, 0.1) / n.unit_size) / log(10.0), n.max_db)
+		var que := (n.stream as Resource).resource_path.get_file().get_basename()
+		va[que] = 10.0 * log(pow(10.0, va.get(que, -90.0) / 10.0) + pow(10.0, db / 10.0)) / log(10.0)
+		cuantos[que] = cuantos.get(que, 0) + 1
+	var orden := va.keys().filter(func(x: String) -> bool: return va[x] > -30.0)
+	orden.sort_custom(func(a: String, b: String) -> bool: return va[a] > va[b])
+	print("OYE %.1f " % t, orden.map(func(x: String) -> String: return "%s x%d %.0f" % [x, cuantos[x], va[x]]))
 
 
 ## QUE=x,y dice qué cosas se dibujan cerca de ese punto de la foto.

@@ -40,6 +40,7 @@ var _falta_granada := 0.8
 var _falta_sonido := 0.0
 var _turno := 0
 var _callan := 0.0
+var _callan_granadas := 0.0
 
 
 var _misiles: Array = []
@@ -174,6 +175,7 @@ func _process(delta: float) -> void:
 		f.position = (f.get_meta("donde") as Vector3) - vuelo.lugar()
 		f.scale = (f.scale * exp(-22.0 * delta)).max(Vector3.ONE * 0.001)
 	_callan -= delta
+	_callan_granadas -= delta
 	var yo := vuelo.lugar()
 	if tira and not bocas.is_empty():
 		_tirar(yo, delta)
@@ -265,7 +267,12 @@ func _revienta(p: Vector3, yo: Vector3, lastima := true) -> void:
 	_luces[_bola].light_energy = 30.0
 	_bola = (_bola + 1) % BOLAS
 	var lejos := p.distance_to(yo)
-	RuidosVuelo.en(&"misil_revienta" if lejos < 90.0 else &"explosion_media", p - yo)
+	# El misil se guarda el estampido grande; las granadas son muchas y taparían todo
+	if not lastima:
+		RuidosVuelo.en(&"misil_revienta", p - yo)
+	elif _callan_granadas <= 0.0:
+		_callan_granadas = 0.3
+		RuidosVuelo.en(&"explosion_media", p - yo).volume_db -= 11.0
 	Sonidos.temblo.emit(0.5 * (1.0 - smoothstep(20.0, 160.0, lejos)))
 	if p.y < 26.0 and _piso(p) <= 0.0:
 		_salpica(p)

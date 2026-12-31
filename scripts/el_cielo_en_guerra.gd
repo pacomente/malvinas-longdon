@@ -15,7 +15,7 @@ const MUSICA_VUELTA: AudioStream = preload("res://assets/sonidos/musica_cielo_vu
 const EL_ATLANTICO := "res://escenas/el_atlantico_sur.tscn"
 ## Radios de aviones de 1982, entregadas por el autor. No están en el repositorio: si faltan, la escena va sin ellas.
 const AVIADORES := "res://assets/audio/Aviadores/%s.ogg"
-const SE_OYE_A := -5.0
+const SE_OYE_A := -9.0
 const FRAGATA: PackedScene = preload("res://assets/modelos/antelope.glb")
 ## Cuando vuela el jugador, los otros tres van adelante para que se vean.
 const JUEGAN: Array[Vector3] = [Vector3(0, 0, 0), Vector3(-24, 1.0, -42), Vector3(26, 2.0, -58), Vector3(50, 3.0, -30)]
@@ -34,6 +34,7 @@ var _vuelo: Vuelo
 var _cosas: Bahia
 var _orquesta := AudioStreamPlayer.new()
 var _aviadores := AudioStreamPlayer.new()
+var _radio_a := 0.0
 var _escondidos: Array[Node3D] = []
 var _aire_de_abajo: Environment
 var _oir_noticias := Gesto.new()
@@ -64,6 +65,9 @@ func _contar() -> void:
 
 
 func _process(delta: float) -> void:
+	# Con el misil encima, la radio baja un poco para que se lo oiga venir
+	if is_instance_valid(_piloto) and _piloto.activo and _aviadores.playing:
+		_aviadores.volume_db = lerpf(_aviadores.volume_db, _radio_a - 6.0 * (1.0 - smoothstep(300.0, 1500.0, _piloto.tablero.misil)), 1.0 - exp(-4.0 * delta))
 	super(delta)
 	_va += delta
 
@@ -133,6 +137,7 @@ func _se_oye(cual: String, volumen: float, desde := 0.0) -> void:
 		return
 	_anotar_la_radio()
 	_aviadores.stream = load(AVIADORES % cual)
+	_radio_a = volumen
 	_aviadores.volume_db = volumen
 	_aviadores.play(desde)
 
@@ -455,7 +460,7 @@ func _la_bahia() -> bool:
 		_piloto.tablero.volver = falta if absf(falta) > 0.16 and lejos > 500.0 else null
 		if lejos < 3000.0 and not dijo[1]:
 			dijo[1] = true
-			_se_oye("ataque", 0.0)
+			_se_oye("ataque", -5.0)
 		if lejos < 1900.0 and not dijo[2]:
 			# Al cuatro, el que no vuelve, le pegan acá
 			dijo[2] = true

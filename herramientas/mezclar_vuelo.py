@@ -67,10 +67,17 @@ for k, g in enumerate((1.25, 1.05), 1):
 # --- Lo que tiran
 rafaga = leer('canon_rafaga')
 tiro = corte(rafaga, 0, .24, .001, .12)
-for k, (cuantos, cada, g) in enumerate(((5, .125, .92), (7, .115, 1.0), (4, .14, .84)), 1):
-    s = suma(*[(i * cada * (1 + .04 * rng.standard_normal()), tono(tiro, g * (1 + .02 * rng.standard_normal())) * rng.uniform(.8, 1)) for i in range(cuantos)])
-    guardar(f'canon_aa_0{k}', lejos(np.tanh(pico(s) * 1.8), 3600, cola=1.1, mezcla=.38), .9)
 naval = leer('canon_naval'); howitzer = leer('canon_howitzer')
+# Ráfagas de un cañón doble de 30: cada tiro es un cañonazo de verdad, corto y más agudo, y ninguno sale igual ni a tiempo
+for k, (cuantos, cada) in enumerate(((6, .105), (8, .098), (5, .112)), 1):
+    tiros = []; cuando = 0.0
+    for i in range(cuantos):
+        g = rng.uniform(1.25, 1.45)
+        seco = tono(corte(howitzer, .05, .62, .001, .3), g); seco = seco * np.exp(-np.arange(len(seco)) / R * 9)
+        cuerpo = tono(corte(naval, .55, 1.5, .004, .6), g * 1.1); cuerpo = cuerpo * np.exp(-np.arange(len(cuerpo)) / R * 6)
+        tiros += [(cuando, pico(seco, rng.uniform(.8, 1.0))), (cuando, pico(cuerpo, .55))]
+        cuando += cada * rng.uniform(.92, 1.08)
+    guardar(f'canon_aa_0{k}', lejos(np.tanh(suma(*tiros) * 1.3), 5200, cola=1.1, mezcla=.25), .9)
 for k, g in enumerate((.9, .78), 1):
     s = suma((0, pico(tono(corte(howitzer, .05, .7, .002, .3), g))), (0, pico(tono(corte(naval, .55, 3.0, .03, 1.4), g), .8)))
     guardar(f'canon_buque_0{k}', np.tanh(s * 1.7), .95)
@@ -85,10 +92,17 @@ for k, (a, g) in enumerate(((1.45, .62), (5.2, .54), (11.0, .70)), 1):
     s = suma((0, tono(metal, g) * 1.2), (.01, b), (0, pico(filtro(rng.standard_normal(int(.5 * R)), 'low', 160) * np.exp(-np.arange(int(.5 * R)) / R * 9), .9)))
     guardar(f'pega_0{k}', np.tanh(s * 1.6), .95)
 guardar('vidrio_raja', tono(corte(leer('golpe_vidrio'), 0, .6, .0005, .3), .9), .8)
-guardar('chapa_vibra', bucle(np.tanh(nivel(filtro(leer('chapa_vibra'), 'high', 60), -17) * 2.4), 9), .7)
+# Varias tomas corridas y a otra velocidad: una sola sonaba a tambor, con ritmo
+ch0 = filtro(leer('chapa_vibra'), 'high', 700); ch0 = np.tile(ch0, 1 + int(14 * R * 1.7 / len(ch0)))
+capas = sum(np.roll(tono(ch0, g), int(d * R))[:11 * R] for g, d in ((1.0, 0), (1.31, .37), (.83, 1.13), (1.57, 2.21), (1.13, 3.07), (.71, .71)))
+capas = capas / (np.sqrt(np.convolve(capas ** 2, np.ones(R // 5) / (R // 5), 'same')) + 1e-3)
+guardar('chapa_vibra', bucle(np.tanh(capas * .5), 9), .5)
 # La respiración adentro de la máscara: sin graves ni agudos, y el soplido de la válvula
-r = filtro(filtro(leer('respira'), 'high', 420, 3), 'low', 2700, 3)
-guardar('respira_mascara', bucle(np.tanh(r / np.sqrt((r ** 2).mean()) * .42), 14), .6)
+# Se saltean las toses y los quejidos de la grabación
+cruda = leer('respira'); trozos = [corte(cruda, a, b, .06, .12) for a, b in ((3.0, 5.7), (14.9, 17.2), (3.5, 5.7), (10.9, 12.4), (15.3, 16.2), (10.9, 13.0))]
+donde = np.cumsum([0] + [len(x) / R + .12 for x in trozos])
+r = filtro(filtro(suma(*zip(donde, trozos)), 'high', 230, 2), 'low', 6000, 1)
+guardar('respira_mascara', bucle(r / np.abs(r).max(), len(r) / R - .6, .5), .6)
 guardar('suelta_bombas', np.tanh(suma((0, tono(metal, .42) * 1.1), (.09, tono(metal, .5) * .7), (.02, pico(filtro(rng.standard_normal(int(.4 * R)), 'low', 110) * np.exp(-np.arange(int(.4 * R)) / R * 10), 1.0))) * 1.5), .9)
 al = leer('alarma_misil')
 guardar('alarma_pip', corte(al, .02, .10, .004, .012), .5)

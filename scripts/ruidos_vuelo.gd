@@ -102,9 +102,11 @@ func _process(delta: float) -> void:
 	var aprieta := smoothstep(1.6, 4.5, absf(carga))
 	var roto := tablero.dano
 	var tono := 0.96 + 0.13 * motor
-	_volumen(&"avion_adentro", (1.0 + 0.35 * motor) if adentro else 0.15, tono, delta)
-	_volumen(&"motor_afuera", 0.0 if adentro else 1.0 + 0.3 * motor, tono, delta)
-	_volumen(&"viento_fuerte", 0.8 + 0.7 * bajo + 0.9 * aprieta, 1.0 + 0.16 * motor + 0.10 * aprieta, delta)
+	# Con el misil cerca, el avión baja para que se lo oiga venir
+	var cede := lerpf(0.5, 1.0, smoothstep(300.0, 1300.0, tablero.misil))
+	_volumen(&"avion_adentro", (0.75 + 0.35 * motor) * cede if adentro else 0.12, tono, delta)
+	_volumen(&"motor_afuera", 0.0 if adentro else (1.0 + 0.3 * motor) * cede, tono, delta)
+	_volumen(&"viento_fuerte", (0.55 + 0.4 * bajo + 0.9 * aprieta) * cede, 1.0 + 0.16 * motor + 0.10 * aprieta, delta)
 	_volumen(&"chapa_vibra", (0.15 + 0.8 * bajo + 1.6 * aprieta + 1.4 * roto) * (1.0 if adentro else 0.2), 1.0 + 0.25 * aprieta, delta)
 	_cansado = move_toward(_cansado, 1.0 if aprieta > 0.4 or tablero.misil < 6000.0 else 0.0, delta * 0.35)
 	_volumen(&"respira_mascara", (0.45 + 0.75 * _cansado) if adentro else 0.0, 0.86 + 0.22 * _cansado, delta)
