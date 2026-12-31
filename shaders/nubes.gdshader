@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, cull_front, depth_draw_never, depth_test_disabled, shadows_disabled, fog_disabled;
+render_mode unshaded, cull_front, depth_draw_never, depth_test_disabled, shadows_disabled, fog_disabled, skip_vertex_transform;
 // Un manto de nubes con volumen: se recorre a lo largo de la mirada. Se puede ver de arriba, atravesar y ver de abajo.
 // Va sobre un cubo que encierra a la cámara.
 
@@ -38,6 +38,11 @@ float nube(vec3 p, bool fina) {
 		d -= (1.0 - textureLod(volumen, q / 83.0, 0.0).g) * 0.06;
 	}
 	return clamp(d * 3.6, 0.0, 1.0);
+}
+
+void vertex() {
+	// El cubo va siempre con la cámara: en un corte llegaba un cuadro tarde y medio cielo se quedaba sin nubes
+	VERTEX = mat3(VIEW_MATRIX) * VERTEX;
 }
 
 void fragment() {
