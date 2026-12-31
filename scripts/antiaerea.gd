@@ -261,11 +261,15 @@ func _tirar(yo: Vector3, delta: float) -> void:
 
 
 func _revienta(p: Vector3, yo: Vector3, lastima := true) -> void:
-	_donde_bola[_bola] = p
-	_bolas[_bola].position = p - yo
-	_bolas[_bola].restart()
-	_luces[_bola].light_energy = 30.0
-	_bola = (_bola + 1) % BOLAS
+	if lastima:
+		_donde_bola[_bola] = p
+		_bolas[_bola].position = p - yo
+		_bolas[_bola].restart()
+		_luces[_bola].light_energy = 30.0
+		_bola = (_bola + 1) % BOLAS
+	else:
+		# El misil revienta con fuego, pedazos y chispas
+		explotar(p, 0.2, false, p.y < 12.0)
 	var lejos := p.distance_to(yo)
 	# El misil se guarda el estampido grande; las granadas son muchas y taparían todo
 	if not lastima:
@@ -289,9 +293,9 @@ func estallar(p: Vector3, hacia: Vector3) -> void:
 	explotar(p, 1.0, true)
 
 
-func explotar(p: Vector3, mide := 1.0, arde := false) -> Estallido:
+func explotar(p: Vector3, mide := 1.0, arde := false, moja := true) -> Estallido:
 	var e := Estallido.new(vuelo, p, mide, arde)
-	e.en_agua = _piso(p) <= 0.0
+	e.en_agua = moja and _piso(p) <= 0.0
 	add_child(e)
 	_estallidos.append(e)
 	return e

@@ -20,13 +20,13 @@ float azar(float x) {
 /// Un impacto: el agujero, el blanco molido alrededor y las rajaduras que salen para todos lados.
 float impacto(vec2 d, float cual, float mide) {
 	float r = length(d) / mide;
-	float a = atan(d.y, d.x) + (texture(ruido, d * 2.3 + cual).r - 0.5) * 0.30;
+	float a = atan(d.y, d.x) + (texture(ruido, d * 2.3 + cual).r - 0.5) * 0.10;
 	float gajo = a / 6.2832 * 13.0;
 	float i = floor(gajo);
 	float largo = 0.35 + 0.75 * azar(i + cual * 7.0);
 	// El ancho de la rajadura en ángulo: la misma finura cerca y lejos del centro
-	float fina = (0.0045 + 0.010 * max(0.0, largo - r)) / max(r, 0.05) * 13.0 / 6.2832;
-	float raya = smoothstep(fina * 1.8, fina * 0.4, abs(fract(gajo) - 0.5 + (texture(ruido, d * 7.0).r - 0.5) * 0.10)) * step(r, largo);
+	float fina = (0.0024 + 0.0055 * max(0.0, largo - r)) / max(r, 0.05) * 13.0 / 6.2832;
+	float raya = smoothstep(fina * 1.8, fina * 0.4, abs(fract(gajo) - 0.5 + (texture(ruido, d * 7.0).r - 0.5) * 0.04)) * step(r, largo);
 	float arcos = smoothstep(0.012, 0.0, abs(r - (0.19 + 0.16 * azar(i + cual)))) * step(0.45, azar(i * 5.0 + cual)) + smoothstep(0.010, 0.0, abs(r - (0.42 + 0.22 * azar(i * 3.0 + cual)))) * step(0.62, azar(i * 9.0 + cual)) * 0.7;
 	float molido = smoothstep(0.17, 0.05, r) * (0.55 + 0.45 * texture(ruido, d * 60.0).r);
 	return clamp(raya * (1.0 - r * 0.6) + arcos * 0.8 * step(r, largo) + molido, 0.0, 1.0);

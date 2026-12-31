@@ -8,6 +8,8 @@ var color := Color(0.86, 0.86, 0.85, 0.8)
 ## Lo que dura cada punto, el ancho con que sale y el que tiene al deshacerse.
 var dura := 5.0
 var ancho := Vector2(0.4, 5.0)
+## En cuántos metros se afina la punta. 0: no se afina.
+var punta := 0.0
 
 ## Por hilo: lugar y edad (w).
 var _hilos: Dictionary[int, PackedVector4Array] = {}
@@ -83,6 +85,11 @@ func _process(delta: float) -> void:
 			# Se retuerce al deshacerse
 			p += Vector3(sin(f[i].x * 0.05 + f[i].w), sin(f[i].z * 0.07 + f[i].w * 1.3) + 0.6, cos(f[i].y * 0.06 + f[i].w)) * u * ancho.y * 0.35
 			var c := Color(color, color.a * pow(1.0 - u, 1.4))
+			# En la punta sale fino: si no, de cerca se ve cortado a cuchillo
+			if punta > 0.0:
+				var desde_la_punta := smoothstep(0.0, 1.0, (largo + p.distance_to(antes) if i > 0 else 0.0) / punta)
+				lado *= 0.12 + 0.88 * desde_la_punta
+				c.a *= 0.35 + 0.65 * desde_la_punta
 			if i > 0:
 				var l0 := largo * 0.02
 				largo += p.distance_to(antes)

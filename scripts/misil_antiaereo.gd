@@ -38,6 +38,7 @@ func _ready() -> void:
 	_rastro = Rastros.new(vuelo)
 	_rastro.dura = 5.5
 	_rastro.ancho = Vector2(0.5, 5.5)
+	_rastro.punta = 45.0
 	_rastro.color = Color(0.88, 0.88, 0.87, 0.85)
 	get_parent().add_child.call_deferred(_rastro)
 	add_child(_cuerpo)
@@ -89,7 +90,7 @@ func _poner() -> void:
 	if va.length() > 0.1:
 		_cuerpo.basis = Basis.looking_at(va, Vector3.UP if absf(va.normalized().y) < 0.95 else Vector3.RIGHT)
 	# De lejos el fuego tiene que verse
-	(_cuerpo.get_node("Fuego") as Node3D).scale = Vector3.ONE * clampf(position.length() / 140.0, 0.4, 11.0) * randf_range(0.8, 1.2)
+	(_cuerpo.get_node("Fuego") as Node3D).scale = Vector3.ONE * clampf(position.length() / 140.0, 0.8, 11.0) * randf_range(0.8, 1.2)
 
 
 func _process(delta: float) -> void:
