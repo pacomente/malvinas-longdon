@@ -167,7 +167,7 @@ func _el_vuelo() -> void:
 	_piloto.tablero.con_radar = true
 	_mar.animar(4)
 	_piloto.tablero.limite = LO_VEN
-	await _jugar_vuelo("Mouse o W A S D: manejar el avión     Shift: más motor")
+	await _jugar_vuelo("Mouse o W A S D: manejar     Shift: más motor     V: cambiar la vista")
 	_pantalla.mostrar_objetivo("")
 	await _pantalla.cerrar_telon(0.35)
 	_dejar_el_avion()

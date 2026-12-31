@@ -252,6 +252,7 @@ Son capturas de movimiento de personas reales, de la base de Carnegie Mellon: "T
 - Super Étendard y misil Exocet (assets/modelos/super_etendard.glb): hechos para el juego con herramientas/generar_super_etendard.py. Largo y envergadura, de https://argentina.gob.ar/armada/aviacion-naval/unidades/super-etendard
 - Sonidos de la escena 3, grabaciones CC0 1.0 de freesound.org mezcladas con herramientas/mezclar_distancia.py: "back of ferry boat.wav", mrmayo, https://freesound.org/s/74916/ (el mar); "ferry outside deck motor.wav", bruno.auzet, https://freesound.org/s/570907/ (la máquina del buque); "Rocket Thrust 02", LilMati, https://freesound.org/s/515122/ (el misil). El golpe en el casco está hecho por computadora.
 - Islas (assets/texturas/islas_*): propias, hechas con herramientas/generar_islas.py. Son un paisaje inventado, no un mapa.
+- Cabina de los aviones, instrumentos, misiles antiaéreos y explosiones de la 0.40.0 (scripts/cabina.gd, instrumentos.gd, misil_antiaereo.gd, estallido.gd): propios, hechos por código. No copian el tablero real.
 - Pintura gastada, vidrio y piloto del Skyhawk: propios, encima del modelo del autor (shaders/pintura_avion.gdshader, shaders/vidrio_cabina.gdshader).
 - Nubes y mar: propios (herramientas/generar_nubes.py, shaders/nubes.gdshader y shaders/oceano.gdshader).
 - Matas, alambrados, ovejas, estancias, gaviotas, chaparrones y estelas (0.39.0): propios, hechos por código (scripts/paisaje.gd, scripts/aves.gd, scripts/estelas.gd). Las piedras del valle son los mismos escaneos de Poly Haven que ya usa Longdon.

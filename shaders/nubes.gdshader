@@ -19,7 +19,7 @@ uniform vec3 lejos : source_color = vec3(0.72, 0.77, 0.82);
 uniform float vista = 42000.0;
 uniform float fuerza = 1.0;
 
-const int PASOS = 34;
+const int PASOS = 40;
 
 float nube(vec3 p, bool fina) {
 	float h = (p.y - base) / (techo - base);
@@ -33,7 +33,9 @@ float nube(vec3 p, bool fina) {
 	float forma = smoothstep(0.0, 0.10, h) * (1.0 - smoothstep(0.25, 1.0, h) * 0.85);
 	float d = g * 0.58 + n * 0.42 - (1.0 - cubre * forma);
 	if (fina && d > -0.12) {
-		d -= (1.0 - textureLod(volumen, q / 260.0, 0.0).g) * 0.16;
+		d -= (1.0 - textureLod(volumen, q / 260.0, 0.0).g) * 0.17;
+		// De cerca, los bordes se deshilachan
+		d -= (1.0 - textureLod(volumen, q / 83.0, 0.0).g) * 0.06;
 	}
 	return clamp(d * 3.6, 0.0, 1.0);
 }
@@ -55,7 +57,10 @@ void fragment() {
 		discard;
 	}
 	// De cerca los pasos son cortos y de lejos largos
-	float azar = fract(52.9829189 * fract(dot(FRAGCOORD.xy + 5.588238 * float(int(TIME * 60.0) % 64), vec2(0.06711056, 0.00583715))));
+	// Cada cuadrito de dos por dos reparte cuatro comienzos distintos y al final se promedia: valen por el cuádruple de pasos
+	vec2 par = floor(mod(FRAGCOORD.xy, 2.0));
+	vec2 cuadrito = floor(FRAGCOORD.xy * 0.5);
+	float azar = fract(fract(52.9829189 * fract(dot(cuadrito, vec2(0.06711056, 0.00583715)))) + (par.x * 2.0 + par.y) * 0.25);
 	vec3 sol = normalize(hacia_el_sol);
 	float brillo = pow(max(dot(dir, sol), 0.0), 7.0);
 	float pasa = 1.0;
@@ -75,7 +80,7 @@ void fragment() {
 			float tapa = nube(p + sol * 90.0, false) + nube(p + sol * 260.0, false) * 1.4;
 			float h = clamp((p.y - base) / (techo - base), 0.0, 1.0);
 			float sale = exp(-tapa * 1.7);
-			vec3 c = sombra * (0.42 + 0.58 * h) + luz * sale * (0.62 + 1.3 * brillo) * (0.35 + 0.65 * h);
+			vec3 c = sombra * (0.42 + 0.58 * h) + luz * sale * (0.72 + 1.6 * brillo) * (0.30 + 0.70 * h);
 			c = mix(lejos, c, exp(-s / (6000.0)));
 			float queda = exp(-n * espesor * min(paso, 420.0));
 			suma += c * pasa * (1.0 - queda);
@@ -87,7 +92,14 @@ void fragment() {
 			}
 		}
 	}
-	float alfa = 1.0 - pasa;
+	vec4 todo = vec4(suma, 1.0 - pasa);
+	// Contra el borde de algo no se promedia: saldría serruchado
+	vec2 falta = (0.5 - par) * step(fwidth(d), 0.00002);
+	todo += dFdx(todo) * falta.x;
+	todo += dFdy(todo) * falta.y * (dFdy(FRAGCOORD.y) > 0.0 ? 1.0 : -1.0);
+	todo = max(todo, vec4(0.0));
+	suma = todo.rgb;
+	float alfa = min(todo.a, 1.0);
 	ALBEDO = suma / max(alfa, 0.0001) * fuerza;
 	// Vistas de abajo, se pierden en el horizonte sin dejar un borde
 	if (ojo.y < base) {

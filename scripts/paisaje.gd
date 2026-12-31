@@ -113,29 +113,29 @@ func _manchon(cuantas: int, ancho: float) -> Mesh:
 	var s := SurfaceTool.new()
 	s.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in cuantas:
-		_mata(s, Vector3(_azar.randfn(0, ancho * 0.5), 0, _azar.randfn(0, ancho * 0.5)), 9, _azar.randf_range(0.6, 1.25), _azar.randf_range(0.5, 0.95))
+		_mata(s, Vector3(_azar.randfn(0, ancho * 0.5), 0, _azar.randfn(0, ancho * 0.5)), 14, _azar.randf_range(0.6, 1.25), _azar.randf_range(0.35, 0.7))
 	var m := StandardMaterial3D.new()
 	m.vertex_color_use_as_albedo = true
 	m.vertex_color_is_srgb = true
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.roughness = 0.9
 	m.backlight_enabled = true
-	m.backlight = Color(0.30, 0.27, 0.13)
+	m.backlight = Color(0.20, 0.18, 0.10)
 	s.set_material(m)
 	return s.commit()
 
 
 ## Un penacho de hojas finas que se abre: oscuro abajo y pajizo en las puntas.
 func _mata(s: SurfaceTool, donde: Vector3, hojas: int, alto: float, abre: float) -> void:
-	var paja := Color(0.80, 0.71, 0.43).lerp(Color(0.55, 0.57, 0.28), _azar.randf())
+	var paja := Color(0.60, 0.53, 0.34).lerp(Color(0.40, 0.42, 0.24), _azar.randf())
 	for i in hojas:
 		var a := TAU * i / hojas + _azar.randf_range(-0.2, 0.2)
 		var sale := Vector3(cos(a), 0, sin(a))
-		var lado := Vector3(-sale.z, 0, sale.x) * _azar.randf_range(0.13, 0.22)
+		var lado := Vector3(-sale.z, 0, sale.x) * _azar.randf_range(0.045, 0.085)
 		var va := _azar.randf_range(0.25, 1.0) * abre
 		var punta := sale * va + Vector3.UP * alto * (1.15 - va * 0.55) * _azar.randf_range(0.8, 1.1)
 		var n := (sale * 0.5 + Vector3.UP).normalized()
-		for v: Array in [[-lado * 1.5, 0.30], [lado * 1.5, 0.30], [punta, 1.25]]:
+		for v: Array in [[-lado * 1.5, 0.42], [lado * 1.5, 0.42], [punta, 1.12]]:
 			s.set_normal(n)
 			s.set_color(Color(paja.r * v[1], paja.g * v[1], paja.b * v[1]))
 			s.add_vertex(donde + v[0])
@@ -151,7 +151,7 @@ func _piedras() -> void:
 				var gris := m.mesh.duplicate() as Mesh
 				var suyo := m.mesh.surface_get_material(0).duplicate() as BaseMaterial3D
 				# Los escaneos son de otra tierra, más colorada: la cuarcita de las islas es gris
-				suyo.albedo_color = Color(1.0, 1.16, 1.38)
+				suyo.albedo_color = Color(0.62, 0.72, 0.84)
 				gris.surface_set_material(0, suyo)
 				return gris
 		return null

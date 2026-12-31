@@ -11,7 +11,10 @@ const ISLAS_COLOR: Texture2D = preload("res://assets/texturas/islas_color.jpg")
 const ISLAS_RELIEVE: Texture2D = preload("res://assets/texturas/islas_relieve.jpg")
 ## Metros tierra adentro y a lo largo, y cuántos puntos tiene en cada sentido.
 const ISLAS_MIDEN := Vector2(8000, 20000)
-const ISLAS_PUNTOS := Vector2i(256, 640)
+const ISLAS_PUNTOS := Vector2i(513, 1281)
+## Las islas van en pedazos de un kilómetro: los de cerca con un punto cada 15 metros, los de lejos cada 60.
+const PEDAZO := 1000.0
+const HASTA_FINO := 2300.0
 ## Lugar de cada uno: guía, dos, tres y cuatro.
 const LUGARES: Array[Vector3] = [Vector3(0, 0, 0), Vector3(-17, -1.5, 16), Vector3(19, 1.0, 18), Vector3(37, 2.0, 37)]
 const BASE := 900.0
@@ -20,6 +23,11 @@ const TECHO := 1650.0
 var boca := Vector3(-1.145, 5.45, 0.21)
 ## La punta del ala derecha.
 var punta := Vector3(4.15, -1.72, 2.35)
+## Los ojos del que maneja, y qué partes del modelo no se dibujan cuando se mira desde ahí.
+var ojos := Vector3(0, -0.46, -2.12)
+## El Skyhawk trae los marcos del vidrio; en el otro avión los pone la Cabina.
+var trae_marcos := true
+var de_la_cabina: Array[String] = ["M_A4_Interior", "M_A4_Asiento", "M_A4_Vidrio", "M_A4_CascoPiloto", "M_A4_Toberas"]
 ## Metros por segundo.
 const RAPIDEZ := 215.0
 
@@ -55,8 +63,9 @@ var _manto := MeshInstance3D.new()
 var _atardece := 0.0
 ## Material del modelo -> el que se pone en el juego.
 var _pinturas: Dictionary[String, Material] = {}
-var _islas := MeshInstance3D.new()
+var _islas := Node3D.new()
 var _tierra := ShaderMaterial.new()
+var _finos: Array[ArrayMesh] = []
 var _caliente: ShaderMaterial
 ## Dónde quedan las islas en el mundo que corre.
 var _donde_islas := Vector3.ZERO
@@ -64,9 +73,10 @@ var _donde_islas := Vector3.ZERO
 var _alturas := PackedFloat32Array()
 var _alturas_mide := Vector2i.ZERO
 ## Más costa alrededor de la bahía: el mismo relieve, corrido y girado. De cada una, el centro y el giro.
-var _costas: Array[MeshInstance3D] = []
+var _costas: Array[Node3D] = []
 var _paisaje: Paisaje
 var _aves: Aves
+var _huesos: Skeleton3D
 var estelas: Estelas
 var _buques: Array[Node3D] = []
 
@@ -100,10 +110,10 @@ func piloto(cual: int) -> Vector3:
 	return _aviones[cual].global_transform * Vector3(0.0, 1.02, -2.55)
 
 
-## 0: la mañana fría de la ida. 1: la última luz, a la vuelta.
+## 0: la mañana fría de la ida, con el sol de costado y bajo: las sombras de herramientas/generar_islas.py son de ese sol. 1: la última luz, a la vuelta.
 func atardecer(cuanto: float) -> void:
 	_atardece = cuanto
-	var hacia := Vector3(-0.66, 0.50, -0.35).lerp(Vector3(0.72, 0.13, -0.68), cuanto).normalized()
+	var hacia := Vector3(-0.86, 0.38, -0.22).lerp(Vector3(0.72, 0.13, -0.68), cuanto).normalized()
 	_sol.look_at_from_position(hacia, Vector3.ZERO)
 	_sol.light_color = Color(1.0, 0.95, 0.88).lerp(Color(1.0, 0.60, 0.33), cuanto)
 	_nubes.set_shader_parameter("hacia_el_sol", hacia)
@@ -208,11 +218,6 @@ static func _textura(frecuencia: float, octavas: int, relieve: bool) -> NoiseTex
 
 ## La costa, a la derecha. La forma la levanta el sombreador, que lee las alturas de la textura.
 func _armar_islas() -> void:
-	var plano := PlaneMesh.new()
-	plano.size = ISLAS_MIDEN
-	plano.subdivide_width = ISLAS_PUNTOS.x - 2
-	plano.subdivide_depth = ISLAS_PUNTOS.y - 2
-	plano.custom_aabb = AABB(Vector3(-ISLAS_MIDEN.x * 0.5, -60, -ISLAS_MIDEN.y * 0.5), Vector3(ISLAS_MIDEN.x, 600, ISLAS_MIDEN.y))
 	_tierra.shader = load("res://shaders/islas.gdshader")
 	_tierra.set_shader_parameter("alturas", ISLAS_ALTURA)
 	_tierra.set_shader_parameter("color", ISLAS_COLOR)
@@ -222,11 +227,57 @@ func _armar_islas() -> void:
 	_tierra.set_shader_parameter("pasto_relieve", load("res://assets/texturas/withered_grass_nor.jpg"))
 	_tierra.set_shader_parameter("piedra_relieve", load("res://assets/texturas/rock_boulder_dry_nor.jpg"))
 	_tierra.set_shader_parameter("ruido", _textura(0.010, 5, false))
-	_islas.mesh = plano
-	_islas.material_override = _tierra
-	_islas.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_poner_pedazos(_islas, true)
 	_islas.hide()
 	add_child(_islas)
+
+
+## Las sombras de los cerros están calculadas para las islas derechas: en una costa girada no van.
+func _poner_pedazos(en: Node3D, con_sombra: bool) -> void:
+	if _finos.is_empty():
+		_finos = [_malla_de_pedazo(64), _malla_de_pedazo(16)]
+	for i in int(ISLAS_MIDEN.x / PEDAZO):
+		for k in int(ISLAS_MIDEN.y / PEDAZO):
+			var medio := Vector2(i + 0.5, k + 0.5) * PEDAZO - ISLAS_MIDEN * 0.5
+			for cual in 2:
+				var m := MeshInstance3D.new()
+				m.mesh = _finos[cual]
+				m.material_override = _tierra
+				m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				m.position = Vector3(medio.x, 0, medio.y)
+				m.set_instance_shader_parameter("medio", medio)
+				m.set_instance_shader_parameter("con_sombra", 1.0 if con_sombra else 0.0)
+				if cual == 0:
+					m.visibility_range_end = HASTA_FINO
+				else:
+					m.visibility_range_begin = HASTA_FINO
+				en.add_child(m)
+
+
+## Un cuadrado de tierra con un faldón que cuelga del borde: tapa la rendija entre un pedazo fino y uno grueso.
+func _malla_de_pedazo(lados: int) -> ArrayMesh:
+	var puntos := PackedVector3Array()
+	var cuelga := PackedVector2Array()
+	var caras := PackedInt32Array()
+	for z in range(-1, lados + 2):
+		for x in range(-1, lados + 2):
+			var q := Vector2(clampi(x, 0, lados), clampi(z, 0, lados)) / lados - Vector2(0.5, 0.5)
+			puntos.append(Vector3(q.x, 0, q.y) * PEDAZO)
+			cuelga.append(Vector2(0.0 if x >= 0 and z >= 0 and x <= lados and z <= lados else 1.0, 0))
+	var fila := lados + 3
+	for z in lados + 2:
+		for x in lados + 2:
+			var i := z * fila + x
+			caras.append_array([i, i + 1, i + fila, i + 1, i + fila + 1, i + fila])
+	var arreglo := []
+	arreglo.resize(Mesh.ARRAY_MAX)
+	arreglo[Mesh.ARRAY_VERTEX] = puntos
+	arreglo[Mesh.ARRAY_TEX_UV] = cuelga
+	arreglo[Mesh.ARRAY_INDEX] = caras
+	var malla := ArrayMesh.new()
+	malla.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arreglo)
+	malla.custom_aabb = AABB(Vector3(-PEDAZO * 0.5, -60, -PEDAZO * 0.5), Vector3(PEDAZO, 640, PEDAZO))
+	return malla
 
 
 ## La altura de la tierra en ese punto del mundo que corre, en metros sobre el mar. Fuera de las islas, 0.
@@ -247,10 +298,12 @@ func relieve(p: Vector2) -> float:
 		if hoja.is_compressed():
 			hoja.decompress()
 		_alturas_mide = hoja.get_size()
-		for y in _alturas_mide.y:
-			for x in _alturas_mide.x:
-				var c := hoja.get_pixel(x, y)
-				_alturas.append(-40.0 + (roundf(c.r * 255.0) * 256.0 + roundf(c.g * 255.0)) / 65535.0 * 680.0)
+		hoja.clear_mipmaps()
+		hoja.convert(Image.FORMAT_RG8)
+		var datos := hoja.get_data()
+		_alturas.resize(_alturas_mide.x * _alturas_mide.y)
+		for i in _alturas.size():
+			_alturas[i] = -40.0 + (datos[i * 2] * 256.0 + datos[i * 2 + 1]) / 65535.0 * 680.0
 	var u := (p / ISLAS_MIDEN + Vector2(0.5, 0.5)) * Vector2(_alturas_mide - Vector2i.ONE)
 	if u.x < 0.0 or u.y < 0.0 or u.x >= _alturas_mide.x - 1 or u.y >= _alturas_mide.y - 1:
 		return 0.0
@@ -262,13 +315,8 @@ func relieve(p: Vector2) -> float:
 
 ## Suma un pedazo de costa. Con giro 0 el mar le queda a la izquierda.
 func agregar_costa(centro: Vector3, gira: float) -> void:
-	var plano := (_islas.mesh as PlaneMesh).duplicate() as PlaneMesh
-	plano.subdivide_width = ISLAS_PUNTOS.x / 2 - 2
-	plano.subdivide_depth = ISLAS_PUNTOS.y / 2 - 2
-	var c := MeshInstance3D.new()
-	c.mesh = plano
-	c.material_override = _tierra
-	c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var c := Node3D.new()
+	_poner_pedazos(c, false)
 	c.rotation.y = gira
 	c.set_meta("donde", centro)
 	add_child(c)
@@ -423,6 +471,7 @@ func _encender_motor(avion_: Node3D) -> void:
 		a.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		a.basis = Basis(Vector3.BACK, gira) * Basis(Vector3.RIGHT, -PI * 0.5) * Basis(Vector3.RIGHT, PI)
 		a.position = Vector3(0, boca.x, boca.y + 4.4)
+		a.add_to_group(&"aire_que_tiembla")
 		avion_.add_child(a)
 
 
@@ -485,7 +534,22 @@ func _poner_piloto(modelo: Node3D) -> void:
 		parte.position = datos[0]
 		parte.scale = datos[1]
 		parte.rotation.z = datos[4]
+		parte.add_to_group(&"piloto_de_afuera")
 		modelo.add_child(parte)
+
+
+## Saca (o vuelve a poner) el piloto, el asiento y el vidrio de afuera: adentro va la Cabina.
+func vaciar_cabina(cual: int, si: bool) -> void:
+	var nada := ShaderMaterial.new()
+	nada.shader = load("res://shaders/nada.gdshader")
+	for m: MeshInstance3D in _aviones[cual].find_children("*", "MeshInstance3D", true, false):
+		if m.is_in_group(&"piloto_de_afuera"):
+			m.visible = not si
+			continue
+		for i in m.mesh.get_surface_count():
+			var suyo := m.mesh.surface_get_material(i)
+			if suyo and suyo.resource_name in de_la_cabina:
+				m.set_surface_override_material(i, nada if si else _pinturas.get(suyo.resource_name))
 
 
 func _process(delta: float) -> void:
@@ -496,6 +560,9 @@ func _process(delta: float) -> void:
 	var ojo := camara.global_position if camara else Vector3.ZERO
 	_agua.global_position = Vector3(ojo.x, global_position.y - altura, ojo.z)
 	_agua.visible = altura < TECHO
+	# El aire caliente copia lo que hay atrás, y las nubes se dibujan después: con nubes atrás se vería un cuadro celeste
+	if is_inside_tree():
+		get_tree().set_group(&"aire_que_tiembla", "visible", altura < BASE * 0.6)
 	_mar.set_shader_parameter("avance", _avance)
 	_islas.position = Vector3(_donde_islas.x - _avance.x, -altura, _donde_islas.z - _avance.z)
 	_tierra.set_shader_parameter("avance", _avance)
@@ -544,9 +611,38 @@ func llevar(p: Vector3) -> void:
 ## Empieza o termina de manejar el jugador.
 func pilotear(cual: int) -> void:
 	mio = cual
+	if cual >= 0:
+		_soltar_mandos(_aviones[cual])
 	_traen.clear()
 	for i in lugares.size():
 		_traen.append(Vector3(rumbo, altura, 0.0))
+
+
+## Los alerones, el timón y los elevadores del avión que maneja el jugador se mueven con su mando, y no con la animación del modelo.
+func _soltar_mandos(avion_: Node3D) -> void:
+	_huesos = null
+	for a: AnimationPlayer in avion_.find_children("*", "AnimationPlayer", true, false):
+		# Queda con el tren guardado
+		a.seek(0.0, true)
+		a.pause()
+	for e: Skeleton3D in avion_.find_children("*", "Skeleton3D", true, false):
+		for h in e.get_bone_count():
+			if not e.get_bone_name(h).begins_with("Tren"):
+				e.reset_bone_pose(h)
+		_huesos = e
+
+
+## palanca: x a la derecha, y para arriba. De -1 a 1.
+func mover_mandos(palanca: Vector2) -> void:
+	if _huesos == null:
+		return
+	for datos: Array in [["Aleron_L", palanca.x * 0.30], ["Aleron_R", -palanca.x * 0.30], ["Elevador_L", -palanca.y * 0.26], ["Elevador_R", -palanca.y * 0.26]]:
+		var h := _huesos.find_bone(datos[0])
+		if h >= 0:
+			# El eje de la bisagra es el costado del avión
+			var quieto := _huesos.get_bone_rest(h)
+			var eje := _huesos.get_bone_global_rest(h).basis.inverse() * Vector3.BACK
+			_huesos.set_bone_pose_rotation(h, (quieto.basis * Basis(eje.normalized(), datos[1])).get_rotation_quaternion())
 
 
 ## El del jugador hace lo que le piden; los otros lo acompañan, cada uno con su demora.

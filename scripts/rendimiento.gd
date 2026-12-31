@@ -53,6 +53,10 @@ func ajustar(fps: float) -> void:
 
 
 func _sacar_un_efecto() -> bool:
+	# Volando los bordes se suavizan con más muestras: es lo que más cuesta y lo que menos se extraña
+	if get_viewport().msaa_3d > Viewport.MSAA_2X:
+		get_viewport().msaa_3d = Viewport.MSAA_2X
+		return true
 	var aire := get_viewport().find_world_3d().environment
 	for efecto in EFECTOS:
 		if aire and aire.get(efecto):

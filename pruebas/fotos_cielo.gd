@@ -13,6 +13,7 @@ var _bot := JugarCielo.new()
 
 func _ready() -> void:
 	seed(5)
+	Pilotaje.adentro = OS.get_environment("VISTA") == "adentro"
 	var args := OS.get_cmdline_user_args()
 	var desde := float(args[1])
 	var hasta := float(args[2])

@@ -737,6 +737,17 @@ Pedido del autor (30 de diciembre): "sino sería re aburrido que siempre estén 
 - **Código:** `scripts/pilotaje.gd` (el mando y la cámara), `scripts/tablero_vuelo.gd` (altura, radar y daño), `scripts/antiaerea.gd` (los disparos desde tierra y desde los buques). `pruebas/bot_vuelo.gd` maneja solo en las pruebas.
 - **No se probó** con una persona al mando, ni la velocidad en una placa de video real.
 
+### Más realismo en las escenas 2 y 3 (0.40.0)
+Pedido del autor después de la 0.39.0: "Más realismo, más gráficos, más detalles que se noten, más cosas, necesito que se hagan bien las cosas".
+- **La cabina:** el vuelo empieza desde los ojos del piloto y con V se pasa a la vista de afuera; queda la que eligió el jugador (`scripts/cabina.gd`, `scripts/instrumentos.gd`). Los relojes muestran lo que hace el avión de verdad: velocidad, altura, horizonte, rumbo, trepada, fuerzas G, vueltas y temperatura, más luces de aviso. La mira se ve enfocada a lo lejos. La palanca, el acelerador y las manos se mueven con el mando. La armó Claude: los modelos de los aviones traen el interior vacío. No copia el tablero real de cada avión.
+- **La imagen:** volando se apaga el suavizado que promedia cuadros, que borroneaba el suelo y el mar, y se usa otro (MSAA y SMAA). Si la placa no llega, `scripts/rendimiento.gd` lo baja.
+- **Las islas:** el doble de puntos en cada sentido, quebradas y arroyos cavados por una simulación de lluvia, costillas de cuarcita y la sombra de un cerro sobre otro (`herramientas/generar_islas.py`). Van en pedazos de un kilómetro con dos calidades. El sol de la mañana está más bajo y de costado; si se cambia, hay que hacer de nuevo las sombras.
+- **El mar:** olas chicas, espuma en encaje donde rompe la ola y agua turquesa abajo.
+- **El fuego:** misiles que siguen al avión y se esquivan doblando fuerte o pegándose al agua (`scripts/misil_antiaereo.gd`), torretas de los buques que apuntan y tiran (`scripts/artilleria_naval.gd`), y una explosión con pedazos, estelas, segundas explosiones y humo negro que queda (`scripts/estallido.gd`). Después de soltar las bombas se ve el buque desde el agua.
+- **El cuatro:** antes del ataque le pegan y sigue echando humo. Es el que no contesta después.
+- **Decidido por Claude, falta que el autor lo apruebe:** los misiles, que al cuatro le peguen en la bahía, y empezar en la cabina. La velocidad y el giro de los misiles están pensados para que se puedan esquivar, no son los reales.
+- **Sin probar:** la velocidad en una placa de video real.
+
 ### Más detalle en las escenas 2 y 3 (0.39.0)
 Pedido del autor después de la 0.38.0: "falta más mejoras, mejorar más gráfico, detalles más".
 - **El valle:** el suelo tiene pasto, turba y piedra nítidos de cerca (`shaders/islas.gdshader`), y arriba hay matas, piedras sueltas, ríos de piedra, peñascos, alambrados, ovejas y tres estancias (`scripts/paisaje.gd`). Todo es inventado y sale siempre igual.

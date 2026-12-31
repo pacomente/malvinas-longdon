@@ -5,6 +5,9 @@ extends Node3D
 
 signal se_estrello
 
+## La vista que eligió el jugador queda para el próximo vuelo. Se cambia con V.
+static var adentro := true
+
 const TREPA := 0.42
 const LADEA := 1.15
 const DOBLA := 0.34
@@ -36,6 +39,10 @@ var _mira := Basis.IDENTITY
 var _bajo := 0.0
 var _rocio: GPUParticles3D
 var _surco: GPUParticles3D
+var _cabina: Cabina
+## Cómo estaba la imagen antes de volar.
+var _habia_taa := false
+var _cabeza := Vector3.ZERO
 
 
 func _init(de: Vuelo) -> void:
@@ -68,17 +75,49 @@ func empezar(cual: int) -> void:
 	activo = true
 	_capa.show()
 	_camara.make_current()
+	_nitido(true)
+	mirar_desde(adentro)
 	_ver(1.0)
 
 
 func terminar() -> void:
 	activo = false
+	_nitido(false)
+	if _cabina:
+		vuelo.vaciar_cabina(vuelo.mio, false)
+		_cabina.queue_free()
+		_cabina = null
 	vuelo.pilotear(-1)
 	vuelo.rumbo = 0.0
 	vuelo.giro = Vector3.ZERO
 	_rocio.emitting = false
 	_surco.emitting = false
 	_capa.hide()
+
+
+## A esta velocidad, el promedio entre cuadros borronea el suelo y el mar: volando se suavizan los bordes de otra manera.
+func _nitido(si: bool) -> void:
+	var v := get_viewport()
+	if si:
+		_habia_taa = _habia_taa or v.use_taa
+	v.use_taa = _habia_taa and not si
+	v.msaa_3d = Viewport.MSAA_4X if si else Viewport.MSAA_DISABLED
+	v.screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA if si else Viewport.SCREEN_SPACE_AA_DISABLED
+
+
+## Desde los ojos del piloto, o desde atrás del avión.
+func mirar_desde(cabina: bool) -> void:
+	if cabina and _cabina == null:
+		_cabina = Cabina.new()
+		_cabina.con_marcos = not vuelo.trae_marcos
+		vuelo.avion(vuelo.mio).add_child(_cabina)
+		_cabina.position = vuelo.ojos
+	if _cabina:
+		_cabina.visible = cabina
+		_cabina.instrumentos.render_target_update_mode = SubViewport.UPDATE_ALWAYS if cabina else SubViewport.UPDATE_DISABLED
+		vuelo.vaciar_cabina(vuelo.mio, cabina)
+	_camara.near = 0.06 if cabina else 0.3
+	tablero.en_cabina = cabina
 
 
 func ver_tablero(si: bool) -> void:
@@ -95,6 +134,10 @@ func sobre_el_suelo() -> float:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
+	if activo and evento.is_action_pressed("vista"):
+		adentro = not adentro
+		mirar_desde(adentro)
+		get_viewport().set_input_as_handled()
 	if activo and evento is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var va := (evento as InputEventMouseMotion).relative * RATON
 		_raton = (_raton + Vector2(va.x, -va.y)).limit_length(1.0)
@@ -137,6 +180,7 @@ func _process(delta: float) -> void:
 		sacudir(1.0)
 		activo = false
 		se_estrello.emit()
+	vuelo.mover_mandos(mando)
 	_salpicar(alto)
 	_ver(delta)
 	tablero.altura = alto
@@ -165,11 +209,32 @@ func _ver(delta: float) -> void:
 	var tiembla := (0.0022 + 0.0050 * bajo) * (1.0 if Opciones.balanceo else 0.25) + 0.03 * _sacude * _sacude
 	var t := _tiempo * 9.0
 	var b := _mira * Basis.from_euler(Vector3(_ruido.get_noise_2d(t, 0.0), _ruido.get_noise_2d(t, 40.0), _ruido.get_noise_2d(t, 80.0)) * tiembla * 3.0)
+	if _cabina and _cabina.visible:
+		_ver_de_adentro(tiembla, t, bajo, delta)
+		return
 	var lugar := b * Vector3(0, 3.5, 17.5)
 	# La cámara no se mete en el agua ni en la tierra
 	lugar.y = maxf(lugar.y, 2.8 - sobre_el_suelo())
 	_camara.global_transform = Transform3D(b * Basis(Vector3.RIGHT, -0.045), lugar)
 	_camara.fov = lerpf(58.0, 68.0, smoothstep(crucero.x, crucero.y, vuelo.rapidez)) + 3.0 * bajo
+
+
+## La cabeza va con el avión, pero llega un poco tarde y se aplasta cuando el avión tira.
+func _ver_de_adentro(tiembla: float, t: float, bajo: float, delta: float) -> void:
+	var a := vuelo.avion(vuelo.mio).global_transform
+	var suave := 1.0 if Opciones.balanceo else 0.3
+	var tira := Vector3(mando.x * 0.022, -maxf(mando.y, 0.0) * 0.020 + minf(mando.y, 0.0) * -0.012, mando.y * 0.010) * suave
+	tira += Vector3(_ruido.get_noise_2d(t * 1.5, 120.0), _ruido.get_noise_2d(t * 1.5, 160.0), 0) * (0.003 + 0.004 * bajo + 0.03 * _sacude * _sacude) * suave
+	_cabeza = _cabeza.lerp(tira, 1.0 - exp(-7.0 * delta))
+	# Mira hacia donde dobla
+	var gira := Vector3(-0.055 + mando.y * 0.05, -mando.x * 0.13, mando.x * 0.045) * suave
+	gira += Vector3(_ruido.get_noise_2d(t, 0.0), _ruido.get_noise_2d(t, 40.0), _ruido.get_noise_2d(t, 80.0)) * tiembla * 1.6
+	_camara.global_transform = a * Transform3D(Basis.from_euler(gira), vuelo.ojos + _cabeza)
+	_camara.fov = lerpf(66.0, 72.0, smoothstep(crucero.x, crucero.y, vuelo.rapidez))
+	_cabina.instrumentos.dano = tablero.dano
+	_cabina.instrumentos.visto = tablero.visto
+	_cabina.instrumentos.misil = tablero.misil < 6000.0
+	_cabina.seguir(vuelo, mando, sobre_el_suelo(), crucero, delta)
 
 
 ## A ras del agua el avión levanta una cortina atrás.

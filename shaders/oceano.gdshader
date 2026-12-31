@@ -46,32 +46,70 @@ void vertex() {
 	BINORMAL = vec3(0.0, 0.0, -1.0);
 }
 
+// Las olas chicas, que solo están en la luz: dirección y largo
+const vec3 CHICAS[9] = { vec3(0.93, 0.36, 9.3), vec3(0.55, 0.83, 7.1), vec3(0.99, -0.12, 5.7), vec3(0.72, -0.69, 4.3), vec3(0.80, 0.60, 3.4), vec3(0.35, 0.94, 2.6), vec3(0.97, 0.24, 2.0), vec3(0.88, -0.47, 1.5), vec3(0.62, 0.78, 1.1) };
+
+/// Hilos y agujeros, como queda la espuma cuando se deshace. 1 = hilo.
+float encaje(vec2 q) {
+	float n = texture(ruido, q).r;
+	return 1.0 - smoothstep(0.0, 0.085, abs(n - 0.5));
+}
+
 void fragment() {
 	vec2 p = punto;
 	float hasta = distance(suelto, CAMERA_POSITION_WORLD.xz);
-	float alado = 1.0 - smoothstep(40.0, 420.0, hasta);
-	vec3 a = texture(olas, p * 0.071 + TIME * vec2(0.030, 0.012)).rgb;
-	vec3 b = texture(olas, p.yx * 0.019 - TIME * vec2(0.008, 0.014)).rgb;
-	vec3 c = texture(olas, p * 0.0041 + TIME * vec2(0.0012, 0.0006)).rgb;
-	vec3 chica = texture(olas, p * 0.23 - TIME * vec2(0.05, 0.02)).rgb;
-	NORMAL_MAP = mix(a * 0.36 + b * 0.36 + c * 0.28, a * 0.34 + b * 0.24 + c * 0.14 + chica * 0.28, alado);
-	NORMAL_MAP_DEPTH = 1.45;
-	// La espuma: rota en las crestas, y en hilos largos que estira el viento
+	float alado = 1.0 - smoothstep(60.0, 520.0, hasta);
+	vec2 a = texture(olas, p * 0.071 + TIME * vec2(0.030, 0.012)).rg * 2.0 - 1.0;
+	vec2 b = texture(olas, p.yx * 0.019 - TIME * vec2(0.008, 0.014)).rg * 2.0 - 1.0;
+	vec2 c = texture(olas, p * 0.0041 + TIME * vec2(0.0012, 0.0006)).rg * 2.0 - 1.0;
+	vec2 fina_ = texture(olas, p * 0.23 - TIME * vec2(0.05, 0.02)).rg * 2.0 - 1.0;
 	float grande = texture(ruido, p * 0.0023).r;
-	// Dos medidas que no coinciden, y una girada: de arriba no se ve ninguna trama
+	// La pendiente de cada ola, sumada. "Junta" dice dónde se amontona el agua: ahí rompe
+	vec2 baja = vec2(0.0);
+	float junta = 0.0;
+	// De lejos se las tuerce y se las apaga: si no, desde arriba se ven renglones
+	vec2 pl = p + (c * 60.0 + b * 14.0) * smoothstep(150.0, 900.0, hasta);
+	for (int i = 0; i < 6; i++) {
+		float k = TAU / OLAS[i].z;
+		float f = k * dot(OLAS[i].xy, pl) - sqrt(9.8 * k) * TIME;
+		float h = OLAS[i].w * alto * k * (1.0 - smoothstep(OLAS[i].z * 14.0, OLAS[i].z * 50.0, hasta));
+		baja += OLAS[i].xy * h * cos(f);
+		junta += h * sin(f);
+	}
+	vec2 tuerce = (b + a * 0.4) * 2.6;
+	for (int i = 0; i < 9; i++) {
+		float l = CHICAS[i].z;
+		float ve = 1.0 - smoothstep(l * 26.0, l * 95.0, hasta);
+		if (ve > 0.0) {
+			float k = TAU / l;
+			float f = k * dot(CHICAS[i].xy, p) - sqrt(9.8 * k) * TIME + dot(tuerce, vec2(1.0, 0.7)) * (1.0 + float(i) * 0.25);
+			float h = 0.085 * (0.45 + grande) * ve;
+			// Punta afilada y valle ancho
+			float s1 = sin(f);
+			baja += CHICAS[i].xy * h * cos(f) * (1.0 + 0.6 * s1);
+			junta += h * 0.55 * s1;
+		}
+	}
+	vec2 resto = mix(a * 0.34 + b * 0.34 + c * 0.24, a * 0.30 + b * 0.24 + c * 0.12 + fina_ * 0.30, alado);
+	vec3 n = normalize(vec3(-baja.x + resto.x * 0.62, 1.0, -baja.y + resto.y * 0.62));
+	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
+	// La espuma. Primero, dónde: en los lomos que se amontonan, a rachas
 	vec2 pg = mat2(vec2(0.80, 0.60), vec2(-0.60, 0.80)) * p;
-	float de_arriba = smoothstep(90.0, 420.0, CAMERA_POSITION_WORLD.y + avance.y);
-	float media = mix(texture(ruido, p * vec2(0.012, 0.030)).r, texture(ruido, pg * vec2(0.0083, 0.0191)).r, 0.5);
-	media = 0.5 + (media - 0.5) * 1.35;
-	float fina = texture(ruido, p * vec2(0.061, 0.11)).r;
-	float encaje = texture(ruido, p * 0.21 + a.xy * 0.05).r * 0.55 + texture(ruido, p * 0.53).r * 0.45;
-	float rompe = smoothstep(0.60, 0.86, media * 0.6 + fina * 0.4 + cresta * 0.085 + (grande - 0.5) * 0.40 + (texture(ruido, pg * 0.00071).r - 0.5) * 0.5 * de_arriba - 0.05 * de_arriba);
-	// De cerca se ve que está hecha de burbujas y agujeros
-	float calada = smoothstep(0.62 - rompe * 0.50, 0.80 - rompe * 0.42, encaje);
-	float e = mix(rompe, rompe * calada * 1.25, alado);
-	float hilos = smoothstep(0.66, 0.80, texture(ruido, vec2(dot(p, vec2(0.86, 0.50)) * 0.006, dot(p, vec2(-0.50, 0.86)) * 0.11)).r) * smoothstep(0.35, 0.65, grande);
-	e = clamp(max(e, hilos * 0.42 * mix(0.6, calada, alado)), 0.0, 1.0);
-	e *= mix(0.55, 1.0, cerca);
+	float racha = mix(texture(ruido, p * vec2(0.012, 0.030)).r, texture(ruido, pg * vec2(0.0083, 0.0191)).r, 0.5);
+	float rota = texture(ruido, p * vec2(0.061, 0.11) + a * 0.03).r;
+	float hay = junta * 0.95 + (racha - 0.5) * 1.15 + (grande - 0.5) * 0.55 + (rota - 0.5) * 0.42;
+	float rompe = smoothstep(0.30, 0.46, hay);
+	float queda = smoothstep(0.10, 0.40, hay);
+	// Después, cómo: tupida donde rompe y en encaje donde se deshace
+	vec2 pe = p + a * 0.7;
+	float grano = texture(ruido, p * 0.53).r * 0.5 + texture(ruido, p * 1.7).r * 0.5;
+	float tupida = rompe * mix(0.75, smoothstep(0.26, 0.58, grano + rompe * 0.28), alado);
+	float red = max(encaje(pe * 0.052), max(encaje(pe.yx * 0.117 + 0.3) * 0.8, encaje(pe * 0.31 + 0.6) * 0.6));
+	float deshecha = queda * mix(0.22, red * (0.35 + 0.65 * grano) * 0.75, alado);
+	// Hilos largos que estira el viento
+	float hilos = smoothstep(0.62, 0.80, texture(ruido, vec2(dot(p, vec2(0.86, 0.50)) * 0.005, dot(p, vec2(-0.50, 0.86)) * 0.085)).r) * smoothstep(0.40, 0.66, grande) * mix(0.25, 0.10 + 0.45 * red, alado);
+	float e = clamp(max(max(tupida, deshecha), hilos * 0.55), 0.0, 1.0);
+	e *= mix(0.60, 1.0, cerca);
 	if (estela > 0.0) {
 		// Medio largo del buque: 62 m. Medio ancho: 7 m
 		vec2 d = suelto - buque;
@@ -92,13 +130,14 @@ void fragment() {
 	float fino = smoothstep(0.2, 2.9, cresta);
 	vec3 mira = normalize((INV_VIEW_MATRIX * vec4(-VIEW, 0.0)).xyz);
 	float contra = pow(max(dot(normalize(vec3(mira.x, 0.0, mira.z)), normalize(vec3(sol.x, 0.0, sol.z))), 0.0), 2.0);
-	vec3 cuerpo = mix(agua, claro, fino * 0.75);
-	ALBEDO = mix(cuerpo, espuma, e * 0.88);
+	// El aire que queda abajo de la espuma pone el agua turquesa
+	vec3 cuerpo = mix(agua * 0.75, claro, clamp(fino * 0.55 + queda * 0.30 * alado, 0.0, 1.0));
+	ALBEDO = mix(cuerpo, espuma, e);
 	// Manchones de sol y de sombra de nube
 	float sombra = smoothstep(0.40, 0.60, texture(ruido, p * 0.00011).r);
 	EMISSION = claro * sol_color * fino * fino * (0.10 + 0.40 * contra) * (1.0 - e) * mix(0.3, 1.0, sombra) * cerca * brillo;
-	ALBEDO *= mix(0.60, 1.20, sombra);
-	ALBEDO *= mix(1.0, 1.15, sombra);
+	ALBEDO *= mix(0.60, 1.25, sombra);
 	SPECULAR = mix(0.34, 0.66, sombra);
-	ROUGHNESS = mix(mix(0.27, 0.13, cerca), 0.85, e);
+	// Lo que de lejos no se distingue como ola queda como aspereza
+	ROUGHNESS = mix(mix(0.07, 0.30, smoothstep(30.0, 1800.0, hasta)), 0.85, e);
 }

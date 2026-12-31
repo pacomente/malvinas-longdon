@@ -11,6 +11,9 @@ var vuelo: Vuelo
 var humea := 1.0
 ## Cuánto daño tiene el avión del jugador, de 0 a 1.
 var dano := 0.0
+## El compañero al que le dieron, y cuánto. -1: ninguno.
+var tocado := -1
+var dano_tocado := 0.0
 
 ## Por avión, tres filas de puntos (tobera, ala izquierda, ala derecha). Cada punto: lugar y cuánto se ve (w).
 var _filas: Array[PackedVector4Array] = []
@@ -86,12 +89,12 @@ func _process(delta: float) -> void:
 			for k in 3:
 				_filas[i * 3 + k].clear()
 			continue
-		var es_mio := i == vuelo.mio
+		var roto := dano if i == vuelo.mio else (dano_tocado if i == tocado else 0.0)
 		var tira := smoothstep(0.35, 0.95, absf(a.basis.get_euler().z)) * 0.55
 		if toca:
 			for k in 3:
 				var sale := a.transform * (Vector3(0, vuelo.boca.x, vuelo.boca.y + 0.3) if k == 0 else Vector3(vuelo.punta.x * (-1.0 if k == 1 else 1.0), vuelo.punta.y, vuelo.punta.z)) + yo
-				var ve := (0.55 * humea + (dano * 0.75 if es_mio else 0.0)) if k == 0 else tira
+				var ve := (0.55 * humea + roto * 0.75) if k == 0 else tira
 				var fila := _filas[i * 3 + k]
 				fila.insert(0, Vector4(sale.x, sale.y, sale.z, ve))
 				if fila.size() > PUNTOS:
@@ -99,7 +102,7 @@ func _process(delta: float) -> void:
 				_filas[i * 3 + k] = fila
 		for k in 3:
 			var ahora := a.transform * (Vector3(0, vuelo.boca.x, vuelo.boca.y + 0.3) if k == 0 else Vector3(vuelo.punta.x * (-1.0 if k == 1 else 1.0), vuelo.punta.y, vuelo.punta.z))
-			algo = _cinta(_filas[i * 3 + k], ahora, yo, mira, k == 0, dano if es_mio else 0.0) or algo
+			algo = _cinta(_filas[i * 3 + k], ahora, yo, mira, k == 0, roto) or algo
 	if not algo:
 		for k in 3:
 			_dibujo.surface_set_color(Color(0, 0, 0, 0))

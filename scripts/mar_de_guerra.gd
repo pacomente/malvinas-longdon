@@ -40,6 +40,9 @@ func _init() -> void:
 	lugares = DOS
 	boca = Vector3(0.03, 6.75, 0.38)
 	punta = Vector3(4.75, 0.05, 2.6)
+	ojos = Vector3(0, 0.87, -3.56)
+	trae_marcos = false
+	de_la_cabina = ["SE_Vidrio", "SE_Casco", "SE_Traje", "SE_Negro", "SE_Gris", "SE_Panza"]
 
 
 func _ready() -> void:
@@ -62,6 +65,10 @@ func _armar_pinturas() -> void:
 		lisa.set_shader_parameter("tono_abajo", Color(0.62, 0.66, 0.67))
 		lisa.set_shader_parameter("gastado", datos[2])
 		_pinturas[datos[0]] = lisa
+	var del_misil := (_pinturas["SE_Panza"] as ShaderMaterial).duplicate() as ShaderMaterial
+	del_misil.set_shader_parameter("tono", Color(0.55, 0.55, 0.52))
+	del_misil.set_shader_parameter("gastado", 0.8)
+	_pinturas["SE_Misil"] = del_misil
 	var vidrio := ShaderMaterial.new()
 	vidrio.shader = load("res://shaders/vidrio_cabina.gdshader")
 	vidrio.render_priority = 2

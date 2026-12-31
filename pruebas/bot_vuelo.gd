@@ -50,9 +50,11 @@ func _cielo() -> void:
 	if c._paso >= 2:
 		x += 230.0 * sin(_va * 1.1)
 	rumbo = -atan2(x, adelanta)
+	if piloto.tablero.misil < 900.0:
+		x += 700.0 * signf(sin(_va * 0.9))
 	if c._paso == 3 and not v._buques.is_empty():
 		var b: Vector3 = v._buques[0].get_meta("donde") - v.lugar()
 		var lejos := Vector2(b.x, b.z).length()
-		rumbo = -atan2(b.x, -b.z) + (0.16 * sin(_va * 1.3) if lejos > 1500.0 else 0.0)
+		rumbo = -atan2(b.x, -b.z) + (0.16 * sin(_va * 1.3) if lejos > 1500.0 else 0.0) + (0.55 * signf(sin(_va * 0.9)) if piloto.tablero.misil < 900.0 and lejos > 1200.0 else 0.0)
 		altura = 26.0
 		piloto.set_meta("tira", lejos < 390.0)

@@ -4,6 +4,7 @@ extends Node3D
 ## Apuntan adonde va a estar el avión si sigue derecho: el que dobla, zafa. Los lugares son del mundo que corre (ver Vuelo).
 
 signal le_dieron
+signal sale_misil
 
 const TRAZADORAS := 220
 const BOLAS := 14
@@ -11,7 +12,7 @@ const CHORROS := 10
 const RAPIDAS := 620.0
 const ALCANCE := 3600.0
 ## Más cerca que esto, la granada lastima.
-const LASTIMA := 30.0
+const LASTIMA := 26.0
 
 var vuelo: Vuelo
 ## Desde dónde tiran, en el mundo.
@@ -40,8 +41,8 @@ var _falta_sonido := 0.0
 var _turno := 0
 
 
-var _del_golpe: Array[GPUParticles3D] = []
-var _donde_golpe := Vector3.ZERO
+var _misiles: Array = []
+var _estallidos: Array = []
 var _fogonazos: Array[MeshInstance3D] = []
 
 
@@ -80,8 +81,41 @@ func _ready() -> void:
 		_donde_chorro.append(Vector3.ZERO)
 
 
+## Hay uno en el aire que todavía lo sigue.
+func lo_sigue() -> float:
+	var cerca := INF
+	for m in _misiles:
+		if is_instance_valid(m) and m.sigue and not m._listo:
+			cerca = minf(cerca, m.position.length())
+	return cerca
+
+
+func lanzar_misil(desde: Vector3) -> void:
+	var va := vuelo.lugar() - desde
+	var m := MisilAntiaereo.new(vuelo, desde, Vector3(va.x, 0, va.z).normalized() + Vector3.UP * 0.45)
+	m.suelo = suelo
+	add_child(m)
+	_misiles = _misiles.filter(func(x: Variant) -> bool: return is_instance_valid(x))
+	_misiles.append(m)
+	m.pego.connect(func() -> void:
+		_revienta(m.donde, vuelo.lugar(), false)
+		le_dieron.emit())
+	m.erro.connect(func() -> void: _revienta(m.donde, vuelo.lugar(), false))
+	sale_misil.emit()
+
+
 func limpiar() -> void:
 	tira = false
+	for m in _misiles:
+		if is_instance_valid(m):
+			if is_instance_valid(m._rastro):
+				m._rastro.queue_free()
+			m.queue_free()
+	_misiles.clear()
+	for e in _estallidos:
+		if is_instance_valid(e):
+			e.queue_free()
+	_estallidos.clear()
 	bocas.clear()
 	_tiros.clear()
 	_granadas.clear()
@@ -143,8 +177,6 @@ func _process(delta: float) -> void:
 	for i in BOLAS:
 		_bolas[i].position = _donde_bola[i] - yo
 		_luces[i].light_energy = move_toward(_luces[i].light_energy, 0.0, 160.0 * delta)
-	for f in _del_golpe:
-		f.position = _donde_golpe - yo
 	for i in CHORROS:
 		_chorros[i].position = _donde_chorro[i] - yo
 
@@ -191,7 +223,7 @@ func _tirar(yo: Vector3, delta: float) -> void:
 		_granadas.append({"p": p, "falta": tarda})
 
 
-func _revienta(p: Vector3, yo: Vector3) -> void:
+func _revienta(p: Vector3, yo: Vector3, lastima := true) -> void:
 	_donde_bola[_bola] = p
 	_bolas[_bola].position = p - yo
 	_bolas[_bola].restart()
@@ -202,30 +234,25 @@ func _revienta(p: Vector3, yo: Vector3) -> void:
 	Sonidos.temblo.emit(0.5 * (1.0 - smoothstep(20.0, 160.0, lejos)))
 	if p.y < 26.0 and _piso(p) <= 0.0:
 		_salpica(p)
-	if lejos < LASTIMA:
+	if lastima and lejos < LASTIMA:
 		le_dieron.emit()
 
 
-## Las bombas del jugador: agua, fuego y humo negro pegados al casco.
+## Las bombas del jugador: agua, fuego y humo negro pegados al casco, y lo que tenía adentro que sigue explotando.
 func estallar(p: Vector3, hacia: Vector3) -> void:
 	var lado := hacia.cross(Vector3.UP)
-	for d: Vector2 in [Vector2(-24, 16), Vector2(4, 24), Vector2(27, 15), Vector2(12, 40)]:
+	for d: Vector2 in [Vector2(-34, 16), Vector2(4, 26), Vector2(37, 15), Vector2(12, 46)]:
 		_salpica(p + lado * d.x + hacia * d.y)
-		_chorros[posmod(_chorro - 1, CHORROS)].scale = Vector3.ONE * 2.4
-	for f: GPUParticles3D in [
-		_de_una(Mancha.FUEGO, false, 12, 1.1, 22.0, Vector3.UP, 60.0, Vector2(4, 16), Vector3(0, 4, 0), Color(1.0, 0.9, 0.8, 1.0)),
-		_de_una(Mancha.HUMO, true, 46, 7.0, 34.0, Vector3.UP, 20.0, Vector2(3, 30), Vector3(1.0, 1.5, 0.3), Color(0.17, 0.16, 0.15, 0.95)),
-		_de_una(Mancha.HUMO, true, 22, 6.0, 26.0, Vector3.UP, 75.0, Vector2(3, 12), Vector3(1.0, 1.0, 0.3), Color(0.23, 0.22, 0.21, 0.9))]:
-		(f.process_material as ParticleProcessMaterial).emission_sphere_radius = 6.0
-		_del_golpe.append(f)
-		f.restart()
-	_donde_golpe = p
-	var l := OmniLight3D.new()
-	l.light_color = Color(1.0, 0.6, 0.28)
-	l.omni_range = 260.0
-	l.light_energy = 60.0
-	_del_golpe[0].add_child(l)
-	create_tween().tween_property(l, "light_energy", 0.0, 0.9)
+		_chorros[posmod(_chorro - 1, CHORROS)].scale = Vector3.ONE * 3.0
+	explotar(p, 1.0, true)
+
+
+func explotar(p: Vector3, mide := 1.0, arde := false) -> Estallido:
+	var e := Estallido.new(vuelo, p, mide, arde)
+	e.en_agua = _piso(p) <= 0.0
+	add_child(e)
+	_estallidos.append(e)
+	return e
 
 
 func _salpica(p: Vector3) -> void:

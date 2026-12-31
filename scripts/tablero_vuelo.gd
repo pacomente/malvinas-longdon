@@ -22,9 +22,13 @@ var barre := false
 ## Hacia dónde está lo que encontró, en radianes respecto de la trompa (positivo a la derecha). Nulo: nada.
 var eco: Variant = null
 var lejos := 1.0
+## Desde adentro la altura se lee en los relojes: queda solo el número.
+var en_cabina := false
 var trabado := false
 ## Si no es nulo, una flecha hacia donde hay que doblar.
 var volver: Variant = null
+## A cuántos metros viene el misil que lo sigue. Infinito: ninguno.
+var misil := INF
 
 var _va := 0.0
 
@@ -49,6 +53,9 @@ func _draw() -> void:
 		_decir("Avión dañado: %d %%" % roundi(dano * 100.0), Vector2(58.0 * u, size.y - 26.0 * u), 19.0 * u, AVISO)
 	if con_radar:
 		_radar(Vector2(size.x - 120.0 * u, size.y - 118.0 * u), 78.0 * u, u)
+	if misil < 6000.0:
+		var late := 0.6 + 0.4 * sin(_va * lerpf(26.0, 9.0, clampf(misil / 2500.0, 0.0, 1.0)))
+		_decir("MISIL  %d m" % (roundi(misil / 10.0) * 10), Vector2(size.x * 0.5, size.y * 0.27), 26.0 * u, Color(1.0, 0.28, 0.16, late), true)
 	if volver != null:
 		_flecha(float(volver), u)
 
@@ -67,6 +74,9 @@ func _altimetro(u: float) -> void:
 	# De 0 a 120 metros, que es donde importa; más arriba queda lleno
 	var cuanto := clampf(sqrt(maxf(altura, 0.0) / 120.0), 0.0, 1.0)
 	var pasado := limite > 0.0 and altura > limite
+	if en_cabina:
+		_decir("%d m" % roundi(maxf(altura, 0.0)), Vector2(x - 4.0 * u, abajo + 34.0 * u), 32.0 * u, AVISO if pasado or altura < 7.0 else CLARO)
+		return
 	# Un fondo que se deshace hacia la derecha: contra el sol también se lee
 	var fondo := Color(0, 0, 0, 0.50)
 	var nada := Color(0, 0, 0, 0.0)

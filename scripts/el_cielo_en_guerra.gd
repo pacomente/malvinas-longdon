@@ -24,7 +24,7 @@ const LARGO := 10000.0
 const VALLE: Array[float] = [-2368, -2367, -2338, -2148, -1735, -1265, -911, -675, -347, -9, 77, -56, -75, 181, 436, 556, 661, 783, 952, 1061, 1058, 862, 493, 15, -456, -781, -892, -892, -1030, -1389, -1866, -2338, -2650, -2737, -2744, -2745, -2745, -2745, -2745, -2745, -2745]
 ## A cuántos metros del suelo empieza a verlo el radar, y cuántos golpes aguanta.
 const LO_VEN_BAJO := 110.0
-const AGUANTA := 8
+const AGUANTA := 10
 ## A qué altura pasa por arriba del buque después de soltar.
 const PASA_A := 34.0
 
@@ -174,7 +174,8 @@ func _la_ida() -> void:
 	await _hasta_el(17.6)
 	_subtitular("")
 	await _hasta_el(18.4)
-	# El guía
+	# El guía. Que el modelo no se hamaque por su cuenta: la cámara va pegada a su cabina
+	_vuelo._soltar_mandos(_vuelo.avion(0))
 	_cine.pulso = 1.3
 	_cine.plano(Vector3(-4.9, 1.9, -6.6), Vector3(0.0, 0.75, -2.3), 32.0, _vuelo, 11.0, Vector3(-4.2, 1.8, -5.2))
 	_cine.ir_con(_vuelo.avion(0), Vector3.ZERO)
@@ -214,10 +215,11 @@ func _el_vuelo_bajo() -> void:
 	_fuego.suelo = _vuelo.tierra
 	_vuelo.add_child(_fuego)
 	_fuego.le_dieron.connect(_al_que_le_dan)
+	_fuego.sale_misil.connect(func() -> void: _pantalla.mostrar_mensaje("¡Misil! Doblá fuerte o pegate al agua", 2.6))
 	# La entrada del valle queda adelante, a un minuto de vuelo
 	_vuelo.poner_islas(_vuelo.lugar() + Vector3(-_ruta(LARGO), 0, -13500.0 - LARGO))
 	_vuelo.poblar(_ruta)
-	await _jugar_vuelo("Mouse o W A S D: manejar el avión     Shift: más motor")
+	await _jugar_vuelo("Mouse o W A S D: manejar     Shift: más motor     V: cambiar la vista")
 	_pantalla.mostrar_objetivo("")
 	($Pantalla/Telon as ColorRect).color.a = 1.0
 	_fuego.queue_free()
@@ -251,6 +253,7 @@ func _dejar_el_avion() -> void:
 	_piloto.terminar()
 	_piloto.queue_free()
 	_vuelo.estelas.dano = 0.0
+	_vuelo.estelas.tocado = -1
 	_vuelo.estelas.limpiar()
 	_ver_nitido(false)
 	_cine.cerrar_franjas(true, true)
@@ -341,6 +344,7 @@ func _poner_en_vuelo() -> void:
 
 func _vigilar(delta: float) -> void:
 	var t := _piloto.tablero
+	t.misil = _fuego.lo_sigue()
 	var va := _en_la_ruta()
 	if _paso > 0:
 		_lo_ven(_piloto.sobre_el_suelo(), LO_VEN_BAJO, 0.09, delta)
@@ -379,7 +383,15 @@ func _volar() -> bool:
 		_fuego.cada = 0.75
 		_fuego.tira = true
 		_pantalla.mostrar_objetivo("Les tiran: no vueles derecho")
-		if not await _mientras(func() -> bool: return _en_la_ruta().y < -LARGO + 300.0):
+		# Dos veces, desde la ladera, alguien les apunta un misil
+		var faltan := [-900.0, -5600.0]
+		if not await _mientras(func() -> bool:
+			var z := _en_la_ruta().y
+			if not faltan.is_empty() and z < faltan[0]:
+				faltan.pop_front()
+				var p := _vuelo.en_las_islas(_ruta(z - 1500.0) + 260.0, z - 1500.0)
+				_fuego.lanzar_misil(p + Vector3.UP * (_vuelo.tierra(p) + 4.0))
+			return z < -LARGO + 300.0):
 			return false
 		_paso = 3
 	return await _la_bahia()
@@ -403,15 +415,22 @@ func _la_bahia() -> bool:
 	_vuelo.estelas.dano = _piloto.tablero.dano
 	var cerca := _vuelo.en_las_islas(_ruta(-LARGO) + 120.0, -LARGO - 4600.0)
 	_poner_bahia(cerca)
-	_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca, -PI * 0.5 + 0.35)
-	_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(-1100, 0, -1500), -PI * 0.5 - 0.3)
-	_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(1500, 0, -2300), PI * 0.5)
+	var flota: Array[Node3D] = [
+		_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca, -PI * 0.5 + 0.35),
+		_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(-1100, 0, -1500), -PI * 0.5 - 0.3),
+		_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(1500, 0, -2300), PI * 0.5)]
+	for i in flota.size():
+		var a := ArtilleriaNaval.new(_vuelo, flota[i], _fuego)
+		a.misiles = 9.0 if i == 0 else 0.0
+		a._falta_misil = 0.4
+		flota[i].add_child(a)
+	_vuelo.estelas.tocado = -1
 	_fuego.bocas = [cerca + Vector3(-34, 14, 0), cerca + Vector3(30, 14, 0), cerca + Vector3(-1100, 14, -1500), cerca + Vector3(1500, 14, -2300)] as Array[Vector3]
 	_fuego.error = 48.0
 	_fuego.cada = 0.6
 	_fuego.tira = true
 	_pantalla.mostrar_objetivo("Pasale por arriba al buque y soltá las bombas")
-	var dijo := [false, false]
+	var dijo := [false, false, false]
 	var solto := await _mientras(func() -> bool:
 		var va := cerca - _vuelo.lugar()
 		var lejos := Vector2(va.x, va.z).length()
@@ -420,6 +439,12 @@ func _la_bahia() -> bool:
 		if lejos < 3000.0 and not dijo[1]:
 			dijo[1] = true
 			_se_oye("ataque", 0.0)
+		if lejos < 1900.0 and not dijo[2]:
+			# Al cuatro, el que no vuelve, le pegan acá
+			dijo[2] = true
+			_fuego.explotar(_vuelo.lugar() + _vuelo.avion(3).position + Vector3(3, -2, 5), 0.16)
+			_vuelo.estelas.tocado = 3
+			create_tween().tween_property(_vuelo.estelas, "dano_tocado", 1.0, 0.8).from(0.3)
 		if lejos < 1000.0 and not dijo[0]:
 			dijo[0] = true
 			_pantalla.mostrar_mensaje("Clic o E: soltar las bombas", 3.0)
@@ -472,6 +497,7 @@ func _soltar_y_pasar(buque: Vector3) -> void:
 	for b in bombas:
 		b.queue_free()
 	# De frente al avión: atrás queda el buque
+	_piloto.mirar_desde(false)
 	var ojo := Camera3D.new()
 	ojo.near = 0.3
 	ojo.far = 30000.0
@@ -486,7 +512,19 @@ func _soltar_y_pasar(buque: Vector3) -> void:
 	_fuego.estallar(buque + Vector3.UP * 6.0, a)
 	Sonidos.tocar(&"golpe_buque")
 	_piloto.sostiene = PASA_A + 35.0
-	await _esperar(2.9)
+	await _esperar(1.7)
+	# Desde el agua, cerca del buque: los aviones se van y atrás sigue explotando
+	_fuego.tira = false
+	var aca := buque - a * 190.0 - a.cross(Vector3.UP) * 165.0
+	aca.y = 9.0
+	ojo.fov = 44.0
+	var va := 0.0
+	while va < 4.6:
+		ojo.position = aca + Vector3(0, sin(va * 1.1) * 0.5, 0) + a * va * 3.0 - _vuelo.lugar()
+		ojo.look_at(_vuelo.global_position + buque + Vector3.UP * (22.0 + va * 5.0) - _vuelo.lugar())
+		ojo.rotate_object_local(Vector3.BACK, sin(va * 0.9) * 0.015)
+		await get_tree().process_frame
+		va += get_process_delta_time()
 	ojo.queue_free()
 
 

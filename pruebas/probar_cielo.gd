@@ -86,6 +86,12 @@ func _vuela() -> void:
 	await _esperar(1.0)
 	_apretar(KEY_A, false)
 	_revisar("con A dobla a la izquierda", _c._vuelo.rumbo > rumbo + 0.05)
+	var ojos := func() -> Vector3: return get_viewport().get_camera_3d().global_position
+	_revisar("empieza en la cabina, con los relojes andando", ojos.call().length() < 4.0 and absf(_c._piloto._cabina.instrumentos.altura - _c._vuelo.altura * 3.281) < 200.0)
+	await _tecla(KEY_V)
+	_revisar("con V se ve el avión de afuera", ojos.call().length() > 12.0 and not _c._piloto._cabina.visible)
+	await _tecla(KEY_V)
+	_revisar("y con V vuelve a la cabina", ojos.call().length() < 4.0 and _c._piloto._cabina.visible)
 	var alto := _c._vuelo.altura
 	_apretar(KEY_S, true)
 	await _esperar(2.0)
@@ -99,9 +105,12 @@ func _vuela() -> void:
 	_revisar("los compañeros no se meten en la tierra", range(4).all(func(i: int) -> bool:
 		var p := _c._vuelo.lugar() + _c._vuelo.avion(i).position
 		return p.y > _c._vuelo.tierra(p) + 2.0))
+	var misiles := [0]
+	_c._fuego.sale_misil.connect(func() -> void: misiles[0] += 1)
 	_revisar("les tiran", await _hasta(func() -> bool: return _c._fuego.tira and _c._fuego._tiros.size() > 5, 60.0))
 	_revisar("el que recibe un golpe queda dañado", await _hasta(func() -> bool: return _c._golpes > 0, 90.0) and _c._piloto.tablero.dano > 0.0)
 	_revisar("sale a la bahía, con tres buques", await _hasta(func() -> bool: return _c._paso == 3 and _c._vuelo._buques.size() == 3, 200.0))
+	_revisar("en el valle le tiraron dos misiles", misiles[0] >= 2)
 
 
 func _espacio() -> void:
