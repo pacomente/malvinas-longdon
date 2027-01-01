@@ -758,6 +758,12 @@ El autor la pidió como reconstrucción de algo anterior a Longdon: transportes,
 - **Código:** `scripts/san_carlos.gd` (la escena), `scripts/bahia_san_carlos.gd` (el lugar, los buques, la noche y el alba), `scripts/flota.gd` (lanchas, helicópteros, transportes y gente), `scripts/averia.gd` (el agujero, el fuego y el humo de un buque, también los del Sheffield), `scripts/desembarcado.gd`. Modelos: `herramientas/generar_desembarco.py`. Sonidos: `herramientas/mezclar_desembarco.py`.
 - **Pruebas:** `probar_san_carlos` (entera, espacio, cadena), `fotos_san_carlos` (PARTE=hermes, desembarco, vuelo, bombas, noche, rescate, alba) y `pesar`, que mide cuánto cuesta dibujar cada cosa de la bahía.
 
+### Abrir con DirectX (0.42.2)
+En la PC del autor (placa AMD integrada) la 0.42.1 también se cerró. Windows guardó cinco informes iguales: el programa de la placa para Vulkan (`amdvlk64.dll` 31.0.21914.18001) falla siempre en el mismo punto. No era el peso del vuelo.
+- En Windows el juego ahora dibuja con Direct3D 12 (`rendering_device/driver.windows`). Para volver a Vulkan: `Malvinas.exe --rendering-driver vulkan`.
+- El registro (`%APPDATA%\Godot\app_userdata\Malvinas\logs`) se escribe en el momento: antes, si se cerraba de golpe, quedaba vacío. Cada tres segundos anota la escena, los cuadros por segundo y la memoria de video.
+- **Sin probar por Claude:** Direct3D 12, porque desde la nube no hay Windows.
+
 ### Que no se cierre volando (0.42.1)
 Pedido del autor después de la 0.42.0: "optimiza el juego, porque me crashea", "es en la parte de los aviones", y que los gráficos queden como están.
 - **Lo que más pesaba:** el suelo de las islas se llevaba alrededor del 80 % de cada cuadro. Ahora el detalle fino se calcula solo donde se ve (`shaders/islas.gdshader`) y los cerros del horizonte llevan menos puntos (`scripts/vuelo.gd`). Volando se apaga la sombra de los rincones, que no se nota y obligaba a dibujar la tierra dos veces.
