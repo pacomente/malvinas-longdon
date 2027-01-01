@@ -96,9 +96,9 @@ void fragment() {
 	humo = mix(humo, 1.0, marco);
 	ALBEDO = c;
 	AO = o.r;
-	ROUGHNESS = clamp(mix(o.g * 0.92 + (t - 0.5) * 0.14 + mugre * 0.18 - 0.06, 0.34, metal) + humo * 0.3, 0.25, 0.95);
-	METALLIC = max(o.b, metal * 0.85);
-	SPECULAR = 0.5;
+	ROUGHNESS = clamp(mix(o.g * 0.92 + (t - 0.5) * 0.14 + mugre * 0.18 - 0.06, 0.34, metal) + humo * 0.3, 0.46, 0.95);
+	METALLIC = max(o.b, metal * 0.6);
+	SPECULAR = 0.28;
 	if (!lisa) {
 		NORMAL_MAP = texture(relieve, UV).rgb;
 		NORMAL_MAP_DEPTH = 1.5 * (1.0 - marco);

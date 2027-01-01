@@ -158,7 +158,7 @@ func _armar_cielo() -> void:
 	_sol.directional_shadow_max_distance = 140.0
 	_sol.light_angular_distance = 0.5
 	# De frente, el brillo en las alas las quemaba
-	_sol.light_specular = 0.45
+	_sol.light_specular = 0.35
 	add_child(_sol)
 	# El cielo que rebota en los aviones: sin esto, a contraluz son una sombra. Solo los toca a ellos
 	_relleno.light_color = Color(0.72, 0.84, 1.0)
