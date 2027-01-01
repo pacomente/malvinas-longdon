@@ -171,7 +171,7 @@ func _vestir_playa(azar: RandomNumberGenerator) -> void:
 	var manchon := Paisaje.new(self, Callable())
 	var lejanas: Array = [manchon._manchon(26, 5.0), manchon._manchon(20, 4.0)]
 	manchon.free()
-	for d: Array in [[matas, 700, 42.0, Vector2(1.8, 3.4), pasto, 1.0], [livianas, 13000, 58.0, Vector2(2.6, 5.4), pasto, 0.9], [lejanas, 2600, 240.0, Vector2(0.4, 0.8), null, 1.4], [piedras, 1300, 80.0, Vector2(0.03, 0.17), null, -0.4], [piedras, 60, 90.0, Vector2(0.25, 0.6), null, -0.4]]:
+	for d: Array in [[matas, 400, 38.0, Vector2(1.8, 3.4), pasto, 1.0], [livianas, 8500, 52.0, Vector2(2.6, 5.4), pasto, 0.9], [lejanas, 2600, 240.0, Vector2(0.4, 0.8), null, 1.4], [piedras, 1300, 80.0, Vector2(0.03, 0.17), null, -0.4], [piedras, 60, 90.0, Vector2(0.25, 0.6), null, -0.4]]:
 		var mallas: Array = d[0]
 		var van: Array[Array] = []
 		for m in mallas:

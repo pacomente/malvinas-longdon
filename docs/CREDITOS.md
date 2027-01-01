@@ -248,7 +248,7 @@ Son capturas de movimiento de personas reales, de la base de Carnegie Mellon: "T
 - Aviones que pasan cerca: "Fighter jets pass nearby", de PostProdDog, CC0. https://freesound.org/s/581098/
 - Música (assets/sonidos/musica_cielo.ogg y musica_cielo_vuelta.ogg): original, compuesta con herramientas/componer_cielo.py. Suena con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.
 - Radios de aviones de 1982 (assets/audio/Aviadores, no están en el repositorio): dos audios entregados por el autor el 30 de diciembre de 2026, que según el autor son reales y tiene permiso para usarlos en el juego. **Falta:** quién dio el permiso, cómo quiere figurar y la copia del mensaje. Se arman con herramientas/traer_aviadores.sh.
-- Buques HMS Sheffield, HMS Antelope y HMS Hermes: modelos hechos por el autor del juego, entregados el 30 de diciembre de 2026. El Sheffield está en la escena 3 del capítulo IV (assets/modelos/sheffield.glb, con las texturas achicadas por herramientas/preparar_buque.py). El Antelope está en la escena 2, en la bahía (assets/modelos/antelope.glb, achicado igual). El Hermes todavía no está en el juego.
+- Buques HMS Sheffield, HMS Antelope y HMS Hermes: modelos hechos por el autor del juego, entregados el 30 de diciembre de 2026. El Sheffield está en la escena 3 del capítulo IV (assets/modelos/sheffield.glb, con las texturas achicadas por herramientas/preparar_buque.py). El Antelope está en la escena 2, en la bahía (assets/modelos/antelope.glb, achicado igual). El Hermes está en la escena 4, San Carlos.
 - Super Étendard y misil Exocet (assets/modelos/super_etendard.glb): hechos para el juego con herramientas/generar_super_etendard.py. Largo y envergadura, de https://argentina.gob.ar/armada/aviacion-naval/unidades/super-etendard
 - Sonidos de la escena 3, grabaciones CC0 1.0 de freesound.org mezcladas con herramientas/mezclar_distancia.py: "back of ferry boat.wav", mrmayo, https://freesound.org/s/74916/ (el mar); "ferry outside deck motor.wav", bruno.auzet, https://freesound.org/s/570907/ (la máquina del buque); "Rocket Thrust 02", LilMati, https://freesound.org/s/515122/ (el misil). El golpe en el casco está hecho por computadora.
 - Islas (assets/texturas/islas_*): propias, hechas con herramientas/generar_islas.py. Son un paisaje inventado, no un mapa.
@@ -280,6 +280,11 @@ Son capturas de movimiento de personas reales, de la base de Carnegie Mellon: "T
   - El helicóptero: "Helicopter Fly By", de altfuture. https://freesound.org/s/175000/
 - Fondo de batalla y ráfagas lejanas de la 0.42.0 (guerra_fondo, rafaga_lejos_*): mezcla de mag_rafaga, explosion_lejos_* y explosion_media_*, cuyo origen está más arriba en este archivo. No hay grabaciones nuevas.
 - Incendios, trazadoras lejanas, rayos de sol y resplandores de la 0.42.0 (scripts/frente.gd, luz_de_vuelo.gd): propios, hechos por código. Los camiones quemados son el camión del juego.
+- **San Carlos (0.43.0).** El HMS Hermes (assets/modelos/hermes.glb) y el HMS Antelope son del autor del juego; las texturas del Hermes están achicadas con herramientas/preparar_buque.py, y casco_sin_numero.jpg es el casco de la Antelope con el número borrado, para las otras fragatas. Los transportes, la lancha, el helicóptero, los cajones, las carpas y los vehículos de la playa son propios, hechos por código con herramientas/generar_desembarco.py.
+- **Sonidos de San Carlos (0.43.0)**, CC0 1.0 de freesound.org (licencia vista en la página de cada una), mezclados con herramientas/mezclar_desembarco.py:
+  - El motor de la lancha: "boat Amazon ferry 2-deck diesel barge onboard loud4 engine", de kyles. https://freesound.org/s/450552/
+  - La fragata que se quema: "R30-09-Fires Burns Wood and Metal Crackling", de craigsmith. https://freesound.org/s/483323/
+  - La bomba contra la chapa: mezcla de golpe_metal y explosion_escombros, que ya están más arriba en este archivo.
 - Cañones en tierra, lanchas, helicóptero y espejos de la 0.41.0 (scripts/puesto.gd, bahia.gd, shaders/espejo.gdshader): propios, hechos por código.
 
 ## Tráiler (el video, no el juego)

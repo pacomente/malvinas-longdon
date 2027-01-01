@@ -51,6 +51,10 @@ func _suena(id: StringName, si: bool, segundos := 0.6) -> void:
 		Sonidos.parar(id, segundos)
 
 
+func _exit_tree() -> void:
+	RuidosVuelo.empareja = 0.0
+
+
 func _callar_todo() -> void:
 	for id: StringName in [&"mar_abierto", &"buque_navega", &"avion_adentro", &"viento_fuerte", &"viento_suave", &"guerra_fondo", &"helicoptero_pasa", &"lancha_motor"]:
 		Sonidos.parar(id, 0.6)
@@ -160,7 +164,7 @@ func _el_desembarco() -> void:
 	var p := BahiaSanCarlos.PLAYA
 	_toma(p + Vector3(-13, 3.9, -12), p + Vector3(3, 2.4, 5), 42.0, 11.0, p + Vector3(-11, 4.0, -9), p + Vector3(5, 3.4, 12))
 	_soltar_gente(abajo)
-	_pisan()
+	Sonidos.tocar(&"pasos_piedra")
 	await _pausa(8.4)
 	# La playa entera, y los buques atrás
 	_suena(&"mar_abierto", false, 2.0)
@@ -200,14 +204,6 @@ func _bajar_de_la_lancha() -> Array[Desembarcado]:
 	return van
 
 
-func _pisan() -> void:
-	for i in 22:
-		if _apurado or pasaje != Pasaje.DESEMBARCO:
-			return
-		Sonidos.tocar(&"pasos_piedra")
-		await get_tree().create_timer(randf_range(0.24, 0.46), false).timeout
-
-
 func _soltar_gente(van: Array[Desembarcado]) -> void:
 	var o := _bahia.lugar()
 	for i in van.size():
@@ -234,6 +230,7 @@ func _el_ataque() -> void:
 	_suena(&"avion_adentro", true, 0.6)
 	_suena(&"guerra_fondo", true, 3.0)
 	_cine.cerrar_franjas(false)
+	RuidosVuelo.empareja = -7.0
 	_armar_piloto()
 	_piloto.crucero = Vector2(190.0, 232.0)
 	_piloto.suelo = _vuelo.tierra
@@ -254,6 +251,7 @@ func _el_ataque() -> void:
 	_pantalla.mostrar_objetivo("")
 	await _pantalla.cerrar_telon(1.2)
 	_fuego.queue_free()
+	RuidosVuelo.empareja = 0.0
 	_dejar_el_avion()
 	_bahia.despoblar()
 	_vuelo.lugares = Vuelo.LUGARES
@@ -342,15 +340,15 @@ func _volar() -> bool:
 		if not await _mientras(func() -> bool: return _vuelo.lugar().z < 2300.0):
 			return false
 		_paso = 1
-	_golpes = _golpes / 2
-	_piloto.tablero.dano = _golpes / float(AGUANTA)
+	_perdonar()
 	if _paso == 1:
 		if not await _la_corrida():
 			return false
 		_paso = 2
+		_perdonar()
 	if _paso == 2:
 		_pantalla.mostrar_objetivo("Salí de la bahía, entre los buques")
-		_apuntan_desde(1, 0.5)
+		_apuntan_desde(1, 0.85)
 		var manda := [3200.0, 5300.0]
 		if not await _mientras(func() -> bool:
 				var x := _vuelo.lugar().x
@@ -360,9 +358,17 @@ func _volar() -> bool:
 				return x > 7700.0):
 			return false
 		_paso = 3
+		_perdonar()
 	_pantalla.mostrar_objetivo("Doblá a la izquierda, por el canal")
-	_apuntan_desde(8, 0.8)
+	_apuntan_desde(8, 1.0)
 	return await _mientras(func() -> bool: return _vuelo.lugar().z < -2100.0)
+
+
+## Al que llega con lo justo a la parte que sigue se le perdona la mitad.
+func _perdonar() -> void:
+	_golpes = _golpes / 2
+	_piloto.tablero.dano = _golpes / float(AGUANTA)
+	_vuelo.estelas.dano = _piloto.tablero.dano
 
 
 ## Quiénes le tiran: de ese buque en adelante.
@@ -370,7 +376,7 @@ func _apuntan_desde(cual: int, cada: float) -> void:
 	_fuego.bocas.clear()
 	for i in range(cual, _bahia.naves.size()):
 		_fuego.bocas.append((_bahia.naves[i].get_meta("donde") as Vector3) + Vector3(0, 15, 0))
-	_fuego.error = 52.0
+	_fuego.error = 58.0
 	_fuego.cada = cada
 	_fuego.tira = true
 

@@ -48,7 +48,7 @@ func _ready() -> void:
 			await _pesar(c)
 		if filma and toca:
 			get_viewport().get_texture().get_image().save_jpg("%s/%s_%06.1f.jpg" % [args[0], cual, t], 0.93)
-			print("%.1f MIDE %d llamadas, %.2f M triángulos" % [t, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6])
+			print("%.1f MIDE memoria de video %d MB (texturas %d, mallas %d), propia %d MB, %d llamadas, %.2f M triángulos" % [t, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_BUFFER_MEM_USED) / 1048576, OS.get_static_memory_usage() / 1048576, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6])
 		if is_instance_valid(c._piloto) and c._piloto.get_child_count() > 0 and not c._piloto.has_node("Bot"):
 			var bot := BotVuelo.new()
 			bot.name = "Bot"
@@ -72,6 +72,7 @@ func _ready() -> void:
 
 func _desde(c: SanCarlos, cual: int) -> void:
 	c._cine.cerrar_franjas(true, true)
+	(c.get_node("Pantalla/Punto") as Control).hide()
 	if cual > 0:
 		c._subir()
 	if cual > 2:

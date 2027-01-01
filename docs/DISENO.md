@@ -684,7 +684,7 @@ Pedido: "aca te dejo animaciones si te sirven", "se puede usar tambien los imgle
 - Pruebas: `probar_longdon -- quedan`, `fotos_enemigos -- <carpeta> herido` y `video_heridos`.
 
 ## Malvinas 2.0, capítulo IV: "La distancia de casa" (0.36.0)
-Pedido del 29 de diciembre de 2026. Es un capítulo nuevo, que sigue a "Los que quedan"; no es el capítulo cuatro ("1981") de la primera parte. Se hace de a una escena, y se espera la prueba del autor después de cada una. **Hechas: las escenas 1, 2 y 3.**
+Pedido del 29 de diciembre de 2026. Es un capítulo nuevo, que sigue a "Los que quedan"; no es el capítulo cuatro ("1981") de la primera parte. Se hace de a una escena, y se espera la prueba del autor después de cada una. **Hechas: las escenas 1 a 4.**
 
 ### Las escenas y en qué están
 | Escena | Qué pasa | Estado |
@@ -692,7 +692,7 @@ Pedido del 29 de diciembre de 2026. Es un capítulo nuevo, que sigue a "Los que 
 | 1. Después de la batalla | Los cuatro, a la mañana, y el jugador recorre | Hecha en 0.35.0. El autor dijo de seguir |
 | 2. El cielo en guerra | Cinemática de la aviación argentina | Hecha en 0.36.0. En 0.37.0 suma los audios de pilotos del autor. **Se juega desde la 0.38.0**, espera la prueba del autor |
 | 3. El Atlántico Sur | El HMS Sheffield | Hecha en 0.37.0. **Se juega desde la 0.38.0**, espera la prueba del autor |
-| 4. San Carlos | El desembarco británico | Falta |
+| 4. San Carlos | El desembarco británico y el ataque a la HMS Antelope | Hecha y jugable en 0.43.0, espera la prueba del autor |
 | 5. La radio | Sosa busca noticias; Beto y Martín | Falta |
 | 6. El recuerdo | La foto y la cocina de 1976 | Falta |
 | 7. Puerto Argentino | La ciudad, para recorrer | Falta. Hay que verificar el traslado (abajo) |
@@ -730,12 +730,33 @@ Pedido del autor (30 de diciembre): "sino sería re aburrido que siempre estén 
 - **Controles:** mouse o W A S D para manejar, Shift para más motor, clic o E para tirar, Espacio para adelantar.
 - **Si falla:** si se estrella o lo derriban, vuelve a empezar esa parte. En el valle y en la bahía aguanta ocho golpes.
 - **Los audios de los pilotos van enteros en la escena 2:** el largo empieza con el vuelo y termina en la vuelta; el corto suena en el ataque.
-- **Los buques de la bahía** son el modelo HMS Antelope del autor. No se nombran ni se ve hundirse a ninguno, aunque en la toma de atrás se llega a leer el número pintado, F170. San Carlos, con su fecha, es la escena 4: ahí hay que ver si este buque lleva otro número.
+- **Los buques de la bahía** son el modelo HMS Antelope del autor. No se nombran ni se ve hundirse a ninguno, Desde la 0.43.0 las fragatas de esta escena van sin número: F170 es solo la Antelope de la escena 4.
 - **Simplificado:** las distancias y los tiempos están muy acortados, y el radar es mucho más simple que el real. El valle y la bahía son inventados.
 - **Al soltar las bombas:** el avión pasa solo por arriba de los mástiles y la cámara muestra el golpe atrás. Después, el negro y la radio.
 - **Escrito por Claude, falta que el autor lo apruebe:** el ataque en la bahía, los objetivos y los avisos en pantalla.
 - **Código:** `scripts/pilotaje.gd` (el mando y la cámara), `scripts/tablero_vuelo.gd` (altura, radar y daño), `scripts/antiaerea.gd` (los disparos desde tierra y desde los buques). `pruebas/bot_vuelo.gd` maneja solo en las pruebas.
 - **No se probó** con una persona al mando, ni la velocidad en una placa de video real.
+
+### Cómo está hecha la escena 4, San Carlos (0.43.0)
+
+El autor la pidió como reconstrucción de algo anterior a Longdon: transportes, helicópteros, aeronaves, humo sobre el mar, rescate y movimiento en la bahía. Martín no participa. Va después de la escena 3 y antes del repliegue. Dura unos cuatro minutos, sin música.
+
+| Parte | Qué se ve |
+|---|---|
+| El Hermes | En negro, "21 de mayo de 1982. Veintidós días antes." El portaaviones del autor en el mar, un helicóptero que lo pasa y la cubierta |
+| El desembarco | La bahía desde arriba, una lancha con gente, los soldados que bajan en la orilla y la playa con cajones, carpas y vehículos |
+| El ataque (**se juega**) | 23 de mayo, en un A-4B del autor, uno de cuatro. El estrecho pegado al agua, el cabo, las bombas contra la Antelope, la salida entre los buques anclados y el canal hacia el mar |
+| Sin explotar | El agujero en el casco, al atardecer |
+| La noche | Una bomba explota mientras la desarman, vista desde la playa |
+| El rescate | Lanchas y un helicóptero al lado de la fragata que se quema |
+| La mañana | La Antelope se hunde, y los muertos de los dos lados |
+
+- **Hechos revisados:** desembarco del 21 de mayo en San Carlos; ataque del 23 de mayo de cuatro A-4B del Grupo 5 de Caza a la HMS Antelope; las bombas entraron y no explotaron; una explotó cuando la desarmaban; las lanchas sacaron a la tripulación; murieron el primer teniente Luciano Guadagnini, el camarero Mark Stephens y el sargento James Prescott. En pantalla no se los nombra. Fuentes: https://www.royalnavy.mod.uk/news/2021/may/24/20210524-antelope-explodes , https://en.wikipedia.org/wiki/HMS_Antelope_(F170) , https://www.argentina.gob.ar (Fuerza Aérea) y https://www.type21club.org/hms-antelope
+- **Dudas:** el hundimiento figura como 23 de mayo en un lugar y 24 en la mayoría (Royal Navy): se usa el 24. La hora de la explosión no se dice. Que el Hermes estaba al este de las islas es conocimiento general, sin fuente anotada.
+- **Simplificado o inventado:** la bahía es parecida pero no es un mapa; las distancias están acortadas; los transportes, las lanchas y los helicópteros son tipos genéricos, sin nombre. Los cuatro aviones y el orden de sus pasadas están resumidos en una sola corrida. La salida por el canal del norte es del juego.
+- **Escrito por Claude, falta que el autor lo apruebe:** los diez carteles, el orden de las tomas, los objetivos en pantalla, el recorrido del vuelo y la cantidad de buques.
+- **Código:** `scripts/san_carlos.gd` (la escena), `scripts/bahia_san_carlos.gd` (el lugar, los buques, la noche y el alba), `scripts/flota.gd` (lanchas, helicópteros, transportes y gente), `scripts/averia.gd` (el agujero, el fuego y el humo de un buque, también los del Sheffield), `scripts/desembarcado.gd`. Modelos: `herramientas/generar_desembarco.py`. Sonidos: `herramientas/mezclar_desembarco.py`.
+- **Pruebas:** `probar_san_carlos` (entera, espacio, cadena), `fotos_san_carlos` (PARTE=hermes, desembarco, vuelo, bombas, noche, rescate, alba) y `pesar`, que mide cuánto cuesta dibujar cada cosa de la bahía.
 
 ### El toque que faltaba: luz, guerra y detalle (0.42.0)
 
