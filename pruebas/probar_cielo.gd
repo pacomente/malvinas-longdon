@@ -116,12 +116,14 @@ func _vuela() -> void:
 	get_tree().node_added.connect(func(n: Node) -> void:
 		if n is AudioStreamPlayer3D or n is AudioStreamPlayer:
 			_anotar.call_deferred(n, oidos))
+	_revisar("la batalla de alrededor se oye, y hay humo en el valle", Sonidos.sonando(&"guerra_fondo") and Sonidos._bucles[&"guerra_fondo"].volume_db > -20.0 and _c._frente._quietos.size() >= 9)
 	_revisar("les tiran", await _hasta(func() -> bool: return _c._fuego.tira and _c._fuego._tiros.size() > 5, 60.0))
 	_revisar("el que recibe un golpe queda dañado", await _hasta(func() -> bool: return _c._golpes > 0, 90.0) and _c._piloto.tablero.dano > 0.0)
 	_revisar("sale a la bahía, con tres buques", await _hasta(func() -> bool: return _c._paso == 3 and _c._vuelo._buques.size() == 3, 200.0))
 	_revisar("en el valle le tiraron dos misiles", misiles[0] >= 2)
 	_revisar("en la bahía hay lanchas y un helicóptero", is_instance_valid(_c._cosas) and _c._cosas._lanchas.size() >= 6 and _c._cosas._heli.is_visible_in_tree())
-	var faltan := ["misil_tiran", "misil_motor", "misil_revienta", "canon_aa"].filter(func(x: String) -> bool: return not oidos.has(x))
+	_revisar("la otra pareja le pega al segundo buque antes de que llegue el jugador", await _hasta(func() -> bool: return _c._frente._solto, 30.0) and _c._vuelo.lugar().distance_to(_c._vuelo._buques[0].get_meta("donde")) > 300.0)
+	var faltan := ["rafaga_lejos", "explosion_lejos", "misil_tiran", "misil_motor", "misil_revienta", "canon_aa"].filter(func(x: String) -> bool: return not oidos.has(x))
 	_revisar("se oyen el misil y los cañones %s" % [faltan], faltan.is_empty())
 
 

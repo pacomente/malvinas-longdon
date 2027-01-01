@@ -278,6 +278,8 @@ Son capturas de movimiento de personas reales, de la base de Carnegie Mellon: "T
   - La respiración del piloto: "Heavy Breathing", de DataJuggler. https://freesound.org/s/750258/
   - El aviso del misil: "Missile Lock Warning", de Qvantor. https://freesound.org/s/882940/
   - El helicóptero: "Helicopter Fly By", de altfuture. https://freesound.org/s/175000/
+- Fondo de batalla y ráfagas lejanas de la 0.42.0 (guerra_fondo, rafaga_lejos_*): mezcla de mag_rafaga, explosion_lejos_* y explosion_media_*, cuyo origen está más arriba en este archivo. No hay grabaciones nuevas.
+- Incendios, trazadoras lejanas, rayos de sol y resplandores de la 0.42.0 (scripts/frente.gd, luz_de_vuelo.gd): propios, hechos por código. Los camiones quemados son el camión del juego.
 - Cañones en tierra, lanchas, helicóptero y espejos de la 0.41.0 (scripts/puesto.gd, bahia.gd, shaders/espejo.gdshader): propios, hechos por código.
 
 ## Tráiler (el video, no el juego)

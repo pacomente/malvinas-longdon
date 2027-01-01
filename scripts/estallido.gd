@@ -11,6 +11,7 @@ var arde := false
 var en_agua := true
 
 var _tiempo := 0.0
+var _fuerza := 0.0
 var _luz := OmniLight3D.new()
 var _destello := MeshInstance3D.new()
 var _anillo := MeshInstance3D.new()
@@ -29,8 +30,11 @@ func _init(de: Vuelo, p: Vector3, mide := 1.0, sigue_ardiendo := false) -> void:
 func _ready() -> void:
 	position = donde - vuelo.lugar()
 	_luz.light_color = Color(1.0, 0.62, 0.30)
-	_luz.omni_range = 320.0 * tamano
-	_luz.light_energy = 90.0
+	_luz.omni_range = 620.0 * sqrt(tamano)
+	# Lo que revienta al lado del avión alumbra, pero no tapa la pantalla
+	_fuerza = 260.0 * clampf(tamano, 0.22, 1.0)
+	_luz.light_energy = _fuerza
+	vuelo.brillar(donde, 2.6 * sqrt(tamano), 0.9 if tamano > 0.5 else 0.45)
 	add_child(_luz)
 	_luz.position.y = 8.0 * tamano
 	var brillo := QuadMesh.new()
@@ -205,7 +209,7 @@ func _columna() -> void:
 func _process(delta: float) -> void:
 	_tiempo += delta
 	position = donde - vuelo.lugar()
-	_luz.light_energy = maxf(0.0, 90.0 * exp(-_tiempo * 3.6)) + (6.0 + 3.0 * sin(_tiempo * 23.0) if arde else 0.0)
+	_luz.light_energy = maxf(0.0, _fuerza * exp(-_tiempo * 3.2)) + (26.0 + 9.0 * sin(_tiempo * 23.0) if arde else 0.0)
 	_destello.visible = _tiempo < 0.5
 	_destello.scale = Vector3.ONE * maxf(0.001, exp(-_tiempo * 9.0))
 	if en_agua:
@@ -227,7 +231,8 @@ func _process(delta: float) -> void:
 	while not _repite.is_empty() and _tiempo > _repite[0].x:
 		var r: Vector2 = _repite.pop_front()
 		_soltar_todo(Vector3(randf_range(-22, 22), randf_range(0, 5), 0).rotated(Vector3.UP, randf() * TAU), r.y)
-		_luz.light_energy = 50.0
+		_luz.light_energy = 160.0
+		vuelo.brillar(donde, 1.6 * r.y, 0.5)
 		_tiempo += 0.0001
 		Sonidos.tocar_en(&"explosion_media", position)
 	if not arde and _tiempo > 9.0:

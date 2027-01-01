@@ -48,6 +48,11 @@ func anotar(hilo: int, p: Vector3) -> void:
 	_hilos[hilo] = f
 
 
+## Lo que siga de ese hilo no se une con lo anterior.
+func cortar(hilo: int) -> void:
+	_hilos.erase(hilo)
+
+
 func vacio() -> bool:
 	return _hilos.is_empty()
 

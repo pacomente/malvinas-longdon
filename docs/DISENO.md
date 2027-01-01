@@ -737,6 +737,15 @@ Pedido del autor (30 de diciembre): "sino sería re aburrido que siempre estén 
 - **Código:** `scripts/pilotaje.gd` (el mando y la cámara), `scripts/tablero_vuelo.gd` (altura, radar y daño), `scripts/antiaerea.gd` (los disparos desde tierra y desde los buques). `pruebas/bot_vuelo.gd` maneja solo en las pruebas.
 - **No se probó** con una persona al mando, ni la velocidad en una placa de video real.
 
+### El toque que faltaba: luz, guerra y detalle (0.42.0)
+
+Pedido del autor sobre la 0.41.0: "Más detalles, más ruido de guerra, más iluminación gráfico, le falta un toque y estaría."
+
+- **Luz.** El sol de la mañana bajó y quedó adelante a la izquierda (`Vuelo.atardecer`); las sombras de los cerros se volvieron a hornear para ese sol con `herramientas/generar_islas.py`: si se cambia uno, hay que cambiar el otro. Rayos entre las nubes, velo del lente y resplandor de las explosiones en `shaders/pelicula.gdshader`, manejados por `scripts/luz_de_vuelo.gd`. Lo que explota llama a `Vuelo.brillar` y además alumbra de verdad el suelo, el mar y los aviones.
+- **La batalla de alrededor** (`scripts/frente.gd`): once incendios con su humo en el valle (los chicos son camiones quemados), artillería que cae en las laderas, ametralladoras que le tiran a otros, granadas lejos y otra pareja de A-4B que pasa por arriba y en la bahía le pega al segundo buque. Nada de eso lastima al jugador.
+- **Ruido.** Un fondo de batalla de 26 segundos que no para y ráfagas lejanas, hechos con las grabaciones del juego. Con un misil cerca todo eso baja: el misil queda unos 8 dB por arriba.
+- **Inventado por Claude, falta que el autor lo apruebe:** los incendios del valle, los camiones, la otra pareja de aviones y su ataque al segundo buque. No representan un día ni un lugar.
+
 ### Que se escuche y se vea real (0.41.0)
 Pedido del autor después de la 0.40.0: "sigue faltando más realismo, más gráficos, más detalles que se noten, más cosas como el ruido del misil, cualquier cosa es el ruido".
 - **El misil:** se oye salir (tarda lo que tarda el sonido en llegar), el motor cambia de tono según se acerca o se aleja, y al pasar pegado hay un chasquido y un zumbido. Al explotar cerca, tiembla todo (`scripts/misil_antiaereo.gd`).

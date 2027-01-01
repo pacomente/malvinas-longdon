@@ -1,7 +1,9 @@
 """Los sonidos del combate en el aire, escenas 2 y 3 del capítulo IV (sonidos_base/, origen en docs/CREDITOS.md).
 Uso: python mezclar_vuelo.py <carpeta assets/audio/Vuelo>. Necesita ffmpeg."""
+import wave
+from pathlib import Path
 import numpy as np
-from mezcla import R, filtro, fundido, guardar, leer, lejos, nivel, rng
+from mezcla import R, filtro, fundido, guardar, leer, lejos, nivel, poner, rng
 
 
 def corte(x, a, b, entra=.004, sale=.1):
@@ -120,3 +122,30 @@ guardar('motor_afuera', bucle(np.tanh(nivel(filtro(leer('jet_afuera')[int(.4 * R
 p = leer('jet_pasa'); t = np.arange(len(p)) / R
 guardar('avion_pasa', np.tanh(pico(fundido(p[int(1.0 * R):int(9.5 * R)], 1.2)) * 2.0), .9)
 guardar('helicoptero', bucle(np.tanh(nivel(leer('helicoptero'), -14) * 2), 11), .8)
+
+# --- La batalla de alrededor: ametralladoras y cañones de lejos, cada uno con su eco, sobre una pista circular
+# La ráfaga es la de la MAG del juego, que hizo mezclar_tiro.py
+def propio(nombre):
+    with wave.open(str(Path(__file__).parents[1] / f'assets/audio/Combate/{nombre}.wav')) as w:
+        x = np.frombuffer(w.readframes(-1), '<i2').reshape(-1, w.getnchannels()).mean(1) / 32768
+        return np.interp(np.arange(0, len(x), w.getframerate() / R), np.arange(len(x)), x)
+
+
+mag = propio('mag_rafaga')
+
+
+def metralla(veces, g, corte_hz):
+    s = suma(*[(i * 1.02 / g * 1.0, pico(tono(mag, g * rng.uniform(.99, 1.01)), rng.uniform(.8, 1))) for i in range(veces)])
+    return pico(lejos(np.tanh(s * 1.2), corte_hz, cola=1.3, mezcla=.22), .95)
+
+
+for k, (c, v) in enumerate(((1, .95), (2, 1.05), (1, .84)), 1): guardar(f'rafaga_lejos_0{k}', metralla(c, v, 6500), .9)
+fondo = np.zeros(26 * R)
+# Las explosiones de lejos del juego, desparejas: a tiempo fijo sonaban a timbales
+bomba = [propio(f'explosion_lejos_0{k}') for k in range(1, 5)] + [propio(f'explosion_media_0{k}') for k in range(1, 4)]
+cuando = np.sort(rng.uniform(0, 26, 17))
+for i, t in enumerate(cuando):
+    x = tono(bomba[int(rng.integers(0, 7))], rng.uniform(.8, 1.12))
+    poner(fondo, pico(filtro(x, 'low', rng.uniform(2200, 6000), 1), rng.uniform(.25, .9)), t)
+for i in range(17): poner(fondo, metralla(int(rng.integers(1, 3)), rng.uniform(.82, 1.05), rng.uniform(2200, 4200)) * rng.uniform(.25, .60), i * 26 / 17 + rng.uniform(-.6, .6))
+guardar('guerra_fondo', np.tanh(nivel(filtro(fondo, 'high', 45), -15) * 1.8), .9)

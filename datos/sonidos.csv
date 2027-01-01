@@ -64,3 +64,5 @@ agua_salta,Vuelo/agua_salta_01|Vuelo/agua_salta_02,Ambiente,-3,0.08,60,no,"Capí
 motor_afuera,Vuelo/motor_afuera,Ambiente,-12,0,1,si,"Capítulo IV, volando: la turbina, oída de afuera"
 avion_pasa,Vuelo/avion_pasa,Ambiente,-2,0.05,1,no,"Capítulo IV: un avión pasa y se va"
 helicoptero,Vuelo/helicoptero,Ambiente,2,0,60,si,"Capítulo IV: el helicóptero de la bahía"
+guerra_fondo,Vuelo/guerra_fondo,Ambiente,-12,0,1,si,"Capítulo IV, volando: la batalla de alrededor, sin parar. Mezcla de grabaciones reales"
+rafaga_lejos,Vuelo/rafaga_lejos_01|Vuelo/rafaga_lejos_02|Vuelo/rafaga_lejos_03,Ambiente,-3,0.05,220,no,"Capítulo IV, volando: ametralladoras en las laderas"

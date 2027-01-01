@@ -62,7 +62,7 @@ func _ready() -> void:
 	caja.size = Vector3(0.10, 0.10, 7.0)
 	var luz := StandardMaterial3D.new()
 	luz.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	luz.albedo_color = Color(4.2, 2.7, 1.25)
+	luz.albedo_color = Color(5.5, 3.2, 1.4)
 	luz.disable_fog = true
 	caja.material = luz
 	var varios := MultiMesh.new()
@@ -79,7 +79,7 @@ func _ready() -> void:
 		_donde_bola.append(Vector3.ZERO)
 		var l := OmniLight3D.new()
 		l.light_color = Color(1.0, 0.65, 0.3)
-		l.omni_range = 70.0
+		l.omni_range = 260.0
 		l.light_energy = 0.0
 		_bolas[i].add_child(l)
 		_luces.append(l)
@@ -158,7 +158,7 @@ func _fogonazo(cual: int, b: Vector3) -> void:
 		m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 		m.billboard_keep_scale = true
 		m.render_priority = 2
-		m.albedo_color = Color(4.0, 3.4, 2.6)
+		m.albedo_color = Color(7.0, 5.2, 3.4)
 		m.albedo_texture = Mancha.resplandor()
 		q.material = m
 		f.mesh = q
@@ -209,7 +209,7 @@ func _process(delta: float) -> void:
 	_granadas = _granadas.filter(func(g: Dictionary) -> bool: return g.falta > 0.0)
 	for i in BOLAS:
 		_bolas[i].position = _donde_bola[i] - yo
-		_luces[i].light_energy = move_toward(_luces[i].light_energy, 0.0, 160.0 * delta)
+		_luces[i].light_energy = move_toward(_luces[i].light_energy, 0.0, 320.0 * delta)
 	for i in _tierras.size():
 		_tierras[i].position = _donde_tierra[i] - yo
 	for i in CHORROS:
@@ -265,7 +265,8 @@ func _revienta(p: Vector3, yo: Vector3, lastima := true) -> void:
 		_donde_bola[_bola] = p
 		_bolas[_bola].position = p - yo
 		_bolas[_bola].restart()
-		_luces[_bola].light_energy = 30.0
+		_luces[_bola].light_energy = 75.0
+		vuelo.brillar(p, 0.30, 0.22)
 		_bola = (_bola + 1) % BOLAS
 	else:
 		# El misil revienta con fuego, pedazos y chispas

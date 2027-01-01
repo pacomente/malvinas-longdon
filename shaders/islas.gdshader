@@ -116,7 +116,7 @@ void fragment() {
 	float nube = smoothstep(0.40, 0.58, texture(ruido, q * 0.00019 + TIME * 0.0012 + 0.31).r);
 	float sol = mix(1.0, hoja.b, con_sombra);
 	float da = sol * mix(0.42, 1.0, nube);
-	c *= mix(vec3(0.80, 0.72, 0.64), vec3(1.42, 1.32, 1.14), da);
+	c *= mix(vec3(0.80, 0.72, 0.64), mix(vec3(1.34, 1.30, 1.18), vec3(1.0, 1.02, 1.04), roca), da);
 	ALBEDO = c;
 	vec3 n = rel;
 	float e = 0.004;

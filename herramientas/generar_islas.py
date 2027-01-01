@@ -149,7 +149,7 @@ c *= 0.86 + 0.28 * chicas[..., None]
 c *= (1 - np.clip(hueco / 60, -0.12, 0.35))[..., None]
 
 # La sombra que un cerro le hace a otro, con el sol de esa mañana (el mismo de Vuelo.atardecer)
-sol = np.array([-0.86, 0.38, -0.22])
+sol = np.array([-0.62, 0.36, -0.70])
 va = np.hypot(sol[0], sol[2])
 sube_sol = sol[1] / va
 luz = np.full(h.shape, 9.0)

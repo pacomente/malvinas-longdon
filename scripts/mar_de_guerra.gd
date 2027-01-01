@@ -488,10 +488,10 @@ func _iluminar(ojo: float) -> void:
 		_cielo.sky_top_color = Color(0.10, 0.31, 0.64)
 		_cielo.sky_horizon_color = Color(0.64, 0.73, 0.79)
 		_cielo.ground_horizon_color = _cielo.sky_horizon_color
-		_sol.light_energy = 2.1
+		_sol.light_energy = 3.0
 		aire.fog_light_color = Color(0.62, 0.68, 0.71)
-		aire.fog_sun_scatter = 0.22
-		aire.ambient_light_energy = 1.25
+		aire.fog_sun_scatter = 0.38
+		aire.ambient_light_energy = 1.05
 		aire.fog_density = 0.00008
 		aire.adjustment_saturation = 1.24
 		aire.adjustment_contrast = 1.10

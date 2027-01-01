@@ -52,6 +52,8 @@ var _va_la_radio := 0.0
 var _en_casa := false
 var _perdio := ""
 var _mojado := 0.0
+var _luz: LuzDeVuelo
+var _frente: FrenteDeGuerra
 
 
 func _contar() -> void:
@@ -89,6 +91,8 @@ func _subir() -> void:
 	var ambiente := find_child("Ambiente") as WorldEnvironment
 	_aire_de_abajo = ambiente.environment
 	ambiente.environment = _vuelo.aire
+	_luz = LuzDeVuelo.new(_vuelo, ($Pantalla/Pelicula as ColorRect).material as ShaderMaterial)
+	_vuelo.add_child(_luz)
 	_cine.far = 30000.0
 	(_cine.attributes as CameraAttributesPractical).dof_blur_amount = 0.0
 	# En estas escenas se lee sobre negro: los subtítulos van adelante del telón
@@ -225,9 +229,12 @@ func _el_vuelo_bajo() -> void:
 	# La entrada del valle queda adelante, a un minuto de vuelo
 	_vuelo.poner_islas(_vuelo.lugar() + Vector3(-_ruta(LARGO), 0, -13500.0 - LARGO))
 	_vuelo.poblar(_ruta)
+	_frente = FrenteDeGuerra.new(_vuelo, _fuego, _ruta)
+	_vuelo.add_child(_frente)
 	await _jugar_vuelo("Mouse o W A S D: manejar     Shift: más motor     V: cambiar la vista")
 	_pantalla.mostrar_objetivo("")
 	($Pantalla/Telon as ColorRect).color.a = 1.0
+	_frente.queue_free()
 	_fuego.queue_free()
 	if is_instance_valid(_cosas):
 		_cosas.queue_free()
@@ -338,6 +345,7 @@ func _en_la_ruta() -> Vector2:
 
 func _poner_en_vuelo() -> void:
 	_fuego.limpiar()
+	_frente.blanco = null
 	_vuelo.quitar_buques()
 	_piloto.tablero.limite = 0.0
 	if _paso > 0:
@@ -357,6 +365,7 @@ func _poner_en_vuelo() -> void:
 func _vigilar(delta: float) -> void:
 	var t := _piloto.tablero
 	t.misil = _fuego.lo_sigue()
+	_frente.tablero = t
 	var va := _en_la_ruta()
 	if _paso > 0:
 		_lo_ven(_piloto.sobre_el_suelo(), LO_VEN_BAJO, 0.09, delta)
@@ -439,19 +448,21 @@ func _la_bahia() -> bool:
 	_vuelo.add_child(_cosas)
 	var flota: Array[Node3D] = [
 		_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca, -PI * 0.5 + 0.35),
-		_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(-1100, 0, -1500), -PI * 0.5 - 0.3),
-		_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(1500, 0, -2300), PI * 0.5)]
+		_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(1100, 0, -1500), -PI * 0.5 - 0.3),
+		_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(-1500, 0, -2300), PI * 0.5)]
 	for i in flota.size():
 		var a := ArtilleriaNaval.new(_vuelo, flota[i], _fuego)
 		a.misiles = 9.0 if i == 0 else 0.0
 		a._falta_misil = 0.4
 		flota[i].add_child(a)
 	_vuelo.estelas.tocado = -1
-	_fuego.bocas = [cerca + Vector3(-34, 14, 0), cerca + Vector3(30, 14, 0), cerca + Vector3(-1100, 14, -1500), cerca + Vector3(1500, 14, -2300)] as Array[Vector3]
+	_fuego.bocas = [cerca + Vector3(-34, 14, 0), cerca + Vector3(30, 14, 0), cerca + Vector3(1100, 14, -1500), cerca + Vector3(-1500, 14, -2300)] as Array[Vector3]
 	_fuego.error = 48.0
 	_fuego.cada = 0.6
 	_fuego.tira = true
 	_pantalla.mostrar_objetivo("Pasale por arriba al buque y soltá las bombas")
+	# La otra pareja va al buque de atrás
+	_frente.atacar(cerca + Vector3(1100, 0, -1500))
 	var dijo := [false, false, false]
 	var solto := await _mientras(func() -> bool:
 		var va := cerca - _vuelo.lugar()
