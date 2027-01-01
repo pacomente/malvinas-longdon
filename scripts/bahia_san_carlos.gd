@@ -339,14 +339,14 @@ func _iluminar(ojo: float) -> void:
 		_nubes.set_shader_parameter("lejos", _cielo.sky_horizon_color)
 	elif alba > 0.0:
 		# Antes de que salga el sol: cielo celeste y rosa, todo sin sombra
-		_cielo.sky_top_color = Color(0.13, 0.20, 0.34)
-		_cielo.sky_horizon_color = Color(0.72, 0.52, 0.45)
+		_cielo.sky_top_color = Color(0.10, 0.22, 0.46)
+		_cielo.sky_horizon_color = Color(0.98, 0.60, 0.34)
 		_cielo.ground_horizon_color = _cielo.sky_horizon_color
-		_sol.light_energy = 0.9
-		_sol.light_color = Color(1.0, 0.66, 0.48)
-		aire.fog_light_color = Color(0.50, 0.46, 0.49)
-		aire.fog_density = 0.00016
+		_sol.light_energy = 1.7
+		_sol.light_color = Color(1.0, 0.64, 0.38)
+		aire.fog_light_color = Color(0.66, 0.50, 0.42)
+		aire.fog_density = 0.00010
 		aire.ambient_light_energy = 0.85
-		_nubes.set_shader_parameter("luz", Color(0.90, 0.62, 0.52))
-		_nubes.set_shader_parameter("sombra", Color(0.24, 0.28, 0.40))
-		_nubes.set_shader_parameter("lejos", Color(0.62, 0.50, 0.50))
+		_nubes.set_shader_parameter("luz", Color(1.12, 0.70, 0.44))
+		_nubes.set_shader_parameter("sombra", Color(0.20, 0.27, 0.46))
+		_nubes.set_shader_parameter("lejos", Color(0.86, 0.58, 0.42))
