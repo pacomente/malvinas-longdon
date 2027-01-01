@@ -45,6 +45,7 @@ var _surco: GPUParticles3D
 var _cabina: Cabina
 ## Cómo estaba la imagen antes de volar.
 var _habia_taa := false
+var _habia_ssao := false
 var _cabeza := Vector3.ZERO
 var ruidos: RuidosVuelo
 
@@ -114,7 +115,11 @@ func _nitido(si: bool) -> void:
 	if si:
 		_habia_taa = _habia_taa or v.use_taa
 	v.use_taa = _habia_taa and not si
-	v.msaa_3d = Viewport.MSAA_4X if si else Viewport.MSAA_DISABLED
+	# La sombra de los rincones volando no se nota, y obliga a la placa a calcular la tierra y el mar dos veces por cuadro
+	if si:
+		_habia_ssao = _habia_ssao or vuelo.aire.ssao_enabled
+	vuelo.aire.ssao_enabled = _habia_ssao and not si
+	v.msaa_3d = Rendimiento.suavizado_volando if si else Viewport.MSAA_DISABLED
 	v.screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA if si else Viewport.SCREEN_SPACE_AA_DISABLED
 
 

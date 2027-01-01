@@ -428,8 +428,11 @@ func _volar() -> bool:
 func _poner_bahia(cerca: Vector3) -> void:
 	if not _vuelo._costas.is_empty():
 		return
+	# De a una por cuadro: muchas cosas nuevas juntas traban el dibujo
 	_vuelo.agregar_costa(cerca + Vector3(5100, 0, -5600), 0.0)
+	await get_tree().process_frame
 	_vuelo.agregar_costa(cerca + Vector3(-5300, 0, -5200), PI)
+	await get_tree().process_frame
 	_vuelo.agregar_costa(cerca + Vector3(600, 0, -9300), PI * 0.5)
 
 
@@ -441,11 +444,12 @@ func _la_bahia() -> bool:
 	_piloto.tablero.dano = _golpes / float(AGUANTA)
 	_vuelo.estelas.dano = _piloto.tablero.dano
 	var cerca := _vuelo.en_las_islas(_ruta(-LARGO) + 120.0, -LARGO - 4600.0)
-	_poner_bahia(cerca)
+	await _poner_bahia(cerca)
 	if is_instance_valid(_cosas):
 		_cosas.queue_free()
 	_cosas = Bahia.new(_vuelo, cerca)
 	_vuelo.add_child(_cosas)
+	await get_tree().process_frame
 	var flota: Array[Node3D] = [
 		_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca, -PI * 0.5 + 0.35),
 		_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(1100, 0, -1500), -PI * 0.5 - 0.3),

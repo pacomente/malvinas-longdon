@@ -14,9 +14,16 @@ const VENTANA_MEDICION := 3.0
 const PACIENCIA := 45.0
 const EFECTOS: Array[String] = ["ssil_enabled", "ssao_enabled"]
 
+## Cuántas muestras por punto usa el vuelo para suavizar los bordes. Se elige antes de despegar y no se toca en el aire: cambiarlo obliga a la placa a
+## preparar todos los materiales otra vez, y el juego se queda congelado. Si una vez no llegó, los vuelos que siguen ya arrancan con menos.
+var suavizado_volando := Viewport.MSAA_4X
+
 var _tiempo := -ESPERA_INICIAL
 var _cuadros := 0
 var _techo := 1.0
+## Cada vez que probó y no alcanzó, espera el doble: cambiar la resolución obliga a la placa a armar todo de nuevo.
+var _paciencia := PACIENCIA
+var _techo_probado := false
 var _desde_que_bajo := PACIENCIA
 
 
@@ -37,14 +44,19 @@ func ajustar(fps: float) -> void:
 	var ventana := get_viewport()
 	var escala := ventana.scaling_3d_scale
 	if fps < FPS_BAJO:
+		suavizado_volando = Viewport.MSAA_2X
 		if _sacar_un_efecto() or escala < ESCALA_MINIMA + 0.01:
 			return
 		_techo = escala - PASO_RECUPERACION
+		if _techo_probado:
+			_paciencia *= 2.0
+			_techo_probado = false
 		_desde_que_bajo = 0.0
 		escala = maxf(ESCALA_MINIMA, escala - PASO_BAJADA)
 	else:
-		if _desde_que_bajo > PACIENCIA:
+		if _desde_que_bajo > _paciencia and _techo < 1.0:
 			_techo = 1.0
+			_techo_probado = true
 		if fps < FPS_ALTO or escala >= _techo:
 			return
 		escala = minf(_techo, escala + PASO_RECUPERACION)
@@ -53,10 +65,6 @@ func ajustar(fps: float) -> void:
 
 
 func _sacar_un_efecto() -> bool:
-	# Volando los bordes se suavizan con más muestras: es lo que más cuesta y lo que menos se extraña
-	if get_viewport().msaa_3d > Viewport.MSAA_2X:
-		get_viewport().msaa_3d = Viewport.MSAA_2X
-		return true
 	var aire := get_viewport().find_world_3d().environment
 	for efecto in EFECTOS:
 		if aire and aire.get(efecto):

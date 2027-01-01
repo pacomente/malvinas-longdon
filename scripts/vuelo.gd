@@ -12,9 +12,11 @@ const ISLAS_RELIEVE: Texture2D = preload("res://assets/texturas/islas_relieve.jp
 ## Metros tierra adentro y a lo largo, y cuántos puntos tiene en cada sentido.
 const ISLAS_MIDEN := Vector2(8000, 20000)
 const ISLAS_PUNTOS := Vector2i(513, 1281)
-## Las islas van en pedazos de un kilómetro: los de cerca con un punto cada 15 metros, los de lejos cada 60.
+## Las islas van en pedazos de un kilómetro: los de cerca con un punto cada 15 metros, los de lejos cada 60 y los del horizonte cada 125.
+## Con más puntos, allá cada triángulo es más chico que un punto de la pantalla y la placa dibuja todo varias veces.
 const PEDAZO := 1000.0
 const HASTA_FINO := 2300.0
+const HASTA_MEDIO := 7000.0
 ## Lugar de cada uno: guía, dos, tres y cuatro.
 const LUGARES: Array[Vector3] = [Vector3(0, 0, 0), Vector3(-17, -1.5, 16), Vector3(19, 1.0, 18), Vector3(37, 2.0, 37)]
 const BASE := 900.0
@@ -241,11 +243,11 @@ func _armar_islas() -> void:
 ## Las sombras de los cerros están calculadas para las islas derechas: en una costa girada no van.
 func _poner_pedazos(en: Node3D, con_sombra: bool) -> void:
 	if _finos.is_empty():
-		_finos = [_malla_de_pedazo(64), _malla_de_pedazo(16)]
+		_finos = [_malla_de_pedazo(64), _malla_de_pedazo(16), _malla_de_pedazo(8)]
 	for i in int(ISLAS_MIDEN.x / PEDAZO):
 		for k in int(ISLAS_MIDEN.y / PEDAZO):
 			var medio := Vector2(i + 0.5, k + 0.5) * PEDAZO - ISLAS_MIDEN * 0.5
-			for cual in 2:
+			for cual in 3:
 				var m := MeshInstance3D.new()
 				m.mesh = _finos[cual]
 				m.material_override = _tierra
@@ -253,10 +255,8 @@ func _poner_pedazos(en: Node3D, con_sombra: bool) -> void:
 				m.position = Vector3(medio.x, 0, medio.y)
 				m.set_instance_shader_parameter("medio", medio)
 				m.set_instance_shader_parameter("con_sombra", 1.0 if con_sombra else 0.0)
-				if cual == 0:
-					m.visibility_range_end = HASTA_FINO
-				else:
-					m.visibility_range_begin = HASTA_FINO
+				m.visibility_range_begin = [0.0, HASTA_FINO, HASTA_MEDIO][cual]
+				m.visibility_range_end = [HASTA_FINO, HASTA_MEDIO, 0.0][cual]
 				en.add_child(m)
 
 

@@ -737,6 +737,13 @@ Pedido del autor (30 de diciembre): "sino sería re aburrido que siempre estén 
 - **Código:** `scripts/pilotaje.gd` (el mando y la cámara), `scripts/tablero_vuelo.gd` (altura, radar y daño), `scripts/antiaerea.gd` (los disparos desde tierra y desde los buques). `pruebas/bot_vuelo.gd` maneja solo en las pruebas.
 - **No se probó** con una persona al mando, ni la velocidad en una placa de video real.
 
+### Que no se cierre volando (0.42.1)
+Pedido del autor después de la 0.42.0: "optimiza el juego, porque me crashea", "es en la parte de los aviones", y que los gráficos queden como están.
+- **Lo que más pesaba:** el suelo de las islas se llevaba alrededor del 80 % de cada cuadro. Ahora el detalle fino se calcula solo donde se ve (`shaders/islas.gdshader`) y los cerros del horizonte llevan menos puntos (`scripts/vuelo.gd`). Volando se apaga la sombra de los rincones, que no se nota y obligaba a dibujar la tierra dos veces.
+- **Lo que congelaba:** si la placa no llegaba, `scripts/rendimiento.gd` cambiaba el suavizado de los bordes en pleno vuelo, y eso obliga a preparar todos los materiales de nuevo. Acá, sin placa de video, fue un cuadro de 34 segundos. **No volver a cambiar el MSAA en el aire:** se elige antes de despegar (`Rendimiento.suavizado_volando`).
+- **Para medir:** `pruebas/aguante.tscn` juega los vuelos sola y avisa los cuadros lentos y la memoria; `pruebas/desarmar.tscn` saca las cosas de a una y mide cuánto pesa cada una.
+- **Sin probar:** en Windows ni en una placa de video real. Que esto fuera el cierre que vio el autor es una deducción.
+
 ### El toque que faltaba: luz, guerra y detalle (0.42.0)
 
 Pedido del autor sobre la 0.41.0: "Más detalles, más ruido de guerra, más iluminación gráfico, le falta un toque y estaría."
