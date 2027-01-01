@@ -76,10 +76,10 @@ func _desde(c: SanCarlos, cual: int) -> void:
 	if cual > 0:
 		c._subir()
 	if cual > 2:
-		c._bahia.armar_bahia()
-		c._bahia.poner_flota(true)
+		await c._bahia.armar_bahia()
+		await c._bahia.poner_flota(true)
 		if cual == 4:
-			c._bahia.poblar_playa()
+			await c._bahia.poblar_playa()
 	var pasos: Array[Callable] = [c._el_hermes, c._el_desembarco, c._el_ataque, c._sin_explotar, c._la_noche, c._el_rescate, c._el_alba, c._fin]
 	for i in range(cual, pasos.size()):
 		await pasos[i].call()

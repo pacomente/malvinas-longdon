@@ -46,7 +46,7 @@ func _entera() -> void:
 	var b := _c._bahia
 	_revisar("empieza con el Hermes solo en el mar", _c.pasaje == P.HERMES and b.hermes.is_visible_in_tree() and b.naves.is_empty() and not b.avion(0).is_visible_in_tree())
 	_revisar("y Martín no está ni se puede mover", not _c._gente["Martín"].is_visible_in_tree() and not _jugador.libre)
-	_revisar("el desembarco: buques, lanchas y helicópteros", await _llega(P.DESEMBARCO, 60.0) and await _hasta(func() -> bool: return b.naves.size() == BahiaSanCarlos.ANCLADOS.size(), 3.0) and b._van.size() >= BahiaSanCarlos.LANCHAS.size() + BahiaSanCarlos.HELIS.size())
+	_revisar("el desembarco: buques, lanchas y helicópteros", await _llega(P.DESEMBARCO, 60.0) and await _hasta(func() -> bool: return b.naves.size() == BahiaSanCarlos.ANCLADOS.size() and b._van.size() >= BahiaSanCarlos.LANCHAS.size() + BahiaSanCarlos.HELIS.size(), 3.0))
 	var bajan := func() -> Array: return b.get_children().filter(func(n: Node) -> bool: return n is Desembarcado)
 	_revisar("los soldados bajan de la lancha", await _hasta(func() -> bool: return bajan.call().size() == 10, 30.0))
 	await _esperar(9.6)

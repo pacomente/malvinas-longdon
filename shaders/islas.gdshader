@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled;
+render_mode cull_back;
 // Las islas vistas desde los aviones. La altura sale de una textura (dos canales); el color, el relieve y las sombras de los cerros, de otras dos.
 // De cerca se suman pasto y piedra escaneados, y las capas de la cuarcita.
 uniform sampler2D alturas : filter_nearest, repeat_disable;
@@ -74,15 +74,21 @@ void fragment() {
 	float gris = dot(c, vec3(0.333));
 	// Piedra: donde está muy parado, y las costillas que asoman del pasto en los altos
 	float cap = capas(q, punto.y);
+	float cap_del_suelo = cap;
 	float parado = smoothstep(0.86, 0.72, rel.z + (n3 - 0.5) * 0.16);
 	float de_mapa = smoothstep(0.050, 0.016, max(c.r, c.g) - c.b) * smoothstep(0.05, 0.12, gris);
 	float asoma = smoothstep(0.605, 0.665, cap + (0.93 - rel.z) * 0.34 + (n2 - 0.5) * 0.22 + (n4 - 0.5) * 0.10 - 0.085 * (1.0 - smoothstep(70.0, 220.0, punto.y)));
 	float roca = clamp(max(max(parado, asoma), de_mapa * smoothstep(0.40, 0.56, cap * 0.6 + n3 * 0.4)), 0.0, 1.0);
 	// El pasto
-	vec3 p1 = doble(pasto, q, 0.105, 0.0231) / vec3(0.43, 0.31, 0.20);
-	p1 = clamp(p1, vec3(0.25), vec3(2.2));
-	float brillo_pasto = dot(p1, vec3(0.333));
-	vec3 suelo = c * mix(vec3(1.0), mix(vec3(brillo_pasto), p1, 0.5), 0.85 * de_cerca);
+	// Este sombreador se lleva la mayor parte de cada cuadro del vuelo: lo que en ese punto no se va a ver, no se calcula
+	bool fino = de_cerca > 0.001;
+	vec3 suelo = c;
+	if (fino) {
+		vec3 p1 = doble(pasto, q, 0.105, 0.0231) / vec3(0.43, 0.31, 0.20);
+		p1 = clamp(p1, vec3(0.25), vec3(2.2));
+		float brillo_pasto = dot(p1, vec3(0.333));
+		suelo *= mix(vec3(1.0), mix(vec3(brillo_pasto), p1, 0.5), 0.85 * de_cerca);
+	}
 	suelo *= 0.62 + 0.42 * n2 + 0.32 * n3 + (n4 - 0.5) * 0.5 * de_cerca;
 	// Matas de coirón más claras, murtilla rojiza y musgo, cada una en su manchón
 	float matas = smoothstep(0.50, 0.62, n4 * 0.55 + n3 * 0.45);
@@ -95,23 +101,29 @@ void fragment() {
 	float de_costado = smoothstep(0.35, 0.65, abs(rel.x) / max(abs(rel.x) + abs(rel.y), 0.001));
 	vec2 cara_x = vec2(q.y, -punto.y * 1.25);
 	vec2 cara_z = vec2(q.x, -punto.y * 1.25);
-	vec3 p2 = doble(piedra, q, 0.071, 0.0163);
-	vec3 p3 = mix(doble(piedra, cara_z, 0.052, 0.0141), doble(piedra, cara_x, 0.052, 0.0141), de_costado);
-	p2 = mix(p2, p3, pared);
-	// Repisas y rajaduras de la pared
-	float largo = mix(q.x, q.y, de_costado) + (n3 - 0.5) * 34.0 + (n2 - 0.5) * 90.0;
-	float sube = punto.y + (n3b0 - 0.5) * 30.0 + (n2 - 0.5) * 60.0;
-	float repisa = texture(ruido, vec2(largo * 0.0055, sube * 0.019 + largo * 0.006)).r * 0.6 + texture(ruido, vec2(largo * 0.031, sube * 0.052 + largo * 0.02)).r * 0.4;
-	float raja = texture(ruido, vec2(largo * 0.019 + sube * 0.009, sube * 0.0085)).r;
-	cap = mix(cap, repisa, pared * 0.85);
-	float brillo_piedra = clamp(dot(p2, vec3(0.333)) / 0.35, 0.3, 2.0);
-	vec3 pena = mix(vec3(0.150, 0.152, 0.150), vec3(0.330, 0.325, 0.305), smoothstep(0.34, 0.68, cap * 0.7 + n3 * 0.3));
-	pena *= mix(1.0, brillo_piedra, 0.75 * de_cerca);
-	pena *= mix(mix(0.50, 0.72, pared), 1.0, smoothstep(0.34, 0.46, cap));
-	pena *= mix(1.0, mix(0.62, 1.0, smoothstep(0.30, 0.44, raja)), pared);
-	// Pasto y musgo agarrados a las repisas
-	pena = mix(pena, c * 1.1, pared * smoothstep(0.52, 0.62, repisa * 0.6 + n4 * 0.4) * 0.75);
-	pena = mix(pena, pena * vec3(1.12, 1.05, 0.72), smoothstep(0.55, 0.68, n4) * 0.6);
+	vec3 pena = vec3(0.0);
+	if (roca > 0.001) {
+		// Repisas y rajaduras de la pared
+		float largo = mix(q.x, q.y, de_costado) + (n3 - 0.5) * 34.0 + (n2 - 0.5) * 90.0;
+		float sube = punto.y + (n3b0 - 0.5) * 30.0 + (n2 - 0.5) * 60.0;
+		float repisa = texture(ruido, vec2(largo * 0.0055, sube * 0.019 + largo * 0.006)).r * 0.6 + texture(ruido, vec2(largo * 0.031, sube * 0.052 + largo * 0.02)).r * 0.4;
+		float raja = texture(ruido, vec2(largo * 0.019 + sube * 0.009, sube * 0.0085)).r;
+		cap = mix(cap, repisa, pared * 0.85);
+		pena = mix(vec3(0.150, 0.152, 0.150), vec3(0.330, 0.325, 0.305), smoothstep(0.34, 0.68, cap * 0.7 + n3 * 0.3));
+		if (fino) {
+			vec3 p2 = doble(piedra, q, 0.071, 0.0163);
+			if (pared > 0.001) {
+				p2 = mix(p2, mix(doble(piedra, cara_z, 0.052, 0.0141), doble(piedra, cara_x, 0.052, 0.0141), de_costado), pared);
+			}
+			float brillo_piedra = clamp(dot(p2, vec3(0.333)) / 0.35, 0.3, 2.0);
+			pena *= mix(1.0, brillo_piedra, 0.75 * de_cerca);
+		}
+		pena *= mix(mix(0.50, 0.72, pared), 1.0, smoothstep(0.34, 0.46, cap));
+		pena *= mix(1.0, mix(0.62, 1.0, smoothstep(0.30, 0.44, raja)), pared);
+		// Pasto y musgo agarrados a las repisas
+		pena = mix(pena, c * 1.1, pared * smoothstep(0.52, 0.62, repisa * 0.6 + n4 * 0.4) * 0.75);
+		pena = mix(pena, pena * vec3(1.12, 1.05, 0.72), smoothstep(0.55, 0.68, n4) * 0.6);
+	}
 	c = mix(suelo, pena, roca);
 	// Los charcos de la turba, en lo llano
 	float charco = smoothstep(0.988, 0.997, rel.z) * smoothstep(0.330, 0.312, n2 * 0.84 + n3 * 0.16) * smoothstep(3.0, 9.0, punto.y);
@@ -135,14 +147,22 @@ void fragment() {
 	ALBEDO = c;
 	vec3 n = rel;
 	float e = 0.004;
-	float n3b = texture(ruido, q * 0.031).r;
 	vec2 g = vec2(texture(ruido, q * 0.0071 + vec2(e, 0.0)).r, texture(ruido, q * 0.0071 + vec2(0.0, e)).r) - n2;
-	vec2 g2 = vec2(texture(ruido, q * 0.031 + vec2(e, 0.0)).r, texture(ruido, q * 0.031 + vec2(0.0, e)).r) - n3b;
-	vec2 g3 = vec2(capas(q + vec2(1.6, 0.0), punto.y), capas(q + vec2(0.0, 1.6), punto.y)) - capas(q, punto.y);
-	n.xy -= g * 3.0 + g2 * 3.0 * de_cerca + g3 * 1.9 * roca * (1.0 - pared * 0.9) * mix(0.35, 1.0, de_cerca);
-	vec3 r1 = texture(pasto_relieve, q * 0.105).rgb * 2.0 - 1.0;
-	vec3 r2 = mix(texture(piedra_relieve, q * 0.071).rgb, texture(piedra_relieve, mix(cara_z, cara_x, step(0.5, de_costado)) * 0.052).rgb, pared) * 2.0 - 1.0;
-	n.xy += mix(r1.xy * 0.55, r2.xy * 0.95, roca) * de_cerca;
+	n.xy -= g * 3.0;
+	if (roca > 0.001) {
+		vec2 g3 = vec2(capas(q + vec2(1.6, 0.0), punto.y), capas(q + vec2(0.0, 1.6), punto.y)) - cap_del_suelo;
+		n.xy -= g3 * 1.9 * roca * (1.0 - pared * 0.9) * mix(0.35, 1.0, de_cerca);
+	}
+	if (fino) {
+		vec2 g2 = vec2(texture(ruido, q * 0.031 + vec2(e, 0.0)).r, texture(ruido, q * 0.031 + vec2(0.0, e)).r) - texture(ruido, q * 0.031).r;
+		n.xy -= g2 * 3.0 * de_cerca;
+		vec2 r1 = texture(pasto_relieve, q * 0.105).rg * 2.0 - 1.0;
+		vec2 r2 = r1;
+		if (roca > 0.001) {
+			r2 = mix(texture(piedra_relieve, q * 0.071).rg, texture(piedra_relieve, mix(cara_z, cara_x, step(0.5, de_costado)) * 0.052).rg, pared) * 2.0 - 1.0;
+		}
+		n.xy += mix(r1 * 0.55, r2 * 0.95, roca) * de_cerca;
+	}
 	n = mix(n, vec3(0.0, 0.0, 1.0), charco);
 	NORMAL = normalize((VIEW_MATRIX * vec4(MODEL_NORMAL_MATRIX * normalize(vec3(n.x, max(n.z, 0.05), n.y)), 0.0)).xyz);
 	ROUGHNESS = mix(mix(mix(0.95, 0.78, roca), 0.35, orilla), 0.05, charco);

@@ -13,7 +13,10 @@ func _physics_process(delta: float) -> void:
 		var bot := BotVuelo.new()
 		bot.name = "Bot"
 		bot.piloto = c._piloto
-		bot.c = c
+		if c is SanCarlos:
+			bot.san_carlos = c
+		else:
+			bot.c = c
 		c._piloto.add_child(bot)
 	if not anda or not is_instance_valid(c) or not c._jugador.libre or not c._oir_noticias.habilitado or c._dialogo.activo():
 		_espera = 0.0

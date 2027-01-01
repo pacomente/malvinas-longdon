@@ -117,9 +117,9 @@ func _el_hermes() -> void:
 
 func _el_desembarco() -> void:
 	pasaje = Pasaje.DESEMBARCO
-	_bahia.armar_bahia()
-	_bahia.poner_flota(true)
-	_bahia.poblar_playa()
+	await _bahia.armar_bahia()
+	await _bahia.poner_flota(true)
+	await _bahia.poblar_playa()
 	_bahia.mostrar_aviones(false)
 	# Lo que pasaba en el estrecho
 	_bahia.humear(Vector3(-900, 6, -2500), 620.0, 46.0, Color(0.055, 0.050, 0.048, 0.60))
@@ -221,8 +221,8 @@ func _el_ataque() -> void:
 	_apurado = false
 	_callar_todo()
 	_subtitular(EL_23)
-	_bahia.armar_bahia()
-	_bahia.poner_flota()
+	await _bahia.armar_bahia()
+	await _bahia.poner_flota()
 	_bahia.mostrar_aviones(true)
 	_bahia.animar()
 	_bahia.humear(Vector3(3900, 8, 1500), 360.0, 26.0, Color(0.07, 0.065, 0.06, 0.55))
@@ -505,7 +505,7 @@ func _las_bombas(buque: Vector3) -> void:
 
 func _sin_explotar() -> void:
 	pasaje = Pasaje.SIN_EXPLOTAR
-	_bahia.poner_flota(true)
+	await _bahia.poner_flota(true)
 	_bahia.averia.romper()
 	_bahia.averia.humo_fino()
 	_bahia.atardecer(1.0)
@@ -585,7 +585,7 @@ func _incendio(b: Vector3, alcanza: float, fuerza: float) -> void:
 
 func _el_rescate() -> void:
 	pasaje = Pasaje.RESCATE
-	_bahia.poner_flota(true)
+	await _bahia.poner_flota(true)
 	_bahia.noche = 1.0
 	var b := BahiaSanCarlos.LA_ANTELOPE
 	_bahia.averia.arder(1.0)
@@ -635,7 +635,7 @@ func _el_alba() -> void:
 	pasaje = Pasaje.ALBA
 	_bahia.noche = 0.0
 	_bahia.alba = 1.0
-	_bahia.poner_flota()
+	await _bahia.poner_flota()
 	_bahia.atardecer(0.0)
 	var b := BahiaSanCarlos.LA_ANTELOPE
 	var animador: AnimationPlayer = _bahia.antelope.find_children("*", "AnimationPlayer", true, false)[0]

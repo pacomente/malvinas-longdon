@@ -22,9 +22,9 @@ func _ready() -> void:
 	var quiere := Array(OS.get_cmdline_user_args().slice(1))
 	var sueltas: Array = quiere.filter(func(x: String) -> bool: return x in ["lancha", "heli", "hermes", "hermes_cubierta", "gente"])
 	if sueltas.is_empty() or sueltas.size() < quiere.size():
-		v.armar_bahia()
-		v.poner_flota(true)
-		v.poblar_playa()
+		await v.armar_bahia()
+		await v.poner_flota(true)
+		await v.poblar_playa()
 	for t: Array in TOMAS:
 		if not quiere.is_empty() and t[0] not in quiere:
 			continue

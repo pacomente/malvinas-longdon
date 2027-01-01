@@ -51,9 +51,11 @@ func _ready() -> void:
 
 func armar_bahia() -> void:
 	poner_islas(Vector3(4600, 0, 10950))
-	agregar_costa(Vector3(5100, 0, -10850), 0.0)
-	agregar_costa(Vector3(13500, 0, 1500), 0.0)
-	agregar_costa(Vector3(-6500, 0, 0), PI)
+	# De a una cosa por cuadro, acá y en la flota: muchas nuevas juntas traban el dibujo
+	for d: Array in [[Vector3(5100, 0, -10850), 0.0], [Vector3(13500, 0, 1500), 0.0], [Vector3(-6500, 0, 0), PI]]:
+		if _costas.size() < 3:
+			agregar_costa(d[0], d[1])
+			await get_tree().process_frame
 	_mar.set_shader_parameter("alto", 0.42)
 	_tierra.set_shader_parameter("a_pie", 1.0)
 	navegan = 0.0
@@ -76,11 +78,15 @@ func poner_flota(con_gente_de_cerca := false) -> void:
 			"asalto": b = _anclar(Flota.ASALTO, d[1], d[2], 0.8)
 			_: b = _anclar(Flota.LOGISTICO, d[1], d[2], 0.7)
 		naves.append(b)
+		await get_tree().process_frame
 	for i in LANCHAS.size():
 		_mandar(Flota.lancha(self if con_gente_de_cerca and i < 3 else null), LANCHAS[i][0], LANCHAS[i][1], 5.2, 0.0, fposmod(i * 0.37, 1.0))
+		if i % 2 == 1:
+			await get_tree().process_frame
 	for i in HELIS.size():
 		var h := Flota.helicoptero(HELIS[i][3])
 		_mandar(h, HELIS[i][0], HELIS[i][1], 31.0, HELIS[i][2], fposmod(0.15 + i * 0.29, 1.0))
+		await get_tree().process_frame
 
 
 func _anclar(modelo: PackedScene, donde: Vector3, hacia: float, linea: float) -> Node3D:
@@ -134,6 +140,7 @@ func poblar_playa() -> void:
 		n.add_child(m)
 		n.rotation.y = d[2]
 		_apoyar(n, PLAYA + (d[1] as Vector3))
+		await get_tree().process_frame
 	_vestir_playa(azar)
 	# Los que están parados, de a grupos
 	for g: Array in [["Agachado", 9, Vector3(-30, 0, 20), 9.0], ["Quieto", 12, Vector3(-10, 0, 30), 16.0], ["Quieto", 12, Vector3(28, 0, 36), 18.0], ["Agachado", 8, Vector3(40, 0, 48), 12.0], ["Caminar", 9, Vector3(10, 0, 78), 30.0]]:
@@ -146,6 +153,7 @@ func poblar_playa() -> void:
 		n.set_meta("donde", PLAYA)
 		add_child(n)
 		_cosas.append(n)
+		await get_tree().process_frame
 
 
 ## Pasto, piedras y cajones escaneados: en la playa la cámara está parada en el suelo.

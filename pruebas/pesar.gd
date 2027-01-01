@@ -4,8 +4,8 @@ func _ready() -> void:
 	get_viewport().scaling_3d_scale = 0.5
 	var b := BahiaSanCarlos.new()
 	add_child(b)
-	b.armar_bahia()
-	b.poner_flota()
+	await b.armar_bahia()
+	await b.poner_flota()
 	var cam := Camera3D.new()
 	cam.far = 30000
 	b.add_child(cam)
