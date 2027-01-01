@@ -66,7 +66,7 @@ func _entera() -> void:
 	_revisar("el buque se queda y arde", await _llega(P.FUEGO, 30.0) and mar.ardor == 1.0 and mar.deja_estela == 0.0)
 	_revisar("al final queda el mar sin nada", await _llega(P.HUNDIDO, 40.0) and await _hasta(func() -> bool: return not mar.barco.visible, 30.0))
 	_revisar("vuelven los cuatro, a la tarde del 12 de junio", await _llega(P.RADIO, 40.0) and _ambiente() == _c._aire_de_abajo and _c._gente["Beto"].is_visible_in_tree() and _c._radio.is_visible_in_tree())
-	_revisar("termina y sigue en el repliegue", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 60.0) and _c.terminado and _c._pantalla._siguiente == LosCompaneros.REPLIEGUE and Decisiones.viene_del_amanecer)
+	_revisar("termina y sigue en San Carlos", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 60.0) and _c.terminado and _c._pantalla._siguiente == ElAtlanticoSur.SAN_CARLOS and ResourceLoader.exists(ElAtlanticoSur.SAN_CARLOS))
 	_revisar("se dijeron las cuatro líneas, en orden", _dichas.size() == 4 and _dichas[1] == ["Beto", "¿Escuchaste eso?"] and _dichas[2] == ["Martín", "Sí..."] and _dichas[3] == ["Sosa", "La guerra está pasando en todos lados."])
 	var suenan := Sonidos._bucles.keys().filter(func(id: StringName) -> bool: return Sonidos._bucles[id] != null and is_instance_valid(Sonidos._bucles[id]) and Sonidos._bucles[id].playing and id in [&"mar_abierto", &"buque_navega", &"misil_vuela", &"avion_adentro"])
 	_revisar("en tierra ya no se oye el mar %s" % [suenan], suenan.is_empty())

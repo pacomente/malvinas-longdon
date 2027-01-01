@@ -8,6 +8,7 @@ var rumbo := 0.0
 ## Si se la dan, juega sola el vuelo de esa escena.
 var escena: ElAtlanticoSur
 var c: ElCieloEnGuerra
+var san_carlos: SanCarlos
 
 var _va := 0.0
 
@@ -21,6 +22,8 @@ func _process(delta: float) -> void:
 		_cielo()
 	if escena:
 		_atlantico()
+	if san_carlos:
+		_bahia()
 	var falta := angle_difference(v.rumbo, rumbo)
 	var quiere := clampf((altura - v.altura) * 0.016, -0.24, 0.30)
 	piloto.mando_fijo = Vector2(clampf(-falta * 3.2, -1.0, 1.0), clampf(quiere / Pilotaje.TREPA + (quiere - v.giro.x) * 1.2, -1.0, 1.0))
@@ -58,3 +61,30 @@ func _cielo() -> void:
 		rumbo = -atan2(b.x, -b.z) + (0.16 * sin(_va * 1.3) if lejos > 1500.0 else 0.0) + (0.55 * signf(sin(_va * 0.9)) if piloto.tablero.misil < 900.0 and lejos > 1200.0 else 0.0)
 		altura = 26.0
 		piloto.set_meta("tira", lejos < 390.0)
+
+
+func _bahia() -> void:
+	var v := piloto.vuelo
+	var p := v.lugar()
+	var va := san_carlos._meta() - p
+	var x := va.x
+	var z := va.z
+	altura = maxf(v.tierra(p), maxf(v.tierra(p + v.adelante() * 350.0), v.tierra(p + v.adelante() * 800.0))) + 30.0
+	var lejos := Vector2(x, z).length()
+	rumbo = -atan2(x, -z)
+	if san_carlos._paso == 1:
+		rumbo += 0.16 * sin(_va * 1.3) if lejos > 1300.0 else 0.0
+		piloto.set_meta("tira", lejos < 400.0)
+	elif san_carlos._paso >= 2:
+		piloto.set_meta("tira", false)
+		rumbo += 0.28 * sin(_va * 1.0)
+		# Entre los buques, sin llevárselos por delante
+		for i in san_carlos._bahia.naves.size():
+			var q: Vector3 = (san_carlos._bahia.naves[i].get_meta("donde") as Vector3) - p
+			var cerca := q.length()
+			var de_lado := q.dot(v.adelante().cross(Vector3.UP))
+			if cerca < 950.0 and q.dot(v.adelante()) > 0.0 and absf(de_lado) < 170.0:
+				rumbo += 0.5 * signf(de_lado if absf(de_lado) > 5.0 else 1.0)
+				altura = 44.0
+	if piloto.tablero.misil < 900.0 and not (san_carlos._paso == 1 and lejos < 1200.0):
+		rumbo += 0.6 * signf(sin(_va * 0.9))

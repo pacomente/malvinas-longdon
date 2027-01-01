@@ -5,6 +5,8 @@ extends ElCieloEnGuerra
 ## El jugador maneja uno de los dos aviones: vuela pegado al agua, sube a buscar con el radar, tira y se va.
 ## Las tres líneas del final (naval_2 a naval_4) son del autor, palabra por palabra. Los carteles y la frase de la radio los escribió Claude.
 
+const SAN_CARLOS := "res://escenas/san_carlos.tscn"
+
 enum Pasaje { ANTES, AVIONES, BUQUE, VUELO, MISIL, GOLPE, FUEGO, HUNDIDO, RADIO, FIN }
 
 const BELGRANO := "El 2 de mayo de 1982, un submarino británico hundió el crucero ARA General Belgrano. Murieron 323 argentinos."
@@ -513,4 +515,4 @@ func _fin() -> void:
 	terminado = true
 	await _esperar(1.4)
 	Decisiones.viene_del_amanecer = true
-	_pantalla.mostrar_final("Seguir: el repliegue", REPLIEGUE)
+	_pantalla.mostrar_final("Seguir: San Carlos", SAN_CARLOS)

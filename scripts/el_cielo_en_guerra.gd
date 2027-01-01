@@ -451,6 +451,8 @@ func _la_bahia() -> bool:
 		_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(1100, 0, -1500), -PI * 0.5 - 0.3),
 		_vuelo.agregar_buque(FRAGATA, "A_Antelope_Navegar", cerca + Vector3(-1500, 0, -2300), PI * 0.5)]
 	for i in flota.size():
+		# El buque es inventado: no lleva el número de la Antelope
+		Flota.sin_numero(flota[i])
 		var a := ArtilleriaNaval.new(_vuelo, flota[i], _fuego)
 		a.misiles = 9.0 if i == 0 else 0.0
 		a._falta_misil = 0.4

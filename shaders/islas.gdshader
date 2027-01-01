@@ -14,6 +14,10 @@ uniform vec3 avance = vec3(0.0);
 /// El centro del pedazo, contado desde el centro de las islas.
 instance uniform vec2 medio = vec2(0.0);
 instance uniform float con_sombra = 1.0;
+/// 1: la isla también termina en el mar por la derecha, donde la textura está cortada. Lo mismo hace Vuelo.relieve.
+uniform float cierra = 0.0;
+/// 1: la cámara puede estar parada en la orilla. De cerca hay canto rodado abajo y el pasto es más verde.
+uniform float a_pie = 0.0;
 
 const float FONDO = -40.0;
 const float ALTO = 680.0;
@@ -27,6 +31,9 @@ void vertex() {
 	ivec2 cual = ivec2(round((donde / MIDEN + 0.5) * vec2(mide - 1)));
 	vec2 q = texelFetch(alturas, clamp(cual, ivec2(0), mide - 1), 0).rg * 255.0;
 	VERTEX.y = FONDO + (q.r * 256.0 + q.g) / 65535.0 * ALTO;
+	if (cierra > 0.5) {
+		VERTEX.y = mix(VERTEX.y, FONDO, smoothstep(2700.0, 3800.0, donde.x + sin(donde.y * 0.0011) * 260.0 + sin(donde.y * 0.0041) * 90.0));
+	}
 	punto = vec3(donde.x, VERTEX.y, donde.y);
 	VERTEX.y -= UV.x * 40.0;
 	NORMAL = vec3(0.0, 1.0, 0.0);
@@ -109,6 +116,14 @@ void fragment() {
 	// Los charcos de la turba, en lo llano
 	float charco = smoothstep(0.988, 0.997, rel.z) * smoothstep(0.330, 0.312, n2 * 0.84 + n3 * 0.16) * smoothstep(3.0, 9.0, punto.y);
 	c = mix(c, vec3(0.040, 0.036, 0.028), charco);
+	if (a_pie > 0.5 && lejos < 420.0) {
+		float ahi = 1.0 - smoothstep(120.0, 420.0, lejos);
+		float canto = 1.0 - smoothstep(1.3, 2.7, punto.y + (n4 - 0.5) * 2.4 + (n3 - 0.5) * 2.2);
+		vec3 guija = doble(piedra, q, 0.83, 0.29);
+		guija = mix(vec3(dot(guija, vec3(0.333))), guija, 0.35) * vec3(0.94, 0.97, 1.0) * (0.55 + 0.7 * texture(ruido, q * 0.47).r);
+		vec3 verde = c * mix(vec3(0.50, 0.74, 0.44), vec3(0.66, 0.70, 0.54), n3);
+		c = mix(c, mix(verde, guija, canto), ahi);
+	}
 	// Mojado donde rompe el mar
 	float orilla = 1.0 - smoothstep(0.6, 3.5, punto.y + (n3 - 0.5) * 2.0);
 	c *= mix(1.0, 0.45, orilla);

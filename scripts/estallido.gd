@@ -9,6 +9,8 @@ var donde := Vector3.ZERO
 var tamano := 1.0
 var arde := false
 var en_agua := true
+## De noche las estelas de los pedazos no brillan.
+var tono := Color(0.20, 0.19, 0.18, 0.85)
 
 var _tiempo := 0.0
 var _fuerza := 0.0
@@ -56,7 +58,7 @@ func _ready() -> void:
 	_rastro = Rastros.new(vuelo)
 	_rastro.dura = 3.6
 	_rastro.ancho = Vector2(0.35, 3.4) * tamano
-	_rastro.color = Color(0.20, 0.19, 0.18, 0.85)
+	_rastro.color = tono
 	get_parent().add_child.call_deferred(_rastro)
 	var malla := BoxMesh.new()
 	malla.size = Vector3(1.6, 0.35, 0.9)
