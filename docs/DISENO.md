@@ -737,6 +737,12 @@ Pedido del autor (30 de diciembre): "sino sería re aburrido que siempre estén 
 - **Código:** `scripts/pilotaje.gd` (el mando y la cámara), `scripts/tablero_vuelo.gd` (altura, radar y daño), `scripts/antiaerea.gd` (los disparos desde tierra y desde los buques). `pruebas/bot_vuelo.gd` maneja solo en las pruebas.
 - **No se probó** con una persona al mando, ni la velocidad en una placa de video real.
 
+### Abrir con DirectX (0.42.2)
+En la PC del autor (placa AMD integrada) la 0.42.1 también se cerró. Windows guardó cinco informes iguales: el programa de la placa para Vulkan (`amdvlk64.dll` 31.0.21914.18001) falla siempre en el mismo punto. No era el peso del vuelo.
+- En Windows el juego ahora dibuja con Direct3D 12 (`rendering_device/driver.windows`). Para volver a Vulkan: `Malvinas.exe --rendering-driver vulkan`.
+- El registro (`%APPDATA%\Godot\app_userdata\Malvinas\logs`) se escribe en el momento: antes, si se cerraba de golpe, quedaba vacío. Cada tres segundos anota la escena, los cuadros por segundo y la memoria de video.
+- **Sin probar por Claude:** Direct3D 12, porque desde la nube no hay Windows.
+
 ### Que no se cierre volando (0.42.1)
 Pedido del autor después de la 0.42.0: "optimiza el juego, porque me crashea", "es en la parte de los aviones", y que los gráficos queden como están.
 - **Lo que más pesaba:** el suelo de las islas se llevaba alrededor del 80 % de cada cuadro. Ahora el detalle fino se calcula solo donde se ve (`shaders/islas.gdshader`) y los cerros del horizonte llevan menos puntos (`scripts/vuelo.gd`). Volando se apaga la sombra de los rincones, que no se nota y obligaba a dibujar la tierra dos veces.

@@ -35,9 +35,18 @@ func _process(delta: float) -> void:
 	_cuadros += 1
 	if _tiempo < VENTANA_MEDICION:
 		return
+	_anotar(_cuadros / _tiempo)
 	ajustar(_cuadros / _tiempo)
 	_tiempo = 0.0
 	_cuadros = 0
+
+
+## Deja en el registro (godot.log) por dónde iba el juego: si se cierra de golpe, es lo único que queda.
+func _anotar(fps: float) -> void:
+	var escena := get_tree().current_scene
+	print("%.0f s  %s  paso %s  %.0f cuadros/s  video %.0f MB  resolución %.2f" % [
+		Time.get_ticks_msec() / 1000.0, escena.name if escena else &"-", escena.get("_paso") if escena else null, fps,
+		Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, get_viewport().scaling_3d_scale])
 
 
 func ajustar(fps: float) -> void:
