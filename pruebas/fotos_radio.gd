@@ -25,7 +25,7 @@ func _ready() -> void:
 	add_child(c)
 	c._dialogo.linea.connect(func(quien: String, texto: String) -> void:
 		if texto != "":
-			print("  %s: %s" % [quien, texto]))
+			print("  %.1f %s: %s" % [Engine.get_process_frames() / float(CUADROS) - 4.0, quien, texto]))
 	_bot.c = c
 	add_child(_bot)
 	for i in 60:
