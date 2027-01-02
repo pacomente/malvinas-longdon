@@ -246,6 +246,7 @@ func _preparar_monte() -> void:
 		if nombre.begins_with("Suelo"):
 			malla.material_override = suelo
 			_pisar_sobre(malla)
+			Terreno.partir(malla)
 		elif nombre.begins_with("Lata"):
 			_soltar(malla, 0.12, "chapa").freeze = true
 		elif nombre.begins_with("Tambor"):

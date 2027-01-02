@@ -41,7 +41,7 @@ func _bajar_la_bufanda() -> void:
 		var a := de.surface_get_arrays(s)
 		if de.surface_get_material(s).resource_name == "bufanda":
 			a[Mesh.ARRAY_VERTEX] = Transform3D(Basis.IDENTITY, BUFANDA) * (a[Mesh.ARRAY_VERTEX] as PackedVector3Array)
-		malla.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, _formato(a))
+		malla.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], lejanas(de, s), _formato(a))
 		malla.surface_set_material(s, de.surface_get_material(s))
 	equipo.mesh = malla
 
