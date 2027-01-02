@@ -889,7 +889,7 @@ Dura casi tres minutos y va de la escena 1 al repliegue. `escenas/el_cielo_en_gu
 - **Audios de pilotos (0.37.0):** dos audios de 1982 que entregó el autor suenan de fondo arriba de las nubes, en la bajada y, fuerte, en el ataque. Entre "Desde acá, nadie habla" y el ataque no se oye nada. No están en el repositorio, que es público: se arman con `herramientas/traer_aviadores.sh`. Falta saber quién dio el permiso.
 - Las nubes son un volumen (`shaders/nubes.gdshader`) y el mar son olas con espuma (`shaders/oceano.gdshader`). **No se midió la velocidad en una placa de video real.**
 
-### El Super Étendard, con la forma del de verdad (0.44.1)
+### El Super Étendard, con la forma del de verdad (0.44.2)
 
 El autor pidió "diseñar bien el avión". El de la 0.43.2 tenía el detalle, pero la forma no era la de un Super Étendard: la cabina muy alta, las tomas como cajas, el ala corta y casi sin flecha atrás, la deriva chica. Se rehízo midiendo un plano de tres vistas, y las marcas salen de una foto del 3-A-204 de la Armada.
 
