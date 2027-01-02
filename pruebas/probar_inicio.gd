@@ -14,7 +14,7 @@ func _ready() -> void:
 	_opciones()
 	_rendimiento()
 	var menu := (load("res://escenas/inicio.tscn") as PackedScene).instantiate()
-	var botones := menu.get_node("Botones").get_children().map(func(b: Node) -> NodePath: return NodePath("Botones/" + b.name)).filter(func(b: NodePath) -> bool: return b != ^"Botones/Salir")
+	var botones := menu.get_node("Botones").get_children().map(func(b: Node) -> NodePath: return NodePath("Botones/" + b.name))
 	menu.free()
 	botones.push_front(^"Historia")
 	var vistas := {}

@@ -91,6 +91,13 @@ func empezar(cual: int) -> void:
 	_ver(1.0)
 
 
+## Si se vuelve al menú en pleno vuelo, la imagen no puede quedar como en el aire.
+func _exit_tree() -> void:
+	if activo:
+		activo = false
+		_nitido(false)
+
+
 func terminar() -> void:
 	activo = false
 	_nitido(false)
@@ -119,9 +126,10 @@ func _nitido(si: bool) -> void:
 	if si:
 		_habia_ssao = _habia_ssao or vuelo.aire.ssao_enabled
 	vuelo.aire.ssao_enabled = _habia_ssao and not si
+	v.msaa_3d = Rendimiento.muestras_volando() if si else Viewport.MSAA_DISABLED
+	v.screen_space_aa = Rendimiento.suavizado_rapido(si)
+	# Al último: al bajar, Rendimiento aplica los ajustes que quedaron esperando
 	Rendimiento.volando = si
-	v.msaa_3d = Rendimiento.suavizado_volando if si else Viewport.MSAA_DISABLED
-	v.screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA if si else Viewport.SCREEN_SPACE_AA_DISABLED
 
 
 ## Desde los ojos del piloto, o desde atrás del avión.

@@ -737,6 +737,28 @@ Pedido del autor (30 de diciembre): "sino sería re aburrido que siempre estén 
 - **Código:** `scripts/pilotaje.gd` (el mando y la cámara), `scripts/tablero_vuelo.gd` (altura, radar y daño), `scripts/antiaerea.gd` (los disparos desde tierra y desde los buques). `pruebas/bot_vuelo.gd` maneja solo en las pruebas.
 - **No se probó** con una persona al mando, ni la velocidad en una placa de video real.
 
+### Ajustes de gráficos (0.42.5)
+Pedido del autor: "hay q agregar en el menu ajustes coso de graficos".
+- **Dónde:** botón "Ajustes" del inicio y botón "Gráficos" de la pausa. Es la misma pantalla (`scripts/ajustes.gd`), con teclado, joystick o mouse.
+- **Qué tiene:** calidad (automática, baja, media, alta, máxima), resolución del 3D, sombras, luz y niebla, suavizado de bordes, pasto y detalle lejano, pantalla completa o ventana, sincronización vertical, límite de FPS y mostrar FPS.
+- **Automática** es la de fábrica y es lo que el juego hacía hasta ahora. Con otra calidad el juego no toca nada solo.
+- **Código:** `scripts/opciones.gd` guarda y tiene los perfiles; `scripts/rendimiento.gd` los aplica. Volando, las sombras, la luz y los bordes esperan a que termine el vuelo, porque cambiarlos en el aire congela el juego.
+- **Pasto:** todo MultiMesh de matas va en el grupo `Rendimiento.GRUPO_MATAS`, con las matas en orden al azar.
+- **El menú** pasó a tres columnas: los últimos botones, con Salir, quedaban fuera de la pantalla.
+- **Corregido:** al volver al menú en pleno vuelo, la imagen quedaba con el suavizado del aire.
+- **Medido sin placa de video:** Baja dibuja entre 2,2 y 2,4 veces más rápido que Alta en "Los que quedan" y el capítulo 2. `pruebas/calidades.tscn` lo repite; `pruebas/probar_ajustes.tscn` prueba los ajustes.
+
+### Requisitos (estimados)
+| | Mínimo | Recomendado |
+|---|---|---|
+| Sistema | Windows 10 de 64 bits | Windows 11 de 64 bits |
+| Procesador | 4 núcleos, x86-64 con SSE4.2 | 6 núcleos |
+| Memoria | 8 GB | 16 GB |
+| Placa | integrada, o con 2 GB, y Direct3D 12 (12_0) | con 4 GB o más, tipo GTX 1650 o RX 570 |
+| Disco | 1,5 GB libres | 1,5 GB libres, SSD |
+
+Lo de Windows, SSE4.2 y Direct3D 12 sale de la documentación de Godot. Lo demás se estimó con la memoria de video medida (hasta 683 MB a 640x360, más lo que suma la pantalla completa). Falta medir cuadros por segundo en placas reales.
+
 ### Más liviano en una placa integrada (0.42.4)
 Pedido del autor: "solo hay q optimizar y que no pierda los graficos". Con Direct3D 12 el juego ya no se cierra en su PC, pero anotaba errores en cada cuadro (24 GB de registro).
 - **El tablero de la cabina** (`scripts/instrumentos.gd`): lo fijo se pinta una sola vez en una lámina. En el valle, los pedidos a la placa bajan de 1875 a 695 por cuadro, y la imagen es la misma.

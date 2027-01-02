@@ -29,8 +29,25 @@ func _ready() -> void:
 	($Botones/Final as Button).pressed.connect(_abrir.bind("res://escenas/final_pueblo.tscn"))
 	($Botones/Entrenamiento as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_4_pista.tscn"))
 	($Botones/CampoDeTiro as Button).pressed.connect(_abrir.bind("res://escenas/campo_de_tiro.tscn"))
-	($Botones/Salir as Button).pressed.connect(get_tree().quit)
+	($Abajo/Ajustes as Button).pressed.connect(_abrir_ajustes)
+	($Abajo/Salir as Button).pressed.connect(get_tree().quit)
+	($Ajustes as Ajustes).cerrado.connect(_al_cerrar_ajustes)
 	($Historia as Button).grab_focus()
+
+
+func _abrir_ajustes() -> void:
+	_ver_menu(false)
+	($Ajustes as Ajustes).abrir()
+
+
+func _al_cerrar_ajustes() -> void:
+	_ver_menu(true)
+	($Abajo/Ajustes as Button).grab_focus()
+
+
+func _ver_menu(si: bool) -> void:
+	for parte: Control in [$Titulo, $Historia, $Botones, $Abajo]:
+		parte.visible = si
 
 
 func _abrir(escena: String) -> void:
@@ -59,5 +76,5 @@ func _abrir(escena: String) -> void:
 
 
 func _bloquear_botones(bloquear: bool) -> void:
-	for boton: Button in $Botones.get_children() + [$Historia]:
+	for boton: Button in $Botones.get_children() + $Abajo.get_children() + [$Historia]:
 		boton.disabled = bloquear

@@ -18,6 +18,8 @@ var _ruido := FastNoiseLite.new()
 ## [malla, tramo] -> lugares.
 var _van := {}
 var _hasta_donde := {}
+## Las mallas de pasto, que se pueden ralear sin que falte nada.
+var _matas_sueltas: Array[Mesh] = []
 var _con_sombra := {}
 
 
@@ -85,6 +87,8 @@ func _poner() -> void:
 		nodo.visibility_range_end = _hasta_donde[clave[0]]
 		if not _con_sombra[clave[0]]:
 			nodo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if clave[0] in _matas_sueltas:
+			nodo.add_to_group(Rendimiento.GRUPO_MATAS)
 		add_child(nodo)
 	_van.clear()
 
@@ -93,6 +97,7 @@ func _poner() -> void:
 
 func _matas() -> void:
 	var mallas: Array[Mesh] = [_manchon(26, 7.0), _manchon(20, 5.5), _manchon(34, 9.0)]
+	_matas_sueltas = mallas
 	for i in 52000:
 		var p := _un_lugar(420.0)
 		var y := _suelo(p)

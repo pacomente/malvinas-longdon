@@ -28,6 +28,8 @@ Hecho en **Godot 4.8** (GDScript, Forward+), para Windows de 64 bits.
 
 En la pausa se puede apagar el balanceo de cámara. La elección queda guardada.
 
+Los gráficos se cambian con **Ajustes** en el inicio, o con **Gráficos** en la pausa.
+
 También anda con joystick: palancas, **A** para usar, **Y** para el inventario y **Start** para la pausa.
 
 En la pista de entrenamiento y en el campo de tiro:
