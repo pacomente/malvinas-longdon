@@ -19,6 +19,8 @@ const SE_HUNDIO := "El HMS Sheffield se hundió el 10 de mayo, mientras lo remol
 const MISIL := 315.0
 const NAVEGA := 9.0
 const SONIDO := 340.0
+## Entre qué distancias del buque se atraviesa el chaparrón.
+const LLUEVE := Vector2(19800.0, 17000.0)
 ## A cuántos metros del buque empieza cada paso del vuelo, y desde dónde se puede tirar. Está todo mucho más cerca que en la realidad.
 const LEJOS: Array[float] = [21000.0, 15500.0, 11000.0, 9800.0]
 const TIRA := 8600.0
@@ -32,6 +34,7 @@ var pasaje := Pasaje.ANTES
 
 var _mar: MarDeGuerra
 var _mueve: Tween
+var _chubasco: Chubasco
 
 
 func _contar() -> void:
@@ -75,7 +78,7 @@ func _suena(id: StringName, si: bool, segundos := 0.6) -> void:
 
 
 func _callar_el_mar() -> void:
-	for id: StringName in [&"mar_abierto", &"buque_navega", &"avion_adentro", &"misil_vuela", &"viento_fuerte"]:
+	for id: StringName in [&"mar_abierto", &"buque_navega", &"avion_adentro", &"misil_vuela", &"viento_fuerte", &"helicoptero_pasa"]:
 		Sonidos.parar(id, 0.6)
 
 
@@ -87,6 +90,10 @@ func _antes() -> void:
 	($Pantalla/Punto as Control).hide()
 	Decisiones.viene_del_amanecer = false
 	_subir()
+	_mar.animar(4)
+	# Se carga ahora, en negro: después aparece sin que la película se trabe
+	_mar.poner_helicoptero(true)
+	_mar.poner_helicoptero(false)
 	_en_el_mar(14.0, Vuelo.RAPIDEZ, true, false)
 	_suena(&"mar_abierto", true, 3.0)
 	await _pausa(1.6)
@@ -134,6 +141,8 @@ func _el_buque() -> void:
 	pasaje = Pasaje.BUQUE
 	_en_el_mar(0.0, NAVEGA, false, false)
 	_mar.poner_barco(Vector2.ZERO, 0.0, 1.0)
+	_mar.poner_helicoptero(true)
+	_mar.ronda_del_helicoptero(Vector3(70, 46, 30), 150.0)
 	_suena(&"viento_fuerte", false)
 	_suena(&"avion_adentro", false)
 	_suena(&"buque_navega", true, 0.5)
@@ -165,7 +174,10 @@ func _el_vuelo() -> void:
 	_suena(&"viento_fuerte", true, 0.6)
 	_suena(&"avion_adentro", true, 0.6)
 	_cine.cerrar_franjas(false)
+	_mar.poner_helicoptero(false)
 	_armar_piloto()
+	_chubasco = Chubasco.new(_mar)
+	_mar.add_child(_chubasco)
 	_piloto.tablero.con_radar = true
 	_mar.animar(4)
 	_piloto.tablero.limite = LO_VEN
@@ -173,9 +185,9 @@ func _el_vuelo() -> void:
 	_pantalla.mostrar_objetivo("")
 	await _pantalla.cerrar_telon(0.35)
 	_dejar_el_avion()
+	_chubasco.queue_free()
 	_mar.lugares = MarDeGuerra.DOS
 	_mar.adonde = Vector3.INF
-	_mar.despoblar()
 	_mar.misil.hide()
 
 
@@ -275,6 +287,15 @@ func _vigilar(delta: float) -> void:
 	_piloto.tablero.volver = falta if absf(falta) > 0.42 else null
 
 
+## Bajo la lluvia, el vidrio se llena de agua aunque se vuele alto.
+func _mojar(delta: float) -> void:
+	var lejos := _a_cuanto_esta()
+	_chubasco.cuanto = (1.0 - smoothstep(LLUEVE.x - 500.0, LLUEVE.x, lejos)) * smoothstep(LLUEVE.y, LLUEVE.y + 700.0, lejos)
+	super(delta)
+	var m := ($Pantalla/Pelicula as ColorRect).material as ShaderMaterial
+	m.set_shader_parameter("gotas", maxf(_mojado, _chubasco.cuanto * 1.3))
+
+
 ## Cae, prende y se adelanta. El jugador ya está doblando.
 func _tirar() -> void:
 	var t := _piloto.tablero
@@ -297,6 +318,13 @@ func _tirar() -> void:
 	var cae := 0.0
 	var pasado := 0.0
 	var prendio := false
+	var humo := Rastros.new(_mar)
+	humo.dura = 9.0
+	humo.ancho = Vector2(0.55, 7.5)
+	humo.color = Color(0.90, 0.90, 0.89, 0.72)
+	_mar.add_child(humo)
+	# El otro tira enseguida
+	var otro := {"m": null, "p": Vector3.ZERO, "va": _mar.rapidez, "cae": 0.0, "t": -1.0}
 	var sale := _mar.rumbo
 	while pasado < 13.0 and (pasado < 4.5 or absf(angle_difference(sale, _mar.rumbo)) < 1.75):
 		await get_tree().process_frame
@@ -313,15 +341,51 @@ func _tirar() -> void:
 				_mar.soltar_humo(12.0)
 				Sonidos.tocar(&"misil_sale")
 				_piloto.sacudir(0.55)
-				_mar.colgado(1).hide()
+				_mar.brillar(donde, 0.9, 0.5)
 		donde += hacia * va * delta
 		donde.y = maxf(donde.y - cae * delta, 6.0)
 		m.position = Vector3(donde.x - _mar.lugar().x, donde.y - _mar.altura, donde.z - _mar.lugar().z)
+		if prendio:
+			humo.anotar(0, donde + Basis(Vector3.UP, sale) * Vector3(0, 0, 5.0))
+		if pasado > 1.5:
+			_tira_el_otro(otro, hacia, sale, humo, delta)
 		_mar.encender(prendio, lerpf(1.3, 7.0, clampf(m.position.length() / 1600.0, 0.0, 1.0)))
 		var giro := angle_difference(sale, _mar.rumbo)
 		t.volver = null if absf(giro) > 0.5 else 1.0
 		t.eco = null
 		t.visto = 0.0
+	humo.queue_free()
+	if otro.m:
+		(otro.m as Node3D).queue_free()
+
+
+## El misil del compañero: cae, prende y se va al lado del primero.
+func _tira_el_otro(o: Dictionary, hacia: Vector3, sale: float, humo: Rastros, delta: float) -> void:
+	if o.m == null:
+		var cuelga := _mar.colgado(1)
+		o.p = _mar.lugar() + cuelga.global_position - _mar.global_position
+		cuelga.hide()
+		var m := _mar.misil.duplicate() as Node3D
+		for p: GPUParticles3D in m.find_children("*", "GPUParticles3D", true, false):
+			p.queue_free()
+		for l: OmniLight3D in m.find_children("*", "OmniLight3D", true, false):
+			l.queue_free()
+		_mar.add_child(m)
+		m.basis = Basis(Vector3.UP, sale)
+		o.m = m
+		o.t = 0.0
+	o.t += delta
+	if o.t < 0.7:
+		o.cae = minf(o.cae + 5.5 * delta, 4.2)
+	else:
+		if o.cae > 0.0 and o.va < _mar.rapidez + 1.0:
+			_mar.brillar(o.p, 0.7, 0.4)
+		o.cae = move_toward(o.cae, (o.p.y - 7.0) * 0.6, 7.0 * delta)
+		o.va = move_toward(o.va, MISIL, 62.0 * delta)
+		humo.anotar(1, o.p + Basis(Vector3.UP, sale) * Vector3(0, 0, 5.0))
+	o.p += hacia * o.va * delta
+	o.p.y = maxf(o.p.y - o.cae * delta, 6.0)
+	(o.m as Node3D).position = o.p - _mar.lugar()
 
 
 # --- El misil, solo
@@ -405,7 +469,12 @@ func _el_fuego() -> void:
 	_en_el_mar(0.0, 0.0, false, false)
 	_mar.poner_barco(Vector2.ZERO, 0.0, 0.0)
 	_mar.arder(1.0)
+	_mar.incendiar()
 	_mar.humo_hecho()
+	_mar.poner_arrow(true)
+	_mar.poner_helicoptero(true)
+	_mar.ronda_del_helicoptero(Vector3(-10, 42, 10), 105.0)
+	_suena(&"helicoptero_pasa", true, 2.0)
 	_suena(&"buque_navega", false)
 	_suena(&"mar_abierto", true, 1.0)
 	_suena(&"viento_suave", true, 2.0)
@@ -431,6 +500,10 @@ func _hundido() -> void:
 	_en_el_mar(0.0, 0.0, false, false)
 	_mar.poner_barco(Vector2.ZERO, 0.0, 0.0)
 	_mar.atardecer(0.0)
+	_mar.apagar_incendio()
+	_mar.poner_arrow(false)
+	_mar.poner_helicoptero(false)
+	_suena(&"helicoptero_pasa", false)
 	_mar.arder(0.10)
 	_mar.escorar(ESCORADO)
 	_mar.humo_hecho()
