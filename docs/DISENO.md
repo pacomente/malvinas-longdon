@@ -801,6 +801,18 @@ El autor la pidió como reconstrucción de algo anterior a Longdon: transportes,
 - **Código:** `scripts/san_carlos.gd` (la escena), `scripts/bahia_san_carlos.gd` (el lugar, los buques, la noche y el alba), `scripts/flota.gd` (lanchas, helicópteros, transportes y gente), `scripts/averia.gd` (el agujero, el fuego y el humo de un buque, también los del Sheffield), `scripts/desembarcado.gd`. Modelos: `herramientas/generar_desembarco.py`. Sonidos: `herramientas/mezclar_desembarco.py`.
 - **Pruebas:** `probar_san_carlos` (entera, espacio, cadena), `fotos_san_carlos` (PARTE=hermes, desembarco, vuelo, bombas, noche, rescate, alba) y `pesar`, que mide cuánto cuesta dibujar cada cosa de la bahía.
 
+### Más liviano en tierra (0.44.1)
+
+El registro de la computadora del autor (AMD Ryzen 3 7330U, placa integrada, 1366x768, Direct3D 12) con la 0.42.4: 13 y 12 minutos jugados, sin cierres ni errores. Cuadros por segundo: El Atlántico Sur, unos 53; El cielo en guerra, entre 33 y 55 volando; con Martín en el cerro, entre 22 y 37. Lo que sigue alivia el cerro sin cambiar la imagen:
+
+- **Soldados:** al calzarles el casco y la bufanda, la malla se rehacía sin sus versiones livianas, y cada uno mandaba 51.000 caras por pasada a cualquier distancia. `Interprete.lejanas()` se las devuelve: **toda malla rehecha por código tiene que pasarlas**.
+- **Suelo:** `Terreno.partir()` lo corta en pedazos de 24 m, para dibujar solo los que se ven. El choque sigue siendo uno.
+- **Pasto:** a más de 45 m los parches se juntan de a nueve (`Matorral.PARCHE_LEJOS`) y usan antes las matas con menos caras. Los arbustos no: con menos caras pierden las hojas.
+- **Rocas:** `Pedregal.DETALLE`, también para sus sombras.
+- Medido sin placa de video, con las dos versiones a la vez: la vista de Martín para abajo baja un 22 % y la toma de cerca de los soldados, un 11 % (las caras, de 1,47 a 0,82 millones). En esas dos vistas la imagen cambia menos de 0,2 sobre 255 en promedio. Falta ver los cuadros por segundo en la placa del autor.
+- Probado y descartado: esconder lo que tapa la loma (tapa poco), y saltear texturas del suelo con `textureGrad` (sale más borroso).
+- `pruebas/desarmar_tierra.tscn` dice cuánto cuesta cada cosa del cerro.
+
 ### Más liviano en una placa integrada (0.42.4)
 Pedido del autor: "solo hay q optimizar y que no pierda los graficos". Con Direct3D 12 el juego ya no se cierra en su PC, pero anotaba errores en cada cuadro (24 GB de registro).
 - **El tablero de la cabina** (`scripts/instrumentos.gd`): lo fijo se pinta una sola vez en una lámina. En el valle, los pedidos a la placa bajan de 1875 a 695 por cuadro, y la imagen es la misma.
