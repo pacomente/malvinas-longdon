@@ -27,7 +27,11 @@ void fragment() {
 	float gruesa = texture(manchas, p * 0.021).r;
 	float fina = texture(manchas, p * 0.19).r;
 	float sucio = 0.0;
+	// Los pisados y los cráteres que no llegan hasta este punto no se calculan
 	for (int i = 0; i < 8; i++) {
+		if (pisado[i].z < 0.01 || distance(p, pisado[i].xy) > pisado[i].z + 0.8) {
+			continue;
+		}
 		sucio = max(sucio, (1.0 - smoothstep(pisado[i].z * 0.6, pisado[i].z, distance(p, pisado[i].xy) + (fina - 0.5) * 1.6)) * step(0.01, pisado[i].z));
 	}
 	vec3 zanja = COLOR.rgb * trinchera;
@@ -42,6 +46,9 @@ void fragment() {
 	}
 	float pozo = 0.0;
 	for (int i = 0; i < 16; i++) {
+		if (crateres[i].z < 0.01 || distance(p, crateres[i].xy) > crateres[i].z * 2.4) {
+			continue;
+		}
 		pozo = max(pozo, (1.0 - smoothstep(0.9, 1.9, distance(p, crateres[i].xy) / max(crateres[i].z, 0.01) + (fina - 0.5) * 0.9)) * step(0.01, crateres[i].z));
 	}
 	float b = clamp(sucio + smoothstep(0.60, 0.68, gruesa + (fina - 0.5) * 0.25) * 0.9 + pozo * 0.8, 0.0, 1.0);
