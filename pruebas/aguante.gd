@@ -1,7 +1,7 @@
 extends Node
 ## Juega sola los vuelos dibujando todos los cuadros, para ver si aguantan: memoria, objetos, sombreadores nuevos y el cuadro más lento.
 ## Sin dibujar no sirve: los cuelgues del renderizador no aparecen con --headless.
-## godot --path . --resolution 480x270 --fixed-fps 20 res://pruebas/aguante.tscn -- <cielo | atlantico> <segundos de juego> [paso] [cada cuánto pierde]
+## godot --path . --resolution 480x270 --fixed-fps 20 res://pruebas/aguante.tscn -- <cielo | atlantico | san_carlos> <segundos de juego> [paso] [cada cuánto pierde]
 
 const CADA := 5.0
 const MIRA := {
@@ -24,7 +24,7 @@ func _ready() -> void:
 	var pierde := float(args[3]) if args.size() > 3 else 0.0
 	if OS.has_environment("ESCALA"):
 		get_viewport().scaling_3d_scale = float(OS.get_environment("ESCALA"))
-	var c := (load("res://escenas/%s.tscn" % {"cielo": "el_cielo_en_guerra", "atlantico": "el_atlantico_sur"}[args[0]]) as PackedScene).instantiate() as ElCieloEnGuerra
+	var c := (load("res://escenas/%s.tscn" % {"cielo": "el_cielo_en_guerra", "atlantico": "el_atlantico_sur", "san_carlos": "san_carlos"}[args[0]]) as PackedScene).instantiate() as ElCieloEnGuerra
 	c.set_meta("quieto", true)
 	c.set_meta("paso", int(args[2]) if args.size() > 2 else 0)
 	add_child(c)
@@ -83,6 +83,9 @@ func _jugar(c: ElCieloEnGuerra) -> void:
 	c._subir()
 	if c is ElAtlanticoSur:
 		await (c as ElAtlanticoSur)._el_vuelo()
+		c.trecho = ElCieloEnGuerra.Trecho.FIN
+	elif c is SanCarlos:
+		await (c as SanCarlos)._el_ataque()
 		c.trecho = ElCieloEnGuerra.Trecho.FIN
 	else:
 		await c._el_vuelo_bajo()

@@ -81,6 +81,13 @@ var _aves: Aves
 var _huesos: Skeleton3D
 var estelas: Estelas
 var _buques: Array[Node3D] = []
+## La estela del primer buque: 0 si está anclado.
+var navegan := 1.0
+## Si está, las islas terminan en el mar también del lado donde la textura está cortada: quedan sueltas, con agua alrededor.
+var cierran := false:
+	set(si):
+		cierran = si
+		_tierra.set_shader_parameter("cierra", 1.0 if si else 0.0)
 
 
 ## Con qué altura y qué hora se pintó el cielo por última vez.
@@ -319,7 +326,10 @@ func relieve(p: Vector2) -> float:
 	var x := int(u.x)
 	var i := int(u.y) * _alturas_mide.x + x
 	var fx := u.x - x
-	return maxf(0.0, lerpf(lerpf(_alturas[i], _alturas[i + 1], fx), lerpf(_alturas[i + _alturas_mide.x], _alturas[i + _alturas_mide.x + 1], fx), u.y - int(u.y)))
+	var alto := lerpf(lerpf(_alturas[i], _alturas[i + 1], fx), lerpf(_alturas[i + _alturas_mide.x], _alturas[i + _alturas_mide.x + 1], fx), u.y - int(u.y))
+	if cierran:
+		alto = lerpf(alto, -40.0, smoothstep(2700.0, 3800.0, p.x + sin(p.y * 0.0011) * 260.0 + sin(p.y * 0.0041) * 90.0))
+	return maxf(0.0, alto)
 
 
 ## Suma un pedazo de costa. Con giro 0 el mar le queda a la izquierda.
@@ -385,7 +395,8 @@ func agregar_buque(modelo: PackedScene, animacion: String, donde: Vector3, hacia
 	var m := modelo.instantiate() as Node3D
 	m.rotation.y = PI * 0.5
 	b.add_child(m)
-	(m.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer).play(animacion)
+	if animacion != "":
+		(m.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer).play(animacion)
 	for parte: MeshInstance3D in m.find_children("*", "MeshInstance3D", true, false):
 		parte.extra_cull_margin = 30.0
 	b.rotation.y = hacia
@@ -586,7 +597,7 @@ func _process(delta: float) -> void:
 		var proa := primero.basis * Vector3.FORWARD
 		_mar.set_shader_parameter("buque", Vector2(primero.global_position.x, primero.global_position.z))
 		_mar.set_shader_parameter("proa", Vector2(proa.x, proa.z).normalized())
-	_mar.set_shader_parameter("estela", 0.0 if _buques.is_empty() else 1.0)
+	_mar.set_shader_parameter("estela", 0.0 if _buques.is_empty() else navegan)
 	_manto.global_position = ojo
 	_nubes.set_shader_parameter("base", BASE - altura)
 	_nubes.set_shader_parameter("techo", TECHO - altura)

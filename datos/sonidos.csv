@@ -66,3 +66,7 @@ avion_pasa,Vuelo/avion_pasa,Ambiente,-2,0.05,1,no,"Capítulo IV: un avión pasa 
 helicoptero,Vuelo/helicoptero,Ambiente,2,0,60,si,"Capítulo IV: el helicóptero de la bahía"
 guerra_fondo,Vuelo/guerra_fondo,Ambiente,-12,0,1,si,"Capítulo IV, volando: la batalla de alrededor, sin parar. Mezcla de grabaciones reales"
 rafaga_lejos,Vuelo/rafaga_lejos_01|Vuelo/rafaga_lejos_02|Vuelo/rafaga_lejos_03,Ambiente,-3,0.05,220,no,"Capítulo IV, volando: ametralladoras en las laderas"
+helicoptero_pasa,Vuelo/helicoptero,Ambiente,-9,0,1,si,"El helicóptero en las tomas de San Carlos, sin lugar"
+lancha_motor,Vuelo/lancha_motor,Ambiente,-9,0,1,si,El motor de la lancha de desembarco
+fuego_grande,Vuelo/fuego_grande,Ambiente,-8,0,1,si,La fragata que se quema
+bomba_entra,Vuelo/bomba_entra,Armas,0,0,1,no,Las bombas atraviesan la chapa y no explotan

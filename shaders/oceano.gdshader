@@ -12,6 +12,8 @@ uniform vec3 espuma : source_color = vec3(0.72, 0.76, 0.77);
 uniform vec2 buque = vec2(0.0);
 uniform vec2 proa = vec2(0.0, -1.0);
 uniform float estela = 0.0;
+/// Medio largo y medio ancho del buque.
+uniform vec2 buque_mide = vec2(62.0, 7.0);
 /// Hacia dónde está el sol y de qué color viene.
 uniform vec3 sol = vec3(0.0, 0.5, -1.0);
 uniform vec3 sol_color : source_color = vec3(1.0, 0.95, 0.88);
@@ -111,18 +113,17 @@ void fragment() {
 	float e = clamp(max(max(tupida, deshecha), hilos * 0.55), 0.0, 1.0);
 	e *= mix(0.60, 1.0, cerca);
 	if (estela > 0.0) {
-		// Medio largo del buque: 62 m. Medio ancho: 7 m
 		vec2 d = suelto - buque;
-		float atras = 62.0 - dot(d, proa);
+		float atras = buque_mide.x - dot(d, proa);
 		float lado = abs(dot(d, vec2(-proa.y, proa.x)));
 		float roto = texture(ruido, p * 0.045).r * 0.6 + texture(ruido, p * 0.17).r * 0.4;
 		// La que levanta la proa y se abre
 		float bigote = smoothstep(4.0 + atras * 0.03, 0.0, abs(lado - 1.5 - atras * 0.26)) * smoothstep(-2.0, 6.0, atras) * exp(-max(atras, 0.0) / 95.0);
 		// La que corre pegada al casco
-		float casco = 7.6 * smoothstep(-4.0, 46.0, atras);
-		float pegada = smoothstep(4.5, 0.0, abs(lado - casco - 0.8)) * smoothstep(-3.0, 4.0, atras) * smoothstep(150.0, 118.0, atras) * 0.8;
+		float casco = (buque_mide.y + 0.6) * smoothstep(-4.0, 46.0, atras);
+		float pegada = smoothstep(4.5, 0.0, abs(lado - casco - 0.8)) * smoothstep(-3.0, 4.0, atras) * smoothstep(26.0, -6.0, atras - buque_mide.x * 2.0) * 0.8;
 		// La que revuelven las hélices
-		float helices = smoothstep(6.0 + atras * 0.022, 2.0, lado) * smoothstep(112.0, 126.0, atras) * exp(-max(atras - 120.0, 0.0) / 420.0);
+		float helices = smoothstep(buque_mide.y - 1.0 + atras * 0.022, 2.0, lado) * smoothstep(-12.0, 2.0, atras - buque_mide.x * 2.0) * exp(-max(atras - buque_mide.x * 2.0, 0.0) / 420.0);
 		float blanca = max(max(bigote * 1.1, pegada), helices) * estela;
 		e = max(e * (1.0 - helices * 0.4 * estela), smoothstep(0.42, 0.86, blanca * 0.62 + roto * 0.62 * step(0.01, blanca)));
 	}

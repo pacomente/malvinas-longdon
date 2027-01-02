@@ -3,6 +3,9 @@ extends Node
 ## Lo que se oye mientras el jugador vuela: la turbina, el viento, la chapa, la respiración y el aviso del misil, según lo que hace el avión.
 ## Lo de afuera va por el canal "Vuelo": desde la cabina cerrada llega apagado, y con la cámara afuera, entero.
 
+## Decibeles que se le suman a todo: donde tiran muchos a la vez, hace falta bajarlo.
+static var empareja := 0.0
+
 const CANAL := &"Vuelo"
 ## Hasta dónde se oye nítido desde adentro del casco y la cúpula, en hercios.
 const TAPADO := 2600.0
@@ -71,7 +74,7 @@ func _tapar(si: bool) -> void:
 	if i < 0:
 		return
 	(AudioServer.get_bus_effect(i, 0) as AudioEffectLowPassFilter).cutoff_hz = TAPADO if si else 20000.0
-	AudioServer.set_bus_volume_db(i, -1.5 if si else 0.0)
+	AudioServer.set_bus_volume_db(i, (-1.5 if si else 0.0) + empareja)
 
 
 ## Le dieron: el golpe en la chapa y, si está adentro, el vidrio.
