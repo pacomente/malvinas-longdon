@@ -131,7 +131,7 @@ func _al_mirar_la_foto(si: bool) -> void:
 	await _esperar(1.0)
 	_pantalla.mostrar_titulo(TITULO_FINAL)
 	await _esperar(5.0)
-	_pantalla.mostrar_final("Capítulo 3", "res://escenas/capitulo_3.tscn")
+	_pantalla.mostrar_final("Seguir: 1978", "res://escenas/capitulo_3.tscn")
 
 
 func _mama_cara() -> Node3D:

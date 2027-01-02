@@ -149,7 +149,7 @@ func _al_mirar_por_la_ventana() -> void:
 	_pantalla.mostrar_titulo(TITULO_FINAL)
 	paso = Paso.FIN
 	await _esperar(5.0)
-	_pantalla.mostrar_final("Capítulo 2", "res://escenas/capitulo_2.tscn")
+	_pantalla.mostrar_final("Seguir: 1977", "res://escenas/capitulo_2.tscn")
 
 
 func _apagar_sonidos() -> void:

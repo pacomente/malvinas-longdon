@@ -527,7 +527,7 @@ func _terminar() -> void:
 	_pantalla.mostrar_titulo("Seis años antes")
 	Sonidos.parar(&"viento_fuerte", 3.0)
 	await _esperar(3.0)
-	_pantalla.mostrar_final("La Plata, 1976", "res://escenas/capitulo_1.tscn")
+	_pantalla.mostrar_final("Seguir: La Plata, 1976", "res://escenas/capitulo_1.tscn")
 
 
 ## Cae, se hace de noche y vuelve al principio de esa oleada.

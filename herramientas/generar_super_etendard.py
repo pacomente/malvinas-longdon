@@ -4,11 +4,13 @@ X = adelante; Z = arriba; el origen está en el medio del fuselaje. Medidas de l
 import sys, math
 import bpy, bmesh
 from mathutils import Vector, Matrix
-from modelado import material, objeto, juntar, exportar
+from modelado import material, objeto, juntar, exportar, caja, tubo
 
 for args in (dict(nombre='SE_Gris', color=(.075, .100, .128), rug=.5), dict(nombre='SE_Panza', color=(.50, .54, .55), rug=.5), dict(nombre='SE_Vidrio', color=(.02, .03, .035), rug=.05),
              dict(nombre='SE_Negro', color=(.012, .012, .013), rug=.6), dict(nombre='SE_Metal', color=(.16, .15, .14), rug=.4, metal=.85), dict(nombre='SE_Celeste', color=(.16, .42, .72), rug=.55),
-             dict(nombre='SE_Blanco', color=(.75, .77, .77), rug=.55), dict(nombre='SE_Misil', color=(.62, .64, .63), rug=.4), dict(nombre='SE_Casco', color=(.70, .70, .68), rug=.35), dict(nombre='SE_Traje', color=(.10, .11, .07), rug=.9)):
+             dict(nombre='SE_Blanco', color=(.75, .77, .77), rug=.55), dict(nombre='SE_Misil', color=(.62, .64, .63), rug=.4), dict(nombre='SE_Casco', color=(.70, .70, .68), rug=.35), dict(nombre='SE_Traje', color=(.10, .11, .07), rug=.9),
+             dict(nombre='SE_Naranja', color=(.52, .17, .03), rug=.8), dict(nombre='SE_Visera', color=(.012, .014, .016), rug=.06), dict(nombre='SE_Rojo', color=(.55, .03, .02), rug=.5), dict(nombre='SE_Quemado', color=(.20, .17, .14), rug=.38, metal=.8),
+             dict(nombre='SE_Luz_Roja', color=(1, .08, .04), rug=.2), dict(nombre='SE_Luz_Verde', color=(.05, 1, .30), rug=.2)):
     material(**args)
 
 
@@ -73,9 +75,21 @@ TOMA = [(2.75, .27, .40, -.52, 2.8), (2.2, .32, .46, -.60, 2.8), (1.0, .38, .52,
 for s in (1, -1):
     lofteado('Toma', TOMA, PIEL, n=28, pasos=36, cual=abajo, corre=Vector((0, s * .62, 0)))
     lofteado('BocaToma', [(2.765, .215, .34, -.46, 2.8), (2.76, .215, .34, -.46, 2.8)], 'SE_Negro', n=28, pasos=1, corre=Vector((0, s * .64, 0)))
-# Tobera
-lofteado('Tobera', [(-6.2, .42, .46, -.40, 2), (-6.75, .37, .40, -.34, 2)], 'SE_Metal', n=32, pasos=3)
-lofteado('Fuego', [(-6.755, .32, .35, -.29, 2), (-6.76, .32, .35, -.29, 2)], 'SE_Negro', n=32, pasos=1)
+    # El labio de la toma, y la rendija que la separa del fuselaje
+    lofteado('LabioToma', [(2.80, .272, .402, -.522, 2.8), (2.74, .292, .424, -.546, 2.8)], 'SE_Panza', n=28, pasos=1, cierra=False, corre=Vector((0, s * .62, 0)))
+    caja('Rendija', (2.35, s * .50, -.06), (.9, .05, .78), 'SE_Negro', .01)
+# Tobera: el anillo de chapa recocida, los gajos y lo negro de adentro
+lofteado('ColaQuemada', [(-5.98, .485, .525, -.462, 2), (-6.36, .456, .487, -.427, 2)], 'SE_Quemado', n=40, pasos=4, cierra=False)
+for k in range(18):
+    t0, t1 = 2 * math.pi * (k + .06) / 18, 2 * math.pi * (k + .94) / 18; bm = bmesh.new(); F = []
+    for x, r, g in ((-6.30, .435, .012), (-6.55, .415, .014), (-6.80, .372, .012)):
+        F.append([bm.verts.new((x, math.cos(t) * q, .035 + math.sin(t) * q)) for q in (r, r - g) for t in (t0, (t0 + t1) / 2, t1)])
+    for f, g in zip(F, F[1:]):
+        for o in (0, 3):
+            for i in (0, 1): bm.faces.new((f[o + i], f[o + i + 1], g[o + i + 1], g[o + i]))
+        for i in (0, 2): bm.faces.new((f[i], f[i + 3], g[i + 3], g[i]))
+    bm.faces.new((F[-1][0], F[-1][1], F[-1][4], F[-1][3])); bm.faces.new((F[-1][1], F[-1][2], F[-1][5], F[-1][4])); objeto('Gajo', bm, 'SE_Metal', True, angulo=30)
+lofteado('Fuego', [(-6.20, .40, .44, -.37, 2), (-6.42, .37, .41, -.34, 2)], 'SE_Negro', n=32, pasos=1)
 ala('Ala', (.62, 1.75, -2.55, -.18, .125), (4.80, -2.35, -3.55, -.42, .035), PIEL)
 ala('Timon', (.05, -4.95, -6.75, 1.42, .055), (1.72, -6.20, -7.05, 1.40, .022), PIEL)
 ala('Deriva', (.55, -2.30, -6.45, 0, .10), (2.86, -5.35, -7.10, 0, .035), ['SE_Gris'], parada=True, espejo=False)
@@ -117,17 +131,51 @@ def letras(nombre, texto, alto, donde, giro, mat):
 # De costado: el texto se lee parado desde afuera
 babor = Matrix(((-1, 0, 0), (0, 0, 1), (0, 1, 0))); estribor = Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0)))
 for s, giro in ((1, babor), (-1, estribor)):
-    letras('Armada', 'ARMADA', .46, Vector((-3.45, s * .690, .22)), giro, 'SE_Blanco')
     for numero in ('202', '203'):
         letras('Num%s_%d' % (numero, s > 0), '3-A-' + numero, .30, Vector((4.95, s * .475, -.17)), giro @ Matrix.Rotation(0, 3, 'Z'), 'SE_Blanco')
     # La bandera en el timón
     for k, mat in enumerate(('SE_Celeste', 'SE_Blanco', 'SE_Celeste')):
         z = 2.42 - k * .17; bm = bmesh.new()
         bm.faces.new([bm.verts.new((x, s * .062, z + dz)) for x, dz in ((-6.05, 0), (-6.85, 0), (-6.85, -.17), (-6.05, -.17))]); objeto('Bandera', bm, mat)
-# El piloto
-bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=14, radius=.135); o = objeto('Piloto', bm, 'SE_Casco', True); o.location = (3.45, 0, .80)
-bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=14, radius=.105); o = objeto('Visera', bm, 'SE_Negro', True); o.location = (3.515, 0, .80)
-bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=14, radius=1); o = objeto('Torso', bm, 'SE_Traje', True); o.scale = (.16, .24, .3); o.location = (3.4, 0, .45)
+
+
+def bola(nombre, centro, medida, mat, giro=0., u=24, v=16):
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=u, v_segments=v, radius=1); o = objeto(nombre, bm, mat, True, angulo=180)
+    o.scale = medida; o.location = centro; o.rotation_euler.y = giro; return o
+
+
+# El piloto: casco blanco con la visera baja, máscara, chaleco, arnés y los brazos a los mandos
+bola('Casco', (3.44, 0, .795), (.138, .122, .135), 'SE_Casco'); bola('Visera', (3.478, 0, .806), (.112, .1185, .080), 'SE_Visera'); bola('CantoVisera', (3.472, 0, .868), (.094, .112, .020), 'SE_Negro')
+bola('Mascara', (3.548, 0, .735), (.052, .050, .058), 'SE_Negro'); tubo('Manguera', [(3.585, 0, .71), (3.60, .03, .62), (3.54, .08, .50), (3.44, .13, .42)], .018, 'SE_Negro', 8)
+bola('Torso', (3.39, 0, .42), (.15, .215, .25), 'SE_Traje'); bola('Chaleco', (3.455, 0, .46), (.10, .165, .155), 'SE_Naranja')
+for s in (1, -1):
+    bola('Hombro', (3.38, s * .19, .56), (.085, .075, .08), 'SE_Traje'); tubo('Brazo', [(3.38, s * .215, .55), (3.47, s * .25, .40), (3.68, s * .17, .36)], [.060, .054, .042], 'SE_Traje', 10); bola('Guante', (3.71, s * .155, .365), (.055, .042, .045), 'SE_Negro')
+    caja('Arnes', (3.545, s * .075, .47), (.012, .036, .24), 'SE_Panza', .003)
+# El asiento eyectable, con las dos manijas de arriba, y la mira
+caja('Respaldo', (3.215, 0, .56), (.10, .36, .62), 'SE_Negro', .02); caja('Cabecera', (3.22, 0, .875), (.13, .25, .17), 'SE_Traje', .03); caja('RielAsiento', (3.12, 0, .62), (.06, .22, .66), 'SE_Metal', .01)
+for s in (1, -1): tubo('Manija', [(3.27, s * .03, .955), (3.33, s * .05, .985), (3.33, s * .09, .955), (3.27, s * .10, .93)], .010, 'SE_Rojo', 6)
+caja('Visor', (4.02, 0, .66), (.20, .10, .09), 'SE_Negro', .02); caja('Tablero', (4.12, 0, .52), (.20, .44, .20), 'SE_Negro', .06)
+for y in (.305, -.305): tubo('Borde', [(4.15, y, .575), (3.5, y * 1.10, .60), (2.7, y * 1.02, .60)], .022, 'SE_Gris', 8)
+# Lo que asoma: el tubo de la trompa, las antenas, las guías del ala, los refuerzos de los alerones y las luces
+tubo('Pitot', [(7.10, 0, -.21), (7.62, 0, -.215)], [.016, .009], 'SE_Metal', 8, suavizar=0)
+for x, z, h, l in ((.6, .92, .15, .20), (-2.1, .84, .11, .16)):
+    bm = bmesh.new(); R = [[bm.verts.new((X, y * (.4 if Z > z + .1 else 1), Z)) for X, Z in ((x, z), (x - l, z), (x - l * 1.25, z + h), (x - l * .7, z + h))] for y in (-.014, .014)]
+    bm.faces.new(R[0]); bm.faces.new(R[1])
+    for i in range(4): bm.faces.new((R[0][i], R[0][(i + 1) % 4], R[1][(i + 1) % 4], R[1][i]))
+    objeto('Antena', bm, 'SE_Gris')
+caja('AntenaPanza', (.9, 0, -.95), (.30, .02, .16), 'SE_Negro', .006)
+lofteado('Paracaidas', [(-5.2, .05, .80, .62, 2), (-5.8, .11, .84, .55, 2), (-7.05, .10, .76, .58, 2), (-7.30, .03, .70, .64, 2)], 'SE_Gris', n=20, pasos=14)
+for s in (1, -1):
+    bm = bmesh.new(); R = [[bm.verts.new((X, s * 3.55 + y, Z)) for X, Z in ((-1.06, -.30), (-2.6, -.31), (-2.5, -.20), (-1.5, -.17), (-.98, -.24))] for y in (-.010, .010)]
+    bm.faces.new(R[0]); bm.faces.new(R[1])
+    for i in range(5): bm.faces.new((R[0][i], R[0][(i + 1) % 5], R[1][(i + 1) % 5], R[1][i]))
+    objeto('GuiaAla', bm, 'SE_Gris')
+    for y in (1.25, 3.05): lofteado('Refuerzo', [(-2.0, .012, .01, -.03, 2), (-2.5, .045, .01, -.10, 2), (-3.25, .012, 0, -.03, 2)], 'SE_Panza', n=12, pasos=8, corre=Vector((0, s * y, -.24 - (y - .62) * .057)))
+    caja('Canon', (2.42, s * .80, -.60), (.90, .10, .09), 'SE_Negro', .03); tubo('Cano', [(2.85, s * .80, -.60), (3.10, s * .80, -.60)], .024, 'SE_Metal', 10, suavizar=0)
+    bola('Luz', (-2.72, s * 4.81, -.42), (.16, .035, .030), 'SE_Luz_Roja' if s > 0 else 'SE_Luz_Verde', u=12, v=8)
+    # El triángulo rojo que avisa que el asiento es eyectable
+    bm = bmesh.new(); z = .12; bm.faces.new([bm.verts.new((x, s * (piel(x, zz) + .006), zz)) for x, zz in ((3.62, z + .15), (3.52, z), (3.72, z))]); objeto('Aviso', bm, 'SE_Rojo')
+    for x in (.95, -.35): caja('Gancho', (-.55 + x * .6, s * 2.15, -.60), (.10, .05, .12), 'SE_Negro', .01)
 juntar(('Num',), lambda o: 'Avion')
 
 # El Exocet AM39: 4,69 m de largo y 35 cm de diámetro

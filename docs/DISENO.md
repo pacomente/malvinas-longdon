@@ -737,6 +737,27 @@ Pedido del autor (30 de diciembre): "sino sería re aburrido que siempre estén 
 - **Código:** `scripts/pilotaje.gd` (el mando y la cámara), `scripts/tablero_vuelo.gd` (altura, radar y daño), `scripts/antiaerea.gd` (los disparos desde tierra y desde los buques). `pruebas/bot_vuelo.gd` maneja solo en las pruebas.
 - **No se probó** con una persona al mando, ni la velocidad en una placa de video real.
 
+### El Atlántico Sur, al nivel de las otras escenas de vuelo (0.43.2)
+
+Pedido del autor el 2 de enero de 2027: que la misión de los dos aviones tenga los gráficos y los detalles de las otras. La historia, los textos y los objetivos no cambiaron. El avión sigue siendo el Super Étendard gris, como eligió el autor.
+
+- **Avión:** chapas, tornillos, tapas y alerones dibujados (herramientas/generar_chapas_super_etendard.py, los lee pintura_avion.gdshader con `con_chapas`), tobera con gajos y chapa quemada, piloto con casco, visera, máscara y chaleco, asiento, antenas, cañones, luces de las alas y el triángulo del asiento eyectable. No se agregaron insignias: las del 82 no se pudieron confirmar.
+- **Mar:** surcos.gd. Lo que pasa a ras levanta una cortina de agua y deja un camino blanco, que pinta oceano.gdshader (`surcos`).
+- **Chubasco:** chubasco.gd. Se atraviesa entre los 19.800 y los 17.000 metros del buque. No toca el sol ni el cielo, porque obligaría a recalcular los reflejos.
+- **Tiro:** el misil deja un rastro que queda en el aire, y el compañero también tira el suyo. Los dos aviones tiraron ese día.
+- **Sheffield:** gris azulado, humo en la chimenea, agua en la proa y un helicóptero cerca. El golpe usa Estallido, y el incendio es más grande.
+- **Los que ayudaron:** el HMS Arrow, al costado y tirando agua, y un helicóptero que da vueltas. El Arrow era una Tipo 21: se usa la fragata del autor sin número. Que el Arrow se puso al costado y combatió el fuego: https://en.wikipedia.org/wiki/HMS_Sheffield_(D80) y https://britishempire.co.uk/forces/armycampaigns/southamerica/falklands/arrow.htm
+- **Decidido por Claude, falta que el autor lo apruebe:** el chubasco y su lugar, el helicóptero que acompaña al Sheffield antes del ataque, y cómo se ven el Arrow y las mangueras.
+- **Costo**, sin placa de video, mismo tramo del vuelo: entre 311 y 342 ms por cuadro, contra 322 y 336 antes. Es la misma velocidad; 3 MB más de memoria de video. Falta medirlo en una placa real.
+- Fotos rápidas del avión, el buque o el misil sueltos: pruebas/fotos_mar.tscn.
+
+### El menú, en el orden de la historia (0.42.6)
+Pedido del autor: "podemos acomodar todo los capitulos y ordenado como comienza la historia?".
+- Las escenas van numeradas y separadas por partes, en el mismo orden en que se juegan con "Comenzar la historia": empieza en la guerra, vuelve a 1976 y sigue hasta el 14 de junio. El orden de la historia no cambió.
+- Ahora tienen botón propio las que solo se alcanzaban jugando: la noche y la mañana de 1977, el festejo y la vuelta de 1978, y "Rumbo al frente".
+- Los nombres de las partes y de algunas escenas los puso Claude. Los carteles de dentro del juego no cambiaron.
+- La lista está en `scripts/inicio.gd` (`COLUMNAS`). Una escena nueva se agrega ahí; `probar_inicio` comprueba que cada una pase a la que sigue.
+
 ### Ajustes de gráficos (0.42.5)
 Pedido del autor: "hay q agregar en el menu ajustes coso de graficos".
 - **Dónde:** botón "Ajustes" del inicio y botón "Gráficos" de la pausa. Es la misma pantalla (`scripts/ajustes.gd`), con teclado, joystick o mouse.

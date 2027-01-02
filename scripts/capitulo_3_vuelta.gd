@@ -54,4 +54,4 @@ func _al_terminar_charla() -> void:
 	await _esperar(2.0)
 	_pantalla.mostrar_titulo(TITULO_FINAL)
 	await _esperar(5.0)
-	_pantalla.mostrar_final("Capítulo 4", "res://escenas/capitulo_4.tscn")
+	_pantalla.mostrar_final("Seguir: el cuartel, 1981", "res://escenas/capitulo_4.tscn")
