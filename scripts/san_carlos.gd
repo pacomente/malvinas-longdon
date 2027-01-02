@@ -7,6 +7,7 @@ extends ElCieloEnGuerra
 
 enum Pasaje { HERMES, DESEMBARCO, VUELO, SIN_EXPLOTAR, NOCHE, RESCATE, ALBA, FIN }
 
+const LA_RADIO := "res://escenas/la_radio.tscn"
 const EL_21 := "21 de mayo de 1982. Veintidós días antes."
 const EL_HERMES := "El portaaviones británico HMS Hermes, al este de las islas."
 const DESEMBARCAN := "Ese día los británicos desembarcaron en la bahía San Carlos."
@@ -673,4 +674,4 @@ func _fin() -> void:
 	terminado = true
 	await _esperar(1.0)
 	Decisiones.viene_del_amanecer = true
-	_pantalla.mostrar_final("Seguir: el repliegue", REPLIEGUE)
+	_pantalla.mostrar_final("Seguir: la radio", LA_RADIO)

@@ -753,3 +753,25 @@ Las escribió Claude y falta que el autor las apruebe. Los pilotos no representa
 | `iv_44_beto_escuchaste_eso` | Beto | ¿Escuchaste eso? | En voz baja |
 | `iv_45_martin_si` | Martín | Sí... | En voz baja |
 | `iv_46_sosa_en_todos_lados` | Sosa | La guerra está pasando en todos lados. | Cansado |
+| `iv_47_martin_hay_noticias` | Martín | ¿Hay noticias? | Del autor |
+| `iv_48_sosa_pocas` | Sosa | Pocas. Las comunicaciones no están funcionando bien. | Del autor |
+| `iv_49_ramon_cuando_vamos_a_saber` | Ramón | ¿Cuándo vamos a saber qué está pasando? | Del autor |
+| `iv_50_sosa_informacion_confirmada` | Sosa | Cuando tengamos información confirmada. | Del autor |
+| `iv_51_beto_te_acordas` | Beto | ¿Te acordás de lo que me dijiste? | Del autor |
+| `iv_52_martin_que_cosa` | Martín | ¿Qué cosa? | Del autor |
+| `iv_53_beto_visitar_a_tu_vieja` | Beto | Que cuando volvieras ibas a visitar a tu vieja. | Del autor |
+| `iv_54_martin_me_acuerdo` | Martín | Me acuerdo. | Del autor |
+| `iv_55_sosa_se_volteo_la_antena` | Sosa | Se volteó la antena. Seguí el cable y levantala, que yo pruebo de acá. | Tranquilo |
+| `iv_56_sosa_ahi_entra_algo` | Sosa | ¡Ahí entra algo! ¡Volvé! | Gritando |
+| `iv_57_ramon_cuerpo_a_tierra` | Ramón | ¡Cuerpo a tierra! ¡Metete en las bolsas! | Gritando |
+| `iv_58_sosa_ya_paso` | Sosa | Ya pasó. ¿Están bien? | Sin aire |
+| `iv_59_ramon_aca_estamos` | Ramón | Acá estamos. | Sin aire |
+| `iv_60_sosa_movele_la_perilla` | Sosa | Yo escucho. Vos movele la perilla, despacito. | Tranquilo |
+| `iv_61_radio_a_todas_las_unidades` | Radio | ...a todas las unidades... mantengan la posición... aguarden... | Locutor, cortado por la estática |
+| `iv_62_sosa_se_corto` | Sosa | Se cortó. | Tranquilo |
+| `iv_63_martin_no_la_tengo` | Martín | La foto... No la tengo. | En voz baja |
+| `iv_64_martin_aca_estabas` | Martín | Acá estabas. | En voz baja |
+| `iv_65_martin_en_el_papel` | Martín | Sosa marcó dónde estuvimos. En el papel parece cerca. | Para adentro |
+| `iv_66_martin_una_cama` | Martín | Hace cuánto que no duermo en una cama. | Para adentro |
+| `iv_67_martin_yerba_no_queda` | Martín | Todavía está caliente. Yerba no queda. | Para adentro |
+| `iv_68_martin_las_cartas` | Martín | Las cartas siguen secas. | Para adentro |

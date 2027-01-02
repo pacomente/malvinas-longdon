@@ -56,7 +56,7 @@ func _entera() -> void:
 	_revisar("recorre, habla con los tres y mira las cuatro cosas", await _hasta(func() -> bool: return _c._hablo == 3 and _c._vistas.size() == 4, 200.0))
 	_revisar("Sosa los llama y se sienta con Beto", await _hasta(func() -> bool: return _dijo("juntarse_1") and _c._gente["Martín"].visible and not _jugador.libre, 60.0))
 	_revisar("pasa el avión", await _hasta(func() -> bool: return _dijo("avion_4"), 60.0))
-	var faltan := Array(_c._dialogo.tabla.ids()).filter(func(id: String) -> bool: return not _dijo(id) and not (id.begins_with("cielo_") or id.begins_with("vuelta_") or id.begins_with("noticias_")))
+	var faltan := Array(_c._dialogo.tabla.ids()).filter(func(id: String) -> bool: return not _dijo(id) and id.get_slice("_", 0) not in ["cielo", "vuelta", "noticias", "naval"] + ProbarRadio.DE_ACA)
 	_revisar("se dijeron todas las líneas %s" % [faltan], faltan.is_empty())
 	_revisar("termina y sigue en la escena 2", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 30.0) and _c.terminado and _c._pantalla._siguiente == DespuesDeLaBatalla.EL_CIELO)
 	print("dura %.0f segundos" % (_tiempo - desde))

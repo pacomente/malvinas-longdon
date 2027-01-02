@@ -50,11 +50,11 @@ var _campo := 0.0
 func _ready() -> void:
 	preparar(_choques())
 	_luna = _paisaje.luz
-	(_paisaje.get_node("Matorral") as Matorral).pisado = DONDE_PISARON
+	(_paisaje.get_node("Matorral") as Matorral).pisado = _pisado()
 	for i in 4:
 		await get_tree().physics_frame
 	_dar_luz()
-	_armar_lugar()
+	await _armar_lugar()
 	_sentar()
 	add_child(_cine)
 	_cine.pulso = 1.0
@@ -79,6 +79,10 @@ func _contar() -> void:
 ## Hasta dónde puede ir Martín: "nadie se separa del grupo".
 func _choques() -> Array[Array]:
 	return [[Vector3(-7.6, 0, -2), Vector3(1, 40, 24)], [Vector3(4.6, 0, -2), Vector3(1, 40, 24)], [Vector3(-1, 0, 4.4), Vector3(24, 40, 1)], [Vector3(-1, 0, -8.8), Vector3(24, 40, 1)]] as Array[Array]
+
+
+func _pisado() -> Vector3:
+	return DONDE_PISARON
 
 
 # --- El lugar

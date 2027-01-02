@@ -56,7 +56,7 @@ func _entera() -> void:
 	_revisar("de noche, una explota", await _llega(P.NOCHE, 40.0) and b.noche == 1.0 and await _hasta(func() -> bool: return b.averia.arde == 1.0, 12.0))
 	_revisar("el rescate, con la fragata prendida", await _llega(P.RESCATE, 40.0) and await _hasta(func() -> bool: return b.averia.arde == 1.0, 3.0))
 	_revisar("y a la mañana se hunde", await _llega(P.ALBA, 40.0) and await _hasta(func() -> bool: return b.noche == 0.0 and b.antelope.find_children("*", "AnimationPlayer", true, false)[0].current_animation == "A_Antelope_Hundirse", 3.0))
-	_revisar("termina y sigue en el repliegue", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 60.0) and _c.terminado and _c._pantalla._siguiente == LosCompaneros.REPLIEGUE and Decisiones.viene_del_amanecer)
+	_revisar("termina y sigue en la radio", await _hasta(func() -> bool: return (_c.get_node("Pantalla/Pausa/Botones/Siguiente") as Button).is_visible_in_tree(), 60.0) and _c.terminado and _c._pantalla._siguiente == SanCarlos.LA_RADIO and Decisiones.viene_del_amanecer)
 	_revisar("los carteles, en orden", _carteles == [SanCarlos.EL_21, SanCarlos.EL_HERMES, SanCarlos.DESEMBARCAN, SanCarlos.A_TIERRA, SanCarlos.EL_23, SanCarlos.ENTRARON, SanCarlos.EXPLOTO, SanCarlos.RESCATAN, SanCarlos.SE_HUNDIO, SanCarlos.MURIERON])
 	var suenan := Sonidos._bucles.keys().filter(func(id: StringName) -> bool: return Sonidos._bucles[id] != null and is_instance_valid(Sonidos._bucles[id]) and Sonidos._bucles[id].playing and id in [&"mar_abierto", &"buque_navega", &"lancha_motor", &"helicoptero_pasa", &"fuego_grande", &"avion_adentro", &"guerra_fondo"])
 	_revisar("en tierra ya no se oye nada de la bahía %s" % [suenan], suenan.is_empty())

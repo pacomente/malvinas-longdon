@@ -70,3 +70,7 @@ helicoptero_pasa,Vuelo/helicoptero,Ambiente,-9,0,1,si,"El helicóptero en las to
 lancha_motor,Vuelo/lancha_motor,Ambiente,-9,0,1,si,El motor de la lancha de desembarco
 fuego_grande,Vuelo/fuego_grande,Ambiente,-8,0,1,si,La fragata que se quema
 bomba_entra,Vuelo/bomba_entra,Armas,0,0,1,no,Las bombas atraviesan la chapa y no explotan
+lona_golpea,Ambiente/lona_golpea,Ambiente,-13,0,1,si,El viento en la lona de las carpas
+radio_perilla,Ambiente/radio_perilla,Ambiente,-9,0,1,si,El receptor mientras se busca una emisora
+antena_encastra,Ambiente/antena_encastra,Ambiente,2,0.02,5,no,Los tramos de la antena que se enchufan
+antena_toca,Ambiente/antena_toca,Ambiente,0,0.05,4,no,El caño que se agarra y los vientos que se atan

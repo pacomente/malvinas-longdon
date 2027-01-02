@@ -45,3 +45,25 @@ naval_1,Radio,...operaciones navales en el Atlántico Sur...,3.8,,iv_43_radio_op
 naval_2,Beto,¿Escuchaste eso?,2.2,,iv_44_beto_escuchaste_eso
 naval_3,Martín,Sí...,2.0,,iv_45_martin_si
 naval_4,Sosa,La guerra está pasando en todos lados.,3.4,,iv_46_sosa_en_todos_lados
+puesto_1,Martín,¿Hay noticias?,2.0,,iv_47_martin_hay_noticias
+puesto_2,Sosa,Pocas. Las comunicaciones no están funcionando bien.,4.2,,iv_48_sosa_pocas
+puesto_3,Ramón,¿Cuándo vamos a saber qué está pasando?,3.0,,iv_49_ramon_cuando_vamos_a_saber
+puesto_4,Sosa,Cuando tengamos información confirmada.,3.2,,iv_50_sosa_informacion_confirmada
+puesto_5,Beto,¿Te acordás de lo que me dijiste?,2.8,,iv_51_beto_te_acordas
+puesto_6,Martín,¿Qué cosa?,1.8,,iv_52_martin_que_cosa
+puesto_7,Beto,Que cuando volvieras ibas a visitar a tu vieja.,3.6,,iv_53_beto_visitar_a_tu_vieja
+puesto_8,Martín,Me acuerdo.,2.2,,iv_54_martin_me_acuerdo
+antena_1,Sosa,"Se volteó la antena. Seguí el cable y levantala, que yo pruebo de acá.",4.6,,iv_55_sosa_se_volteo_la_antena
+antena_2,Sosa,¡Ahí entra algo! ¡Volvé!,2.4,,iv_56_sosa_ahi_entra_algo
+antena_3,Ramón,¡Cuerpo a tierra! ¡Metete en las bolsas!,2.6,,iv_57_ramon_cuerpo_a_tierra
+antena_4,Sosa,Ya pasó. ¿Están bien?,2.4,antena_5,iv_58_sosa_ya_paso
+antena_5,Ramón,Acá estamos.,1.8,,iv_59_ramon_aca_estamos
+sintonia_1,Sosa,"Yo escucho. Vos movele la perilla, despacito.",3.2,,iv_60_sosa_movele_la_perilla
+sintonia_2,Radio,...a todas las unidades... mantengan la posición... aguarden...,4.6,,iv_61_radio_a_todas_las_unidades
+sintonia_3,Sosa,Se cortó.,1.8,,iv_62_sosa_se_corto
+foto_1,Martín,La foto... No la tengo.,2.8,,iv_63_martin_no_la_tengo
+foto_2,Martín,Acá estabas.,2.2,,iv_64_martin_aca_estabas
+mapa_1,Martín,Sosa marcó dónde estuvimos. En el papel parece cerca.,4.0,,iv_65_martin_en_el_papel
+catres_1,Martín,Hace cuánto que no duermo en una cama.,3.0,,iv_66_martin_una_cama
+pava_1,Martín,Todavía está caliente. Yerba no queda.,3.0,,iv_67_martin_yerba_no_queda
+cartas_1,Martín,Las cartas siguen secas.,2.4,,iv_68_martin_las_cartas
