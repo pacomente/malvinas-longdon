@@ -877,6 +877,16 @@ Dura casi tres minutos y va de la escena 1 al repliegue. `escenas/el_cielo_en_gu
 - **Audios de pilotos (0.37.0):** dos audios de 1982 que entregó el autor suenan de fondo arriba de las nubes, en la bajada y, fuerte, en el ataque. Entre "Desde acá, nadie habla" y el ataque no se oye nada. No están en el repositorio, que es público: se arman con `herramientas/traer_aviadores.sh`. Falta saber quién dio el permiso.
 - Las nubes son un volumen (`shaders/nubes.gdshader`) y el mar son olas con espuma (`shaders/oceano.gdshader`). **No se midió la velocidad en una placa de video real.**
 
+### El Super Étendard, con la forma del de verdad (0.44.1)
+
+El autor pidió "diseñar bien el avión". El de la 0.43.2 tenía el detalle, pero la forma no era la de un Super Étendard: la cabina muy alta, las tomas como cajas, el ala corta y casi sin flecha atrás, la deriva chica. Se rehízo midiendo un plano de tres vistas, y las marcas salen de una foto del 3-A-204 de la Armada.
+
+- **Medidas:** `herramientas/medidas_super_etendard.py`. Las usan el modelo y el dibujo de las chapas, así no se separan.
+- **Cuerpo:** una sola cúpula ancha que arranca en la boca de las tomas; la trompa angosta sale de adentro. Radomo oscuro con su junta, parabrisas largo, cubierta que se mete en el lomo, conducto oscuro y chapa separadora en cada toma.
+- **Ala:** flecha atrás, puntas redondeadas y el escalón del borde de ataque donde se pliega. Deriva larga que nace en el lomo, con la punta blanca.
+- **Marcas:** 02 y 03 en la trompa, matrícula entera en el lomo, ARMADA abajo de la deriva y la bandera con el sol en el timón. La foto es posterior a 1982: **no está confirmado que en mayo de 1982 llevaran el número de la trompa ni la bandera de ese tamaño.** El emblema de la escuadrilla que se ve en la foto no se puso.
+- Al cambiar la cabina se movieron los ojos del piloto, la tobera y la punta del ala en `mar_de_guerra.gd`.
+
 ### Cómo está hecha la escena 5, La radio (0.44.0)
 `escenas/la_radio.tscn`, `scripts/la_radio.gd` (hereda de la escena 1) y `scripts/puesto_de_radio.gd` (el campamento). Dura unos cuatro minutos, sin música. Va entre San Carlos y el repliegue.
 - **Lugar:** el campamento al costado de la huella, el 12 de junio de 1982 al atardecer. El receptor en un puesto de bolsas de arena, la antena, la mesa con el croquis, los catres, la cocina, las carpas y las frazadas tendidas.

@@ -285,6 +285,7 @@ Son capturas de movimiento de personas reales, de la base de Carnegie Mellon: "T
   - El motor de la lancha: "boat Amazon ferry 2-deck diesel barge onboard loud4 engine", de kyles. https://freesound.org/s/450552/
   - La fragata que se quema: "R30-09-Fires Burns Wood and Metal Crackling", de craigsmith. https://freesound.org/s/483323/
   - La bomba contra la chapa: mezcla de golpe_metal y explosion_escombros, que ya están más arriba en este archivo.
+- **Forma del Super Étendard (0.44.1).** El modelo es propio, hecho por código. Para medirlo se miraron, sin copiar nada de ellos al juego, dos archivos de Wikimedia Commons: el plano "Dassault-Breguet Super Étendard 3-view line drawing.png" y la foto "Super Etendard ARA 204.jpg".
 - **La radio (0.44.0).** El receptor, la antena, el farol, los catres, la mesa y la cocina (assets/modelos/puesto.glb) son propios, hechos por código con herramientas/generar_puesto.py. El croquis del mapa y la escala del receptor también, con herramientas/generar_papeles_puesto.py.
 - **Sonidos de La radio (0.44.0)**, CC0 1.0 de freesound.org, mezclados con herramientas/mezclar_puesto.py:
   - La perilla entre emisoras: "Radio tuning-static-interference", de quantumriver. https://freesound.org/s/552160/

@@ -43,11 +43,11 @@ var deja_estela := 0.0
 
 func _init() -> void:
 	lugares = DOS
-	boca = Vector3(0.035, 6.45, 0.36)
-	punta = Vector3(4.75, 0.05, 2.6)
-	ojos = Vector3(0, 0.87, -3.56)
+	boca = Vector3(-0.133, 5.85, 0.34)
+	punta = Vector3(4.75, -0.46, 3.4)
+	ojos = Vector3(0, 0.51, -4.02)
 	trae_marcos = false
-	de_la_cabina = ["SE_Vidrio", "SE_Casco", "SE_Traje", "SE_Negro", "SE_Gris", "SE_Panza", "SE_Visera", "SE_Naranja", "SE_Rojo", "SE_Metal"]
+	de_la_cabina = ["SE_Vidrio", "SE_Casco", "SE_Traje", "SE_Negro", "SE_Gris", "SE_Panza", "SE_Visera", "SE_Naranja", "SE_Rojo", "SE_Metal", "SE_Radomo"]
 
 
 func _ready() -> void:
@@ -82,7 +82,8 @@ func _armar_pinturas() -> void:
 	_pinturas["SE_Misil"] = del_misil
 	var vidrio := ShaderMaterial.new()
 	vidrio.shader = load("res://shaders/vidrio_cabina.gdshader")
-	vidrio.set_shader_parameter("turbio", 0.24)
+	vidrio.set_shader_parameter("turbio", 0.40)
+	vidrio.set_shader_parameter("tinte", Color(0.30, 0.38, 0.42))
 	vidrio.render_priority = 2
 	_pinturas["SE_Vidrio"] = vidrio
 	for datos: Array in [["SE_Luz_Roja", Color(1.0, 0.10, 0.06)], ["SE_Luz_Verde", Color(0.10, 1.0, 0.35)]]:

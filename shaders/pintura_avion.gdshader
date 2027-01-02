@@ -44,9 +44,9 @@ void fragment() {
 	vec2 q = plana ? p.xz : p.xy + vec2(0.0, 9.0);
 	vec3 c = lisa ? tono.rgb : texture(pintura, UV).rgb;
 	if (dos_tonos) {
-		float corte = -0.30 + 0.09 * sin(p.x * 0.9) + 0.05 * (texture(ruido, vec2(p.x * 0.07, 0.3)).r - 0.5);
-		float baja = abs(p.z) > 1.05 ? smoothstep(0.05, -0.05, n.y) : max(smoothstep(corte + 0.02, corte - 0.02, p.y), smoothstep(-0.80, -0.90, n.y));
-		c = mix(tono.rgb, tono_abajo.rgb, p.y > 0.9 && abs(p.z) < 1.9 && p.x < -4.0 && n.y < -0.5 ? 1.0 : baja);
+		float corte = -0.60 + 0.03 * sin(p.x * 0.9) + 0.03 * (texture(ruido, vec2(p.x * 0.07, 0.3)).r - 0.5);
+		float baja = abs(p.z) > 0.985 ? smoothstep(0.05, -0.05, n.y) : max(smoothstep(corte + 0.02, corte - 0.02, p.y), smoothstep(-0.72, -0.80, n.y));
+		c = mix(tono.rgb, tono_abajo.rgb, p.y > 0.86 && abs(p.z) < 1.9 && p.x < -4.0 && n.y < -0.5 ? 1.0 : baja);
 	}
 	vec3 o = lisa ? vec3(1.0, 0.45, 0.0) : texture(orm, UV).rgb;
 	if (!lisa) {
@@ -89,14 +89,14 @@ void fragment() {
 	float mugre = smoothstep(0.50, 0.78, corre * 0.6 + corre_fina * 0.4) * (0.45 + 0.55 * smoothstep(0.2, -0.8, n.y));
 	c = mix(c, c * vec3(0.42, 0.38, 0.34), mugre * 0.75 * gastado);
 	// Hollín de la tobera y de los cañones
-	float hollin = con_chapas ? smoothstep(-5.0, -6.3, p.x) * smoothstep(1.0, 0.5, p.y) * 0.75 : lisa ? 0.0 : smoothstep(-3.6, -5.6, p.x) * smoothstep(1.5, 0.2, p.y) * smoothstep(1.3, 0.2, abs(p.z));
+	float hollin = con_chapas ? smoothstep(-4.6, -5.9, p.x) * smoothstep(0.80, 0.4, p.y) * 0.75 : lisa ? 0.0 : smoothstep(-3.6, -5.6, p.x) * smoothstep(1.5, 0.2, p.y) * smoothstep(1.3, 0.2, abs(p.z));
 	float canon = con_chapas ? smoothstep(2.7, 2.2, p.x) * smoothstep(-0.9, 1.6, p.x) * smoothstep(0.30, 0.0, abs(p.y + 0.56)) * step(0.55, abs(p.z)) : lisa ? 0.0 : smoothstep(2.4, 1.7, p.x) * smoothstep(-1.6, 0.8, p.x) * smoothstep(0.38, 0.0, abs(p.y + 0.32)) * smoothstep(1.1, 0.6, abs(p.z));
 	float humo = clamp((hollin * 0.9 + canon * 0.55) * (0.45 + 0.9 * corre_fina), 0.0, 0.88) * gastado;
 	c = mix(c, vec3(0.018, 0.016, 0.014), humo);
 	// Metal pelado donde pega el aire
 	float pela = texture(ruido, q * 1.9 + 0.2).r;
 	float filo = smoothstep(0.55, 0.90, n.x) * smoothstep(0.47, 0.56, pela) * gastado;
-	float salta = smoothstep(0.70, 0.74, texture(ruido, q * vec2(0.55, 1.6) + cual * 0.7).r) * smoothstep(0.58, 0.70, texture(ruido, q * 0.13 + 0.6).r) * 0.45 * gastado;
+	float salta = smoothstep(0.70, 0.74, texture(ruido, q * vec2(0.55, 1.6) + cual * 0.7).r) * smoothstep(0.58, 0.70, texture(ruido, q * 0.13 + 0.6).r) * (con_chapas ? 0.22 : 0.45) * gastado;
 	float metal = clamp(filo * 0.85 + salta * 0.8, 0.0, 1.0) * (1.0 - humo);
 	c = mix(c, vec3(0.36, 0.36, 0.34), metal);
 	// Remaches, solo de cerca
