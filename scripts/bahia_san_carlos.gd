@@ -29,7 +29,10 @@ var noche := 0.0:
 		noche = cuanto
 		atardecer(_atardece)
 ## Cómo está el cielo de la madrugada del final.
-var alba := 0.0
+var alba := 0.0:
+	set(cuanto):
+		alba = cuanto
+		_iluminado = Vector3.INF
 var antelope: Node3D
 var averia: Averia
 var hermes: Node3D
@@ -323,8 +326,9 @@ func atardecer(cuanto: float) -> void:
 	_nubes.set_shader_parameter("sombra", Color(0.022, 0.032, 0.058))
 
 
-func _iluminar(ojo: float) -> void:
-	super(ojo)
+func _iluminar(ojo: float) -> bool:
+	if not super(ojo):
+		return false
 	aire.adjustment_saturation = 1.22
 	if noche > 0.0:
 		_cielo.sky_top_color = _cielo.sky_top_color.lerp(Color(0.020, 0.036, 0.085), noche)
@@ -350,3 +354,4 @@ func _iluminar(ojo: float) -> void:
 		_nubes.set_shader_parameter("luz", Color(1.12, 0.70, 0.44))
 		_nubes.set_shader_parameter("sombra", Color(0.20, 0.27, 0.46))
 		_nubes.set_shader_parameter("lejos", Color(0.86, 0.58, 0.42))
+	return true

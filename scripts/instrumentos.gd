@@ -39,9 +39,21 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	# Lo fijo son más de mil trazos: se pintan una sola vez en una lámina aparte, y cada cuadro solo apoya la lámina y dibuja las agujas
+	var lamina := SubViewport.new()
+	lamina.size = size
+	lamina.disable_3d = true
+	lamina.msaa_2d = msaa_2d
+	lamina.render_target_update_mode = SubViewport.UPDATE_ONCE
+	add_child(lamina)
+	lamina.add_child(_caras)
+	var fondo := TextureRect.new()
+	fondo.texture = lamina.get_texture()
+	fondo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(fondo)
+	add_child(_agujas)
 	for c: Control in [_caras, _agujas]:
 		c.scale = Vector2.ONE * PUNTOS
-		add_child(c)
 	_caras.draw.connect(_dibujar_caras)
 	_agujas.draw.connect(_dibujar_agujas)
 

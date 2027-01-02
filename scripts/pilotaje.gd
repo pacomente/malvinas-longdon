@@ -119,6 +119,7 @@ func _nitido(si: bool) -> void:
 	if si:
 		_habia_ssao = _habia_ssao or vuelo.aire.ssao_enabled
 	vuelo.aire.ssao_enabled = _habia_ssao and not si
+	Rendimiento.volando = si
 	v.msaa_3d = Rendimiento.suavizado_volando if si else Viewport.MSAA_DISABLED
 	v.screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA if si else Viewport.SCREEN_SPACE_AA_DISABLED
 

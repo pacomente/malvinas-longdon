@@ -24,8 +24,12 @@ func _ready() -> void:
 	c._subir()
 	c._el_vuelo_bajo()
 	v = c._vuelo
-	for i in int(float(args[1]) * 15.0):
+	var guiones := 0.0
+	var cuadros := int(float(args[1]) * 15.0)
+	for i in cuadros:
 		await get_tree().process_frame
+		guiones += Performance.get_monitor(Performance.TIME_PROCESS) + Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)
+	print("guiones: %.1f ms por cuadro" % (guiones / cuadros * 1000.0))
 	get_tree().paused = true
 	Engine.time_scale = 0.0
 	get_viewport().disable_3d = false
@@ -46,6 +50,11 @@ func _ready() -> void:
 		"ssao": func(si: bool) -> void: v.aire.ssao_enabled = si,
 		"msaa": func(si: bool) -> void: get_viewport().msaa_3d = Viewport.MSAA_4X if si else Viewport.MSAA_DISABLED,
 		"cielo": func(si: bool) -> void: v.aire.sky.process_mode = Sky.PROCESS_MODE_REALTIME if si else Sky.PROCESS_MODE_INCREMENTAL,
+		"cabina": func(si: bool) -> void: c._piloto._cabina.visible = si,
+		"tablero": func(si: bool) -> void: c._piloto._cabina.instrumentos.render_target_update_mode = SubViewport.UPDATE_ALWAYS if si else SubViewport.UPDATE_DISABLED,
+		"interfaz": func(si: bool) -> void:
+			for n: CanvasLayer in c.find_children("*", "CanvasLayer", true, false):
+				n.visible = si,
 		"pelicula": func(si: bool) -> void: (c.get_node("Pantalla/Pelicula") as CanvasItem).visible = si,
 	}
 	var quiere := args.slice(2) if args.size() > 2 else PackedStringArray(cosas.keys())
@@ -56,6 +65,10 @@ func _ready() -> void:
 			await RenderingServer.frame_post_draw
 			if i >= 4:
 				suma += RenderingServer.viewport_get_measured_render_time_gpu(vista) / 3.0
+		if cual == "nada":
+			var tipos := ["visible", "sombra", "dibujo2d"]
+			for t in 3:
+				print("  %s: %d llamadas, %d objetos" % [tipos[t], RenderingServer.viewport_get_render_info(vista, t, RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME), RenderingServer.viewport_get_render_info(vista, t, RenderingServer.VIEWPORT_RENDER_INFO_OBJECTS_IN_FRAME)])
 		print("sin %-9s %6.0f ms  llamadas %d triangulos %d" % [cual, suma, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)])
 		cosas[cual].call(true)
 	# FOTO=<carpeta/nombre>: una foto entera y otra por cada cosa de SIN=a,b, sin esa cosa
