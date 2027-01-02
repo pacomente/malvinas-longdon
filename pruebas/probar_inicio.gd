@@ -14,15 +14,19 @@ func _ready() -> void:
 	_opciones()
 	_rendimiento()
 	var menu := (load("res://escenas/inicio.tscn") as PackedScene).instantiate()
-	var botones := menu.get_node("Botones").get_children().map(func(b: Node) -> NodePath: return NodePath("Botones/" + b.name))
+	add_child(menu)
+	_orden(menu)
+	var botones: Array = (menu.get("historia") + menu.get("practica")).map(func(b: Button) -> NodePath: return menu.get_path_to(b))
 	menu.free()
+	# "Comenzar la historia" abre lo mismo que el primero
+	var principio: NodePath = botones[0]
 	botones.push_front(^"Historia")
 	var vistas := {}
 	for cual: NodePath in botones:
 		get_tree().change_scene_to_file("res://escenas/inicio.tscn")
 		await _hasta(func() -> bool: return _ruta().ends_with("inicio.tscn"))
 		var inicio := get_tree().current_scene
-		var boton := inicio.get_node(cual) as Button
+		var boton := inicio.find_child(String(cual).get_file(), true, false) as Button
 		var cargando := inicio.get_node("Cargando") as Label
 		var dibujos := {"n": 0}
 		var contar := func() -> void:
@@ -36,11 +40,25 @@ func _ready() -> void:
 		var abrio := _ruta()
 		for i in 20:
 			await get_tree().process_frame
-		_revisar("%s abre %s" % [boton.text if is_instance_valid(boton) else String(cual), abrio.get_file()], abrio != "" and not abrio in vistas and (dibujos.n > 0 or DisplayServer.get_name() == "headless"))
+		_revisar("%s abre %s" % [boton.text if is_instance_valid(boton) else String(cual), abrio.get_file()], abrio != "" and (not abrio in vistas or cual == principio) and (dibujos.n > 0 or DisplayServer.get_name() == "headless"))
 		vistas[abrio] = true
 		get_tree().paused = false
 	print("%d pasaron, %d fallaron" % [_pasaron, _fallas])
 	get_tree().quit(1 if _fallas else 0)
+
+
+## Cada escena de la historia tiene que pasar a la que le sigue en el menú. Alcanza con que su código, o el de lo que hereda, la nombre.
+func _orden(menu: Node) -> void:
+	var van: Array = menu.get("historia")
+	for i in van.size() - 1:
+		var guion := (load("res://escenas/%s.tscn" % van[i].name) as PackedScene).instantiate()
+		var codigo := ""
+		var de := guion.get_script() as GDScript
+		while de:
+			codigo += de.source_code
+			de = de.get_base_script()
+		guion.free()
+		_revisar("%s pasa a %s" % [van[i].text.strip_edges(), van[i + 1].text.strip_edges()], codigo.contains("escenas/%s.tscn" % van[i + 1].name))
 
 
 func _opciones() -> void:

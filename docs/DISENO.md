@@ -737,6 +737,13 @@ Pedido del autor (30 de diciembre): "sino sería re aburrido que siempre estén 
 - **Código:** `scripts/pilotaje.gd` (el mando y la cámara), `scripts/tablero_vuelo.gd` (altura, radar y daño), `scripts/antiaerea.gd` (los disparos desde tierra y desde los buques). `pruebas/bot_vuelo.gd` maneja solo en las pruebas.
 - **No se probó** con una persona al mando, ni la velocidad en una placa de video real.
 
+### El menú, en el orden de la historia (0.42.6)
+Pedido del autor: "podemos acomodar todo los capitulos y ordenado como comienza la historia?".
+- Las escenas van numeradas y separadas por partes, en el mismo orden en que se juegan con "Comenzar la historia": empieza en la guerra, vuelve a 1976 y sigue hasta el 14 de junio. El orden de la historia no cambió.
+- Ahora tienen botón propio las que solo se alcanzaban jugando: la noche y la mañana de 1977, el festejo y la vuelta de 1978, y "Rumbo al frente".
+- Los nombres de las partes y de algunas escenas los puso Claude. Los carteles de dentro del juego no cambiaron.
+- La lista está en `scripts/inicio.gd` (`COLUMNAS`). Una escena nueva se agrega ahí; `probar_inicio` comprueba que cada una pase a la que sigue.
+
 ### Ajustes de gráficos (0.42.5)
 Pedido del autor: "hay q agregar en el menu ajustes coso de graficos".
 - **Dónde:** botón "Ajustes" del inicio y botón "Gráficos" de la pausa. Es la misma pantalla (`scripts/ajustes.gd`), con teclado, joystick o mouse.

@@ -1,38 +1,78 @@
 extends Control
 ## Pantalla de inicio: elegir el capítulo.
 
+const ENTRA_EN := "res://escenas/%s.tscn"
+const COLOR_PARTE := Color(1.0, 0.82, 0.5)
+
+## Las columnas del menú, en el orden en que se juega la historia: cada parte, con sus escenas y el nombre de cada una.
+## Es el mismo orden en que una escena pasa a la otra; probar_inicio lo comprueba. Las que no están en esta versión del juego no aparecen.
+const COLUMNAS: Array[Array] = [
+	[
+		["La guerra, 1982", [["primera_parte", "Rumbo al frente"], ["longdon", "Longdon"]]],
+		["La Plata, seis años antes", [["capitulo_1", "1976: la madrugada"], ["capitulo_2", "1977: la tarde"], ["capitulo_2_noche", "1977: la noche"], ["capitulo_2_manana", "1977: la mañana"],
+			["capitulo_3", "1978: el partido"], ["capitulo_3_calle", "1978: el festejo"], ["capitulo_3_vuelta", "1978: la vuelta"]]],
+	],
+	[
+		["El cuartel, 1981", [["capitulo_4", "La llegada"], ["capitulo_4_noche", "La noche"]]],
+		["Malvinas, abril de 1982", [["capitulo_7_pueblo", "El pueblo"], ["pozo", "El pozo"]]],
+	],
+	[
+		["Los que quedan", [["los_que_quedan", "Los cuatro"], ["la_noche_cambia", "La noche cambia"], ["el_ataque", "El ataque"], ["la_defensa", "La defensa"],
+			["los_companeros", "Los compañeros"], ["la_decision", "La decisión"], ["el_amanecer", "El amanecer"]]],
+	],
+	[
+		["La distancia de casa", [["despues_de_la_batalla", "Después de la batalla"], ["el_cielo_en_guerra", "El cielo en guerra"], ["el_atlantico_sur", "El Atlántico Sur"], ["san_carlos", "San Carlos"]]],
+		["El final", [["repliegue", "El repliegue"], ["final_pueblo", "14 de junio"]]],
+	],
+]
+## Fuera de la historia: van abajo de la segunda columna, sin número.
+const PRACTICA: Array = ["Práctica, aparte de la historia", [["capitulo_4_pista", "El entrenamiento"], ["campo_de_tiro", "El soldado y sus armas"]]]
+const COLUMNA_PRACTICA := 1
+
+## Los botones de la historia, en orden, y los de práctica.
+var historia: Array[Button] = []
+var practica: Array[Button] = []
 var _cargando := false
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	($Historia as Button).pressed.connect(_abrir.bind("res://escenas/primera_parte.tscn"))
-	($Botones/Longdon as Button).pressed.connect(_abrir.bind("res://escenas/longdon.tscn"))
-	($Botones/Capitulo1 as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_1.tscn"))
-	($Botones/Capitulo2 as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_2.tscn"))
-	($Botones/Capitulo3 as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_3.tscn"))
-	($Botones/Capitulo4 as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_4.tscn"))
-	($Botones/Noche as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_4_noche.tscn"))
-	($Botones/Pueblo as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_7_pueblo.tscn"))
-	($Botones/Pozo as Button).pressed.connect(_abrir.bind("res://escenas/pozo.tscn"))
-	($Botones/Quedan as Button).pressed.connect(_abrir.bind("res://escenas/los_que_quedan.tscn"))
-	($Botones/NocheCambia as Button).pressed.connect(_abrir.bind("res://escenas/la_noche_cambia.tscn"))
-	($Botones/ElAtaque as Button).pressed.connect(_abrir.bind("res://escenas/el_ataque.tscn"))
-	($Botones/LaDefensa as Button).pressed.connect(_abrir.bind("res://escenas/la_defensa.tscn"))
-	($Botones/LaDecision as Button).pressed.connect(_abrir.bind("res://escenas/la_decision.tscn"))
-	($Botones/ElAmanecer as Button).pressed.connect(_abrir.bind("res://escenas/el_amanecer.tscn"))
-	($Botones/Distancia as Button).pressed.connect(_abrir.bind("res://escenas/despues_de_la_batalla.tscn"))
-	($Botones/Cielo as Button).pressed.connect(_abrir.bind("res://escenas/el_cielo_en_guerra.tscn"))
-	($Botones/Atlantico as Button).pressed.connect(_abrir.bind("res://escenas/el_atlantico_sur.tscn"))
-	($Botones/LosCompaneros as Button).pressed.connect(_abrir.bind("res://escenas/los_companeros.tscn"))
-	($Botones/Repliegue as Button).pressed.connect(_abrir.bind("res://escenas/repliegue.tscn"))
-	($Botones/Final as Button).pressed.connect(_abrir.bind("res://escenas/final_pueblo.tscn"))
-	($Botones/Entrenamiento as Button).pressed.connect(_abrir.bind("res://escenas/capitulo_4_pista.tscn"))
-	($Botones/CampoDeTiro as Button).pressed.connect(_abrir.bind("res://escenas/campo_de_tiro.tscn"))
+	for i in COLUMNAS.size():
+		var columna := VBoxContainer.new()
+		columna.size_flags_horizontal = SIZE_EXPAND_FILL
+		columna.add_theme_constant_override("separation", 8)
+		$Botones.add_child(columna)
+		for parte: Array in COLUMNAS[i]:
+			_poner_parte(columna, parte, historia, true)
+		if i == COLUMNA_PRACTICA:
+			_poner_parte(columna, PRACTICA, practica, false)
+	($Historia as Button).pressed.connect(_abrir.bind(ENTRA_EN % COLUMNAS[0][0][1][0][0]))
 	($Abajo/Ajustes as Button).pressed.connect(_abrir_ajustes)
 	($Abajo/Salir as Button).pressed.connect(get_tree().quit)
 	($Ajustes as Ajustes).cerrado.connect(_al_cerrar_ajustes)
 	($Historia as Button).grab_focus()
+
+
+func _poner_parte(columna: VBoxContainer, parte: Array, van: Array[Button], con_numero: bool) -> void:
+	if columna.get_child_count() > 0:
+		var aire := Control.new()
+		aire.custom_minimum_size.y = 14.0
+		columna.add_child(aire)
+	var titulo := Label.new()
+	titulo.text = parte[0]
+	titulo.add_theme_color_override("font_color", COLOR_PARTE)
+	columna.add_child(titulo)
+	for escena: Array in parte[1]:
+		var ruta: String = ENTRA_EN % escena[0]
+		if not ResourceLoader.exists(ruta, "PackedScene"):
+			continue
+		var boton := Button.new()
+		boton.name = escena[0]
+		boton.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		boton.text = "  %d.  %s" % [van.size() + 1, escena[1]] if con_numero else "  " + String(escena[1])
+		boton.pressed.connect(_abrir.bind(ruta))
+		columna.add_child(boton)
+		van.append(boton)
 
 
 func _abrir_ajustes() -> void:
@@ -76,5 +116,5 @@ func _abrir(escena: String) -> void:
 
 
 func _bloquear_botones(bloquear: bool) -> void:
-	for boton: Button in $Botones.get_children() + $Abajo.get_children() + [$Historia]:
+	for boton: Button in historia + practica + $Abajo.get_children() + [$Historia]:
 		boton.disabled = bloquear

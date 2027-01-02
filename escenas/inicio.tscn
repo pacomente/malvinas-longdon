@@ -29,9 +29,9 @@ color = Color(0.03, 0.028, 0.026, 1)
 
 [node name="Titulo" type="Label" parent="."]
 layout_mode = 1
-anchor_top = 0.07
+anchor_top = 0.045
 anchor_right = 1.0
-anchor_bottom = 0.07
+anchor_bottom = 0.045
 offset_bottom = 130.0
 theme_override_colors/font_color = Color(0.86, 0.83, 0.76, 1)
 theme_override_font_sizes/font_size = 96
@@ -45,136 +45,24 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -380.0
-offset_top = -250.0
+offset_top = -320.0
 offset_right = 380.0
-offset_bottom = -160.0
+offset_bottom = -230.0
 theme_override_font_sizes/font_size = 48
 text = "Comenzar la historia"
 
-[node name="Botones" type="GridContainer" parent="."]
+[node name="Botones" type="HBoxContainer" parent="."]
 layout_mode = 1
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -860.0
-offset_top = -110.0
-offset_right = 860.0
-offset_bottom = 350.0
+offset_left = -900.0
+offset_top = -200.0
+offset_right = 900.0
+offset_bottom = 380.0
 theme = SubResource("tema_chico")
-theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 10
-columns = 3
-
-[node name="Longdon" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Longdon, 1982"
-
-[node name="Capitulo1" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Capítulo 1: 1976"
-
-[node name="Capitulo2" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Capítulo 2: 1977"
-
-[node name="Capitulo3" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Capítulo 3: 1978"
-
-[node name="Capitulo4" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Capítulo 4: 1981"
-
-[node name="Noche" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Capítulo 4: la noche"
-
-[node name="Pueblo" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Capítulo 7: el pueblo"
-
-[node name="Pozo" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Capítulo 8: el pozo"
-
-[node name="Quedan" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Malvinas 2.0, capítulo III: los que quedan"
-
-[node name="NocheCambia" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Los que quedan, escena 2: la noche cambia"
-
-[node name="ElAtaque" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Los que quedan, escena 3: el ataque"
-
-[node name="LaDefensa" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Los que quedan, escena 4: la defensa"
-
-[node name="LosCompaneros" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Los que quedan, escena 5: los compañeros"
-
-[node name="LaDecision" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Los que quedan, escena 6: la decisión"
-
-[node name="ElAmanecer" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Los que quedan, escena 7: el amanecer"
-
-[node name="Distancia" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "La distancia de casa, escena 1: después de la batalla"
-
-[node name="Cielo" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "La distancia de casa, escena 2: el cielo en guerra"
-
-[node name="Atlantico" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "La distancia de casa, escena 3: el Atlántico Sur"
-
-[node name="Repliegue" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Capítulo 9: el repliegue"
-
-[node name="Final" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Capítulo 10: 14 de junio"
-
-[node name="Entrenamiento" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Prueba: el entrenamiento"
-
-[node name="CampoDeTiro" type="Button" parent="Botones"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Prueba: el soldado y sus armas"
+theme_override_constants/separation = 24
 
 [node name="Abajo" type="HBoxContainer" parent="."]
 layout_mode = 1
