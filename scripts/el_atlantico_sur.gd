@@ -310,7 +310,7 @@ func _tirar() -> void:
 	m.position = desde
 	_mar.encender(false)
 	_piloto.sacudir(0.35)
-	_pantalla.mostrar_objetivo("Pegá la vuelta, bien bajo")
+	_pantalla.mostrar_objetivo("")
 	# Lugar y velocidad del misil en el mundo que corre
 	var donde := _mar.lugar() + desde
 	var hacia := _mar.adelante()
@@ -318,6 +318,7 @@ func _tirar() -> void:
 	var cae := 0.0
 	var pasado := 0.0
 	var prendio := false
+	var avisa := true
 	var humo := Rastros.new(_mar)
 	humo.dura = 9.0
 	humo.ancho = Vector2(0.55, 7.5)
@@ -326,7 +327,7 @@ func _tirar() -> void:
 	# El otro tira enseguida
 	var otro := {"m": null, "p": Vector3.ZERO, "va": _mar.rapidez, "cae": 0.0, "t": -1.0}
 	var sale := _mar.rumbo
-	while pasado < 13.0 and (pasado < 4.5 or absf(angle_difference(sale, _mar.rumbo)) < 1.75):
+	while pasado < 13.0 and (pasado < 5.5 or absf(angle_difference(sale, _mar.rumbo)) < 1.75):
 		await get_tree().process_frame
 		var delta := get_process_delta_time()
 		pasado += delta
@@ -347,11 +348,15 @@ func _tirar() -> void:
 		m.position = Vector3(donde.x - _mar.lugar().x, donde.y - _mar.altura, donde.z - _mar.lugar().z)
 		if prendio:
 			humo.anotar(0, donde + Basis(Vector3.UP, sale) * Vector3(0, 0, 5.0))
+		# Primero se los ve salir; la vuelta viene después
+		if avisa and pasado > 2.8:
+			avisa = false
+			_pantalla.mostrar_objetivo("Pegá la vuelta, bien bajo")
 		if pasado > 1.5:
 			_tira_el_otro(otro, hacia, sale, humo, delta)
 		_mar.encender(prendio, lerpf(1.3, 7.0, clampf(m.position.length() / 1600.0, 0.0, 1.0)))
 		var giro := angle_difference(sale, _mar.rumbo)
-		t.volver = null if absf(giro) > 0.5 else 1.0
+		t.volver = null if avisa or absf(giro) > 0.5 else 1.0
 		t.eco = null
 		t.visto = 0.0
 	humo.queue_free()
@@ -485,6 +490,9 @@ func _el_fuego() -> void:
 	await _pausa(6.0)
 	# A la tarde sigue ardiendo
 	_mar.atardecer(1.0)
+	# El Arrow, al costado, tira agua sobre el incendio
+	_cine.plano(Vector3(-75, 20, -60), Vector3(-16, 11, 8), 44.0, _vuelo, 7.0, Vector3(-62, 18, -74), Vector3(-17, 11, 4))
+	await _pausa(5.5)
 	_cine.plano(Vector3(-330, 16, 400), Vector3(40, 62, 0), 42.0, _vuelo, 15.0, Vector3(-350, 24, 380), Vector3(45, 64, 0))
 	await _pausa(2.0)
 	_subtitular(LOS_MUERTOS)

@@ -21,7 +21,7 @@ const COLUMNAS: Array[Array] = [
 			["los_companeros", "Los compañeros"], ["la_decision", "La decisión"], ["el_amanecer", "El amanecer"]]],
 	],
 	[
-		["La distancia de casa", [["despues_de_la_batalla", "Después de la batalla"], ["el_cielo_en_guerra", "El cielo en guerra"], ["el_atlantico_sur", "El Atlántico Sur"], ["san_carlos", "San Carlos"]]],
+		["La distancia de casa", [["despues_de_la_batalla", "Después de la batalla"], ["el_cielo_en_guerra", "El cielo en guerra"], ["el_atlantico_sur", "El Atlántico Sur"], ["san_carlos", "San Carlos"], ["la_radio", "La radio"]]],
 		["El final", [["repliegue", "El repliegue"], ["final_pueblo", "14 de junio"]]],
 	],
 ]

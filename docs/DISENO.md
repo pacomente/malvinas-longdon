@@ -693,7 +693,7 @@ Pedido del 29 de diciembre de 2026. Es un capítulo nuevo, que sigue a "Los que 
 | 2. El cielo en guerra | Cinemática de la aviación argentina | Hecha en 0.36.0. En 0.37.0 suma los audios de pilotos del autor. **Se juega desde la 0.38.0**, espera la prueba del autor |
 | 3. El Atlántico Sur | El HMS Sheffield | Hecha en 0.37.0. **Se juega desde la 0.38.0**, espera la prueba del autor |
 | 4. San Carlos | El desembarco británico y el ataque a la HMS Antelope | Hecha y jugable en 0.43.0, espera la prueba del autor |
-| 5. La radio | Sosa busca noticias; Beto y Martín | Falta |
+| 5. La radio | Sosa busca noticias; Beto y Martín | Falta | Hecha y jugable en 0.44.0, espera la prueba del autor 
 | 6. El recuerdo | La foto y la cocina de 1976 | Falta |
 | 7. Puerto Argentino | La ciudad, para recorrer | Falta. Hay que verificar el traslado (abajo) |
 | 8. Los que faltan | Martín y Beto; la carta | Falta |
@@ -876,6 +876,16 @@ Dura casi tres minutos y va de la escena 1 al repliegue. `escenas/el_cielo_en_gu
 - **Voces de la escuadrilla:** se probaron en la 0.36.3 con un audio del autor y no le gustaron ("sin voces, no me gustó", 30 de diciembre). La escena queda sin voces, solo con subtítulos.
 - **Audios de pilotos (0.37.0):** dos audios de 1982 que entregó el autor suenan de fondo arriba de las nubes, en la bajada y, fuerte, en el ataque. Entre "Desde acá, nadie habla" y el ataque no se oye nada. No están en el repositorio, que es público: se arman con `herramientas/traer_aviadores.sh`. Falta saber quién dio el permiso.
 - Las nubes son un volumen (`shaders/nubes.gdshader`) y el mar son olas con espuma (`shaders/oceano.gdshader`). **No se midió la velocidad en una placa de video real.**
+
+### Cómo está hecha la escena 5, La radio (0.44.0)
+`escenas/la_radio.tscn`, `scripts/la_radio.gd` (hereda de la escena 1) y `scripts/puesto_de_radio.gd` (el campamento). Dura unos cuatro minutos, sin música. Va entre San Carlos y el repliegue.
+- **Lugar:** el campamento al costado de la huella, el 12 de junio de 1982 al atardecer. El receptor en un puesto de bolsas de arena, la antena, la mesa con el croquis, los catres, la cocina, las carpas y las frazadas tendidas.
+- **Qué juega el jugador:** camina hasta Sosa; sigue el cable, levanta la antena y ata dos vientos; corre al parapeto cuando caen granadas (si no llega en 11 segundos, vuelve a intentar); gira la perilla (mouse o A y D) hasta encontrar la emisora y la sostiene; recorre el campamento y persigue la foto, que se vuela dos veces.
+- **Del autor, palabra por palabra:** las ocho líneas `puesto_1` a `puesto_8`, Beto que se sienta junto a Martín y la fotografía.
+- **Lo que queda para la escena 6:** la foto en la mano y el color que se pone cálido. Ahí termina.
+- **Escrito por Claude, falta que el autor lo apruebe:** la antena caída, las granadas, sintonizar, la foto que se vuela, la fecha, los objetivos, las líneas `antena_`, `sintonia_`, `foto_`, `mapa_`, `catres_`, `pava_` y `cartas_` (`iv_55` a `iv_68`). Lo que se entiende de la radio es ficción, no un comunicado real.
+- **El croquis** es propio, sin escala: los cerros están en su lugar aproximado y las curvas son inventadas.
+- Pruebas: `probar_radio` (entera, descubierto, perilla, espacio, cadena), `fotos_radio` y el jugador automático `jugar_radio.gd`.
 
 ### Cómo está hecha la escena 3
 Dura casi tres minutos y medio y va de la escena 2 al repliegue. `escenas/el_atlantico_sur.tscn`, `scripts/el_atlantico_sur.gd` (hereda de la escena 2) y `scripts/mar_de_guerra.gd` (el mar, los aviones, el buque y el misil; hereda de `vuelo.gd`).

@@ -5,6 +5,7 @@ uniform sampler2D tela : source_color, filter_linear_mipmap_anisotropic, repeat_
 uniform sampler2D trama : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float cuelga = 0.16;
 uniform float viento = 1.0;
+uniform float trasluz = 1.0;
 varying vec3 lugar;
 
 float alto(vec2 u, float t) {
@@ -39,5 +40,5 @@ void fragment() {
 		NORMAL = -NORMAL;
 	}
 	// La luz de las brasas y la de afuera lo atraviesan un poco
-	BACKLIGHT = vec3(0.10, 0.085, 0.05);
+	BACKLIGHT = vec3(0.10, 0.085, 0.05) * trasluz;
 }

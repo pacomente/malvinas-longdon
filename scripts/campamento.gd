@@ -23,15 +23,16 @@ static func pieza(cual: String) -> MeshInstance3D:
 
 
 ## Hay que llamarla cuando el suelo ya tiene sus choques.
-func armar() -> void:
-	for l: Array in LUGARES:
+## Con otros lugares se arma otro campamento, y sin estufa no hay humo.
+func armar(lugares: Array = LUGARES) -> void:
+	for l: Array in lugares:
 		var cosa := pieza(l[0])
 		add_child(cosa)
 		var donde := Repliegue.en_la_huella(l[1], l[2])
 		cosa.global_position = Vector3(donde.x, _suelo(donde), donde.z)
 		cosa.rotation.y = l[3]
-	var tubo := Repliegue.en_la_huella(142.4, 6.4)
-	add_child(_humo(Vector3(tubo.x, _suelo(tubo) + 1.0, tubo.z)))
+		if l[0] == "Estufa":
+			add_child(_humo(cosa.position + Vector3.UP))
 
 
 func _suelo(p: Vector3) -> float:

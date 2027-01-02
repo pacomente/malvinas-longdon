@@ -89,6 +89,7 @@ for k in range(18):
             for i in (0, 1): bm.faces.new((f[o + i], f[o + i + 1], g[o + i + 1], g[o + i]))
         for i in (0, 2): bm.faces.new((f[i], f[i + 3], g[i + 3], g[i]))
     bm.faces.new((F[-1][0], F[-1][1], F[-1][4], F[-1][3])); bm.faces.new((F[-1][1], F[-1][2], F[-1][5], F[-1][4])); objeto('Gajo', bm, 'SE_Metal', True, angulo=30)
+lofteado('Forro', [(-6.20, .415, .45, -.38, 2), (-6.55, .395, .43, -.36, 2), (-6.77, .352, .387, -.317, 2)], 'SE_Negro', n=36, pasos=6, cierra=False)
 lofteado('Fuego', [(-6.20, .40, .44, -.37, 2), (-6.42, .37, .41, -.34, 2)], 'SE_Negro', n=32, pasos=1)
 ala('Ala', (.62, 1.75, -2.55, -.18, .125), (4.80, -2.35, -3.55, -.42, .035), PIEL)
 ala('Timon', (.05, -4.95, -6.75, 1.42, .055), (1.72, -6.20, -7.05, 1.40, .022), PIEL)

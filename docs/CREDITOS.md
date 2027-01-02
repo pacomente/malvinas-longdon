@@ -285,6 +285,11 @@ Son capturas de movimiento de personas reales, de la base de Carnegie Mellon: "T
   - El motor de la lancha: "boat Amazon ferry 2-deck diesel barge onboard loud4 engine", de kyles. https://freesound.org/s/450552/
   - La fragata que se quema: "R30-09-Fires Burns Wood and Metal Crackling", de craigsmith. https://freesound.org/s/483323/
   - La bomba contra la chapa: mezcla de golpe_metal y explosion_escombros, que ya están más arriba en este archivo.
+- **La radio (0.44.0).** El receptor, la antena, el farol, los catres, la mesa y la cocina (assets/modelos/puesto.glb) son propios, hechos por código con herramientas/generar_puesto.py. El croquis del mapa y la escala del receptor también, con herramientas/generar_papeles_puesto.py.
+- **Sonidos de La radio (0.44.0)**, CC0 1.0 de freesound.org, mezclados con herramientas/mezclar_puesto.py:
+  - La perilla entre emisoras: "Radio tuning-static-interference", de quantumriver. https://freesound.org/s/552160/
+  - La antena: "Metal pole, assembling, disassembling, metal pipe hits with ring.wav", de SpliceSound. https://freesound.org/s/188200/
+  - La lona al viento: "Strong wind in a tent, flies away at the end", de felix.blume. https://freesound.org/s/779150/
 - Cañones en tierra, lanchas, helicóptero y espejos de la 0.41.0 (scripts/puesto.gd, bahia.gd, shaders/espejo.gdshader): propios, hechos por código.
 
 ## Tráiler (el video, no el juego)

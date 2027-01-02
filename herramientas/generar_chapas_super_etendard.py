@@ -95,11 +95,11 @@ for d in ((.9, .0, .46, .30), (-.7, .0, .56, .28), (-2.2, .0, .40, .24), (1.0, .
 # --- ARMADA, que se lee parado de los dos lados
 letra = ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', round(.60 * K))
 a, b, c, d = letra.getbbox('ARMADA'); cartel = Image.new('L', (c - a, d - b), 0); ImageDraw.Draw(cartel).text((-a, -b), 'ARMADA', font=letra, fill=255)
-cartel = cartel.resize((round(1.86 * K), round(.40 * K)), Image.LANCZOS)
+cartel = cartel.resize((round(1.62 * K), round(.33 * K)), Image.LANCZOS)
 for f, da in ((costado, cartel), (izquierdo, cartel.transpose(Image.FLIP_LEFT_RIGHT))):
-    x, y = f(-3.5, .20); blanco.paste(da, (round(x - da.width / 2), round(y - da.height / 2)))
+    x, y = f(-3.5, .40); blanco.paste(da, (round(x - da.width / 2), round(y - da.height / 2)))
 # La pintura blanca también está saltada
-roto = Image.effect_noise((N // 8, N // 8), 90).resize((N, N), Image.BICUBIC).filter(ImageFilter.GaussianBlur(3)).point(lambda v: 255 if v > 84 else 90)
+roto = Image.effect_noise((N // 8, N // 8), 90).resize((N, N), Image.BICUBIC).filter(ImageFilter.GaussianBlur(3)).point(lambda v: 255 if v > 62 else 150)
 blanco = ImageChops.multiply(blanco, roto)
 tono = tono.filter(ImageFilter.GaussianBlur(1.5))
 Image.merge('RGB', (raya, tono, blanco)).resize((N // 2, N // 2), Image.LANCZOS).save(sys.argv[1], optimize=True)
