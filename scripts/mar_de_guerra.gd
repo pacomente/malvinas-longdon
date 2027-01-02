@@ -482,8 +482,9 @@ func atardecer(cuanto: float) -> void:
 
 
 ## De día hay claros con cielo azul. Al atardecer queda una franja cálida sobre el horizonte.
-func _iluminar(ojo: float) -> void:
-	super(ojo)
+func _iluminar(ojo: float) -> bool:
+	if not super(ojo):
+		return false
 	if _atardece <= 0.0:
 		_cielo.sky_top_color = Color(0.10, 0.31, 0.64)
 		_cielo.sky_horizon_color = Color(0.64, 0.73, 0.79)
@@ -504,7 +505,7 @@ func _iluminar(ojo: float) -> void:
 		aire.adjustment_contrast = 1.08
 	var t := _atardece * (1.0 - smoothstep(BASE - 60.0, TECHO, ojo))
 	if t <= 0.0:
-		return
+		return true
 	var calido := Color(0.80, 0.56, 0.44)
 	_cielo.sky_horizon_color = _cielo.sky_horizon_color.lerp(calido, t)
 	_cielo.sky_top_color = _cielo.sky_top_color.lerp(Color(0.20, 0.28, 0.42), t)
@@ -514,3 +515,4 @@ func _iluminar(ojo: float) -> void:
 	_nubes.set_shader_parameter("luz", Color(0.95, 0.62, 0.44))
 	_nubes.set_shader_parameter("sombra", Color(0.27, 0.32, 0.44))
 	_sol.light_energy = lerpf(_sol.light_energy, 1.5, t)
+	return true

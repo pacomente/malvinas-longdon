@@ -121,6 +121,7 @@ func piloto(cual: int) -> Vector3:
 ## 0: la mañana fría de la ida, con el sol bajo, adelante y a la izquierda: las sombras de herramientas/generar_islas.py son de ese sol. 1: la última luz, a la vuelta.
 func atardecer(cuanto: float) -> void:
 	_atardece = cuanto
+	_iluminado = Vector3.INF
 	var hacia := Vector3(-0.62, 0.36, -0.70).lerp(Vector3(0.72, 0.13, -0.68), cuanto).normalized()
 	_sol.look_at_from_position(hacia, Vector3.ZERO)
 	_sol.light_color = Color(1.0, 0.91, 0.79).lerp(Color(1.0, 0.60, 0.33), cuanto)
@@ -690,14 +691,15 @@ func _formar(i: int, va: Vector3, rolido: float, tiembla: Vector3, delta: float)
 
 
 ## Arriba hay sol; adentro de la nube, un gris parejo; abajo, la luz apagada de un día cubierto.
-func _iluminar(ojo: float) -> void:
+## Falso si no hizo falta pintar: entonces el que lo amplía tampoco toca nada, o sus mezclas se sumarían en cada cuadro.
+func _iluminar(ojo: float) -> bool:
 	var arriba := smoothstep(BASE - 60.0, TECHO, ojo)
 	var tarde := _atardece
 	# Tocar el cielo obliga a la placa a calcular de nuevo todos los reflejos: solo cuando de verdad cambió
 	var bajo := clampf(ojo / BASE, 0.0, 1.0)
 	var hay := Vector3(arriba, tarde, bajo)
 	if hay.distance_to(_iluminado) < 0.002:
-		return
+		return false
 	_iluminado = hay
 	var alto := Color(0.10, 0.26, 0.55).lerp(Color(0.10, 0.20, 0.46), tarde)
 	var borde := Color(0.58, 0.74, 0.90).lerp(Color(0.88, 0.56, 0.42), tarde)
@@ -717,3 +719,4 @@ func _iluminar(ojo: float) -> void:
 	_nubes.set_shader_parameter("lejos", _cielo.sky_horizon_color.lerp(Color(0.80, 0.85, 0.90).lerp(Color(0.42, 0.44, 0.60), tarde), lerpf(0.22, 0.62, tarde) * arriba))
 	_nubes.set_shader_parameter("cubre", lerpf(0.500, 0.62, arriba))
 	_nubes.set_shader_parameter("fuerza", lerpf(1.06, 1.0, arriba))
+	return true
