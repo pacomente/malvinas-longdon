@@ -2,3 +2,6 @@
 exportado/
 __pycache__/
 *.blend1
+
+# Audios reales de pilotos: el repositorio es público (ver docs/CREDITOS.md)
+assets/audio/Aviadores/

@@ -683,8 +683,504 @@ Pedido: "aca te dejo animaciones si te sirven", "se puede usar tambien los imgle
 - **Escena 6:** Ramón, con la pierna herida, mueve la espalda con el dolor.
 - Pruebas: `probar_longdon -- quedan`, `fotos_enemigos -- <carpeta> herido` y `video_heridos`.
 
+## Malvinas 2.0, capítulo IV: "La distancia de casa" (0.36.0)
+Pedido del 29 de diciembre de 2026. Es un capítulo nuevo, que sigue a "Los que quedan"; no es el capítulo cuatro ("1981") de la primera parte. Se hace de a una escena, y se espera la prueba del autor después de cada una. **Hechas: las escenas 1 a 4.**
+
+### Las escenas y en qué están
+| Escena | Qué pasa | Estado |
+|---|---|---|
+| 1. Después de la batalla | Los cuatro, a la mañana, y el jugador recorre | Hecha en 0.35.0. El autor dijo de seguir |
+| 2. El cielo en guerra | Cinemática de la aviación argentina | Hecha en 0.36.0. En 0.37.0 suma los audios de pilotos del autor. **Se juega desde la 0.38.0**, espera la prueba del autor |
+| 3. El Atlántico Sur | El HMS Sheffield | Hecha en 0.37.0. **Se juega desde la 0.38.0**, espera la prueba del autor |
+| 4. San Carlos | El desembarco británico y el ataque a la HMS Antelope | Hecha y jugable en 0.43.0, espera la prueba del autor |
+| 5. La radio | Sosa busca noticias; Beto y Martín | Falta | Hecha y jugable en 0.44.0, espera la prueba del autor 
+| 6. El recuerdo | La foto y la cocina de 1976 | Falta |
+| 7. Puerto Argentino | La ciudad, para recorrer | Falta. Hay que verificar el traslado (abajo) |
+| 8. Los que faltan | Martín y Beto; la carta | Falta |
+| 9. La última conversación | Los cuatro, qué van a hacer cuando vuelvan | Falta |
+| 10. La distancia de casa | El pensamiento de Martín y el final | Falta |
+
+### Fechas revisadas
+| Hecho | Fecha | Fuente |
+|---|---|---|
+| Misil Exocet contra el HMS Sheffield, desde aviones Super Étendard de la Armada Argentina que salieron de Río Grande | 4 de mayo de 1982. Se hundió el 10, mientras lo remolcaban | https://en.wikipedia.org/wiki/HMS_Sheffield_(D80) |
+| Desembarco británico en San Carlos | 21 de mayo de 1982 | https://www.royalnavy.mod.uk/news/2021/may/21/20210521-san-carlos |
+| Ataques aéreos argentinos en San Carlos | 21 al 25 de mayo. HMS Ardent alcanzada el 21, HMS Antelope el 23 | https://en.wikipedia.org/wiki/HMS_Antelope_(F170) |
+| Combate de Monte Longdon | noche del 11 al 12 de junio | https://wikiwand.com/en/articles/Battle_of_Mount_Longdon |
+| Rendición en Puerto Argentino | 14 de junio | la misma |
+
+- El Sheffield y San Carlos pasaron **antes** de Longdon. Las escenas 3 y 4 tienen que mostrarse como hechos anteriores, con su fecha en pantalla. Una radio que da esas noticias el 12 de junio no puede presentarlas como nuevas.
+- **Falta verificar para la escena 7:** a qué hora y por qué camino bajaron los del Regimiento 7 a Puerto Argentino la mañana del 12 de junio, y cómo vivían los civiles esos días. Hasta tenerlo, el traslado de los cuatro es ficción y no se escribe como hecho histórico.
+- Entre el combate y la rendición hay solo dos días: las escenas 5 a 10 tienen que entrar entre el 12 y el 14 de junio.
+
+### Cómo está hecha la escena 1
+- Lugar: el principio de la huella que baja de Longdon al pueblo, la misma del repliegue, con piedras nuevas donde se apoyan. `escenas/despues_de_la_batalla.tscn`, `scripts/despues_de_la_batalla.gd`.
+- Empieza en negro con viento, radio y pasos sobre piedra. Tres planos lentos: el valle, una mochila tirada, y la loma con humo y los tres sentados. Después, las líneas del autor.
+- El jugador recupera el control: tiene que hablar con los tres, y puede mirar la radio, la mochila, los borceguíes y el monte. No puede alejarse: "nadie se separa del grupo".
+- Cuando Sosa los llama, Martín se sienta con Beto. Pasa un avión por arriba de las nubes y no se ve. La cámara sube y los deja: ahí empieza la escena 2.
+- Va entre "El amanecer" y "El repliegue". Desde el menú muestra el nombre del capítulo; viniendo del amanecer no lo repite.
+- Sosa camina con movimientos grabados de personas (`scripts/interprete_de_pie.gd`), con la misma cara que cuando está sentado.
+- Sin música.
+- **Escrito por Claude, falta que el autor lo apruebe:** las líneas `iv_07` a `iv_28` (las charlas al recorrer, la radio, los objetos y el avión), el rótulo de la fecha, los objetos y el avión del final.
+
+### Desde la 0.38.0, las escenas se juegan
+Pedido del autor (30 de diciembre): "sino sería re aburrido que siempre estén mirando nada más, debe tener acción". Vale para todas las escenas que faltan: la película queda solo entre las partes jugables.
+- **Escena 2, el jugador maneja un A-4B** (el modelo del autor), con sus tres compañeros al lado: baja por las nubes hasta el agua, entra a un valle de las islas, lo cruza mientras le tiran, ataca un buque en una bahía y vuelve a casa con los que quedan.
+- **Escena 3, el jugador maneja un Super Étendard**: vuela a menos de 40 metros para que el radar del buque no lo vea, sube dos veces a más de 70 para buscar con su radar, pone la señal en el medio y suelta el misil. Después sigue la película. El jugador no es Martín, que no participó.
+- **Controles:** mouse o W A S D para manejar, Shift para más motor, clic o E para tirar, Espacio para adelantar.
+- **Si falla:** si se estrella o lo derriban, vuelve a empezar esa parte. En el valle y en la bahía aguanta ocho golpes.
+- **Los audios de los pilotos van enteros en la escena 2:** el largo empieza con el vuelo y termina en la vuelta; el corto suena en el ataque.
+- **Los buques de la bahía** son el modelo HMS Antelope del autor. No se nombran ni se ve hundirse a ninguno, Desde la 0.43.0 las fragatas de esta escena van sin número: F170 es solo la Antelope de la escena 4.
+- **Simplificado:** las distancias y los tiempos están muy acortados, y el radar es mucho más simple que el real. El valle y la bahía son inventados.
+- **Al soltar las bombas:** el avión pasa solo por arriba de los mástiles y la cámara muestra el golpe atrás. Después, el negro y la radio.
+- **Escrito por Claude, falta que el autor lo apruebe:** el ataque en la bahía, los objetivos y los avisos en pantalla.
+- **Código:** `scripts/pilotaje.gd` (el mando y la cámara), `scripts/tablero_vuelo.gd` (altura, radar y daño), `scripts/antiaerea.gd` (los disparos desde tierra y desde los buques). `pruebas/bot_vuelo.gd` maneja solo en las pruebas.
+- **No se probó** con una persona al mando, ni la velocidad en una placa de video real.
+
+### El Atlántico Sur, al nivel de las otras escenas de vuelo (0.43.2)
+
+Pedido del autor el 2 de enero de 2027: que la misión de los dos aviones tenga los gráficos y los detalles de las otras. La historia, los textos y los objetivos no cambiaron. El avión sigue siendo el Super Étendard gris, como eligió el autor.
+
+- **Avión:** chapas, tornillos, tapas y alerones dibujados (herramientas/generar_chapas_super_etendard.py, los lee pintura_avion.gdshader con `con_chapas`), tobera con gajos y chapa quemada, piloto con casco, visera, máscara y chaleco, asiento, antenas, cañones, luces de las alas y el triángulo del asiento eyectable. No se agregaron insignias: las del 82 no se pudieron confirmar.
+- **Mar:** surcos.gd. Lo que pasa a ras levanta una cortina de agua y deja un camino blanco, que pinta oceano.gdshader (`surcos`).
+- **Chubasco:** chubasco.gd. Se atraviesa entre los 19.800 y los 17.000 metros del buque. No toca el sol ni el cielo, porque obligaría a recalcular los reflejos.
+- **Tiro:** el misil deja un rastro que queda en el aire, y el compañero también tira el suyo. Los dos aviones tiraron ese día.
+- **Sheffield:** gris azulado, humo en la chimenea, agua en la proa y un helicóptero cerca. El golpe usa Estallido, y el incendio es más grande.
+- **Los que ayudaron:** el HMS Arrow, al costado y tirando agua, y un helicóptero que da vueltas. El Arrow era una Tipo 21: se usa la fragata del autor sin número. Que el Arrow se puso al costado y combatió el fuego: https://en.wikipedia.org/wiki/HMS_Sheffield_(D80) y https://britishempire.co.uk/forces/armycampaigns/southamerica/falklands/arrow.htm
+- **Decidido por Claude, falta que el autor lo apruebe:** el chubasco y su lugar, el helicóptero que acompaña al Sheffield antes del ataque, y cómo se ven el Arrow y las mangueras.
+- **Costo**, sin placa de video, mismo tramo del vuelo: entre 311 y 342 ms por cuadro, contra 322 y 336 antes. Es la misma velocidad; 3 MB más de memoria de video. Falta medirlo en una placa real.
+- Fotos rápidas del avión, el buque o el misil sueltos: pruebas/fotos_mar.tscn.
+
+### El menú, en el orden de la historia (0.42.6)
+Pedido del autor: "podemos acomodar todo los capitulos y ordenado como comienza la historia?".
+- Las escenas van numeradas y separadas por partes, en el mismo orden en que se juegan con "Comenzar la historia": empieza en la guerra, vuelve a 1976 y sigue hasta el 14 de junio. El orden de la historia no cambió.
+- Ahora tienen botón propio las que solo se alcanzaban jugando: la noche y la mañana de 1977, el festejo y la vuelta de 1978, y "Rumbo al frente".
+- Los nombres de las partes y de algunas escenas los puso Claude. Los carteles de dentro del juego no cambiaron.
+- La lista está en `scripts/inicio.gd` (`COLUMNAS`). Una escena nueva se agrega ahí; `probar_inicio` comprueba que cada una pase a la que sigue.
+
+### Ajustes de gráficos (0.42.5)
+Pedido del autor: "hay q agregar en el menu ajustes coso de graficos".
+- **Dónde:** botón "Ajustes" del inicio y botón "Gráficos" de la pausa. Es la misma pantalla (`scripts/ajustes.gd`), con teclado, joystick o mouse.
+- **Qué tiene:** calidad (automática, baja, media, alta, máxima), resolución del 3D, sombras, luz y niebla, suavizado de bordes, pasto y detalle lejano, pantalla completa o ventana, sincronización vertical, límite de FPS y mostrar FPS.
+- **Automática** es la de fábrica y es lo que el juego hacía hasta ahora. Con otra calidad el juego no toca nada solo.
+- **Código:** `scripts/opciones.gd` guarda y tiene los perfiles; `scripts/rendimiento.gd` los aplica. Volando, las sombras, la luz y los bordes esperan a que termine el vuelo, porque cambiarlos en el aire congela el juego.
+- **Pasto:** todo MultiMesh de matas va en el grupo `Rendimiento.GRUPO_MATAS`, con las matas en orden al azar.
+- **El menú** pasó a tres columnas: los últimos botones, con Salir, quedaban fuera de la pantalla.
+- **Corregido:** al volver al menú en pleno vuelo, la imagen quedaba con el suavizado del aire.
+- **Medido sin placa de video:** Baja dibuja entre 2,2 y 2,4 veces más rápido que Alta en "Los que quedan" y el capítulo 2. `pruebas/calidades.tscn` lo repite; `pruebas/probar_ajustes.tscn` prueba los ajustes.
+
+### Requisitos (estimados)
+| | Mínimo | Recomendado |
+|---|---|---|
+| Sistema | Windows 10 de 64 bits | Windows 11 de 64 bits |
+| Procesador | 4 núcleos, x86-64 con SSE4.2 | 6 núcleos |
+| Memoria | 8 GB | 16 GB |
+| Placa | integrada, o con 2 GB, y Direct3D 12 (12_0) | con 4 GB o más, tipo GTX 1650 o RX 570 |
+| Disco | 1,5 GB libres | 1,5 GB libres, SSD |
+
+Lo de Windows, SSE4.2 y Direct3D 12 sale de la documentación de Godot. Lo demás se estimó con la memoria de video medida (hasta 683 MB a 640x360, más lo que suma la pantalla completa). Falta medir cuadros por segundo en placas reales.
+
+### Cómo está hecha la escena 4, San Carlos (0.43.0)
+
+El autor la pidió como reconstrucción de algo anterior a Longdon: transportes, helicópteros, aeronaves, humo sobre el mar, rescate y movimiento en la bahía. Martín no participa. Va después de la escena 3 y antes del repliegue. Dura unos cuatro minutos, sin música.
+
+| Parte | Qué se ve |
+|---|---|
+| El Hermes | En negro, "21 de mayo de 1982. Veintidós días antes." El portaaviones del autor en el mar, un helicóptero que lo pasa y la cubierta |
+| El desembarco | La bahía desde arriba, una lancha con gente, los soldados que bajan en la orilla y la playa con cajones, carpas y vehículos |
+| El ataque (**se juega**) | 23 de mayo, en un A-4B del autor, uno de cuatro. El estrecho pegado al agua, el cabo, las bombas contra la Antelope, la salida entre los buques anclados y el canal hacia el mar |
+| Sin explotar | El agujero en el casco, al atardecer |
+| La noche | Una bomba explota mientras la desarman, vista desde la playa |
+| El rescate | Lanchas y un helicóptero al lado de la fragata que se quema |
+| La mañana | La Antelope se hunde, y los muertos de los dos lados |
+
+- **Hechos revisados:** desembarco del 21 de mayo en San Carlos; ataque del 23 de mayo de cuatro A-4B del Grupo 5 de Caza a la HMS Antelope; las bombas entraron y no explotaron; una explotó cuando la desarmaban; las lanchas sacaron a la tripulación; murieron el primer teniente Luciano Guadagnini, el camarero Mark Stephens y el sargento James Prescott. En pantalla no se los nombra. Fuentes: https://www.royalnavy.mod.uk/news/2021/may/24/20210524-antelope-explodes , https://en.wikipedia.org/wiki/HMS_Antelope_(F170) , https://www.argentina.gob.ar (Fuerza Aérea) y https://www.type21club.org/hms-antelope
+- **Dudas:** el hundimiento figura como 23 de mayo en un lugar y 24 en la mayoría (Royal Navy): se usa el 24. La hora de la explosión no se dice. Que el Hermes estaba al este de las islas es conocimiento general, sin fuente anotada.
+- **Simplificado o inventado:** la bahía es parecida pero no es un mapa; las distancias están acortadas; los transportes, las lanchas y los helicópteros son tipos genéricos, sin nombre. Los cuatro aviones y el orden de sus pasadas están resumidos en una sola corrida. La salida por el canal del norte es del juego.
+- **Escrito por Claude, falta que el autor lo apruebe:** los diez carteles, el orden de las tomas, los objetivos en pantalla, el recorrido del vuelo y la cantidad de buques.
+- **Código:** `scripts/san_carlos.gd` (la escena), `scripts/bahia_san_carlos.gd` (el lugar, los buques, la noche y el alba), `scripts/flota.gd` (lanchas, helicópteros, transportes y gente), `scripts/averia.gd` (el agujero, el fuego y el humo de un buque, también los del Sheffield), `scripts/desembarcado.gd`. Modelos: `herramientas/generar_desembarco.py`. Sonidos: `herramientas/mezclar_desembarco.py`.
+- **Pruebas:** `probar_san_carlos` (entera, espacio, cadena), `fotos_san_carlos` (PARTE=hermes, desembarco, vuelo, bombas, noche, rescate, alba) y `pesar`, que mide cuánto cuesta dibujar cada cosa de la bahía.
+
+### Más liviano en una placa integrada (0.42.4)
+Pedido del autor: "solo hay q optimizar y que no pierda los graficos". Con Direct3D 12 el juego ya no se cierra en su PC, pero anotaba errores en cada cuadro (24 GB de registro).
+- **El tablero de la cabina** (`scripts/instrumentos.gd`): lo fijo se pinta una sola vez en una lámina. En el valle, los pedidos a la placa bajan de 1875 a 695 por cuadro, y la imagen es la misma.
+- **El cielo** se vuelve a calcular solo cuando cambia la altura o la hora (`Vuelo._iluminar`), y las nubes no leen el detalle donde no hay nube.
+- **Corregido en la 0.42.4:** en la 0.42.3 el atardecer de la escena 3 se iba corriendo de color, porque `MarDeGuerra._iluminar` mezclaba sobre lo ya mezclado.
+- **Placa integrada** (`scripts/rendimiento.gd`): arranca con MSAA 2x y resolución 0.72 con FSR, que es adonde llegaba sola. Piloteando la resolución no sube.
+- **Registro propio** (`scripts/registro.gd`): `registro.txt`, corto, con la placa, los cuadros por segundo y los primeros errores distintos. Al pasar 400 errores deja de anotarlos. El `godot.log` queda apagado, y los que ocupen más de 20 MB se borran al abrir el juego.
+- `pruebas/guiones.tscn` mide cuánto tarda el código de cada cosa.
+- **Sin saber todavía:** qué error es y cuántos cuadros por segundo hace en esa placa. Lo dice el registro nuevo.
+
+### Abrir con DirectX (0.42.2)
+En la PC del autor (placa AMD integrada) la 0.42.1 también se cerró. Windows guardó cinco informes iguales: el programa de la placa para Vulkan (`amdvlk64.dll` 31.0.21914.18001) falla siempre en el mismo punto. No era el peso del vuelo.
+- En Windows el juego ahora dibuja con Direct3D 12 (`rendering_device/driver.windows`). Para volver a Vulkan: `Malvinas.exe --rendering-driver vulkan`.
+- El registro (`%APPDATA%\Godot\app_userdata\Malvinas\logs`) se escribe en el momento: antes, si se cerraba de golpe, quedaba vacío. Cada tres segundos anota la escena, los cuadros por segundo y la memoria de video.
+- **Sin probar por Claude:** Direct3D 12, porque desde la nube no hay Windows.
+
+### Que no se cierre volando (0.42.1)
+Pedido del autor después de la 0.42.0: "optimiza el juego, porque me crashea", "es en la parte de los aviones", y que los gráficos queden como están.
+- **Lo que más pesaba:** el suelo de las islas se llevaba alrededor del 80 % de cada cuadro. Ahora el detalle fino se calcula solo donde se ve (`shaders/islas.gdshader`) y los cerros del horizonte llevan menos puntos (`scripts/vuelo.gd`). Volando se apaga la sombra de los rincones, que no se nota y obligaba a dibujar la tierra dos veces.
+- **Lo que congelaba:** si la placa no llegaba, `scripts/rendimiento.gd` cambiaba el suavizado de los bordes en pleno vuelo, y eso obliga a preparar todos los materiales de nuevo. Acá, sin placa de video, fue un cuadro de 34 segundos. **No volver a cambiar el MSAA en el aire:** se elige antes de despegar (`Rendimiento.suavizado_volando`).
+- **Para medir:** `pruebas/aguante.tscn` juega los vuelos sola y avisa los cuadros lentos y la memoria; `pruebas/desarmar.tscn` saca las cosas de a una y mide cuánto pesa cada una.
+- **Sin probar:** en Windows ni en una placa de video real. Que esto fuera el cierre que vio el autor es una deducción.
+
+### El toque que faltaba: luz, guerra y detalle (0.42.0)
+
+Pedido del autor sobre la 0.41.0: "Más detalles, más ruido de guerra, más iluminación gráfico, le falta un toque y estaría."
+
+- **Luz.** El sol de la mañana bajó y quedó adelante a la izquierda (`Vuelo.atardecer`); las sombras de los cerros se volvieron a hornear para ese sol con `herramientas/generar_islas.py`: si se cambia uno, hay que cambiar el otro. Rayos entre las nubes, velo del lente y resplandor de las explosiones en `shaders/pelicula.gdshader`, manejados por `scripts/luz_de_vuelo.gd`. Lo que explota llama a `Vuelo.brillar` y además alumbra de verdad el suelo, el mar y los aviones.
+- **La batalla de alrededor** (`scripts/frente.gd`): once incendios con su humo en el valle (los chicos son camiones quemados), artillería que cae en las laderas, ametralladoras que le tiran a otros, granadas lejos y otra pareja de A-4B que pasa por arriba y en la bahía le pega al segundo buque. Nada de eso lastima al jugador.
+- **Ruido.** Un fondo de batalla de 26 segundos que no para y ráfagas lejanas, hechos con las grabaciones del juego. Con un misil cerca todo eso baja: el misil queda unos 8 dB por arriba.
+- **Inventado por Claude, falta que el autor lo apruebe:** los incendios del valle, los camiones, la otra pareja de aviones y su ataque al segundo buque. No representan un día ni un lugar.
+
+### Que se escuche y se vea real (0.41.0)
+Pedido del autor después de la 0.40.0: "sigue faltando más realismo, más gráficos, más detalles que se noten, más cosas como el ruido del misil, cualquier cosa es el ruido".
+- **El misil:** se oye salir (tarda lo que tarda el sonido en llegar), el motor cambia de tono según se acerca o se aleja, y al pasar pegado hay un chasquido y un zumbido. Al explotar cerca, tiembla todo (`scripts/misil_antiaereo.gd`).
+- **El avión:** la turbina y el viento cambian con la velocidad, la altura y las fuerzas G. La chapa vibra, el piloto respira en la máscara más agitado cuando lo corren, y cada golpe suena en el fuselaje y en el vidrio. Desde la cabina, lo de afuera llega apagado; con V se oye entero (`scripts/ruidos_vuelo.gd`).
+- **La batalla:** cañones antiaéreos, balas que pasan zumbando, cañones de los buques y columnas de agua, con grabaciones reales (`herramientas/mezclar_vuelo.py`).
+- **La cabina:** marcos oscuros y gastados, espejos que reflejan, el vidrio se raja con los golpes, chispas y una luz roja.
+- **El valle:** los que tiran se ven: cañones dobles que apuntan, bolsas de arena, gente, carpa y cajones (`scripts/puesto.gd`). La tierra vuela donde pegan. Las paredes de los cerros son de piedra con repisas y rajaduras.
+- **La bahía:** lanchas de desembarco con gente y estela, un helicóptero con una carga colgando y humo en la costa (`scripts/bahia.gd`).
+- **Ojo:** muchas piezas nuevas en un mismo cuadro trabaron a Godot (quedaba congelado al entrar a la bahía). Por eso `PuestoAntiaereo.juntar` las une en una malla. Después de agregar cosas hay que probar con el dibujo prendido; sin dibujo no aparece.
+- **Decidido por Claude, falta que el autor lo apruebe:** las lanchas, el helicóptero, los puestos y el aviso sonoro del misil. El aviso es del juego: no está comprobado que el A-4B tuviera uno.
+- **Sin probar:** la mezcla de oído y la velocidad en una placa de video real.
+
+### Más realismo en las escenas 2 y 3 (0.40.0)
+Pedido del autor después de la 0.39.0: "Más realismo, más gráficos, más detalles que se noten, más cosas, necesito que se hagan bien las cosas".
+- **La cabina:** el vuelo empieza desde los ojos del piloto y con V se pasa a la vista de afuera; queda la que eligió el jugador (`scripts/cabina.gd`, `scripts/instrumentos.gd`). Los relojes muestran lo que hace el avión de verdad: velocidad, altura, horizonte, rumbo, trepada, fuerzas G, vueltas y temperatura, más luces de aviso. La mira se ve enfocada a lo lejos. La palanca, el acelerador y las manos se mueven con el mando. La armó Claude: los modelos de los aviones traen el interior vacío. No copia el tablero real de cada avión.
+- **La imagen:** volando se apaga el suavizado que promedia cuadros, que borroneaba el suelo y el mar, y se usa otro (MSAA y SMAA). Si la placa no llega, `scripts/rendimiento.gd` lo baja.
+- **Las islas:** el doble de puntos en cada sentido, quebradas y arroyos cavados por una simulación de lluvia, costillas de cuarcita y la sombra de un cerro sobre otro (`herramientas/generar_islas.py`). Van en pedazos de un kilómetro con dos calidades. El sol de la mañana está más bajo y de costado; si se cambia, hay que hacer de nuevo las sombras.
+- **El mar:** olas chicas, espuma en encaje donde rompe la ola y agua turquesa abajo.
+- **El fuego:** misiles que siguen al avión y se esquivan doblando fuerte o pegándose al agua (`scripts/misil_antiaereo.gd`), torretas de los buques que apuntan y tiran (`scripts/artilleria_naval.gd`), y una explosión con pedazos, estelas, segundas explosiones y humo negro que queda (`scripts/estallido.gd`). Después de soltar las bombas se ve el buque desde el agua.
+- **El cuatro:** antes del ataque le pegan y sigue echando humo. Es el que no contesta después.
+- **Decidido por Claude, falta que el autor lo apruebe:** los misiles, que al cuatro le peguen en la bahía, y empezar en la cabina. La velocidad y el giro de los misiles están pensados para que se puedan esquivar, no son los reales.
+- **Sin probar:** la velocidad en una placa de video real.
+
+### Más detalle en las escenas 2 y 3 (0.39.0)
+Pedido del autor después de la 0.38.0: "falta más mejoras, mejorar más gráfico, detalles más".
+- **El valle:** el suelo tiene pasto, turba y piedra nítidos de cerca (`shaders/islas.gdshader`), y arriba hay matas, piedras sueltas, ríos de piedra, peñascos, alambrados, ovejas y tres estancias (`scripts/paisaje.gd`). Todo es inventado y sale siempre igual.
+- **La bahía:** costa y cerros a los dos lados y al fondo, con el mismo relieve de las islas girado (`Vuelo.agregar_costa`).
+- **Los aviones:** humo del motor, vapor en las puntas de las alas al doblar y humo negro según el daño (`scripts/estelas.gd`); la tobera brilla y el aire caliente tiembla. Una luz de relleno que solo toca a los aviones evita que sean una sombra a contraluz.
+- **El aire:** cielo más azul, sombras de nubes en el suelo y el agua, chaparrones lejos en la escena 3 y gaviotas (`scripts/aves.gd`). A ras del agua, el vidrio se salpica.
+- **El fuego:** trazadoras finas, fogonazos en las bocas y nubes negras más tupidas.
+- **Sin probar:** la velocidad en una placa de video real. Lo más pesado son las matas y las nubes.
+
+### Cómo está hecha la escena 2
+Dura casi tres minutos y va de la escena 1 al repliegue. `escenas/el_cielo_en_guerra.tscn`, `scripts/el_cielo_en_guerra.gd` (hereda de la escena 1) y `scripts/vuelo.gd` (el cielo, el mar y los aviones).
+- **La ida (73 s, sin cortes de música):** cuatro A-4B salen de adentro de una nube, bajan por el manto y quedan a trece metros de las olas. Los planos caen con la música, que se corta en seco. Hasta la 0.37.0 no se veía ningún ataque; desde la 0.38.0 la bajada, el valle y la bahía se juegan.
+- **El silencio:** negro y radio. Contestan dos y tres; el cuatro no contesta.
+- **La vuelta:** al atardecer vuelven tres, y el lugar del cuarto queda vacío. No se cuenta qué le pasó.
+- **Martín:** la tarde del 12 de junio. El jugador sube el volumen de la radio, y los cuatro escuchan las noticias. Terminan mirando un cielo sin aviones.
+- El avión es el modelo del autor. Los cuatro llevan la misma matrícula (C-251), así que ningún plano muestra dos matrículas legibles a la vez.
+- **0.36.1 y 0.36.2, pedido del autor ("falta más aspecto realismo y colores", "los aviones", "colores en el cielo", "y la isla también"):** los aviones tienen pintura gastada, hollín, metal pelado, vidrio y piloto; el cielo, el mar y el atardecer tienen más color; al bajar aparecen las islas a la derecha, con cerros, pasto, turba, piedra y playas; y la tarde de Martín tiene luz baja y cálida. Las islas son inventadas: no copian un lugar exacto.
+- **Voces de la escuadrilla:** se probaron en la 0.36.3 con un audio del autor y no le gustaron ("sin voces, no me gustó", 30 de diciembre). La escena queda sin voces, solo con subtítulos.
+- **Audios de pilotos (0.37.0):** dos audios de 1982 que entregó el autor suenan de fondo arriba de las nubes, en la bajada y, fuerte, en el ataque. Entre "Desde acá, nadie habla" y el ataque no se oye nada. No están en el repositorio, que es público: se arman con `herramientas/traer_aviadores.sh`. Falta saber quién dio el permiso.
+- Las nubes son un volumen (`shaders/nubes.gdshader`) y el mar son olas con espuma (`shaders/oceano.gdshader`). **No se midió la velocidad en una placa de video real.**
+
+### Cómo está hecha la escena 5, La radio (0.44.0)
+`escenas/la_radio.tscn`, `scripts/la_radio.gd` (hereda de la escena 1) y `scripts/puesto_de_radio.gd` (el campamento). Dura unos cuatro minutos, sin música. Va entre San Carlos y el repliegue.
+- **Lugar:** el campamento al costado de la huella, el 12 de junio de 1982 al atardecer. El receptor en un puesto de bolsas de arena, la antena, la mesa con el croquis, los catres, la cocina, las carpas y las frazadas tendidas.
+- **Qué juega el jugador:** camina hasta Sosa; sigue el cable, levanta la antena y ata dos vientos; corre al parapeto cuando caen granadas (si no llega en 11 segundos, vuelve a intentar); gira la perilla (mouse o A y D) hasta encontrar la emisora y la sostiene; recorre el campamento y persigue la foto, que se vuela dos veces.
+- **Del autor, palabra por palabra:** las ocho líneas `puesto_1` a `puesto_8`, Beto que se sienta junto a Martín y la fotografía.
+- **Lo que queda para la escena 6:** la foto en la mano y el color que se pone cálido. Ahí termina.
+- **Escrito por Claude, falta que el autor lo apruebe:** la antena caída, las granadas, sintonizar, la foto que se vuela, la fecha, los objetivos, las líneas `antena_`, `sintonia_`, `foto_`, `mapa_`, `catres_`, `pava_` y `cartas_` (`iv_55` a `iv_68`). Lo que se entiende de la radio es ficción, no un comunicado real.
+- **El croquis** es propio, sin escala: los cerros están en su lugar aproximado y las curvas son inventadas.
+- Pruebas: `probar_radio` (entera, descubierto, perilla, espacio, cadena), `fotos_radio` y el jugador automático `jugar_radio.gd`.
+
+### Cómo está hecha la escena 3
+Dura casi tres minutos y medio y va de la escena 2 al repliegue. `escenas/el_atlantico_sur.tscn`, `scripts/el_atlantico_sur.gd` (hereda de la escena 2) y `scripts/mar_de_guerra.gd` (el mar, los aviones, el buque y el misil; hereda de `vuelo.gd`).
+- **Es algo que ya pasó.** Empieza en negro con el hundimiento del ARA General Belgrano (2 de mayo, 323 muertos) y la fecha: 4 de mayo de 1982, treinta y nueve días antes de la tarde de Martín. Martín no participa.
+- **Qué se ve:** dos Super Étendard pegados al agua; el Sheffield navegando; los aviones suben, uno suelta el misil y se van; el misil sobre las olas; una luz en el horizonte vista desde la cubierta; el golpe de lejos, con el sonido que llega después; el fuego; la tarde; el buque escorado; y el mismo mar, vacío.
+- **Tono:** sin música y sin festejo. No se ven heridos. Los muertos de los dos lados se nombran.
+- **La radio:** los cuatro, y las tres líneas del autor palabra por palabra.
+- **Simplificado:** los dos aviones tiraron un misil cada uno; acá se ve uno. El vuelo duró mucho más. El lugar exacto del agujero es el del modelo del autor, a estribor y al medio.
+- **Escrito por Claude, falta que el autor lo apruebe:** los carteles, la frase de la radio (`iv_43`) y el orden de las tomas.
+- Fuentes: [Armada Argentina](https://www.argentina.gob.ar/node/375532) (los aviones y Río Grande), [Belgrano](https://www.argentina.gob.ar/node/254433), [Parlamento británico](https://api.parliament.uk/historic-hansard/written-answers/2000/nov/10/falklands-war) (20 muertos), [Wikipedia](https://en.wikipedia.org/wiki/HMS_Sheffield_(D80)) (se hundió el 10 de mayo).
+- Pruebas: `probar_atlantico` (entera, espacio, cadena), `fotos_atlantico` y `ver_mar`.
+- **Escrito por Claude, falta que el autor lo apruebe:** las líneas `iv_29` a `iv_42`, los carteles, que falte un avión a la vuelta y la música. Lo que dice la radio de Martín es ficción, no un comunicado real.
+
+| Hecho que aparece | Fuente |
+|---|---|
+| El Grupo 5 de Caza voló con A-4B desde Río Gallegos, con reabastecimiento en vuelo | https://skyhawk.org/node/275 |
+| Los ataques se hacían muy bajo, sobre las olas | https://theaviationist.com/2012/05/25/hms-broadsword |
+| Murieron 55 integrantes de la Fuerza Aérea Argentina | https://www.argentina.gob.ar/node/313573 |
+
+- **Sin confirmar:** desde qué fecha llevaron los aviones las franjas amarillas que tiene el modelo.
+
+### El guion completo (del autor, palabra por palabra)
+Esta es la versión completa del capítulo IV, incorporando el cambio de escenario que decidimos: la escena 7 transcurre en Puerto Argentino y no volvemos a repetir otro combate en Monte Longdon.
+
+La campaña combina acción terrestre, aviación, guerra naval, exploración, personajes y acontecimientos históricos.
+
+Época: junio de 1982, con recuerdos de acontecimientos anteriores de la guerra.
+
+Duración objetivo: 40-50 minutos.
+
+Personajes principales: Martín, Beto, Ramón y Sosa.
+
+#### 1. ESCENA — DESPUÉS DE LA BATALLA
+La pantalla comienza en negro.
+
+Se escucha el viento, algunas comunicaciones de radio y pasos sobre las piedras.
+
+La cámara muestra lentamente el paisaje después de los acontecimientos del capítulo III.
+
+Martín está junto a Beto.
+
+BETO: — Martín... ¿estás bien?
+
+MARTÍN: — Sí. ¿Vos?
+
+BETO: — Estoy acá. Eso es lo importante.
+
+Sosa se acerca.
+
+SOSA: — Tenemos que mantenernos juntos. Nadie se separa del grupo.
+
+Ramón permanece sentado, mirando hacia el horizonte.
+
+MARTÍN: — Ramón, ¿qué te pasa?
+
+RAMÓN: — Nada... estoy pensando.
+
+El jugador recupera el control.
+
+Gameplay:
+- Explorar el entorno.
+- Conversar con los compañeros.
+- Observar objetos del escenario.
+- Escuchar comunicaciones ambientales.
+- Activar una secuencia narrativa al reunirse el grupo.
+
+#### 2. ESCENA — EL CIELO EN GUERRA
+La cámara abandona temporalmente a Martín.
+
+Comienza una secuencia cinematográfica sobre la aviación argentina durante la guerra.
+
+Se muestran aeronaves históricas, paisajes del Atlántico Sur y operaciones aéreas, con reconstrucción visual basada en fotografías y documentación histórica.
+
+El jugador presencia el contexto de la guerra desde otra perspectiva.
+
+Audio:
+- Motores de aviación.
+- Comunicaciones de radio.
+- Viento a gran altura.
+- Música cinematográfica original.
+
+La escena termina regresando a Martín, que escucha las noticias por radio.
+
+#### 3. ESCENA — EL ATLÁNTICO SUR
+Una reconstrucción histórica del episodio del HMS Sheffield.
+
+La secuencia presenta el contexto de la acción aeronaval argentina y el posterior impacto sobre el buque británico.
+
+La cámara muestra el mar, las aeronaves, los barcos y las consecuencias del ataque, sin convertirlo en una fantasía ni atribuirle a Martín una participación que no tuvo.
+
+Transición narrativa:
+
+La radio de Martín transmite noticias sobre las operaciones navales.
+
+BETO: — ¿Escuchaste eso?
+
+MARTÍN: — Sí...
+
+SOSA: — La guerra está pasando en todos lados.
+
+#### 4. ESCENA — SAN CARLOS
+Otra secuencia histórica, dedicada al desembarco británico en San Carlos.
+
+La cámara presenta:
+- Buques de transporte.
+- Helicópteros.
+- Aeronaves.
+- Humo sobre el mar.
+- Operaciones de rescate.
+- El movimiento de las fuerzas en la bahía.
+
+La escena debe transmitir la dimensión del conflicto.
+
+Importante: San Carlos ocurrió en mayo de 1982, antes de Monte Longdon. Por eso aparece como reconstrucción de un acontecimiento anterior, no como algo que sucede después del capítulo III.
+
+#### 5. ESCENA — LA RADIO
+Volvemos al campamento.
+
+Martín encuentra a Sosa intentando escuchar una transmisión.
+
+MARTÍN: — ¿Hay noticias?
+
+SOSA: — Pocas. Las comunicaciones no están funcionando bien.
+
+RAMÓN: — ¿Cuándo vamos a saber qué está pasando?
+
+SOSA: — Cuando tengamos información confirmada.
+
+Beto se sienta junto a Martín.
+
+BETO: — ¿Te acordás de lo que me dijiste?
+
+MARTÍN: — ¿Qué cosa?
+
+BETO: — Que cuando volvieras ibas a visitar a tu vieja.
+
+MARTÍN: — Me acuerdo.
+
+El jugador puede explorar el campamento y encontrar una fotografía.
+
+#### 6. ESCENA — EL RECUERDO
+Martín observa la fotografía de su familia.
+
+La pantalla cambia progresivamente de color.
+
+Vuelve a aparecer la casa de 1976.
+
+Su madre prepara el desayuno. Su padre lee el diario.
+
+Se escucha una conversación de aquella mañana.
+
+MADRE: — Martín, no te olvides de llevar tus cosas.
+
+MARTÍN: — ¡Ya voy, mamá!
+
+La cámara vuelve a 1982.
+
+Martín guarda la fotografía.
+
+Esta escena conecta directamente los capítulos II y IV.
+
+#### 7. ESCENA — PUERTO ARGENTINO
+Nuevo escenario
+
+Esta será una de las grandes incorporaciones del capítulo.
+
+Dejamos el paisaje montañoso y pasamos a un entorno urbano.
+
+La secuencia comienza con una transición que explica el desplazamiento del grupo y sitúa la escena en el contexto de los últimos días de la guerra. La cronología y la situación de la unidad deberán verificarse antes de fijar el traslado como hecho histórico.
+
+Diseño del mapa
+- Calles con edificios históricos.
+- Casas con interiores explorables.
+- Zona portuaria.
+- Puestos de comunicaciones.
+- Vehículos militares.
+- Personajes secundarios.
+- Objetos y documentos.
+- Efectos de viento, lluvia y niebla.
+
+Desarrollo narrativo
+
+Martín observa la ciudad.
+
+BETO: — Nunca pensé que terminaríamos acá.
+
+MARTÍN: — Es diferente a lo que imaginaba.
+
+RAMÓN: — ¿Creés que la gente de acá quiere que nos vayamos?
+
+SOSA: — No hagamos suposiciones. Estamos viviendo una situación que ninguno de nosotros eligió.
+
+El jugador puede recorrer el entorno, hablar con personajes secundarios y conocer la vida de la población local durante el conflicto.
+
+Gameplay adicional:
+- Exploración de calles.
+- Interacciones con civiles.
+- Búsqueda de objetos narrativos.
+- Conversaciones opcionales.
+- Cinemáticas ambientales.
+
+#### 8. ESCENA — LOS QUE FALTAN
+Martín y Beto conversan.
+
+MARTÍN: — ¿Te acordás cuando llegamos?
+
+BETO: — Sí. Pensábamos que todo iba a ser diferente.
+
+MARTÍN: — Éramos otros.
+
+BETO: — Seguimos siendo nosotros, Martín.
+
+La cámara muestra los objetos que quedaron en el campamento.
+
+El jugador encuentra una carta escrita por uno de los personajes secundarios.
+
+La historia empieza a mostrar las consecuencias de la guerra sin recurrir a escenas gráficas.
+
+#### 9. ESCENA — LA ÚLTIMA CONVERSACIÓN
+Los cuatro protagonistas se reúnen.
+
+RAMÓN: — ¿Qué van a hacer cuando volvamos?
+
+BETO: — Yo voy a comer hasta no poder más.
+
+MARTÍN: — No cambiás nunca.
+
+SOSA: — Yo voy a descansar. Hace demasiado tiempo que no descanso.
+
+RAMÓN: — Yo quiero ver a mis hermanos.
+
+Martín mira el horizonte.
+
+MARTÍN: — Yo quiero volver a desayunar con mis viejos.
+
+Silencio.
+
+La cámara muestra a los cuatro juntos.
+
+#### 10. ESCENA — LA DISTANCIA DE CASA
+La música original empieza a sonar.
+
+Martín saca la fotografía de su bolsillo.
+
+MARTÍN (PENSAMIENTO):
+
+— A veces uno no entiende cuánto significa su casa hasta que está demasiado lejos de ella.
+
+La cámara se aleja lentamente.
+
+La imagen se oscurece.
+
+FIN DEL CAPÍTULO IV
+
+Continuará en el Capítulo V.
+
+### Lo que hay que producir (del autor)
+**Bocetos de los escenarios.** Estos son los cuatro ambientes principales que necesitamos desarrollar visualmente.
+- Monte Longdon: Rocas, barro, pastizales, niebla y terreno irregular.
+- Puerto Argentino: Calles, casas, edificios, puerto e interiores.
+- Campamento: Radios, mapas, camas, mochilas y equipamiento.
+- Atlántico Sur: Mar dinámico, barcos, nubes, humo y efectos meteorológicos.
+
+**Personajes y animaciones.** Los cuatro personajes tienen que verse y comportarse de manera diferente.
+
+| Personaje | Animaciones necesarias |
+|---|---|
+| Martín | Caminar, correr, mirar, interactuar y expresar emociones |
+| Beto | Conversar, gesticular, sentarse y reaccionar |
+| Ramón | Mirar hacia abajo, caminar, conversar y expresar preocupación |
+| Sosa | Dar indicaciones, hablar por radio y reaccionar al entorno |
+
+Además, necesitamos sincronización labial, movimiento de cabeza, expresiones faciales y animaciones de transición.
+
+**Colores y dirección artística.** 1982 — Guerra. 1976 — Recuerdos. Explosiones y fuego. (El mensaje trajo los títulos sin la lista de colores.)
+
+**Sonido y música.** Necesitamos producir:
+- Voces argentinas naturales y diferenciadas.
+- Radio militar con interferencias.
+- Viento variable según el escenario.
+- Pasos diferentes sobre barro, piedras y superficies interiores.
+- Motores de aviones y barcos.
+- Lluvia y ambiente marítimo.
+- Música original para las escenas emocionales.
+- Audio espacial 3D para las conversaciones.
+
+**Conexión con el Capítulo V: EL FINAL DE UNA GUERRA.** El siguiente capítulo abordará los últimos días del conflicto, la rendición del 14 de junio de 1982 y lo que sucede con los cuatro compañeros.
+
+No adelantaremos sus destinos: queremos que el jugador los descubra durante la campaña.
+
 ## Tráiler
 
+- **Tráiler del avance (30 de diciembre de 2026), pedido del autor:** "un tráiler de todo el juego que hicimos hasta ahora", "el tráiler es cómo va el avance del juego", sin voces. Título del autor: MALVINAS, la historia de un soldado conscripto. Dura 1:51 y va de la cocina de 1976 a los aviones. No muestra el repliegue ni el 14 de junio, para no adelantar el final. Los carteles los escribió Claude.
+- `pruebas/limpio.tscn` corre cualquier escena de filmación y guarda los cuadros sin subtítulos ni carteles.
+- El primero (26 de diciembre) duraba un minuto y terminaba en la batalla; sus archivos están en el historial.
 - Un minuto, todo filmado dentro del juego. Primera mitad tranquila (1976, 1981, la llegada, el pozo) y segunda en la batalla de Longdon; la música es una milonga propia y cada corte cae en un compás.
 - Pasos: `pruebas/trailer_longdon.tscn` filma las tomas de Longdon cuadro por cuadro (usa `pruebas/toma.gd`, que sirve para cualquier escena), `herramientas/componer_trailer.py` hace la música y `herramientas/montar_trailer.py` corta, colorea, pone títulos y mezcla.
 - De ahí salió un arreglo del juego: `scripts/agarre.gd` cierra el pulgar y el índice de los compañeros sobre el fusil. De cerca se veía que no lo tenían.

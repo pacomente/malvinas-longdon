@@ -45,6 +45,8 @@ func _ready() -> void:
 		m.set_instance_transform(i, lugares[i])
 		m.set_instance_color(i, Color(azar.randf_range(0.75, 1.25), azar.randf_range(0.8, 1.15), azar.randf_range(0.7, 1.1)))
 	multimesh = m
+	add_to_group(Rendimiento.GRUPO_MATAS)
+	Rendimiento.ralear(self)
 
 
 ## Hojas finas que se doblan hacia afuera.

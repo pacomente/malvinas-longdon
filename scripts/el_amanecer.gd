@@ -5,6 +5,7 @@ extends LaDecision
 
 enum Rato { DESPIERTA, LO_QUE_QUEDO, LOS_CUATRO, LA_FOTO, FIN }
 
+const DESPUES_DE_LA_BATALLA := "res://escenas/despues_de_la_batalla.tscn"
 const AMANECE := "12 de junio de 1982, al amanecer"
 const LO_QUE_VIENE := "Capítulo IV\nLA DISTANCIA DE CASA"
 const FRENTE: Texture2D = preload("res://assets/texturas/foto_familia.jpg")
@@ -113,7 +114,7 @@ func _ocupar_lugares() -> void:
 		_mudar(i, MIRANDO[quien][0], MIRANDO[quien][1])
 		i.poner_red()
 		i.vapor = 0.0025
-		_apagar_ojos(i)
+		i.apagar_ojos()
 		i.cuerpo.tirita = 0.25
 		i.cuerpo.respira = 13.0
 		i.cuerpo.manias = false
@@ -129,20 +130,6 @@ func _ocupar_lugares() -> void:
 	ramon.cuerpo.pie_l = Vector3(0.16, 0.085, 0.64)
 	ramon.cuerpo.manos("juntas", 0.0)
 	_asentar_a_todos()
-
-
-## Con el sol tan bajo, el blanco de los ojos encandila.
-func _apagar_ojos(i: Interprete) -> void:
-	for m: MeshInstance3D in i.find_children("Cara", "MeshInstance3D", true, false):
-		for cual in m.mesh.get_surface_count():
-			var de := m.get_active_material(cual)
-			if de is BaseMaterial3D and "ojos" in (de.resource_name + m.mesh.surface_get_material(cual).resource_name):
-				var mio := de.duplicate() as BaseMaterial3D
-				mio.albedo_color = Color(0.46, 0.44, 0.42)
-				# El sol da de frente: con el brillo de siempre, el reflejo tapa el iris
-				mio.roughness = 0.55
-				mio.metallic_specular = 0.12
-				m.set_surface_override_material(cual, mio)
 
 
 func _al_sol(quien: String) -> Vector3:
@@ -677,7 +664,7 @@ func _la_voz() -> void:
 	create_tween().tween_property(_musica_de_casa, "volume_db", -46.0, 6.0).set_ease(Tween.EASE_IN)
 	await _esperar(5.5)
 	Decisiones.viene_del_amanecer = true
-	_pantalla.mostrar_final("Seguir: el repliegue", REPLIEGUE)
+	_pantalla.mostrar_final("Seguir: la distancia de casa", DESPUES_DE_LA_BATALLA)
 
 
 ## Despacio, sin cortar, hasta que en el cuadro quedan ella y él.

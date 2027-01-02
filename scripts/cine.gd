@@ -17,6 +17,9 @@ var _enfoca := 2.0
 ## La cámara acompaña a esa cara si se mueve.
 var _sigue: Interprete
 var _estaba := Vector3.ZERO
+## Lo que no se pierde de vista aunque la cámara lo pase de largo.
+var _mira: Node3D
+var _va_con: Node3D
 var _corre := Vector3.ZERO
 var _ruido := FastNoiseLite.new()
 var _tiempo := 0.0
@@ -58,11 +61,24 @@ func plano(desde: Vector3, hacia: Vector3, campo: float, foco: Variant, segundos
 	_dura = segundos
 	_va = 0.0
 	_sigue = null
+	_mira = null
+	_va_con = null
 	_corre = Vector3.ZERO
 	_quiere = 1.0
 	_enfoca = _a_cuanto()
 	make_current()
 	_acomodar(0.0)
+
+
+## Después de pedir el plano: la cámara queda quieta en el lugar y gira para no perder lo que pasa.
+func pasar_de_largo() -> void:
+	_mira = _foco as Node3D
+
+
+## Después de pedir el plano: la cámara va pegada a eso, como si volara al lado.
+func ir_con(que: Node3D, estaba: Vector3) -> void:
+	_va_con = que
+	_estaba = estaba
 
 
 ## Después de pedir el plano: que no se le escape esa cara.
@@ -108,6 +124,11 @@ func _acomodar(delta: float) -> void:
 	if _sigue:
 		_corre = _corre.lerp((_sigue.ojos() - _estaba) * 0.85, 1.0 - exp(-2.6 * delta))
 		lugar.origin += _corre
+	if _va_con:
+		lugar.origin += (_va_con.global_position - _estaba) * 0.93
+	if _mira:
+		lugar.origin = _de.origin.lerp(_a.origin, clampf(_va / _dura, 0.0, 1.0))
+		lugar.basis = Basis.looking_at(_mira.global_position + Vector3(9, 0, 14) - lugar.origin)
 	fov = lerpf(_campo.x, _campo.y, t)
 	# Con poco campo el mismo temblor se nota más
 	var mano := pulso * (0.35 if not Opciones.balanceo else 1.0) * fov / 40.0

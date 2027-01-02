@@ -237,6 +237,61 @@ Son capturas de movimiento de personas reales, de la base de Carnegie Mellon: "T
 - Cómo se encadenaron: `herramientas/heridos/LEEME.md`.
 - Las ocho animaciones que trajo el autor en `Soldado_Herido_Malvinas.zip` estuvieron en la 0.34.0 y ya no se usan.
 
+## La distancia de casa (0.35.0)
+- Avión por arriba de las nubes: "Jet fighter flyby over Bardenas Reales Spain", de JoanCalsina, CC0. https://freesound.org/s/851222/
+- Pasos sobre piedra: "Walking over talus on Keno Hill", de SoundsLikeYukon, CC0. https://freesound.org/s/819795/
+- Los dos se mezclan con `herramientas/mezclar_distancia.py`. Lugar, soldados, objetos, viento y radio: los mismos de Longdon y del repliegue.
+
+## La distancia de casa, escena 2 (0.36.0)
+- A-4B Skyhawk (assets/modelos/skyhawk.glb): modelo, texturas y pintura del autor del juego. Acá solo se achicaron las texturas.
+- Cabina y motor desde adentro: "G10-07-Constant Jet Noise - Interior", de craigsmith, CC0. https://freesound.org/s/437922/
+- Aviones que pasan cerca: "Fighter jets pass nearby", de PostProdDog, CC0. https://freesound.org/s/581098/
+- Música (assets/sonidos/musica_cielo.ogg y musica_cielo_vuelta.ogg): original, compuesta con herramientas/componer_cielo.py. Suena con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.
+- Radios de aviones de 1982 (assets/audio/Aviadores, no están en el repositorio): dos audios entregados por el autor el 30 de diciembre de 2026, que según el autor son reales y tiene permiso para usarlos en el juego. **Falta:** quién dio el permiso, cómo quiere figurar y la copia del mensaje. Se arman con herramientas/traer_aviadores.sh.
+- Buques HMS Sheffield, HMS Antelope y HMS Hermes: modelos hechos por el autor del juego, entregados el 30 de diciembre de 2026. El Sheffield está en la escena 3 del capítulo IV (assets/modelos/sheffield.glb, con las texturas achicadas por herramientas/preparar_buque.py). El Antelope está en la escena 2, en la bahía (assets/modelos/antelope.glb, achicado igual). El Hermes está en la escena 4, San Carlos.
+- Super Étendard y misil Exocet (assets/modelos/super_etendard.glb): hechos para el juego con herramientas/generar_super_etendard.py. Las chapas pintadas (assets/texturas/super_etendard_chapas.png), con herramientas/generar_chapas_super_etendard.py; la palabra ARMADA usa la letra Liberation Sans, licencia SIL OFL 1.1. Largo y envergadura, de https://argentina.gob.ar/armada/aviacion-naval/unidades/super-etendard
+- Sonidos de la escena 3, grabaciones CC0 1.0 de freesound.org mezcladas con herramientas/mezclar_distancia.py: "back of ferry boat.wav", mrmayo, https://freesound.org/s/74916/ (el mar); "ferry outside deck motor.wav", bruno.auzet, https://freesound.org/s/570907/ (la máquina del buque); "Rocket Thrust 02", LilMati, https://freesound.org/s/515122/ (el misil). El golpe en el casco está hecho por computadora.
+- Islas (assets/texturas/islas_*): propias, hechas con herramientas/generar_islas.py. Son un paisaje inventado, no un mapa.
+- Cabina de los aviones, instrumentos, misiles antiaéreos y explosiones de la 0.40.0 (scripts/cabina.gd, instrumentos.gd, misil_antiaereo.gd, estallido.gd): propios, hechos por código. No copian el tablero real.
+- Pintura gastada, vidrio y piloto del Skyhawk: propios, encima del modelo del autor (shaders/pintura_avion.gdshader, shaders/vidrio_cabina.gdshader).
+- Nubes y mar: propios (herramientas/generar_nubes.py, shaders/nubes.gdshader y shaders/oceano.gdshader).
+- Matas, alambrados, ovejas, estancias, gaviotas, chaparrones y estelas (0.39.0): propios, hechos por código (scripts/paisaje.gd, scripts/aves.gd, scripts/estelas.gd). Las piedras del valle son los mismos escaneos de Poly Haven que ya usa Longdon.
+- **Sonidos del vuelo (0.41.0, assets/audio/Vuelo)**, grabaciones CC0 1.0 de freesound.org (licencia vista en la página de cada una), cortadas y mezcladas con herramientas/mezclar_vuelo.py. Los recortes de partida están en herramientas/sonidos_base:
+  - El misil que sale: "M142 HIMARS Rocket Launch 8", de qubodup. https://freesound.org/s/854476/
+  - El motor del misil: "Rocket Launch Boost and Burning", de TheLittleCrow. https://freesound.org/s/774245/
+  - La turbina desde afuera: "Afterburner", de JSK_Productions. https://freesound.org/s/829068/
+  - Aviones que pasan: "Jet Plane 6", de clif_creates. https://freesound.org/s/251962/
+  - El estampido del misil que pasa: "G08-18-Aircraft-Sonic Boom", de craigsmith. https://freesound.org/s/437881/
+  - Explosiones: "massive explosion", de Hugofski. https://freesound.org/s/177556/
+  - Explosiones con pedazos: "S17-28 Large explosion with debris", de craigsmith. https://freesound.org/s/674899/
+  - Cañones antiaéreos: "Autocannon Three Shot Burst", de qubodup. https://freesound.org/s/854186/
+  - Cañones de los buques: "Navy Battleship Soundscape", de qubodup. https://freesound.org/s/162365/
+  - Cañones de los buques: "Howitzer", de qubodup. https://freesound.org/s/161343/
+  - Balas que pasan: "Bullet Fly By with Ricochet", de harrisonlace. https://freesound.org/s/886465/
+  - Balas que pasan: "Bullet Crack", de morganpurkis. https://freesound.org/s/386854/
+  - Golpes en el fuselaje: "Hard metal impact", de ronnyver. https://freesound.org/s/488589/
+  - Golpes en el fuselaje: "S31-15 Shooting gallery", de craigsmith. https://freesound.org/s/675951/
+  - El vidrio que se raja: "Hard Glass Impact", de deleted_user_3656686. https://freesound.org/s/418194/
+  - Columnas de agua: "Big Water Splash", de qubodup. https://freesound.org/s/442773/
+  - La turbina desde afuera: "Jet Fighter Views", de qubodup. https://freesound.org/s/162445/
+  - La chapa que vibra: "Metal Locker Low Rattle", de IENBA. https://freesound.org/s/849833/
+  - La respiración del piloto: "Heavy Breathing", de DataJuggler. https://freesound.org/s/750258/
+  - El aviso del misil: "Missile Lock Warning", de Qvantor. https://freesound.org/s/882940/
+  - El helicóptero: "Helicopter Fly By", de altfuture. https://freesound.org/s/175000/
+- Fondo de batalla y ráfagas lejanas de la 0.42.0 (guerra_fondo, rafaga_lejos_*): mezcla de mag_rafaga, explosion_lejos_* y explosion_media_*, cuyo origen está más arriba en este archivo. No hay grabaciones nuevas.
+- Incendios, trazadoras lejanas, rayos de sol y resplandores de la 0.42.0 (scripts/frente.gd, luz_de_vuelo.gd): propios, hechos por código. Los camiones quemados son el camión del juego.
+- **San Carlos (0.43.0).** El HMS Hermes (assets/modelos/hermes.glb) y el HMS Antelope son del autor del juego; las texturas del Hermes están achicadas con herramientas/preparar_buque.py, y casco_sin_numero.jpg es el casco de la Antelope con el número borrado, para las otras fragatas. Los transportes, la lancha, el helicóptero, los cajones, las carpas y los vehículos de la playa son propios, hechos por código con herramientas/generar_desembarco.py.
+- **Sonidos de San Carlos (0.43.0)**, CC0 1.0 de freesound.org (licencia vista en la página de cada una), mezclados con herramientas/mezclar_desembarco.py:
+  - El motor de la lancha: "boat Amazon ferry 2-deck diesel barge onboard loud4 engine", de kyles. https://freesound.org/s/450552/
+  - La fragata que se quema: "R30-09-Fires Burns Wood and Metal Crackling", de craigsmith. https://freesound.org/s/483323/
+  - La bomba contra la chapa: mezcla de golpe_metal y explosion_escombros, que ya están más arriba en este archivo.
+- **La radio (0.44.0).** El receptor, la antena, el farol, los catres, la mesa y la cocina (assets/modelos/puesto.glb) son propios, hechos por código con herramientas/generar_puesto.py. El croquis del mapa y la escala del receptor también, con herramientas/generar_papeles_puesto.py.
+- **Sonidos de La radio (0.44.0)**, CC0 1.0 de freesound.org, mezclados con herramientas/mezclar_puesto.py:
+  - La perilla entre emisoras: "Radio tuning-static-interference", de quantumriver. https://freesound.org/s/552160/
+  - La antena: "Metal pole, assembling, disassembling, metal pipe hits with ring.wav", de SpliceSound. https://freesound.org/s/188200/
+  - La lona al viento: "Strong wind in a tent, flies away at the end", de felix.blume. https://freesound.org/s/779150/
+- Cañones en tierra, lanchas, helicóptero y espejos de la 0.41.0 (scripts/puesto.gd, bahia.gd, shaders/espejo.gdshader): propios, hechos por código.
+
 ## Tráiler (el video, no el juego)
 
 - Música: original, compuesta con herramientas/componer_trailer.py. La guitarra y las cuerdas suenan con el banco de sonidos FluidR3 GM, de Frank Wen, licencia MIT.

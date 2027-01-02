@@ -67,6 +67,19 @@ func _poner_cara() -> void:
 	sucia.free()
 
 
+## A plena luz el brillo de los ojos tapa el iris y el blanco encandila.
+func apagar_ojos() -> void:
+	for m: MeshInstance3D in find_children("Cara", "MeshInstance3D", true, false):
+		for cual in m.mesh.get_surface_count():
+			var de := m.get_active_material(cual)
+			if de is BaseMaterial3D and "ojos" in (de.resource_name + m.mesh.surface_get_material(cual).resource_name):
+				var mio := de.duplicate() as BaseMaterial3D
+				mio.albedo_color = Color(0.46, 0.44, 0.42)
+				mio.roughness = 0.55
+				mio.metallic_specular = 0.12
+				m.set_surface_override_material(cual, mio)
+
+
 ## Tierra y hollín, distintos en cada uno.
 func _ensuciar(malla: Mesh) -> void:
 	var piel_ := malla.surface_get_material(0).duplicate() as StandardMaterial3D

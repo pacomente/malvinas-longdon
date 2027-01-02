@@ -30,6 +30,7 @@ var _cambio_objetivo: Tween
 @onready var _pausa: Control = $Pausa
 @onready var _seguir: Button = $Pausa/Botones/Seguir
 @onready var _balanceo: CheckButton = $Pausa/Botones/Balanceo
+@onready var _ajustes: Ajustes = $Pausa/Ajustes
 
 
 func _ready() -> void:
@@ -42,6 +43,8 @@ func _ready() -> void:
 	_seguir.pressed.connect(pausar.bind(false))
 	_balanceo.button_pressed = Opciones.balanceo
 	_balanceo.toggled.connect(_al_cambiar_balanceo)
+	($Pausa/Botones/Ajustes as Button).pressed.connect(_abrir_ajustes)
+	_ajustes.cerrado.connect(_al_cerrar_ajustes)
 	($Pausa/Botones/DeNuevo as Button).pressed.connect(_empezar_de_nuevo)
 	($Pausa/Botones/Siguiente as Button).pressed.connect(_ir_a_siguiente)
 	($Pausa/Botones/Inicio as Button).pressed.connect(_ir_a.bind(Capitulo.INICIO))
@@ -66,7 +69,20 @@ func _notification(que: int) -> void:
 		pausar(true)
 
 
+func _abrir_ajustes() -> void:
+	($Pausa/Botones as Control).hide()
+	_ajustes.abrir()
+
+
+func _al_cerrar_ajustes() -> void:
+	($Pausa/Botones as Control).show()
+	($Pausa/Botones/Ajustes as Button).grab_focus()
+
+
 func pausar(si: bool) -> void:
+	# Cambiar de ventana con los ajustes abiertos no los cierra
+	if si and _ajustes.visible:
+		return
 	get_tree().paused = si
 	_pausa.visible = si
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if si else Input.MOUSE_MODE_CAPTURED
@@ -140,6 +156,7 @@ func mostrar_final(siguiente := "", escena := "") -> void:
 	_termino = true
 	_seguir.hide()
 	_balanceo.hide()
+	($Pausa/Botones/Ajustes as Button).hide()
 	(_pausa as ColorRect).color.a = 0.0
 	($Pausa/Botones as Control).position.y += 230.0
 	_siguiente = escena

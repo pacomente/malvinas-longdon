@@ -105,4 +105,5 @@ func _poner(malla: Mesh, donde: Array, material: Material) -> void:
 	nodo.multimesh = m
 	nodo.material_override = material
 	nodo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	nodo.add_to_group(Rendimiento.GRUPO_MATAS)
 	add_child(nodo)

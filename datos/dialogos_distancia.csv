@@ -1,0 +1,69 @@
+id,personaje,texto,segundos,sigue,voz
+beto_1,Beto,Martín... ¿estás bien?,2.8,,iv_01_beto_martin_estas_bien
+beto_2,Martín,Sí. ¿Vos?,2.2,,iv_02_martin_si_vos
+beto_3,Beto,Estoy acá. Eso es lo importante.,3.4,,iv_03_beto_estoy_aca
+sosa_1,Sosa,Tenemos que mantenernos juntos. Nadie se separa del grupo.,4.6,,iv_04_sosa_mantenernos_juntos
+ramon_1,Martín,"Ramón, ¿qué te pasa?",2.6,,iv_05_martin_ramon_que_te_pasa
+ramon_2,Ramón,Nada... estoy pensando.,3.4,,iv_06_ramon_estoy_pensando
+con_beto_1,Beto,Me quedó un zumbido. De este lado nomás.,3.4,con_beto_2,iv_07_beto_un_zumbido
+con_beto_2,Martín,¿Te duele?,1.8,con_beto_3,iv_08_martin_te_duele
+con_beto_3,Beto,"No. Es como la tele, cuando termina la programación.",3.8,,iv_09_beto_como_la_tele
+con_ramon_1,Ramón,¿Para qué lado queda tu casa?,2.8,con_ramon_2,iv_10_ramon_para_que_lado
+con_ramon_2,Martín,"Para allá, creo.",2.4,con_ramon_3,iv_11_martin_para_alla_creo
+con_ramon_3,Ramón,La mía también.,3.0,,iv_12_ramon_la_mia_tambien
+con_sosa_1,Martín,¿Qué hacemos?,2.0,con_sosa_2,iv_13_martin_que_hacemos
+con_sosa_2,Sosa,Esperar la orden.,2.4,con_sosa_3,iv_14_sosa_esperar_la_orden
+con_sosa_3,Martín,¿Y si no llega?,2.0,con_sosa_4,iv_15_martin_y_si_no_llega
+con_sosa_4,Sosa,"Entonces decido yo. Pero los cuatro, juntos.",3.8,,iv_16_sosa_entonces_decido_yo
+radio_1,Radio,"Puesto dos, puesto dos... conteste.",3.4,radio_2,iv_17_radio_puesto_dos
+radio_2,Radio,"Puesto dos, si me escucha... conteste.",3.6,radio_3,iv_18_radio_si_me_escucha
+radio_3,Martín,No contesta nadie.,2.6,,iv_19_martin_no_contesta_nadie
+mochila_1,Martín,Dejaron todo. Hasta la manta.,3.4,,iv_20_martin_hasta_la_manta
+borcegos_1,Martín,Los puso a secar.,2.6,borcegos_2,iv_21_martin_los_puso_a_secar
+borcegos_2,Martín,Y no volvió a buscarlos.,3.0,,iv_22_martin_no_volvio_a_buscarlos
+monte_1,Martín,Desde acá parece chico.,3.2,,iv_23_martin_desde_aca_parece_chico
+juntarse_1,Sosa,Vengan. Los tres.,2.4,,iv_24_sosa_vengan_los_tres
+avion_1,Sosa,Quietos. Escuchen.,2.6,,iv_25_sosa_quietos_escuchen
+avion_2,Beto,¿Es nuestro?,2.0,,iv_26_beto_es_nuestro
+avion_3,Sosa,Va por arriba de las nubes. No se ve.,3.4,,iv_27_sosa_va_por_arriba
+avion_4,Ramón,Va para el mar.,3.4,,iv_28_ramon_va_para_el_mar
+cielo_1,Guía,"Escuadrilla, bajamos.",2.6,cielo_2,iv_29_guia_bajamos
+cielo_2,Dos,Dos.,1.2,cielo_3,iv_30_dos_dos
+cielo_3,Tres,Tres.,1.2,cielo_4,iv_31_tres_tres
+cielo_4,Cuatro,Cuatro.,1.6,,iv_32_cuatro_cuatro
+cielo_5,Guía,"Desde acá, nadie habla.",3.0,,iv_33_guia_nadie_habla
+vuelta_1,Dos,"Dos, acá.",2.0,,iv_34_dos_aca
+vuelta_2,Tres,Tres.,1.6,,iv_35_tres_a_la_vuelta
+vuelta_3,Guía,Cuatro.,1.8,,iv_36_guia_cuatro
+vuelta_4,Guía,"Cuatro, contestá.",2.6,,iv_37_guia_cuatro_contesta
+noticias_1,Radio,...continúan las operaciones aéreas sobre las islas...,4.0,,iv_38_radio_continuan_las_operaciones
+noticias_2,Radio,...nuestros aviones regresaron a sus bases...,3.8,,iv_39_radio_regresaron_a_sus_bases
+noticias_3,Beto,¿Todos?,2.0,,iv_40_beto_todos
+noticias_4,Martín,No dijo.,2.4,,iv_41_martin_no_dijo
+noticias_5,Ramón,El de hoy todavía no volvió a pasar.,3.6,,iv_42_ramon_todavia_no_volvio
+naval_1,Radio,...operaciones navales en el Atlántico Sur...,3.8,,iv_43_radio_operaciones_navales
+naval_2,Beto,¿Escuchaste eso?,2.2,,iv_44_beto_escuchaste_eso
+naval_3,Martín,Sí...,2.0,,iv_45_martin_si
+naval_4,Sosa,La guerra está pasando en todos lados.,3.4,,iv_46_sosa_en_todos_lados
+puesto_1,Martín,¿Hay noticias?,2.0,,iv_47_martin_hay_noticias
+puesto_2,Sosa,Pocas. Las comunicaciones no están funcionando bien.,4.2,,iv_48_sosa_pocas
+puesto_3,Ramón,¿Cuándo vamos a saber qué está pasando?,3.0,,iv_49_ramon_cuando_vamos_a_saber
+puesto_4,Sosa,Cuando tengamos información confirmada.,3.2,,iv_50_sosa_informacion_confirmada
+puesto_5,Beto,¿Te acordás de lo que me dijiste?,2.8,,iv_51_beto_te_acordas
+puesto_6,Martín,¿Qué cosa?,1.8,,iv_52_martin_que_cosa
+puesto_7,Beto,Que cuando volvieras ibas a visitar a tu vieja.,3.6,,iv_53_beto_visitar_a_tu_vieja
+puesto_8,Martín,Me acuerdo.,2.2,,iv_54_martin_me_acuerdo
+antena_1,Sosa,"Se volteó la antena. Seguí el cable y levantala, que yo pruebo de acá.",4.6,,iv_55_sosa_se_volteo_la_antena
+antena_2,Sosa,¡Ahí entra algo! ¡Volvé!,2.4,,iv_56_sosa_ahi_entra_algo
+antena_3,Ramón,¡Cuerpo a tierra! ¡Metete en las bolsas!,2.6,,iv_57_ramon_cuerpo_a_tierra
+antena_4,Sosa,Ya pasó. ¿Están bien?,2.4,antena_5,iv_58_sosa_ya_paso
+antena_5,Ramón,Acá estamos.,1.8,,iv_59_ramon_aca_estamos
+sintonia_1,Sosa,"Yo escucho. Vos movele la perilla, despacito.",3.2,,iv_60_sosa_movele_la_perilla
+sintonia_2,Radio,...a todas las unidades... mantengan la posición... aguarden...,4.6,,iv_61_radio_a_todas_las_unidades
+sintonia_3,Sosa,Se cortó.,1.8,,iv_62_sosa_se_corto
+foto_1,Martín,La foto... No la tengo.,2.8,,iv_63_martin_no_la_tengo
+foto_2,Martín,Acá estabas.,2.2,,iv_64_martin_aca_estabas
+mapa_1,Martín,Sosa marcó dónde estuvimos. En el papel parece cerca.,4.0,,iv_65_martin_en_el_papel
+catres_1,Martín,Hace cuánto que no duermo en una cama.,3.0,,iv_66_martin_una_cama
+pava_1,Martín,Todavía está caliente. Yerba no queda.,3.0,,iv_67_martin_yerba_no_queda
+cartas_1,Martín,Las cartas siguen secas.,2.4,,iv_68_martin_las_cartas
