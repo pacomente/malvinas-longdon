@@ -35,7 +35,7 @@ func _atlantico() -> void:
 	var sube: bool = "Subí" in (escena.get_node("Pantalla/Objetivo") as Label).text
 	altura = 92.0 if sube and (escena._paso == 1 or escena._a_cuanto_esta() < ElAtlanticoSur.LEJOS[2]) else 15.0
 	piloto.set_meta("tira", t.trabado and escena._a_cuanto_esta() < 7600.0)
-	if escena._mar.misil.visible:
+	if escena._mar.misil.visible and "vuelta" in (escena.get_node("Pantalla/Objetivo") as Label).text:
 		rumbo = -2.6
 		altura = 14.0
 
