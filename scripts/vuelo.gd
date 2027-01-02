@@ -83,6 +83,8 @@ var estelas: Estelas
 var _buques: Array[Node3D] = []
 
 
+## Con qué altura y qué hora se pintó el cielo por última vez.
+var _iluminado := Vector3.INF
 ## Lo que está explotando.
 var brillos: Array[Dictionary] = []
 
@@ -691,6 +693,12 @@ func _formar(i: int, va: Vector3, rolido: float, tiembla: Vector3, delta: float)
 func _iluminar(ojo: float) -> void:
 	var arriba := smoothstep(BASE - 60.0, TECHO, ojo)
 	var tarde := _atardece
+	# Tocar el cielo obliga a la placa a calcular de nuevo todos los reflejos: solo cuando de verdad cambió
+	var bajo := clampf(ojo / BASE, 0.0, 1.0)
+	var hay := Vector3(arriba, tarde, bajo)
+	if hay.distance_to(_iluminado) < 0.002:
+		return
+	_iluminado = hay
 	var alto := Color(0.10, 0.26, 0.55).lerp(Color(0.10, 0.20, 0.46), tarde)
 	var borde := Color(0.58, 0.74, 0.90).lerp(Color(0.88, 0.56, 0.42), tarde)
 	var gris := Color(0.27, 0.47, 0.74)
@@ -704,7 +712,7 @@ func _iluminar(ojo: float) -> void:
 	aire.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	aire.ambient_light_energy = lerpf(0.82, 0.85, arriba)
 	aire.fog_light_color = _cielo.sky_horizon_color
-	aire.fog_density = lerpf(lerpf(0.000060, 0.00004, clampf(ojo / BASE, 0.0, 1.0)), 0.00001, arriba)
+	aire.fog_density = lerpf(lerpf(0.000060, 0.00004, bajo), 0.00001, arriba)
 	aire.fog_sky_affect = lerpf(0.35, 0.0, arriba)
 	_nubes.set_shader_parameter("lejos", _cielo.sky_horizon_color.lerp(Color(0.80, 0.85, 0.90).lerp(Color(0.42, 0.44, 0.60), tarde), lerpf(0.22, 0.62, tarde) * arriba))
 	_nubes.set_shader_parameter("cubre", lerpf(0.500, 0.62, arriba))

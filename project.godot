@@ -4,15 +4,15 @@ config_version=5
 
 config/name="Malvinas"
 config/description="Juego narrativo en primera persona: La Plata 1976-1982 y Monte Longdon."
-config/version="0.42.2"
+config/version="0.42.3"
 run/main_scene="res://escenas/inicio.tscn"
-run/flush_stdout_on_print=true
 config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
 
 [autoload]
 
+Registro="*res://scripts/registro.gd"
 Opciones="*res://scripts/opciones.gd"
 Inventario="*res://scripts/inventario.gd"
 Decisiones="*res://scripts/decisiones.gd"
@@ -21,6 +21,7 @@ Sonidos="*res://scripts/sonidos.gd"
 
 [debug]
 
+file_logging/enable_file_logging.pc=false
 gdscript/warnings/untyped_declaration=1
 
 [display]

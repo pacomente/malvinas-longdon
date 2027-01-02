@@ -28,10 +28,14 @@ float nube(vec3 p, bool fina) {
 	}
 	vec3 q = p + avance;
 	float g = textureLod(volumen, q / vec3(3400.0, 2100.0, 3400.0), 0.0).r;
-	float n = textureLod(volumen, q / 1150.0, 0.0).r;
 	// Abajo es un piso parejo; arriba, copetes
 	float forma = smoothstep(0.0, 0.10, h) * (1.0 - smoothstep(0.25, 1.0, h) * 0.85);
-	float d = g * 0.58 + n * 0.42 - (1.0 - cubre * forma);
+	float falta = 1.0 - cubre * forma;
+	// Aunque el detalle fuera el más espeso, acá no hay nube: no hace falta leerlo
+	if (g * 0.58 + 0.42 <= falta) {
+		return 0.0;
+	}
+	float d = g * 0.58 + textureLod(volumen, q / 1150.0, 0.0).r * 0.42 - falta;
 	if (fina && d > -0.12) {
 		d -= (1.0 - textureLod(volumen, q / 260.0, 0.0).g) * 0.17;
 		// De cerca, los bordes se deshilachan
