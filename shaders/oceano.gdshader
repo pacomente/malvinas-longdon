@@ -18,6 +18,8 @@ uniform vec2 buque_mide = vec2(62.0, 7.0);
 uniform vec3 sol = vec3(0.0, 0.5, -1.0);
 uniform vec3 sol_color : source_color = vec3(1.0, 0.95, 0.88);
 uniform float brillo = 1.0;
+/// Lo que pasa a ras y deja un camino blanco: lugar (x, z), rumbo y cuánto. Ver scripts/surcos.gd.
+uniform vec4 surcos[3];
 
 varying vec2 punto;
 varying vec2 suelto;
@@ -126,6 +128,23 @@ void fragment() {
 		float helices = smoothstep(buque_mide.y - 1.0 + atras * 0.022, 2.0, lado) * smoothstep(-12.0, 2.0, atras - buque_mide.x * 2.0) * exp(-max(atras - buque_mide.x * 2.0, 0.0) / 420.0);
 		float blanca = max(max(bigote * 1.1, pegada), helices) * estela;
 		e = max(e * (1.0 - helices * 0.4 * estela), smoothstep(0.42, 0.86, blanca * 0.62 + roto * 0.62 * step(0.01, blanca)));
+	}
+	for (int i = 0; i < 3; i++) {
+		if (surcos[i].w > 0.0) {
+			vec2 d = suelto - surcos[i].xy;
+			vec2 va = -vec2(sin(surcos[i].z), cos(surcos[i].z));
+			float atras = -dot(d, va);
+			if (atras > 0.0 && atras < 620.0) {
+				float lado = abs(dot(d, vec2(-va.y, va.x)));
+				float ancho = 1.8 + atras * 0.020;
+				float roto = texture(ruido, p * 0.06).r * 0.55 + texture(ruido, p * 0.21).r * 0.45;
+				// Un lomo blanco al medio y los dos bordes que se abren
+				float medio = smoothstep(ancho, ancho * 0.25, lado) * exp(-atras / 170.0);
+				float bordes = smoothstep(1.6 + atras * 0.012, 0.0, abs(lado - ancho * 1.5)) * exp(-atras / 90.0) * 0.7;
+				float sopla = max(medio, bordes) * smoothstep(3.0, 20.0, atras) * surcos[i].w;
+				e = max(e, smoothstep(0.46, 0.84, sopla * 0.66 + roto * 0.62 * step(0.02, sopla)));
+			}
+		}
 	}
 	// En lo alto de la ola el agua es fina y deja pasar la luz
 	float fino = smoothstep(0.2, 2.9, cresta);

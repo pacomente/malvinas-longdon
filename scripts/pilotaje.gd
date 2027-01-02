@@ -64,8 +64,10 @@ func _ready() -> void:
 	add_child(_capa)
 	_capa.add_child(tablero)
 	_capa.hide()
-	_rocio = _agua_que_levanta(260, 1.1, 5.5, 0.30)
-	_surco = _agua_que_levanta(200, 2.4, 8.0, 0.22)
+	_rocio = agua_que_levanta(260, 1.1, 5.5, 0.30)
+	_surco = agua_que_levanta(200, 2.4, 8.0, 0.22)
+	add_child(_rocio)
+	add_child(_surco)
 	Sonidos.temblo.connect(sacudir)
 
 
@@ -285,7 +287,7 @@ func _salpicar(alto: float) -> void:
 		m.initial_velocity_max = vuelo.rapidez * 1.0
 
 
-func _agua_que_levanta(cuantas: int, dura: float, ancho: float, tapa: float) -> GPUParticles3D:
+static func agua_que_levanta(cuantas: int, dura: float, ancho: float, tapa: float) -> GPUParticles3D:
 	var p := GPUParticles3D.new()
 	p.amount = cuantas
 	p.lifetime = dura
@@ -316,5 +318,4 @@ func _agua_que_levanta(cuantas: int, dura: float, ancho: float, tapa: float) -> 
 	papel.material = mat
 	p.draw_pass_1 = papel
 	p.visibility_aabb = AABB(Vector3(-600, -60, -600), Vector3(1200, 160, 1200))
-	add_child(p)
 	return p
