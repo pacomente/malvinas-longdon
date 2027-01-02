@@ -485,6 +485,9 @@ func _el_fuego() -> void:
 	await _pausa(6.0)
 	# A la tarde sigue ardiendo
 	_mar.atardecer(1.0)
+	# El Arrow, al costado, tira agua sobre el incendio
+	_cine.plano(Vector3(-75, 20, -60), Vector3(-16, 11, 8), 44.0, _vuelo, 7.0, Vector3(-62, 18, -74), Vector3(-17, 11, 4))
+	await _pausa(5.5)
 	_cine.plano(Vector3(-330, 16, 400), Vector3(40, 62, 0), 42.0, _vuelo, 15.0, Vector3(-350, 24, 380), Vector3(45, 64, 0))
 	await _pausa(2.0)
 	_subtitular(LOS_MUERTOS)
