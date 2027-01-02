@@ -758,10 +758,11 @@ El autor la pidió como reconstrucción de algo anterior a Longdon: transportes,
 - **Código:** `scripts/san_carlos.gd` (la escena), `scripts/bahia_san_carlos.gd` (el lugar, los buques, la noche y el alba), `scripts/flota.gd` (lanchas, helicópteros, transportes y gente), `scripts/averia.gd` (el agujero, el fuego y el humo de un buque, también los del Sheffield), `scripts/desembarcado.gd`. Modelos: `herramientas/generar_desembarco.py`. Sonidos: `herramientas/mezclar_desembarco.py`.
 - **Pruebas:** `probar_san_carlos` (entera, espacio, cadena), `fotos_san_carlos` (PARTE=hermes, desembarco, vuelo, bombas, noche, rescate, alba) y `pesar`, que mide cuánto cuesta dibujar cada cosa de la bahía.
 
-### Más liviano en una placa integrada (0.42.3)
+### Más liviano en una placa integrada (0.42.4)
 Pedido del autor: "solo hay q optimizar y que no pierda los graficos". Con Direct3D 12 el juego ya no se cierra en su PC, pero anotaba errores en cada cuadro (24 GB de registro).
 - **El tablero de la cabina** (`scripts/instrumentos.gd`): lo fijo se pinta una sola vez en una lámina. En el valle, los pedidos a la placa bajan de 1875 a 695 por cuadro, y la imagen es la misma.
 - **El cielo** se vuelve a calcular solo cuando cambia la altura o la hora (`Vuelo._iluminar`), y las nubes no leen el detalle donde no hay nube.
+- **Corregido en la 0.42.4:** en la 0.42.3 el atardecer de la escena 3 se iba corriendo de color, porque `MarDeGuerra._iluminar` mezclaba sobre lo ya mezclado.
 - **Placa integrada** (`scripts/rendimiento.gd`): arranca con MSAA 2x y resolución 0.72 con FSR, que es adonde llegaba sola. Piloteando la resolución no sube.
 - **Registro propio** (`scripts/registro.gd`): `registro.txt`, corto, con la placa, los cuadros por segundo y los primeros errores distintos. Al pasar 400 errores deja de anotarlos. El `godot.log` queda apagado, y los que ocupen más de 20 MB se borran al abrir el juego.
 - `pruebas/guiones.tscn` mide cuánto tarda el código de cada cosa.
