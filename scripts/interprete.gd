@@ -153,6 +153,24 @@ func _calzar_casco() -> void:
 	m.skeleton = equipo.skeleton
 
 
+## Las versiones con menos caras que trae esa malla para verse de lejos. Al rehacer una malla hay que pasárselas: si no, se dibuja siempre entera.
+static func lejanas(de: Mesh, s: int) -> Dictionary:
+	var superficie := RenderingServer.mesh_get_surface(de.get_rid(), s)
+	var chica: bool = superficie.vertex_count <= 65536
+	var todas := {}
+	for l: Dictionary in superficie.get("lods", []):
+		var bytes: PackedByteArray = l.index_data
+		var caras := PackedInt32Array()
+		if chica:
+			caras.resize(bytes.size() / 2)
+			for i in caras.size():
+				caras[i] = bytes.decode_u16(i * 2)
+		else:
+			caras = bytes.to_int32_array()
+		todas[l.edge_length] = caras
+	return todas
+
+
 static func _con_el_casco_corrido(cuanto: Vector3) -> ArrayMesh:
 	var malla := ArrayMesh.new()
 	for s in _sin_barbijo.get_surface_count():
@@ -160,7 +178,7 @@ static func _con_el_casco_corrido(cuanto: Vector3) -> ArrayMesh:
 		var material := _sin_barbijo.surface_get_material(s)
 		if material.resource_name == "casco":
 			a[Mesh.ARRAY_VERTEX] = Transform3D(Basis.IDENTITY, cuanto) * (a[Mesh.ARRAY_VERTEX] as PackedVector3Array)
-		malla.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, _formato(a))
+		malla.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], lejanas(_sin_barbijo, s), _formato(a))
 		malla.surface_set_material(s, material)
 	return malla
 
@@ -200,7 +218,7 @@ static func _pelo_adentro(rostro: Mesh, equipo: Mesh, pasa: Transform3D, baja: V
 					for i in suyos.size():
 						suyos[i] += corre[i]
 					forma[Mesh.ARRAY_VERTEX] = suyos
-		malla.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, formas_, {}, _formato(a))
+		malla.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, formas_, lejanas(de, s), _formato(a))
 		malla.surface_set_material(s, de.surface_get_material(s))
 	return malla
 
@@ -225,6 +243,7 @@ static func _separar_barbijo(de: Mesh, atado: Skin) -> void:
 	_sin_barbijo = ArrayMesh.new()
 	for s in de.get_surface_count():
 		var a := de.surface_get_arrays(s)
+		var lejos := lejanas(de, s)
 		if s == 0:
 			var huesos: PackedInt32Array = a[Mesh.ARRAY_BONES]
 			var pesos: PackedFloat32Array = a[Mesh.ARRAY_WEIGHTS]
@@ -244,7 +263,14 @@ static func _separar_barbijo(de: Mesh, atado: Skin) -> void:
 					queda.append_array(todos.slice(k, k + 3))
 			_barbijo = _solo(a, cinta)
 			a[Mesh.ARRAY_INDEX] = queda
-		_sin_barbijo.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, _formato(a))
+			for cuanto: float in lejos:
+				var suyas := PackedInt32Array()
+				var antes: PackedInt32Array = lejos[cuanto]
+				for k in range(0, antes.size(), 3):
+					if not suyo.call(antes[k]):
+						suyas.append_array(antes.slice(k, k + 3))
+				lejos[cuanto] = suyas
+		_sin_barbijo.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], lejos, _formato(a))
 		_sin_barbijo.surface_set_material(s, de.surface_get_material(s))
 
 

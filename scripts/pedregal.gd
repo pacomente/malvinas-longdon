@@ -7,6 +7,8 @@ const GRANO: Texture2D = preload("res://assets/texturas/rock_boulder_dry_diff.jp
 const GRANO_RELIEVE: Texture2D = preload("res://assets/texturas/rock_boulder_dry_nor.jpg")
 ## Metros de cada parche: los que no se ven no se dibujan, y los lejanos se dibujan con menos caras.
 const PARCHE := 18.0
+## Las piedras grandes pasan antes a la versión con menos caras: con el relieve pintado encima no se nota.
+const DETALLE := 0.5
 ## Las que son solo pedregal.
 const CHICAS: Array[String] = ["Piedra", "Cascote", "Astilla"]
 
@@ -51,6 +53,7 @@ func _poner(malla: Mesh, donde: Array, chicas: bool) -> void:
 	var nodo := MultiMeshInstance3D.new()
 	nodo.multimesh = m
 	nodo.material_override = _mojar(malla.surface_get_material(0))
+	nodo.lod_bias = DETALLE
 	# El pedregal chico: de lejos no se distingue y sus sombras tampoco
 	if chicas:
 		nodo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

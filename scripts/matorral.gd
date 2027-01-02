@@ -4,6 +4,12 @@ extends Node3D
 
 const MODELOS := "res://assets/escaneados/matas.glb"
 const PARCHE := 9.0
+## De lejos, los parches se juntan de a nueve en uno solo, que se dibuja de una vez y usa antes las matas con menos caras: a esa distancia
+## una mata mide cuatro puntos en la pantalla. Cerca no cambia nada.
+const PARCHE_LEJOS := PARCHE * 3.0
+const LEJOS := 45.0
+const DETALLE_LEJOS := 0.15
+const DETALLE_CERCA := 0.35
 
 @export var cantidad := 9500
 @export var arbustos := 0
@@ -41,6 +47,7 @@ func _ready() -> void:
 	for grupo: Array in [["Pasto_", cantidad, pasto, Vector2(1.1, 2.4)], ["Arbusto_d", arbustos, arbusto, Vector2(0.7, 1.5)]]:
 		var mallas := modelos.find_children(grupo[0] + "*", "MeshInstance3D").map(func(m: MeshInstance3D) -> Mesh: return m.mesh)
 		var parches := {}
+		var grandes := {}
 		var en_el_borde: int = del_borde if grupo[0] == "Pasto_" and _tramos else 0
 		for i in grupo[1] + en_el_borde:
 			# Más tupido cerca del pozo, que es donde se mira de cerca
@@ -71,8 +78,20 @@ func _ready() -> void:
 			var alto := azar.randf_range(grupo[3].x, grupo[3].y) * (0.62 if i >= grupo[1] else 1.0)
 			var t := Transform3D(Basis(Vector3.UP, azar.randf() * TAU).scaled(Vector3(alto, alto * azar.randf_range(0.7, 1.1), alto)), toque.position - Vector3(0, 0.03, 0))
 			(parches.get_or_add([cual, floori(p.x / PARCHE), floori(p.y / PARCHE)], []) as Array).append(t)
+			(grandes.get_or_add([cual, floori(p.x / PARCHE_LEJOS), floori(p.y / PARCHE_LEJOS)], []) as Array).append(t)
+		var juntos := {}
+		for clave: Array in grandes:
+			var g := _poner(mallas[clave[0]], grandes[clave], grupo[2])
+			g.visibility_range_begin = LEJOS
+			juntos[clave] = g
 		for clave: Array in parches:
-			_poner(mallas[clave[0]], parches[clave], grupo[2])
+			# El de cerca aparece cuando el grande se esconde
+			var m := _poner(mallas[clave[0]], parches[clave], grupo[2])
+			# Los arbustos no: con menos caras se quedan sin hojas
+			if grupo[0] == "Pasto_":
+				m.lod_bias = DETALLE_CERCA
+				juntos[[clave[0], floori(clave[1] / 3.0), floori(clave[2] / 3.0)]].lod_bias = DETALLE_LEJOS
+			m.visibility_parent = m.get_path_to(juntos[[clave[0], floori(clave[1] / 3.0), floori(clave[2] / 3.0)]])
 	modelos.free()
 
 
@@ -94,7 +113,7 @@ func _tocar(p: Vector2) -> Dictionary:
 	return toque
 
 
-func _poner(malla: Mesh, donde: Array, material: Material) -> void:
+func _poner(malla: Mesh, donde: Array, material: Material) -> MultiMeshInstance3D:
 	var m := MultiMesh.new()
 	m.transform_format = MultiMesh.TRANSFORM_3D
 	m.mesh = malla
@@ -107,3 +126,4 @@ func _poner(malla: Mesh, donde: Array, material: Material) -> void:
 	nodo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	nodo.add_to_group(Rendimiento.GRUPO_MATAS)
 	add_child(nodo)
+	return nodo
